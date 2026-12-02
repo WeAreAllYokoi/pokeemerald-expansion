@@ -1,6 +1,6 @@
 /*
  * admgsym: writes an ADMGSYM1 symbol table: the named symbols of a GBA game's ELF, the ranges in which its functions are
- * complete, and the relocations into the tables mods can move. ADMG-101's Ghidra loader (gba-ghidra-loader) and its
+ * complete, and the relocations into the tables mods can move. ADMG-101's Ghidra loader (ThumbPrint) and its
  * preparation read it, so a build needs no ELF to be prepared.
  *
  *   admgsym embed [options] <elf> <rom>                  write the table into the ROM's 0xFF padding
@@ -96,6 +96,14 @@
  * and footer fit in it. Both modes first check that the ROM holds the ELF's ROM segments byte for byte after the
  * 0xC0-byte cartridge header, which builds often fill in on the ROM after linking (gbafix).
  *
+ * An extended ROM (.admgrom, tools/admgext: the 32 MiB cartridge, an ADMGEXT1 header and segment table, then the data
+ * the ELF links at 0x40000000 and up) is read as admgext writes it and checked the same way. Its cartridge is the file's
+ * first 32 MiB, and the ELF's segments in the extended ROM must each lie in one of the file's segments and match it byte
+ * for byte. Embedded, the table goes after the file's last byte instead of into padding: at the next 16-byte boundary,
+ * with zeros before it, and the footer after it, so the footer is still the file's last 16 bytes and the ROM CRC-32
+ * covers everything before the table. The extended ROM's own header and segments don't change. Coverage ranges stay in
+ * the cartridge: the extended ROM holds no code.
+ *
  * The payload is compressed by miniz (miniz.c, miniz.h; MIT licence in LICENSE.miniz), built into this tool, so the
  * output is the same on every machine and needs no system zlib.
  */
@@ -112,6 +120,15 @@
 
 #define ROM_START 0x08000000u
 #define ROM_END 0x0A000000u
+/* An extended ROM (.admgrom, tools/admgext): the 32 MiB cartridge, an ADMGEXT1 header and segment table, then data
+   segments the game loads at ROMX_START and up */
+#define ROMX_START 0x40000000u
+#define ROMX_END 0x50000000u
+#define CARTRIDGE_SIZE 0x2000000u
+#define EXT_HEADER_SIZE 32u
+#define EXT_SEGMENT_SIZE 16u
+#define EXT_PAGE 0x10000u
+#define EXT_MAX_SEGMENTS 64u
 #define HEADER_SIZE 32u
 #define FOOTER_SIZE 16u
 #define CARTRIDGE_HEADER 0xC0u
@@ -307,6 +324,68 @@ static uint32_t crc32Of(const uint8_t *data, size_t size)
     return (uint32_t)mz_crc32(MZ_CRC32_INIT, data, size);
 }
 
+static uint32_t le32(const uint8_t *p)
+{
+    return (uint32_t)p[0] | (uint32_t)p[1] << 8 | (uint32_t)p[2] << 16 | (uint32_t)p[3] << 24;
+}
+
+/* An extended ROM's data segments, as its ADMGEXT1 segment table gives them; count 0 for a plain ROM. */
+struct Extended
+{
+    uint32_t count;
+    struct
+    {
+        uint32_t address, size, offset;
+    } segments[EXT_MAX_SEGMENTS];
+};
+
+/*
+ * Whether the file is an extended ROM: larger than the cartridge, with the ADMGEXT1 magic at 32 MiB. One is checked as
+ * admgext writes it (format version 1, both CRC-32s, each segment inside the file and inside ROMX_START-ROMX_END on a
+ * 64 KiB boundary), and its segments are returned in out. A file of the extended ROM's size without the magic isn't one,
+ * and is left to the caller.
+ */
+static int readExtended(const uint8_t *file, size_t size, const char *path, struct Extended *out)
+{
+    out->count = 0;
+    if (size < (size_t)CARTRIDGE_SIZE + EXT_HEADER_SIZE || memcmp(file + CARTRIDGE_SIZE, "ADMGEXT1", 8) != 0)
+        return 0;
+    const uint8_t *header = file + CARTRIDGE_SIZE;
+    unsigned version = header[8] | header[9] << 8, count = header[10] | header[11] << 8;
+    if (version != 1)
+        fail("%s is an extended ROM of format version %u; admgsym reads version 1.", path, version);
+    size_t tableEnd = EXT_HEADER_SIZE + (size_t)count * EXT_SEGMENT_SIZE;
+    if (count == 0 || count > EXT_MAX_SEGMENTS || (size_t)CARTRIDGE_SIZE + tableEnd > size)
+        fail("%s's ADMGEXT1 header lists %u segments, which is none, more than 64 or more than the file holds, so it "
+             "isn't a valid extended ROM.",
+             path, count);
+    uint8_t *checked = allocate(tableEnd);
+    memcpy(checked, header, tableEnd);
+    memset(checked + 16, 0, 4);
+    uint32_t headerCrc = crc32Of(checked, tableEnd);
+    free(checked);
+    if (headerCrc != le32(header + 16))
+        fail("%s has an ADMGEXT1 header that doesn't match its CRC-32, so it isn't a valid extended ROM.", path);
+    if (crc32Of(file, CARTRIDGE_SIZE) != le32(header + 12))
+        fail("%s's cartridge image doesn't match the CRC-32 in its ADMGEXT1 header.", path);
+    for (unsigned i = 0; i < count; i++)
+    {
+        const uint8_t *entry = header + EXT_HEADER_SIZE + i * EXT_SEGMENT_SIZE;
+        uint32_t address = le32(entry), segmentSize = le32(entry + 4), offset = le32(entry + 8);
+        if (segmentSize == 0 || address < ROMX_START || (uint64_t)address + segmentSize > ROMX_END ||
+            offset < CARTRIDGE_SIZE + tableEnd || (uint64_t)offset + segmentSize > size || address % EXT_PAGE != 0 ||
+            offset % EXT_PAGE != 0)
+            fail("%s's extended ROM segment %u lies outside the file or outside 0x40000000-0x4FFFFFFF, or doesn't "
+                 "start on a 64 KiB boundary.",
+                 path, i);
+        out->segments[i].address = address;
+        out->segments[i].size = segmentSize;
+        out->segments[i].offset = offset;
+    }
+    out->count = count;
+    return 1;
+}
+
 /* The ELF's parts this tool reads, each checked to lie inside the file. */
 struct Elf
 {
@@ -357,6 +436,43 @@ static const Elf32_Shdr *sectionHeader(const struct Elf *elf, unsigned i)
 static int isRomSegment(const Elf32_Phdr *p)
 {
     return p->p_type == PT_LOAD && p->p_filesz != 0 && p->p_paddr >= ROM_START && p->p_paddr < ROM_END;
+}
+
+/* A loaded segment with file bytes in the extended ROM. */
+static int isExtendedSegment(const Elf32_Phdr *p)
+{
+    return p->p_type == PT_LOAD && p->p_filesz != 0 && p->p_paddr >= ROMX_START && p->p_paddr < ROMX_END;
+}
+
+/*
+ * Checks that every segment of the ELF it links into the extended ROM lies wholly in one of the file's segments and
+ * matches it byte for byte. file is the whole extended ROM, and ext its segments (none for a plain ROM).
+ */
+static void checkExtendedMatchesElf(const struct Elf *elf, const uint8_t *file, const struct Extended *ext,
+                                    const char *path)
+{
+    for (unsigned i = 0; i < elf->header->e_phnum; i++)
+    {
+        const Elf32_Phdr *p = programHeader(elf, i);
+        if (!isExtendedSegment(p))
+            continue;
+        if (ext->count == 0)
+            fail("the ELF links data into the extended ROM at 0x%08X, but %s isn't an extended ROM (.admgrom).",
+                 p->p_paddr, path);
+        const uint8_t *bytes = elfRange(elf, p->p_offset, p->p_filesz, "segment");
+        int found = 0;
+        for (uint32_t s = 0; s < ext->count && !found; s++)
+        {
+            uint32_t start = ext->segments[s].address, size = ext->segments[s].size;
+            if (p->p_paddr < start || (uint64_t)p->p_paddr - start + p->p_filesz > size)
+                continue;
+            found = 1;
+            if (memcmp(file + ext->segments[s].offset + (p->p_paddr - start), bytes, p->p_filesz) != 0)
+                fail("%s's extended ROM segment at 0x%08X doesn't hold the ELF's .romx bytes.", path, start);
+        }
+        if (!found)
+            fail("%s's extended ROM segment at 0x%08X doesn't hold the ELF's .romx bytes.", path, p->p_paddr);
+    }
 }
 
 /*
@@ -1478,11 +1594,58 @@ static char **readNameList(const char *path, int *count)
 static char **relocatableNames;
 static int relocatableCount, relocatableGiven;
 
+/*
+ * Embeds into an extended ROM: its table goes after the file's last byte, at the next 16-byte boundary with zeros
+ * before it, and its footer after the table, so the footer is still the file's last 16 bytes. The table's ROM CRC-32
+ * covers the file up to the table: the cartridge, the ADMGEXT1 header and table, and every segment. Neither the
+ * ADMGEXT1 header's CRCs nor any segment change.
+ */
+static void embedExtended(const struct Elf *elf, uint8_t *file, size_t fileSize, const struct Extended *ext,
+                          const char *romPath, char **notCovered, int notCoveredCount)
+{
+    if (memcmp(file + fileSize - FOOTER_SIZE, "ADMGSYMF", 8) == 0)
+        fail("%s already ends with an ADMGSYMF footer, so it already has a symbol table.", romPath);
+    checkRomMatchesElf(elf, file, CARTRIDGE_SIZE);
+    checkExtendedMatchesElf(elf, file, ext, romPath);
+    struct Summary summary = { 0 };
+    struct Symbols symbols = readTable(elf, file, CARTRIDGE_SIZE, notCovered, notCoveredCount, relocatableNames,
+                                       relocatableCount, &summary);
+    size_t tableOffset = (fileSize + 15) & ~(size_t)15;
+    if (tableOffset > 0xFFFFFFFFu)
+        fail("%s is too large for the table's 32-bit offset", romPath);
+    uint8_t *out = allocate(tableOffset);
+    memcpy(out, file, fileSize);
+    memset(out + fileSize, 0, tableOffset - fileSize);
+    uint32_t tableLength;
+    uint8_t *table = buildTable(&symbols, crc32Of(out, tableOffset), &tableLength);
+    size_t outSize = tableOffset + tableLength + FOOTER_SIZE;
+    out = realloc(out, outSize);
+    if (out == NULL)
+        fail("out of memory");
+    memcpy(out + tableOffset, table, tableLength);
+    uint8_t *footer = out + tableOffset + tableLength;
+    memcpy(footer, "ADMGSYMF", 8);
+    put32(footer + 8, (uint32_t)tableOffset);
+    put32(footer + 12, tableLength);
+    writeFile(romPath, out, outSize);
+    printSummary(&summary);
+    free(table);
+    free(out);
+}
+
 static void embed(const char *elfPath, const char *romPath, char **notCovered, int notCoveredCount)
 {
     struct Elf elf = openElf(elfPath);
     size_t romSize;
     uint8_t *rom = readFile(romPath, &romSize);
+    struct Extended ext;
+    if (readExtended(rom, romSize, romPath, &ext))
+    {
+        embedExtended(&elf, rom, romSize, &ext, romPath, notCovered, notCoveredCount);
+        free(rom);
+        return;
+    }
+    checkExtendedMatchesElf(&elf, rom, &ext, romPath);
     if (romSize > ROM_END - ROM_START)
         fail("%s is larger than the GBA's 32 MiB ROM window", romPath);
     uint32_t gameEnd = checkRomMatchesElf(&elf, rom, romSize);
@@ -1521,9 +1684,13 @@ static void sidecar(const char *elfPath, const char *romPath, const char *outPat
     struct Elf elf = openElf(elfPath);
     size_t romSize;
     uint8_t *rom = readFile(romPath, &romSize);
-    checkRomMatchesElf(&elf, rom, romSize);
+    /* An extended ROM's cartridge is its first 32 MiB; the ROM CRC-32 still covers the whole file */
+    struct Extended ext;
+    size_t cartridgeSize = readExtended(rom, romSize, romPath, &ext) ? CARTRIDGE_SIZE : romSize;
+    checkRomMatchesElf(&elf, rom, cartridgeSize);
+    checkExtendedMatchesElf(&elf, rom, &ext, romPath);
     struct Summary summary = { 0 };
-    struct Symbols symbols = readTable(&elf, rom, romSize, notCovered, notCoveredCount, relocatableNames,
+    struct Symbols symbols = readTable(&elf, rom, cartridgeSize, notCovered, notCoveredCount, relocatableNames,
                                        relocatableCount, &summary);
     uint32_t tableLength;
     uint8_t *table = buildTable(&symbols, crc32Of(rom, romSize), &tableLength);

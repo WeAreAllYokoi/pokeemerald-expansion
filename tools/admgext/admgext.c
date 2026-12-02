@@ -1,8 +1,7 @@
 /*
  * admgext: writes an extended ROM (.admgrom) for ADMG-101: a GBA game's cartridge image followed by the data its ELF
  * links into the extended ROM, the .romx section in the ROMX region at 0x40000000-0x4FFFFFFF (ld_script_modern.ld).
- * ADMG-101 is to map that data at its link address; it doesn't read .admgrom files yet. No GBA or emulator can run the
- * result.
+ * ADMG-101 maps that data at its link address. No GBA or emulator can run the result.
  *
  *   admgext <elf> <cartridge> <out.admgrom>
  *

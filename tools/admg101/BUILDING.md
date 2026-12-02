@@ -24,8 +24,9 @@ gives ROM SHA-1 `bc99c00d9bd16d29572ee9ad19761b5c7b4aa4cc`. Check that before ch
 
 `make ADMG_SYMBOLS=1` ends the build by running `tools/admgsym` on the ROM. It writes the ELF's named symbols
 (functions, data objects and labels, with names, addresses, sizes and ARM or Thumb, in ROM and RAM) into the 0xFF padding
-after the game as an ADMGSYM1 table, with a footer in the ROM's last 16 bytes. ADMG-101's Ghidra loader
-(gba-ghidra-loader) and ADMG-101's preparation read it, so a build of this fork can be prepared without its ELF. The format is
+after the game as an ADMGSYM1 table, with a footer in the ROM's last 16 bytes. In an extended ROM (`ADMG_ROMX`, below) it
+goes after the file's last segment instead, with the footer still the file's last 16 bytes. ADMG-101's Ghidra loader
+(ThumbPrint) and ADMG-101's preparation read it, so a build of this fork can be prepared without its ELF. The format is
 described at the top of `tools/admgsym/admgsym.c`.
 
 The table carries the tables mods can move too. `tools/admg101/relocatable-symbols.txt` lists them, in the order
@@ -87,7 +88,8 @@ so the object must be `const`. A build whose ELF has extended ROM data can't mak
 `tools/admgext` writes the `.admgrom` and refuses code in the extended ROM (an executable section, a function or an
 `$a`/`$t` mapping symbol there) and writable data. Its refusals and the format are described at the top of
 `tools/admgext/admgext.c`. With `ADMG_ROMX` empty and no `EXTENDED_DATA`, the default, the build writes the same `.gba`
-as before, byte for byte. `ADMG_SYMBOLS=1` can't be combined with it yet.
+as before, byte for byte. With `ADMG_SYMBOLS=1` too, `admgsym` appends the symbol table to the `.admgrom`, after its last
+segment, without changing the extended ROM's own header or segments.
 
 ## When you change code that reads a configuration option
 

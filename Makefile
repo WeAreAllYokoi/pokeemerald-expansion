@@ -645,9 +645,6 @@ LD_SCRIPT := ld_script_modern.ld
 ADMG_ROMX_GROUPS := $(basename $(notdir $(wildcard tools/admg101/romx-groups/*.ld)))
 $(foreach group,$(ADMG_ROMX),$(if $(filter $(group),$(ADMG_ROMX_GROUPS)),,$(error ADMG_ROMX: there's no group named $(group). The groups are extended, graphics, maps, pokemon and sound (tools/admg101/romx-groups))))
 ifneq ($(ADMG_ROMX),)
-ifeq ($(ADMG_SYMBOLS),1)
-$(error ADMG_SYMBOLS=1 can't be used with ADMG_ROMX yet: admgsym doesn't read .admgrom files)
-endif
 ifneq ($(LTO),0)
 $(error ADMG_ROMX can't be used with LTO (RELEASE=1 turns it on): the groups name object files, which LTO replaces)
 endif
@@ -694,12 +691,16 @@ ifeq ($(ADMG_SYMBOLS),1)
 	$(ADMGSYM) embed --relocatable $(ADMG_RELOCATABLE) $< $@
 endif
 
-# Builds the extended ROM (ADMG_ROMX): the cartridge image without .romx, padded, then admgext appends .romx after it
-$(ADMGROM): $(ELF) $(ADMGEXT)
+# Builds the extended ROM (ADMG_ROMX): the cartridge image without .romx, padded, then admgext appends .romx after it;
+# with ADMG_SYMBOLS=1, admgsym appends the symbol table after that
+$(ADMGROM): $(ELF) $(ADMGEXT) $(ADMG_SYMBOLS_FLAG) $(if $(filter 1,$(ADMG_SYMBOLS)),$(ADMGSYM) $(ADMG_RELOCATABLE))
 	rm -f $(ROM)
 	$(OBJCOPY) -O binary -R .romx $< $(OBJ_DIR)/cartridge.gba
 	$(FIX) $(OBJ_DIR)/cartridge.gba -p --silent
 	$(ADMGEXT) $< $(OBJ_DIR)/cartridge.gba $@
+ifeq ($(ADMG_SYMBOLS),1)
+	$(ADMGSYM) embed --relocatable $(ADMG_RELOCATABLE) $< $@
+endif
 
 emerald: all
 firered: all
