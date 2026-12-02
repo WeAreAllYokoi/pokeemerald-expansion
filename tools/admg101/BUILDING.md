@@ -71,10 +71,12 @@ make -j$(nproc) ADMG_ROMX="sound pokemon graphics maps"
 | `extended` | Nothing more: only the objects marked `EXTENDED_DATA`, which every `ADMG_ROMX` build moves | 0 |
 
 Each group is a file of linker input-section rules in `tools/admg101/romx-groups/`, which the Makefile hands to
-`ld_script_modern.ld`'s `.romx` section. A group moves an object's `.rodata` whole, because the build doesn't compile
-with `-fdata-sections`. That's also why `ADMG_ROMX` can't be used with LTO, which `RELEASE=1` turns on: LTO compiles
-with `-fdata-sections` and links objects of its own, so the groups' rules would match nothing. String literals and
-compound strings stay in the cartridge: GCC puts string literals in `.rodata.str*` when it merges constants, which
+`ld_script_modern.ld`'s `.romx` section. The rules name objects as wildcard patterns (`src/pokemon[.]o`), because a
+plain file name made ld link the named objects first: with patterns, moving data leaves every function and RAM variable
+where the same build without `ADMG_ROMX` has it. A group moves an object's `.rodata` whole, because the build doesn't
+compile with `-fdata-sections`. That's also why `ADMG_ROMX` can't be used with LTO, which `RELEASE=1` turns on: LTO
+compiles with `-fdata-sections` and links objects of its own, so the groups' rules would match nothing. String literals
+and compound strings stay in the cartridge: GCC puts string literals in `.rodata.str*` when it merges constants, which
 every build here does (the Makefile passes `-fmerge-constants`, so `-O0` builds do too). They have to stay, because
 the heap records where a block was allocated as a 25-bit offset from the start of the cartridge (`include/malloc.h`),
 and those locations are string literals.
