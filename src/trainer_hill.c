@@ -1007,7 +1007,7 @@ void SetHillTrainerFlag(void)
 {
     u8 mask;
     if (!ADMG_TryGetHillTrainerFlagMask(TRAINER_BATTLE_PARAM.opponentA, TRAINER_BATTLE_PARAM.opponentB,
-        (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS) != 0, &mask)) return;
+        (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS)) != 0, &mask)) return;
     gSaveBlock2Ptr->frontier.trainerFlags |= mask;
 }
 

@@ -980,7 +980,7 @@ static bool32 CheckCanLoadOWE_Tiles(enum Species speciesId, bool32 isFemale, boo
     u32 graphicsId = GetGraphicsIdForMon(speciesId, isShiny, isFemale);
     const struct ObjectEventGraphicsInfo *graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
     u32 tileCount = graphicsInfo->size / TILE_SIZE_4BPP;
-    if (OW_GFX_COMPRESS)
+    if (OW_GFX_COMPRESS == OGC_SMALL)
     {
         u32 tag = graphicsInfo->tileTag;
         u32 frames;
@@ -1994,7 +1994,8 @@ ADMG_NATIVE_ENTRY u32 ADMG_SpawnManualOverworldEncounter(u32 localId, s32 x, s32
         return ADMG_OWERequestResult(result, ADMG_OWE_REQUEST_TILE_CAPACITY);
 
     tileTag = graphics->tileTag;
-    if (OW_GFX_COMPRESS && tileTag == TAG_NONE && graphics->compressed)
+    // Tagged the way LoadSheetGraphicsInfo tags a sheet it decompresses whole
+    if (tileTag == TAG_NONE && graphics->compressionMode == OBJECT_EVENT_COMPRESSION_SLOW)
         tileTag = COMP_OW_TILE_TAG_BASE + graphicsId;
     tilesWereLoaded = tileTag == TAG_NONE || GetSpriteTileStartByTag(tileTag) != TAG_NONE;
     paletteTag = graphics->paletteTag;

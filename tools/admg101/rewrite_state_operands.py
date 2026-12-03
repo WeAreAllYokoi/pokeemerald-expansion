@@ -36,6 +36,10 @@ OPERANDS = {
 for prefix in ("goto_if_", "call_if_", "vgoto_if_", "vcall_if_"):
     for comparison in ("eq", "ne", "gt", "ge", "lt", "le"):
         OPERANDS[prefix + comparison] = {0: "var", 1: "state"}
+for prefix in ("goto_if_", "call_if_"):
+    # Expansion 1.18.0's range tests: a variable and its low and high bounds
+    for comparison in ("between", "notbetween"):
+        OPERANDS[prefix + comparison] = {0: "var", 1: "state", 2: "state"}
 SYMBOL = re.compile(r"\b(?:FLAG_|VAR_)\w+")
 LINE = re.compile(r'^\s*#\s*(?:line\s+)?(\d+)\s+"([^"]+)"')
 

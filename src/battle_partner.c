@@ -67,7 +67,7 @@ static bool8 ADMG_RunPartnerParty(u32 trainerId, bool8 admissionOnly)
     }
     if (checkedPartner != NULL)
     {
-        if (!admissionOnly) AreMultiPartiesFullTeams();
+        if (!admissionOnly) AreMultiPartiesHalfTeams();
         if (!ADMG_EndStateAccessCheck(generation))
             return FALSE;
     }
@@ -75,7 +75,7 @@ static bool8 ADMG_RunPartnerParty(u32 trainerId, bool8 admissionOnly)
     {
         /* CRC inputs include every byte, including padding and pointers. */
         memcpy(&admittedPartner, checkedPartner, sizeof(admittedPartner));
-        admittedLastIndex = admissionOnly ? 0 : (AreMultiPartiesFullTeams() ? PARTY_SIZE : MULTI_PARTY_SIZE);
+        admittedLastIndex = admissionOnly ? 0 : (AreMultiPartiesHalfTeams() ? MULTI_PARTY_SIZE : PARTY_SIZE);
         if (!ADMG_EndStateAccessCheck(generation)) return FALSE;
         if (!IsTrainerClassIdValid(admittedPartner.trainerClass)
          || (admittedPartner.partySize != 0 && admittedPartner.party == NULL))
@@ -220,4 +220,26 @@ bool8 ADMG_TryAdmitPartnerParty(u32 trainerId)
 ADMG_NATIVE_ENTRY void FillPartnerParty(enum TrainerId trainerId)
 {
     ADMG_RunPartnerParty(trainerId, FALSE);
+}
+
+// A partner's trainer class and in-game name, for every kind of partner: preset and Kanto partners, Frontier trainers,
+// record-mix friends and apprentices. GetFrontierOpponentClass and GetFrontierTrainerName already resolve each kind with
+// their checks; the partner is admitted first, so an id that isn't a partner gets no class and an empty name
+enum TrainerClassID GetPartnerClass(enum TrainerId trainerId)
+{
+    struct ADMG_TrainerActorRef actor;
+    if (!ADMG_TryClassifyTrainerActor(trainerId, ADMG_ACTOR_FACILITY, ADMG_ACTOR_PARTNER, &actor))
+        return 0;
+    return GetFrontierOpponentClass(trainerId);
+}
+
+void GetInGamePartnerName(u8 *dst, enum TrainerId trainerId)
+{
+    struct ADMG_TrainerActorRef actor;
+    if (!ADMG_TryClassifyTrainerActor(trainerId, ADMG_ACTOR_FACILITY, ADMG_ACTOR_PARTNER, &actor))
+    {
+        dst[0] = EOS;
+        return;
+    }
+    GetFrontierTrainerName(dst, trainerId);
 }

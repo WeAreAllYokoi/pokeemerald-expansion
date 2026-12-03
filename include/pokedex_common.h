@@ -204,7 +204,7 @@ struct PokedexView
     struct EvoScreenData sEvoScreenData;
     struct FromScreenData sFormScreenData;
     enum Species formSpecies;
-    u16 originalSearchSelectionNum;
+    u32 originalSearchSelectionNum; // ADMG-101: a full-width dex number, like PokedexListItem.dexNum
     u16 moveSelected;
     u16 movesTotal;
     u16 numTeachableMoves;

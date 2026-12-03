@@ -25,8 +25,7 @@
 #define P_FRIENDSHIP_EVO_THRESHOLD ADMG_CONFIG_EXTRA(P_FRIENDSHIP_EVO_THRESHOLD)
 
 // Breeding settings
-#define ADMG_DEFAULT_P_NIDORAN_M_DITTO_BREED        GEN_LATEST                // Since Gen 5, when Nidoran♂ breeds with Ditto it can produce Nidoran♀ offspring. Before, it would only yield male offspring. This change also applies to Volbeat.
-#define P_NIDORAN_M_DITTO_BREED ADMG_CONFIG_EXTRA(P_NIDORAN_M_DITTO_BREED)
+#define P_NIDORAN_M_DITTO_BREED                     GEN_LATEST                // Since Gen 5, when Nidoran♂ breeds with Ditto it can produce Nidoran♀ offspring. Before, it would only yield male offspring. This change also applies to Volbeat.
 #define ADMG_DEFAULT_P_INCENSE_BREEDING             GEN_LATEST                // Since Gen 9, cross-generation Baby Pokémon don't require Incense being held by the parents to be obtained via breeding.
 #define P_INCENSE_BREEDING ADMG_CONFIG_EXTRA(P_INCENSE_BREEDING)
 #define ADMG_DEFAULT_P_EGG_HATCH_LEVEL              GEN_LATEST                // Since Gen 4, Pokémon will hatch from Eggs at level 1 instead of 5.

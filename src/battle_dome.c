@@ -2625,7 +2625,8 @@ static void ADMG_RunDomeMonParty(u16 tournamentTrainerId, u16 actor,
 
     u16 order = Random();
     if (!ADMG_DomeMonPartyCurrent(save, generation, tournamentTrainerId, actor, indices, used)) goto ADMG_reject;
-    if (order % 10 > 5)
+    // The selected mons lead in party order 60% of the time, as upstream's Dome does since 1.18.0
+    if (order % 10 < 6)
     {
         // Create mon if it was selected, starting from front
         for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
@@ -4642,7 +4643,7 @@ static bool32 IsDomeLuckyMove(enum Move move)
     case EFFECT_REFLECT_DAMAGE:
         if (GetMoveReflectDamage_DamageCategories(move) != (1u << DAMAGE_CATEGORY_PHYSICAL)) // if not Counter
             return FALSE;
-        // fallthrough
+        [[fallthrough]];
     case EFFECT_OHKO:
     case EFFECT_METRONOME:
     case EFFECT_MIRROR_MOVE:

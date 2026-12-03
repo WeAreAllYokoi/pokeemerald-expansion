@@ -1,4 +1,5 @@
 #include "global.h"
+#include "trainer_see.h"
 #include "admg_rematch_state.h"
 #include "admg_state.h"
 #include "script.h"
@@ -21,7 +22,7 @@ bool8 ADMG_TryGetNativeRematchNpcTrainer(MapId mapId, u32 localId, enum TrainerI
     if (trainerId == NULL || localId >= ADMG_NATIVE_READINESS_COUNT
      || !ADMG_TryGetDeclaredRematchNpcTemplate(mapId, localId, &npc))
         return RejectBinding(localId, __func__);
-    if (npc->trainerType != TRAINER_TYPE_NORMAL && npc->trainerType != TRAINER_TYPE_BURIED)
+    if (!IsNormalTypeTrainer(npc->trainerType) && npc->trainerType != TRAINER_TYPE_BURIED)
         return RejectBinding(localId, __func__);
     /* Both forms are existing Expansion script consumers. The source is an
      * exact-target declaration, never a borrowed saved script pointer. */

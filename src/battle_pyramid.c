@@ -1399,8 +1399,7 @@ bool8 GetBattlePyramidTrainerFlag(u8 eventId)
     u32 slot;
     u32 localId = gObjectEvents[eventId].localId;
     if (!ADMG_TryGetPyramidLocalSlot(localId, &slot)) return FALSE;
-    /* Preserve the original cumulative mask, not a single-bit reinterpretation. */
-    return gSaveBlock2Ptr->frontier.pyramidTrainerFlags & ((1u << localId) - 1);
+    return gSaveBlock2Ptr->frontier.pyramidTrainerFlags & (1u << slot);
 }
 
 /* Ephemeral marking operands; this has no saved representation. */
@@ -1469,7 +1468,7 @@ void MarkApproachingPyramidTrainersAsBattled(void)
 {
     enum TrainerId a = TRAINER_BATTLE_PARAM.opponentA, b = TRAINER_BATTLE_PARAM.opponentB;
     struct ADMG_PyramidMarkingInput input;
-    if (!ADMG_TryCapturePyramidMarking((gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS) != 0, a, b, &input)) return;
+    if (!ADMG_TryCapturePyramidMarking((HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS)) != 0, a, b, &input)) return;
     typeof(input.save2->frontier.pyramidTrainerFlags) flags = input.save2->frontier.pyramidTrainerFlags;
     u8 movementA = gObjectEvents[input.objectA].movementType;
     u8 movementB = gObjectEvents[input.objectB].movementType;
@@ -1587,7 +1586,7 @@ static void GenerateBattlePyramidWildMon_Random(enum Species forceSpecies)
             species = ADMG_RandomSpecies(0, NUM_SPECIES);
 
         // check if base species
-        if (GET_BASE_SPECIES_ID(species) != species)
+        if (GetBaseSpecies(species) != species)
             continue;
 
         // check type

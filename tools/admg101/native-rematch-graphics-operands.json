@@ -353,7 +353,7 @@
   ],
   "format": "admg101-native-rematch-graphics-operands",
   "format_version": 1,
-  "input_sha256": "f0a8975c9d4f22c0bab857942c8792efff23c07a98d578aed471b6022dc10dbe",
+  "input_sha256": "651848aba590c92db1451d2804e158cb018694ee4304c48c5d8f33505e1008b3",
   "ordinary_animation_and_picture_bindings_changed": false,
   "target_commit": "c5f026363afda6dd56225bebb2f2d2cdcd9d84f0"
 }

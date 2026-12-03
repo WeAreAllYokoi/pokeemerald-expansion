@@ -2526,9 +2526,9 @@ ADMG_NATIVE_ENTRY ADMG_Word ADMG_WaterBerryTree(ADMG_Word id)
     if (BERRY_MOISTURE)
     {
         tree->moistureLevel = 100;
-        if (BERRY_ALWAYS_WATERABLE)
-            return ADMG_BERRY_OK;
-        AddTreeBonus(tree, GetWaterBonusByBerryType(tree->berry));
+        if (!BERRY_ALWAYS_WATERABLE)
+            AddTreeBonus(tree, GetWaterBonusByBerryType(tree->berry));
+        return ADMG_BERRY_OK;
     }
 
     switch (tree->stage)
@@ -2592,6 +2592,7 @@ bool32 BerryTreeGrow(struct BerryTree *tree)
         return FALSE;
     case BERRY_STAGE_FLOWERING:
         tree->berryYield = CalcBerryYield(tree);
+        [[fallthrough]];
     case BERRY_STAGE_PLANTED:
     case BERRY_STAGE_SPROUTED:
     case BERRY_STAGE_TRUNK:
@@ -2808,40 +2809,36 @@ static u8 CalcBerryYieldInternal(u16 max, u16 min, u8 water)
     u32 rand;
     u32 extraYield;
 
-    if (water == 0 || BERRY_MOISTURE)
-    {
+    if (water == 0)
         return min;
-    }
-    else
-    {
-        randMin = (max - min) * (water - 1);
-        randMax = (max - min) * (water);
-        rand = randMin + Random() % (randMax - randMin + 1);
 
-        // Round upwards
-        if ((rand % NUM_WATER_STAGES) >= NUM_WATER_STAGES / 2)
-            extraYield = rand / NUM_WATER_STAGES + 1;
-        else
-            extraYield = rand / NUM_WATER_STAGES;
-        return extraYield + min;
-    }
+    randMin = (max - min) * (water - 1);
+    randMax = (max - min) * (water);
+    rand = randMin + Random() % (randMax - randMin + 1);
+
+    // Round upwards
+    if ((rand % NUM_WATER_STAGES) >= NUM_WATER_STAGES / 2)
+        extraYield = rand / NUM_WATER_STAGES + 1;
+    else
+        extraYield = rand / NUM_WATER_STAGES;
+    return extraYield + min;
+
 }
 
 static u8 CalcBerryYield(struct BerryTree *tree)
 {
     u8 min = tree->berryYield;
     u8 max = ADMG_GetBerryMaxYield(tree->berry);
-    u8 result;
+
     if (BERRY_MULCH_USAGE && (tree->mulch == ITEM_TO_MULCH(ITEM_RICH_MULCH) || tree->mulch == ITEM_TO_MULCH(ITEM_AMAZE_MULCH)))
         min += 2;
     if (!(BERRY_MOISTURE && BERRY_ALWAYS_WATERABLE))
         min += ADMG_GetBerryMinYield(tree->berry);
     if (min >= max)
-        result = max;
-    else
-        result = CalcBerryYieldInternal(max, min, BerryTreeGetNumStagesWatered(tree));
-
-    return result;
+        return max;
+    if (BERRY_MOISTURE) // With moisture, each watering gives its bonus instead
+        return min;
+    return CalcBerryYieldInternal(max, min, BerryTreeGetNumStagesWatered(tree));
 }
 
 static u32 GetBerryTreeAge(u8 id, u8 stage)
@@ -2933,10 +2930,9 @@ void ObjectEventInteractionGetBerryCountString(void)
     gSpecialVar_0x8006 = BerryTypeToItemId(berry);
     CopyItemNameHandlePlural(gSpecialVar_0x8006, gStringVar1, count);
     berry = GetTreeMutationValue(treeId);
-    if (berry > 0)
+    if (berry != BERRY_ID_NONE)
     {
-        count = 1;
-        CopyItemNameHandlePlural(gSpecialVar_0x8006, gStringVar3, count);
+        StringCopy(gStringVar3, GetItemName(BerryTypeToItemId(berry)));
         gSpecialVar_Result = TRUE;
     }
     else
@@ -3356,15 +3352,15 @@ static u8 GetTreeMutationValue(u8 id)
     struct BerryTree *tree;
     union TreeMutation myMutation;
     if (!ADMG_GetFeaturePolicy(ADMG_POLICY_BERRY_MUTATIONS))
-        return 0;
+        return BERRY_ID_NONE;
     tree = GetBerryTreeInfo(id);
     if (tree->stopGrowth) // Pre-generated trees shouldn't have mutations
-        return 0;
+        return BERRY_ID_NONE;
     myMutation.asField.a = tree->mutationA;
     myMutation.asField.b = tree->mutationB;
     myMutation.asField.unused = 0;
-    if (myMutation.value == 0 || myMutation.value > ARRAY_COUNT(sBerryMutations))
-        return 0;
+    if (myMutation.value == 0 || myMutation.value > ARRAY_COUNT(sBerryMutations)) // no mutation
+        return BERRY_ID_NONE;
     return sBerryMutations[myMutation.value - 1][2];
 }
 
@@ -3433,27 +3429,21 @@ static void TryForPests(struct BerryTree *tree)
         tree->pests = TRUE;
 }
 
+
 static void AddTreeBonus(struct BerryTree *tree, u8 bonus)
 {
-    if (BERRY_MOISTURE) // Track partial yield bonuses in watered while moisture is enabled
-    {
-        tree->watered += bonus;
-        while (tree->watered > 10)
-        {
-            tree->watered -= 10;
-            bonus = tree->berryYield + 1;
-            if (bonus > ADMG_GetBerryMaxYield(tree->berry))
-                bonus = ADMG_GetBerryMaxYield(tree->berry);
-            tree->berryYield = bonus;
-        }
-    }
+    // A bonus counts in tenths of a Berry, and the tenths left over wait for the next bonus. They're kept in the field the
+    // current mode doesn't use: watered with moisture on, moistureLevel with it off
+    u32 tenths = BERRY_MOISTURE ? tree->watered : tree->moistureLevel;
+    u32 total = bonus;
+
+    if (tenths < 10)
+        total += tenths;
+    if (BERRY_MOISTURE)
+        tree->watered = total % 10;
     else
-    {
-        bonus = tree->berryYield + bonus / 10;
-        if (bonus > ADMG_GetBerryMaxYield(tree->berry))
-            bonus = ADMG_GetBerryMaxYield(tree->berry);
-        tree->berryYield = bonus;
-    }
+        tree->moistureLevel = total % 10;
+    tree->berryYield = min(total / 10 + tree->berryYield, ADMG_GetBerryMaxYield(tree->berry));
 }
 
 ADMG_RETAIN_FUNCTION(ADMG_GetBerryGrowthHours);

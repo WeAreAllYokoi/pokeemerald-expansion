@@ -103,8 +103,10 @@ const struct MapHeader *GetMapHeader(MapId mapId);
 // gADMG_RegistryCounts.addedMaps gives the row count; NULL entries have no map
 extern const struct MapHeader *const gADMG_AddedMaps[];
 struct MapHeader const *const GetDestinationWarpMapHeader(void);
+bool32 IsDummyWarp(struct WarpData *warp);
 void WarpIntoMap(void);
 void SetWarpDestination(MapId mapId, s8 warpId, s8 x, s8 y);
+void SetWarpDestinationFromWarpData(struct WarpData warp);
 void SetWarpDestinationToMapWarp(MapId mapId, s8 warpId);
 void SetDynamicWarp(s32 unused, MapId mapId, s8 warpId);
 void SetDynamicWarpWithCoords(s32 unused, MapId mapId, s8 warpId, s8 x, s8 y);

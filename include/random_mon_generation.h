@@ -2,6 +2,7 @@
 #define GUARD_RANDOM_MON_GENERATION_H
 
 #include "gba/types.h"
+#include "random.h"
 
 #include "constants/hold_effects.h"
 #include "constants/items.h"
@@ -50,7 +51,9 @@ struct RandomItemGeneratorOptions
     u16 bannedHoldEffectsCount;
 };
 
+enum Species GetRandomSpeciesWithSeed(rng_value_t *rng, u32 optionId, const struct FilterFuncArgs *filterFuncArgs);
 enum Species GetRandomSpecies(u32 optionId, const struct FilterFuncArgs *filterFuncArgs);
+enum Item GetRandomItemWithSeed(rng_value_t *rng, u32 optionId, const struct FilterFuncArgs *filterFuncArgs);
 enum Item GetRandomItem(u32 optionId, const struct FilterFuncArgs *filterFuncArgs);
 enum PokeBall GetRandomBall(void);
 void ResolveMoves(enum Species species, u32 level, const u32 *movesTemplate, enum Move *moves);

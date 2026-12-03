@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 PIN = 'c5f026363afda6dd56225bebb2f2d2cdcd9d84f0'
-INPUT_SHA256 = 'f0a8975c9d4f22c0bab857942c8792efff23c07a98d578aed471b6022dc10dbe'
+INPUT_SHA256 = '651848aba590c92db1451d2804e158cb018694ee4304c48c5d8f33505e1008b3'
 
 
 def canonical(value):

@@ -100,7 +100,7 @@ static void UpdateSelectedMonSpriteId(void);
 static bool8 TryDoInfoScreenScroll(void);
 static u8 ClearMonSprites(void);
 static u16 GetPokemonSpriteToDisplay(u16);
-static u32 CreatePokedexMonSprite(u16, s16, s16);
+static u32 CreatePokedexMonSprite(enum NationalDexOrder, s16, s16);
 static void CreateInterfaceSprites(u8);
 static void SpriteCB_Scrollbar(struct Sprite *sprite);
 static void SpriteCB_ScrollArrow(struct Sprite *sprite);
@@ -2083,8 +2083,8 @@ void CreatePokedexList(u8 dexMode, u8 order)
     u32 vars[3]; //I have no idea why three regular variables are stored in an array, but whatever.
 #define temp_dexCount   vars[0]
 #define temp_isHoennDex vars[1]
-#define temp_dexNum     vars[2]
     s32 i, r5, r10;
+    enum NationalDexOrder temp_dexNum;
 
     sPokedexView->pokemonListCount = 0;
 
@@ -2377,9 +2377,9 @@ u8 CreateMonName(u32 num, u8 left, u8 top)
 {
     const u8 *str;
 
-    num = NationalPokedexNumToSpeciesForm(num);
-    if (num)
-        str = GetSpeciesName(num);
+    enum Species species = NationalPokedexNumToSpeciesForm(num);
+    if (species)
+        str = GetSpeciesName(species);
     else
         str = sText_TenDashes;
     PrintMonName(0, FONT_NARROW, str, left, top);
@@ -2697,7 +2697,7 @@ static u16 GetPokemonSpriteToDisplay(u16 index)
         return 0;
 }
 
-static u32 CreatePokedexMonSprite(u16 num, s16 x, s16 y)
+static u32 CreatePokedexMonSprite(enum NationalDexOrder num, s16 x, s16 y)
 {
     u8 i;
 
@@ -4568,9 +4568,8 @@ u32 GetRegionalPokedexCount(u8 caseID)
 u16 GetHoennPokedexCount(u8 caseID)
 {
     u16 count = 0;
-    u16 i;
 
-    for (i = 0; i < HOENN_DEX_COUNT - 1; i++)
+    for (enum HoennDexOrder i = 0; i < HOENN_DEX_COUNT - 1; i++)
     {
         switch (caseID)
         {
@@ -4590,18 +4589,17 @@ u16 GetHoennPokedexCount(u8 caseID)
 u16 GetKantoPokedexCount(u8 caseID)
 {
     u16 count = 0;
-    u16 i;
 
-    for (i = 0; i < KANTO_DEX_COUNT - 1; i++)
+    for (enum KantoDexOrder i = 0; i < KANTO_DEX_COUNT - 1; i++)
     {
         switch (caseID)
         {
         case FLAG_GET_SEEN:
-            if (GetSetPokedexFlag(i + 1, FLAG_GET_SEEN))
+            if (GetSetPokedexFlag(KantoToNationalOrder(i + 1), FLAG_GET_SEEN))
                 count++;
             break;
         case FLAG_GET_CAUGHT:
-            if (GetSetPokedexFlag(i + 1, FLAG_GET_CAUGHT))
+            if (GetSetPokedexFlag(KantoToNationalOrder(i + 1), FLAG_GET_CAUGHT))
                 count++;
             break;
         }
@@ -4618,11 +4616,9 @@ bool16 HasAllRegionalMons(void)
 
 bool16 HasAllHoennMons(void)
 {
-    u32 i, j;
-
-    for (i = 0; i < HOENN_DEX_COUNT - 1; i++)
+    for (enum HoennDexOrder i = 0; i < HOENN_DEX_COUNT - 1; i++)
     {
-        j = HoennToNationalOrder(i + 1);
+        enum NationalDexOrder j = HoennToNationalOrder(i + 1);
         if (!(gSpeciesInfo[j].isMythical && !gSpeciesInfo[j].dexForceRequired) && !GetSetPokedexFlag(j, FLAG_GET_CAUGHT))
             return FALSE;
     }
@@ -4631,12 +4627,10 @@ bool16 HasAllHoennMons(void)
 
 bool16 HasAllKantoMons(void)
 {
-    u32 i, j;
-
     // -1 excludes Mew
-    for (i = 0; i < KANTO_DEX_COUNT - 1; i++)
+    for (enum KantoDexOrder i = 0; i < KANTO_DEX_COUNT - 1; i++)
     {
-        j = KantoToNationalOrder(i + 1);
+        enum NationalDexOrder j = KantoToNationalOrder(i + 1);
         if (!(gSpeciesInfo[j].isMythical && !gSpeciesInfo[j].dexForceRequired) && !GetSetPokedexFlag(j, FLAG_GET_CAUGHT))
             return FALSE;
     }
@@ -4645,11 +4639,9 @@ bool16 HasAllKantoMons(void)
 
 bool16 HasAllMons(void)
 {
-    u32 i, j;
-
-    for (i = 1; i < NATIONAL_DEX_COUNT + 1; i++)
+    for (enum NationalDexOrder i = 1; i < NATIONAL_DEX_COUNT + 1; i++)
     {
-        j = NationalPokedexNumToSpecies(i);
+        enum Species j = NationalPokedexNumToSpecies(i);
         if (!(gSpeciesInfo[j].isMythical && !gSpeciesInfo[j].dexForceRequired) && !GetSetPokedexFlag(i, FLAG_GET_CAUGHT))
             return FALSE;
     }
@@ -4724,12 +4716,12 @@ u8 PrintCryScreenSpeciesName(u8 windowId, u32 num, u8 left, u8 top)
 
     for (i = 0; i < ARRAY_COUNT(str); i++)
         str[i] = EOS;
-    num = NationalPokedexNumToSpeciesForm(num);
-    switch (num)
+    enum Species species = NationalPokedexNumToSpeciesForm(num);
+    switch (species)
     {
     default:
-        for (i = 0; GetSpeciesName(num)[i] != EOS && i < POKEMON_NAME_LENGTH; i++)
-            str[i] = GetSpeciesName(num)[i];
+        for (i = 0; GetSpeciesName(species)[i] != EOS && i < POKEMON_NAME_LENGTH; i++)
+            str[i] = GetSpeciesName(species)[i];
         WrapFontIdToFit(str, str + i, FONT_NORMAL, 60);
         break;
     case 0:
@@ -4909,26 +4901,26 @@ u16 CreateMonSpriteFromNationalDexNumber(enum NationalDexOrder nationalNum, s16 
 
 u16 GetPokemonScaleFromNationalDexNumber(u32 nationalNum)
 {
-    nationalNum = NationalPokedexNumToSpeciesForm(nationalNum);
-    return gSpeciesInfo[nationalNum].pokemonScale;
+    enum Species species = NationalPokedexNumToSpeciesForm(nationalNum);
+    return gSpeciesInfo[species].pokemonScale;
 }
 
 u16 GetPokemonOffsetFromNationalDexNumber(u32 nationalNum)
 {
-    nationalNum = NationalPokedexNumToSpeciesForm(nationalNum);
-    return gSpeciesInfo[nationalNum].pokemonOffset;
+    enum Species species = NationalPokedexNumToSpeciesForm(nationalNum);
+    return gSpeciesInfo[species].pokemonOffset;
 }
 
 u16 GetTrainerScaleFromNationalDexNumber(u32 nationalNum)
 {
-    nationalNum = NationalPokedexNumToSpeciesForm(nationalNum);
-    return gSpeciesInfo[nationalNum].trainerScale;
+    enum Species species = NationalPokedexNumToSpeciesForm(nationalNum);
+    return gSpeciesInfo[species].trainerScale;
 }
 
 u16 GetTrainerOffsetFromNationalDexNumber(u32 nationalNum)
 {
-    nationalNum = NationalPokedexNumToSpeciesForm(nationalNum);
-    return gSpeciesInfo[nationalNum].trainerOffset;
+    enum Species species = NationalPokedexNumToSpeciesForm(nationalNum);
+    return gSpeciesInfo[species].trainerOffset;
 }
 
 u16 CreateSizeScreenTrainerPic(u32 species, s16 x, s16 y, s8 paletteSlot)
@@ -5572,7 +5564,8 @@ static void DrawSearchMenuItemBgHighlight(u8 searchBg, bool8 unselected, bool8 d
     case SEARCH_BG_ORDER:
     case SEARCH_BG_MODE:
         SetSearchRectHighlight(highlightFlags, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgX, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgY, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].titleBgWidth);
-        // fall through, draw selectionBg for above
+        [[fallthrough]]; 
+    // draw selectionBg for above
     case SEARCH_BG_TYPE_SELECTION_LEFT:
     case SEARCH_BG_TYPE_SELECTION_RIGHT:
         SetSearchRectHighlight(highlightFlags, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].selectionBgX, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].selectionBgY, sSearchMenuItems[searchBg - SEARCH_TOPBAR_COUNT].selectionBgWidth);

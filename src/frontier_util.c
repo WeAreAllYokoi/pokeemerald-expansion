@@ -2022,7 +2022,7 @@ void CopyFrontierTrainerText(u8 whichText, enum TrainerId trainerId)
         }
         else if (trainerId < TRAINER_RECORD_MIXING_APPRENTICE)
         {
-            if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
+            if (HasAnyBattleFlags(BATTLE_TYPE_RECORDED))
             {
                 if (!ADMG_CopyRecordedFrontierSpeech(save, recorded, generation, trainerId)) return;
             }
@@ -2031,7 +2031,7 @@ void CopyFrontierTrainerText(u8 whichText, enum TrainerId trainerId)
         }
         else
         {
-            if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
+            if (HasAnyBattleFlags(BATTLE_TYPE_RECORDED))
             {
                 if (!ADMG_CopyRecordedFrontierSpeech(save, recorded, generation, trainerId)) return;
             }
@@ -2056,7 +2056,7 @@ void CopyFrontierTrainerText(u8 whichText, enum TrainerId trainerId)
         }
         else if (trainerId < TRAINER_RECORD_MIXING_APPRENTICE)
         {
-            if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
+            if (HasAnyBattleFlags(BATTLE_TYPE_RECORDED))
             {
                 if (!ADMG_CopyRecordedFrontierSpeech(save, recorded, generation, trainerId)) return;
             }
@@ -2065,7 +2065,7 @@ void CopyFrontierTrainerText(u8 whichText, enum TrainerId trainerId)
         }
         else
         {
-            if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
+            if (HasAnyBattleFlags(BATTLE_TYPE_RECORDED))
             {
                 trainerId = metadata.apprenticeId;
                 FrontierSpeechToString(gApprentices[trainerId].speechLost);
@@ -2263,7 +2263,7 @@ static void GiveFacilitySymbol(void)
 
 static void CheckBattleTypeFlag(void)
 {
-    if (gBattleTypeFlags & gSpecialVar_0x8005)
+    if (HasAnyBattleFlags(gSpecialVar_0x8005))
         gSpecialVar_Result = TRUE;
     else
         gSpecialVar_Result = FALSE;
@@ -2386,7 +2386,7 @@ static void CheckPartyIneligibility(void)
         {
             if (!IsSpeciesEnabled(i))
                 continue;
-            baseSpecies = GET_BASE_SPECIES_ID(i);
+            baseSpecies = GetBaseSpecies(i);
             if (baseSpecies == i && gSpeciesInfo[baseSpecies].isFrontierBanned)
             {
                 if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(baseSpecies), FLAG_GET_CAUGHT))
@@ -2399,7 +2399,7 @@ static void CheckPartyIneligibility(void)
             enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG);
             if (species == SPECIES_EGG || species == SPECIES_NONE)
                 continue;
-            if (gSpeciesInfo[GET_BASE_SPECIES_ID(species)].isFrontierBanned)
+            if (gSpeciesInfo[GetBaseSpecies(species)].isFrontierBanned)
             {
                 bool32 addToList = TRUE;
                 for (j = 0; j < totalPartyBanned; j++)
@@ -2918,7 +2918,7 @@ void SetFrontierBrainObjEventGfx(u8 facility)
     VarSet(VAR_OBJ_GFX_ID_0, info->objEventGfx);
 }
 
-u16 GetFrontierBrainMonMove(u8 monId, u8 moveSlotId)
+u16 GetFrontierBrainMonMove(u8 monId, enum MoveSlot moveSlotId)
 {
     if (moveSlotId >= MAX_MON_MOVES) { ADMG_StateAccessRejected(moveSlotId, __func__); return MOVE_NONE; }
     const struct FrontierBrainMon *mon;
@@ -2974,7 +2974,7 @@ static void CopyFrontierBrainText(bool8 playerWonText)
     u64 generation = ADMG_BeginStateAccessCheck();
     s32 symbol;
 
-    if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
+    if (HasAnyBattleFlags(BATTLE_TYPE_RECORDED))
     {
         facility = GetRecordedBattleFrontierFacility();
         symbol = GetRecordedBattleFronterBrainSymbol();
@@ -3826,7 +3826,7 @@ static u32 *MakeCaughtBannedSpeciesList(u32 totalBannedSpecies)
         if (!IsSpeciesEnabled(i))
             continue;
 
-        enum Species baseSpecies = GET_BASE_SPECIES_ID(i);
+        enum Species baseSpecies = GetBaseSpecies(i);
         if (baseSpecies == i && gSpeciesInfo[baseSpecies].isFrontierBanned)
         {
             if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(baseSpecies), FLAG_GET_CAUGHT))

@@ -238,8 +238,8 @@ void VsSeekerResetObjectMovementAfterChargeComplete(void)
 
     for (i = 0; i < gMapHeader.events->objectEventCount; i++)
     {
-        if (templates[i].trainerType != TRAINER_TYPE_NORMAL
-        && templates[i].trainerType != TRAINER_TYPE_BURIED)
+        if (!IsNormalTypeTrainer(templates[i].trainerType)
+          && templates[i].trainerType != TRAINER_TYPE_BURIED)
             continue;
 
         if (templates[i].movementType != MOVEMENT_TYPE_ROTATE_CLOCKWISE)
@@ -460,7 +460,7 @@ static bool8 GatherNearbyTrainerInfo(void)
         if (!ADMG_TryGetDeclaredObjectTemplate(gSaveBlock1Ptr->location.mapId, saved->localId, &declared))
             return FALSE;
         if (sVsSeeker->native
-         && declared->trainerType != TRAINER_TYPE_NORMAL && declared->trainerType != TRAINER_TYPE_BURIED)
+         && !IsNormalTypeTrainer(declared->trainerType) && declared->trainerType != TRAINER_TYPE_BURIED)
             continue;
         u16 trainerIdx = GetTrainerFlagFromScript(declared->script);
         if (sVsSeeker->native)
@@ -591,7 +591,7 @@ static u8 GetVsSeekerResponseInArea(void)
 
 static bool32 ShouldChangeMovementForTrainerType(u32 trainerType)
 {
-    if (trainerType == TRAINER_TYPE_NORMAL)
+    if (IsNormalTypeTrainer(trainerType))
         return TRUE;
     return (trainerType == TRAINER_TYPE_BURIED);
 }
@@ -1282,7 +1282,7 @@ ADMG_NATIVE_ENTRY bool8 ADMG_TryClearNativeRematchFamilyMovement(u32 trainerId)
         struct ADMG_TrainerRef ref;
         struct ObjectEventTemplate *saved = &gSaveBlock1Ptr->objectEventTemplates[i];
         if (!ADMG_TryGetDeclaredObjectTemplate(context.mapId, saved->localId, &declared)) return FALSE;
-        if (declared->trainerType != TRAINER_TYPE_NORMAL && declared->trainerType != TRAINER_TYPE_BURIED) continue;
+        if (!IsNormalTypeTrainer(declared->trainerType) && declared->trainerType != TRAINER_TYPE_BURIED) continue;
         u32 id = GetTrainerFlagFromScript(declared->script), npcFamily;
         if (!ADMG_TryResolveTrainer(id, &ref)) return FALSE;
         if (ref.owner != ADMG_TRAINER_KANTO) continue;
@@ -1470,7 +1470,7 @@ ADMG_NATIVE_ENTRY bool8 ADMG_TryResetNativeRematchTemplateMovements(void)
         const struct ObjectEventTemplate *saved = &save->objectEventTemplates[i];
         if (!ADMG_IsNativeRematchMovement(saved->movementType)) continue;
         if (!ADMG_TryGetDeclaredObjectTemplate(mapId, saved->localId, &declared)) return FALSE;
-        if (declared->trainerType != TRAINER_TYPE_NORMAL && declared->trainerType != TRAINER_TYPE_BURIED) continue;
+        if (!IsNormalTypeTrainer(declared->trainerType) && declared->trainerType != TRAINER_TYPE_BURIED) continue;
         u8 objectId = OBJECT_EVENTS_COUNT;
         if (TryGetObjectEventIdByLocalIdAndMap(saved->localId, mapId, &objectId)) objectId = OBJECT_EVENTS_COUNT;
         if (objectId < OBJECT_EVENTS_COUNT)

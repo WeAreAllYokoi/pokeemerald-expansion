@@ -10,6 +10,7 @@
 #include "config/summary_screen.h"
 #include "config/pokedex_plus_hgss.h"
 #include "config/overworld.h"
+#include "config/battle_info.h"
 #include "script.h"
 #include "constants/admg_feature_policy_ids.h"
 
@@ -55,6 +56,7 @@ ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetFeaturePolicyDefault(ADMG_Word policy)
     case ADMG_POLICY_BERRY_PESTS: return OW_BERRY_PESTS;
     case ADMG_POLICY_BERRY_SIX_STAGES: return OW_BERRY_SIX_STAGES;
     case ADMG_POLICY_BERRY_IMMORTAL: return OW_BERRY_IMMORTAL;
+    case ADMG_POLICY_BATTLE_INFO: return B_INFO_ENABLED;
     default: return 0;
     }
 }
@@ -66,7 +68,7 @@ ADMG_NATIVE_ENTRY ADMG_Word ADMG_IsFeaturePolicyKnown(ADMG_Word policy)
         || policy == ADMG_POLICY_DEXNAV || policy == ADMG_POLICY_DEXNAV_SEARCH_LEVELS
         || policy == ADMG_POLICY_OVERWORLD_ENCOUNTERS
         || policy == ADMG_POLICY_TIME_ENCOUNTERS || policy == ADMG_POLICY_DISABLE_TIME_ENCOUNTER_FALLBACK
-        || policy == ADMG_POLICY_MAP_PREVIEWS
+        || policy == ADMG_POLICY_MAP_PREVIEWS || policy == ADMG_POLICY_BATTLE_INFO
         || (policy >= ADMG_POLICY_BERRY_MOISTURE && policy <= ADMG_POLICY_BERRY_IMMORTAL);
 }
 

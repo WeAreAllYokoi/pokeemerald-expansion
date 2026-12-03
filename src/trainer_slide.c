@@ -51,11 +51,11 @@
 static u32 BattlerHPPercentage(enum BattlerId battler, enum ComparisonOperators operation, u32 threshold);
 static u32 GetPartyMonCount(u32 lastId, struct Pokemon *party, bool32 onlyAlive);
 static bool32 DoesTrainerHaveSlideMessage(enum DifficultyLevel difficulty, u32 trainerId, u32 slideId);
-static bool32 ShouldRunTrainerSlideLandsFirstCriticalHit(enum BattlerId battler, enum TrainerSlideType slideId);
-static bool32 ShouldRunTrainerSlideLandsFirstSuperEffectiveHit(enum BattlerId battler, enum TrainerSlideType slideId);
-static bool32 ShouldRunTrainerSlideLandsFirstSTABMove(u32 lastId, enum BattlerId battler, enum TrainerSlideType slideId);
-static bool32 ShouldRunTrainerSlideLandsFirstDown(u32 lastId, enum BattlerId battler, enum TrainerSlideType slideId);
-static bool32 ShouldRunTrainerSlideMonUnaffected(u32 lastId, enum BattlerId battler, enum TrainerSlideType slideId);
+static bool32 ShouldRunTrainerSlideFirstCriticalHit(enum BattlerId battler, enum TrainerSlideType slideId);
+static bool32 ShouldRunTrainerSlideFirstSuperEffectiveHit(enum BattlerId battler, enum TrainerSlideType slideId);
+static bool32 ShouldRunTrainerSlideFirstSTABMove(u32 lastId, enum BattlerId battler, enum TrainerSlideType slideId);
+static bool32 ShouldRunTrainerSlideFirstFainted(u32 lastId, enum BattlerId battler, enum TrainerSlideType slideId);
+static bool32 ShouldRunTrainerSlideFirstIneffectiveMove(u32 lastId, enum BattlerId battler, enum TrainerSlideType slideId);
 static bool32 ShouldRunTrainerSlideLastSwitchIn(enum BattlerId battler, enum TrainerSlideType slideId);
 static bool32 ShouldRunTrainerSlideLastHalfHP(u32 lastId, enum BattlerId battler, enum TrainerSlideType slideId);
 static bool32 ShouldRunTrainerSlideLastLowHp(u32 lastId, enum BattlerId battler, enum TrainerSlideType slideId);
@@ -350,12 +350,12 @@ void SetTrainerSlideMessage(enum DifficultyLevel difficulty, u32 trainerId, u32 
         battle->trainerSlideMsg = trainerSlidesNormal != NULL ? trainerSlidesNormal[slideId] : NULL;
 }
 
-static bool32 ShouldRunTrainerSlideLandsFirstCriticalHit(enum BattlerId battler, enum TrainerSlideType slideId)
+static bool32 ShouldRunTrainerSlideFirstCriticalHit(enum BattlerId battler, enum TrainerSlideType slideId)
 {
     return IsTrainerSlideInitialized(battler, slideId);
 }
 
-static bool32 ShouldRunTrainerSlideLandsFirstSuperEffectiveHit(enum BattlerId battler, enum TrainerSlideType slideId)
+static bool32 ShouldRunTrainerSlideFirstSuperEffectiveHit(enum BattlerId battler, enum TrainerSlideType slideId)
 {
     if (slideId == TRAINER_SLIDE_DEFENDER_TAKES_FIRST_SUPER_EFFECTIVE_HIT)
     {
@@ -377,7 +377,7 @@ static bool32 ShouldRunTrainerSlideLandsFirstSuperEffectiveHit(enum BattlerId ba
     return TRUE;
 }
 
-static bool32 ShouldRunTrainerSlideLandsFirstSTABMove(u32 lastId, enum BattlerId battler, enum TrainerSlideType slideId)
+static bool32 ShouldRunTrainerSlideFirstSTABMove(u32 lastId, enum BattlerId battler, enum TrainerSlideType slideId)
 {
     if (!IsTrainerSlideInitialized(battler, slideId))
         return FALSE;
@@ -388,20 +388,20 @@ static bool32 ShouldRunTrainerSlideLandsFirstSTABMove(u32 lastId, enum BattlerId
     return TRUE;
 }
 
-static bool32 ShouldRunTrainerSlideLandsFirstDown(u32 lastId, enum BattlerId battler, enum TrainerSlideType slideId)
+static bool32 ShouldRunTrainerSlideFirstFainted(u32 lastId, enum BattlerId battler, enum TrainerSlideType slideId)
 {
     if (gBattlerFainted == GetPartnerBattler(battler))
         return FALSE;
 
     enum BattlerId partyBattler = battler;
 
-    if (slideId == TRAINER_SLIDE_ATTACKER_LANDS_FIRST_DOWN)
+    if (slideId == TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON)
         partyBattler = gBattlerFainted;
 
     return ((GetPartyMonCount(lastId, GetBattlerParty(partyBattler), TRUE) == (GetPartyMonCount(lastId, GetBattlerParty(partyBattler), FALSE) - 1)));
 }
 
-static bool32 ShouldRunTrainerSlideMonUnaffected(u32 lastId, enum BattlerId battler, enum TrainerSlideType slideId)
+static bool32 ShouldRunTrainerSlideFirstIneffectiveMove(u32 lastId, enum BattlerId battler, enum TrainerSlideType slideId)
 {
     if (!IsTrainerSlideInitialized(battler, slideId))
         return FALSE;
@@ -418,7 +418,7 @@ static bool32 ShouldRunTrainerSlideLastSwitchIn(enum BattlerId battler, enum Tra
 
         return (CountUsablePartyMons(oppositeBattler) == 0 && CountUsablePartyMons(oppositePartner) == 0);
     }
-    return !CanBattlerSwitch(battler);
+    return !HasBattlerViablePartyMonsForSwitch(battler);
 }
 
 static bool32 ShouldRunTrainerSlideLastHalfHP(u32 lastId, enum BattlerId battler, enum TrainerSlideType slideId)
@@ -472,7 +472,7 @@ static bool32 ShouldRunTrainerSlideLastLowHp(u32 lastId, enum BattlerId battler,
             return FALSE;
 
         return ((oppositeLastMon && BattlerHPPercentage(oppositeBattler, LESS_THAN_OR_EQUAL, 4))
-         || (partnerLastMon && BattlerHPPercentage(oppositePartner, LESS_THAN_OR_EQUAL, 4)));
+             || (partnerLastMon && BattlerHPPercentage(oppositePartner, LESS_THAN_OR_EQUAL, 4)));
     }
     else
     {
@@ -492,9 +492,9 @@ static void SetTrainerSlideParameters(enum BattlerId battler, u32* lastId, u32* 
     { ADMG_StateAccessRejected((u32)battler, __func__); return; }
     if ((battler & BIT_SIDE) == B_SIDE_OPPONENT)
     {
-        if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
+        if (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))
         {
-            if (!AreMultiPartiesFullTeams())
+            if (AreMultiPartiesHalfTeams())
                 *lastId = MULTI_PARTY_SIZE;
             if (GetBattlerTrainer(battler) == B_TRAINER_OPPONENT_B)
             {
@@ -503,9 +503,9 @@ static void SetTrainerSlideParameters(enum BattlerId battler, u32* lastId, u32* 
             }
         }
     }
-    else if (GetBattlerTrainer(battler) == B_TRAINER_PARTNER && gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+    else if (GetBattlerTrainer(battler) == B_TRAINER_PARTNER && HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
     {
-        if (!AreMultiPartiesFullTeams())
+        if (AreMultiPartiesHalfTeams())
             *lastId = MULTI_PARTY_SIZE;
         *trainerId = gPartnerTrainerId;
         *retValue = TRAINER_SLIDE_TARGET_TRAINER_PARTNER;
@@ -550,7 +550,7 @@ static enum TrainerSlideTargets ADMG_RunTrainerSlide(enum BattlerId battler, enu
     /* Upstream answers these without reading a position. A single battle
      * leaves battlers 2 and 3 absent (position 0xFF); they return here with
      * no rejection. Every battler that continues is still checked below. */
-    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+    if (!IsTrainerBattle())
         return TRAINER_SLIDE_TARGET_NONE;
     if (!IsDoubleBattle() && (battler > B_BATTLER_1))
         return TRAINER_SLIDE_TARGET_NONE;
@@ -587,11 +587,8 @@ static enum TrainerSlideTargets ADMG_RunTrainerSlide(enum BattlerId battler, enu
     /* Network actor words remain opaque transport; no content row is inferred
      * from a coincidentally equal person/recorded-link word. Explicit resource
      * queries and existing named hooks remain available to content callers. */
-    if (flags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_TOWER_LINK_MULTI))
-    {
-        gBattleScripting.battler = battler;
+    if (flags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
         return TRAINER_SLIDE_TARGET_NONE;
-    }
     // Ignore the played flag for custom slides so the provider can check its condition again
     bool8 played = slideId == TRAINER_SLIDE_ADMG_CUSTOM ? FALSE : IsTrainerSlidePlayed(battler, slideId);
     if (!ADMG_TrainerSlideCallerCurrent(battler, battle, flags, position, controller,
@@ -621,7 +618,7 @@ static enum TrainerSlideTargets ADMG_RunTrainerSlide(enum BattlerId battler, enu
     if (!ADMG_TrainerSlideCallerCurrent(battler, battle, flags, position, controller,
         trainerId, retValue, generation, scope, published, debug, count)) goto ADMG_reject;
 
-    if (played || !hasMessage) return TRAINER_SLIDE_TARGET_NONE;
+    if (played || !hasMessage) goto ADMG_none;
     count = gBattlersCount;
     if (count > MAX_BATTLERS_COUNT)
     { ADMG_StateAccessRejected(count, __func__); goto ADMG_reject; }
@@ -629,8 +626,8 @@ static enum TrainerSlideTargets ADMG_RunTrainerSlide(enum BattlerId battler, enu
           || slideId == TRAINER_SLIDE_ATTACKER_LANDS_FIRST_SUPER_EFFECTIVE_HIT)
         && (u32)gBattlerAttacker >= MAX_BATTLERS_COUNT)
     { ADMG_StateAccessRejected((u32)gBattlerAttacker, __func__); goto ADMG_reject; }
-    if ((slideId == TRAINER_SLIDE_DEFENDER_TAKES_FIRST_DOWN
-          || slideId == TRAINER_SLIDE_ATTACKER_LANDS_FIRST_DOWN)
+    if ((slideId == TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON
+          || slideId == TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON)
         && (u32)gBattlerFainted >= MAX_BATTLERS_COUNT)
     { ADMG_StateAccessRejected((u32)gBattlerFainted, __func__); goto ADMG_reject; }
 
@@ -638,23 +635,23 @@ static enum TrainerSlideTargets ADMG_RunTrainerSlide(enum BattlerId battler, enu
     {
         case TRAINER_SLIDE_DEFENDER_TAKES_FIRST_CRITICAL_HIT:
         case TRAINER_SLIDE_ATTACKER_LANDS_FIRST_CRITICAL_HIT:
-            shouldRun = ShouldRunTrainerSlideLandsFirstCriticalHit(battler, slideId);
+            shouldRun = ShouldRunTrainerSlideFirstCriticalHit(battler, slideId);
             break;
         case TRAINER_SLIDE_DEFENDER_TAKES_FIRST_SUPER_EFFECTIVE_HIT:
         case TRAINER_SLIDE_ATTACKER_LANDS_FIRST_SUPER_EFFECTIVE_HIT:
-            shouldRun = ShouldRunTrainerSlideLandsFirstSuperEffectiveHit(battler, slideId);
+            shouldRun = ShouldRunTrainerSlideFirstSuperEffectiveHit(battler, slideId);
             break;
         case TRAINER_SLIDE_DEFENDER_TAKES_FIRST_STAB_MOVE:
         case TRAINER_SLIDE_ATTACKER_LANDS_FIRST_STAB_MOVE:
-            shouldRun = ShouldRunTrainerSlideLandsFirstSTABMove(lastId, battler, slideId);
+            shouldRun = ShouldRunTrainerSlideFirstSTABMove(lastId, battler, slideId);
             break;
-        case TRAINER_SLIDE_DEFENDER_TAKES_FIRST_DOWN:
-        case TRAINER_SLIDE_ATTACKER_LANDS_FIRST_DOWN:
-            shouldRun = ShouldRunTrainerSlideLandsFirstDown(lastId, battler, slideId);
+        case TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON:
+        case TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON:
+            shouldRun = ShouldRunTrainerSlideFirstFainted(lastId, battler, slideId);
             break;
-        case TRAINER_SLIDE_OPPONENT_MON_UNAFFECTED:
-        case TRAINER_SLIDE_SELF_MON_UNAFFECTED:
-            shouldRun = ShouldRunTrainerSlideMonUnaffected(lastId, battler, slideId);
+        case TRAINER_SLIDE_ATTACKER_LANDS_FIRST_INEFFECTIVE:
+        case TRAINER_SLIDE_DEFENDER_TAKES_FIRST_INEFFECTIVE:
+            shouldRun = ShouldRunTrainerSlideFirstIneffectiveMove(lastId, battler, slideId);
             break;
         case TRAINER_SLIDE_OPPONENT_LAST_SWITCHIN:
         case TRAINER_SLIDE_SELF_LAST_SWITCHIN:
@@ -669,10 +666,10 @@ static enum TrainerSlideTargets ADMG_RunTrainerSlide(enum BattlerId battler, enu
             shouldRun = ShouldRunTrainerSlideLastLowHp(lastId, battler, slideId);
             break;
         case TRAINER_SLIDE_BEFORE_FIRST_TURN:
-        case TRAINER_SLIDE_ATTACKER_MEGA_EVOLUTION:
-        case TRAINER_SLIDE_ATTACKER_Z_MOVE:
-        case TRAINER_SLIDE_ATTACKER_DYNAMAX:
-        case TRAINER_SLIDE_ATTACKER_TERA:
+        case TRAINER_SLIDE_SELF_MEGA_EVOLUTION:
+        case TRAINER_SLIDE_SELF_Z_MOVE:
+        case TRAINER_SLIDE_SELF_DYNAMAX:
+        case TRAINER_SLIDE_SELF_TERA:
         case TRAINER_SLIDE_OPPONENT_MEGA_EVOLUTION:
         case TRAINER_SLIDE_OPPONENT_Z_MOVE:
         case TRAINER_SLIDE_OPPONENT_DYNAMAX:
@@ -681,12 +678,12 @@ static enum TrainerSlideTargets ADMG_RunTrainerSlide(enum BattlerId battler, enu
             shouldRun = TRUE;
             break;
         default:
-            return TRAINER_SLIDE_TARGET_NONE;
+            goto ADMG_none;
     }
 
     if (!ADMG_TrainerSlideCallerCurrent(battler, battle, flags, position, controller,
         trainerId, retValue, generation, scope, published, debug, count)) goto ADMG_reject;
-    if (shouldRun == FALSE) return TRAINER_SLIDE_TARGET_NONE;
+    if (shouldRun == FALSE) goto ADMG_none;
 
     // Preserve the original single-trainer double marking through named calls.
     partnerBattler = GetPartnerBattler(battler);
@@ -714,6 +711,10 @@ static enum TrainerSlideTargets ADMG_RunTrainerSlide(enum BattlerId battler, enu
     if (battle->trainerSlideMsg == NULL)
     { ADMG_StateAccessRejected(trainerId, __func__); goto ADMG_reject; }
     return retValue;
+ADMG_none:
+    // The battler stays as it was when no slide runs
+    gBattleScripting.battler = previousBattler;
+    return TRAINER_SLIDE_TARGET_NONE;
 ADMG_reject:
     if (markedOwn)
         battle->slideMessageStatus.messagePlayed[battler][statusIndex]
@@ -855,11 +856,11 @@ void TryInitializeTrainerSlideLandsFirstSuperEffectiveHit(enum BattlerId battler
     InitalizeTrainerSlide(slideBattler, slideId);
 }
 
-void TryInitializeTrainerSlideMonUnaffected(enum BattlerId battlerDef, enum BattlerId battlerAtk)
+void TryInitializeTrainerSlideFirstIneffectiveMove(enum BattlerId battlerDef, enum BattlerId battlerAtk)
 {
     if (gBattleStruct == NULL || (u32)battlerDef >= MAX_BATTLERS_COUNT || (u32)battlerAtk >= MAX_BATTLERS_COUNT)
     { ADMG_StateAccessRejected(0, __func__); return; }
-    enum TrainerSlideType slideId = TRAINER_SLIDE_OPPONENT_MON_UNAFFECTED;
+    enum TrainerSlideType slideId = TRAINER_SLIDE_ATTACKER_LANDS_FIRST_INEFFECTIVE;
     enum BattlerId slideBattler = battlerAtk;
     bool32 skip = FALSE;
 
@@ -872,7 +873,7 @@ void TryInitializeTrainerSlideMonUnaffected(enum BattlerId battlerDef, enum Batt
     if (!skip)
         InitalizeTrainerSlide(slideBattler, slideId);
 
-    slideId = TRAINER_SLIDE_SELF_MON_UNAFFECTED;
+    slideId = TRAINER_SLIDE_DEFENDER_TAKES_FIRST_INEFFECTIVE;
     slideBattler = battlerDef;
 
     if (IsSlideInitalizedOrPlayed(slideBattler, slideId))

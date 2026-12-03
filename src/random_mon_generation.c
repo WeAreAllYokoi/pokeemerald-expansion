@@ -17,6 +17,17 @@
 #define EXHAUSTIVE_SEARCH_POOL_MAX_SIZE 20
 #define INVALID_RANDOM_SPECIES SPECIES_NONE
 
+// The random source of the current pick: the caller's seeded generator during GetRandomSpeciesWithSeed and
+// GetRandomItemWithSeed, otherwise the game's
+static rng_value_t *sSeededRng;
+
+static u32 PickUniform(u32 lo, u32 hi)
+{
+    if (sSeededRng != NULL)
+        return lo + LocalRandom32(sSeededRng) % (hi - lo + 1);
+    return RandomUniform(RNG_NONE, lo, hi);
+}
+
 static enum Species GetSpeciesCandidateForm(enum Species species, const struct RandomSpeciesGeneratorOptions *options, const struct FilterFuncArgs *filterFuncArgs);
 static bool32 IsInBstRangeFilterFunc(enum Species species, const struct FilterFuncArgs *filterFuncArgs);
 static enum Species GetRandomSpeciesAtIndex(const struct RandomSpeciesGeneratorOptions *options, u32 index);
@@ -210,7 +221,7 @@ static enum Species GetSpeciesCandidateForm(enum Species species, const struct R
     if (validFormsCount == 0)
         return SPECIES_NONE;
 
-    return formTable[validForms[RandomUniform(RNG_NONE, 0, validFormsCount - 1)]];
+    return formTable[validForms[PickUniform(0, validFormsCount - 1)]];
 }
 
 // Return built-in options by ID, or NULL when the ID is outside the table
@@ -281,14 +292,14 @@ static enum Species SlowPickRandomSpecies(const struct RandomSpeciesGeneratorOpt
         return INVALID_RANDOM_SPECIES;
     }
 
-    return eligibleSpecies[RandomUniform(RNG_NONE, 0, eligibleSpeciesCount - 1)];
+    return eligibleSpecies[PickUniform(0, eligibleSpeciesCount - 1)];
 }
 
 static enum Species FastPickRandomSpecies(const struct RandomSpeciesGeneratorOptions *options, u32 poolSize, const struct FilterFuncArgs *filterFuncArgs)
 {
     for (u32 i = 0; i < poolSize; i++)
     {
-        enum Species species = GetRandomSpeciesAtIndex(options, RandomUniform(RNG_NONE, 0, poolSize - 1));
+        enum Species species = GetRandomSpeciesAtIndex(options, PickUniform(0, poolSize - 1));
         species = GetSpeciesCandidateForm(species, options, filterFuncArgs);
         if (species != SPECIES_NONE)
             return species;
@@ -349,14 +360,14 @@ static enum Item SlowPickRandomItem(const struct RandomItemGeneratorOptions *opt
         return ITEM_NONE;
     }
 
-    return eligibleItems[RandomUniform(RNG_NONE, 0, eligibleItemCount - 1)];
+    return eligibleItems[PickUniform(0, eligibleItemCount - 1)];
 }
 
 static enum Item FastPickRandomItem(const struct RandomItemGeneratorOptions *options, u32 poolSize, const struct FilterFuncArgs *filterFuncArgs)
 {
     for (u32 i = 0; i < poolSize; i++)
     {
-        enum Item item = GetRandomItemAtIndex(options, RandomUniform(RNG_NONE, 0, poolSize - 1));
+        enum Item item = GetRandomItemAtIndex(options, PickUniform(0, poolSize - 1));
         if (IsRandomItemAllowed(options, item, filterFuncArgs))
             return item;
     }
@@ -534,7 +545,7 @@ static void AssignRandomTeachableMove(enum Species species, enum Move *moves, u3
     }
 
     do {
-        candidate = teachableLearnset[RandomUniform(RNG_NONE, 0, teachableCount - 1)];
+        candidate = teachableLearnset[PickUniform(0, teachableCount - 1)];
     } while (IS_DUPLICATE_MOVE(candidate));
 
     moves[i] = candidate;
@@ -637,4 +648,22 @@ void ScrCmd_getrandomitem(struct ScriptContext *ctx)
     Script_RequestEffects(SCREFF_V1);
     Script_RequestWriteVar(destVar);
     VarSet(destVar, GetRandomItem(itemOptionId, &filterFuncArgs));
+}
+
+// The same picks as GetRandomSpecies and GetRandomItem, drawn from the caller's seeded generator, so a seed always gives
+// the same result
+enum Species GetRandomSpeciesWithSeed(rng_value_t *rng, u32 optionId, const struct FilterFuncArgs *filterFuncArgs)
+{
+    sSeededRng = rng;
+    enum Species species = GetRandomSpecies(optionId, filterFuncArgs);
+    sSeededRng = NULL;
+    return species;
+}
+
+enum Item GetRandomItemWithSeed(rng_value_t *rng, u32 optionId, const struct FilterFuncArgs *filterFuncArgs)
+{
+    sSeededRng = rng;
+    enum Item item = GetRandomItem(optionId, filterFuncArgs);
+    sSeededRng = NULL;
+    return item;
 }

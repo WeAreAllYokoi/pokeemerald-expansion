@@ -108,7 +108,7 @@ static bool8 ADMG_IsEReaderSpecialBattle(u32 flags)
 {
 #if FREE_BATTLE_TOWER_E_READER == FALSE
     return (flags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_EREADER_TRAINER)) == (BATTLE_TYPE_TRAINER | BATTLE_TYPE_EREADER_TRAINER)
-        && !(flags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_TOWER_LINK_MULTI
+        && !(flags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK
             | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE
             | BATTLE_TYPE_TWO_OPPONENTS | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_MULTI));
 #else
@@ -136,7 +136,7 @@ bool8 ADMG_TryCaptureBattleTrainerActors(u32 flags, u32 opponentA, u32 opponentB
         snapshot->uses = 1;
         return TRUE;
     }
-    u32 domain = flags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_TOWER_LINK_MULTI)
+    u32 domain = flags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK)
         ? ADMG_ACTOR_NETWORK : flags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL)
         ? ADMG_ACTOR_FACILITY : ADMG_ACTOR_CONTENT;
     u32 opponentRole = flags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL)
@@ -183,7 +183,7 @@ bool8 ADMG_IsBattleFacilityActor(u32 flags, u32 role, u32 identifier, u32 kind)
     if (kind == ADMG_ACTOR_EREADER && role == ADMG_ACTOR_OPPONENT && ADMG_IsEReaderSpecialBattle(flags))
         return identifier == 0;
     if ((role == ADMG_ACTOR_OPPONENT && !(flags & BATTLE_TYPE_FRONTIER))
-     || flags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_TOWER_LINK_MULTI)
+     || flags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK)
      || role > ADMG_ACTOR_PARTNER
      || (role == ADMG_ACTOR_PARTNER && !(flags & (BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_MULTI))))
         return FALSE;
@@ -196,7 +196,7 @@ bool8 ADMG_IsKantoPartnerActor(u32 flags, u32 identifier)
 {
     struct ADMG_TrainerRef ref;
     if (!(flags & BATTLE_TYPE_INGAME_PARTNER)
-     || flags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_TOWER_LINK_MULTI)
+     || flags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK)
      || identifier <= ADMG_KANTO_TRAINER_FIRST
      || identifier >= ADMG_KANTO_TRAINER_FIRST + ADMG_KANTO_TRAINERS_COUNT)
         return FALSE;

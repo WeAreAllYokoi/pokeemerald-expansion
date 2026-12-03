@@ -33,6 +33,7 @@ enum ADMG_FeaturePolicyId
     ADMG_POLICY_BERRY_PESTS = 16,
     ADMG_POLICY_BERRY_SIX_STAGES = 17,
     ADMG_POLICY_BERRY_IMMORTAL = 18,
+    ADMG_POLICY_BATTLE_INFO = 27,
 };
 
 struct ScriptContext;
