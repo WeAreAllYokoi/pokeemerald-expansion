@@ -79,10 +79,13 @@ All of these must pass before the merge is committed:
 python3 -B tools/admg101/audit_r38_config_reads.py . --check     # no direct code reads of an option
 python3 -B tools/admg101/route_r38_config_extra.py --check .     # the extra routes header is current
 make -j$(nproc)                                                  # the game builds
-make check -j$(nproc)                                            # script widths, then upstream's test suite
+make check-script-widths                                         # script macros match their commands
 ```
 
-`make check` compiles and links from build 40 on, and the test ELF uses the game's own memory layout: the native region
+Then run upstream's test suite natively ([BUILDING.md](BUILDING.md), "Running upstream's tests"). Don't use `make check`
+for it: that runs the tests in mGBA, where they can't run (below).
+
+The test ELF compiles and links from build 40 on, with the game's own memory layout: the native region
 at 0x10000000 (`.native_bss`: the 16 MB heap, the parties, the save blocks, the PC storage) is in `ld_script_test.ld`
 as it is in `ld_script_modern.ld`. Test builds get no layout or data of their own; the only test branches are upstream's
 harness (test flags and vars, the config test override, allocation counters, fixtures). Keep it that way: never shrink
@@ -90,9 +93,9 @@ memory or drop data to make a test build fit.
 
 Stock mGBA has no memory at 0x10000000, so the suite does not run under `mgba-rom-test`: the first allocation fails
 (`ASSERTION FAILED src/malloc.c:97`, then `Illegal opcode`) and the workers flood their output. It runs natively instead:
-the test ELF is recompiled by GBARecomp and run in ADMG-101's runtime, which maps the native region (FU-6 part 2; the
-runner is still a proof, not yet a tool here). Upstream's runner then reports through its own protocol (`:N`, `:P`, `:F`)
-and exits with its own code.
+the test ELF is recompiled by GBARecomp and run in ADMG-101's runtime, which maps the native region
+([BUILDING.md](BUILDING.md), "Running upstream's tests"). Upstream's runner then reports through its own protocol
+(`:N`, `:P`, `:F`) and exits with its own code.
 
 ### What the native run found
 

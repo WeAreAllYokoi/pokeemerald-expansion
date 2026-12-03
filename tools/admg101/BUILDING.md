@@ -53,8 +53,8 @@ table to its own file instead, with the ROM CRC-32 taken over the whole ROM, lea
 A GBA cartridge holds at most 32 MiB. On ADMG-101 a hack can have more: data the linker puts in the extended ROM, a
 region at `0x40000000` of up to 256 MiB that ADMG-101 is to map when the game starts. The build then writes
 `pokeemerald.admgrom` instead of `pokeemerald.gba`: the 32 MiB cartridge image, then the extended ROM's data. Only
-ADMG-101 will run it, and ADMG-101 doesn't read `.admgrom` files yet. No GBA or emulator can run it, and the build's
-tests, which run on mGBA, still link everything into the cartridge.
+ADMG-101 will run it, and ADMG-101 doesn't read `.admgrom` files yet. No GBA or emulator can run it, and the
+build's tests still link everything into the cartridge.
 
 Move whole groups of data with `ADMG_ROMX`:
 
@@ -124,6 +124,31 @@ make check-script-widths
 
 A case it can't decide, like a command whose reads sit behind flags, goes in `tools/admg101/script-widths-reviewed.json`
 with the reason it is correct (see [UPSTREAM-MERGE.md](UPSTREAM-MERGE.md), section 6).
+
+## Running upstream's tests
+
+Upstream's test suite runs natively here, not in mGBA: this fork keeps its heap, parties and save blocks at
+`0x10000000`, where mGBA has no memory. `native-tests/native_tests.py` recompiles the test ELF with ADMG-101's
+recompiler and runs it in ADMG-101's runtime. It needs an ADMG-101 checkout, the .NET 10 SDK, and the newest recipe's
+recompiler config with the ELF that recipe was made from:
+
+```bash
+make -j$(nproc) pokeemerald-test.elf
+python3 tools/admg101/native-tests/native_tests.py prepare --admg <ADMG-101 checkout> \
+    --template <ADMG-101 checkout>/target-recipes/<newest build>/<recipe>.toml \
+    --template-elf <that build's pokeemerald.elf> --elf pokeemerald-test.elf \
+    --add-thumb MoveEndMoveBlock --add-thumb ShouldApplyProtectLikeEffects
+python3 tools/admg101/native-tests/native_tests.py run
+```
+
+`prepare` takes 10 minutes or more, most of it compiling the recompiled code; run it again after every rebuild of the
+test ELF. `run` takes the test files to run, such as `test/battle/weather/rain.c`, or runs them all. It lists each file
+that didn't finish cleanly and where its output is.
+
+If a file stops with "the recompiled code can't follow it there", the function it names has a jump table the recipe
+doesn't list. Prepare again with `--add-thumb <function>` (`--add` for ARM code). `test/test_test_runner.c` always
+stops at its crash test (see [UPSTREAM-MERGE.md](UPSTREAM-MERGE.md), "Known limitation: crash recovery"). A test stuck
+in a loop stops its file at the time limit (`--seconds`, 600 by default), so the tests after it don't run.
 
 ## For a new build
 
