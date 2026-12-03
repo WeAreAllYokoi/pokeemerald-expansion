@@ -1,7 +1,7 @@
 # Merging upstream Emerald Expansion
 
 How to bring a new upstream release into this fork. It was first done for 1.17.2 (build 40, November 2026); the
-examples below are from that merge.
+examples below are from that merge. Build 41 merged 1.18.0.
 
 ## What makes this fork different
 
@@ -23,9 +23,8 @@ upstream's side": whatever upstream adds has to keep every option selectable at 
 
 ## 2. Prove the current build first
 
-Build `admg-101` unchanged and check the ROM's SHA-1 against the current build's (build 40:
-`bc99c00d9bd16d29572ee9ad19761b5c7b4aa4cc`; build 39 was `cb305c76bd7337d02ef55c491c2cb1b2e9a10fe3`). If it doesn't match, something the build needs is missing: find it before
-merging anything.
+Build `admg-101` unchanged ([BUILDING.md](BUILDING.md), "Build") and check the SHA-1 against the current build's, in
+`rom-sha1.txt`. If it doesn't match, something the build needs is missing: find it before merging anything.
 
 ## 3. Review upstream before merging
 
@@ -78,7 +77,7 @@ All of these must pass before the merge is committed:
 ```bash
 python3 -B tools/admg101/audit_r38_config_reads.py . --check     # no direct code reads of an option
 python3 -B tools/admg101/route_r38_config_extra.py --check .     # the extra routes header is current
-make -j$(nproc)                                                  # the game builds
+make -j$(nproc) ADMG_ROMX="sound pokemon graphics maps"          # the game builds
 make check-script-widths                                         # script macros match their commands
 ```
 

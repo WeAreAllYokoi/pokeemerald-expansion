@@ -37,7 +37,9 @@ F="$OUT/findings"; rm -rf "$F"; mkdir -p "$F"
 {
   echo "Source tree: $SRC"
   echo "Source commit: $(git -C "$SRC" rev-parse HEAD 2>/dev/null || echo unknown)"
-  [ -f "$SRC/pokeemerald.gba" ] && echo "Source ROM SHA-1: $(sha1sum "$SRC/pokeemerald.gba" | cut -d' ' -f1)"
+  for rom in "$SRC/pokeemerald.admgrom" "$SRC/pokeemerald.gba"; do
+    if [ -f "$rom" ]; then echo "Source ROM SHA-1: $(sha1sum "$rom" | cut -d' ' -f1) ($(basename "$rom"))"; fi
+  done
   [ -n "$BASE" ] && echo "Baseline tree: $BASE (commit $(git -C "$BASE" rev-parse HEAD 2>/dev/null || echo unknown))"
   echo "Toolchain: $(clang --version | head -1); $(arm-none-eabi-gcc --version | head -1)"
   echo "Allowlist: tools/admg101/audit/allowlist.txt ($(sha256sum "$HERE/allowlist.txt" | cut -c1-12))"

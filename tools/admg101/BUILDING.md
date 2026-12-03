@@ -14,20 +14,21 @@ a Python with `pyelftools`.
 ## Build
 
 ```bash
-make -j$(nproc)
+make -j$(nproc) ADMG_ROMX="sound pokemon graphics maps"
 ```
 
-This writes `pokeemerald.gba` and `pokeemerald.elf` at the root. A build reproduces exactly: build 40 (branch `admg-101`)
-gives ROM SHA-1 `bc99c00d9bd16d29572ee9ad19761b5c7b4aa4cc`. Check that before changing anything.
+This writes `pokeemerald.admgrom` and `pokeemerald.elf` at the root. A build reproduces exactly: build 41 (branch
+`admg-101`) gives SHA-1 `3c9ed4984127dad678c6526e85735cff883775d1`. Check that before changing anything. Without
+`ADMG_ROMX` the same source builds a plain `pokeemerald.gba` (see "Going past 32 MiB" below).
 
 ## The symbol table in the ROM
 
-`make ADMG_SYMBOLS=1` ends the build by running `tools/admgsym` on the ROM. It writes the ELF's named symbols
-(functions, data objects and labels, with names, addresses, sizes and ARM or Thumb, in ROM and RAM) into the 0xFF padding
-after the game as an ADMGSYM1 table, with a footer in the ROM's last 16 bytes. In an extended ROM (`ADMG_ROMX`, below) it
-goes after the file's last segment instead, with the footer still the file's last 16 bytes. ADMG-101's Ghidra loader
-(ThumbPrint) and ADMG-101's preparation read it, so a build of this fork can be prepared without its ELF. The format is
-described at the top of `tools/admgsym/admgsym.c`.
+The build ends by running `tools/admgsym` on the ROM. It writes the ELF's named symbols (functions, data objects and
+labels, with names, addresses, sizes and ARM or Thumb, in ROM and RAM) into the 0xFF padding after the game as an
+ADMGSYM1 table, with a footer in the ROM's last 16 bytes. In an extended ROM (`ADMG_ROMX`, below) it goes after the
+file's last segment instead, with the footer still the file's last 16 bytes. ADMG-101's Ghidra loader (ThumbPrint) reads
+it, and so do ADMG-101's recipe tools, so a recipe's symbols can be made without the ELF. The format is described at the
+top of `tools/admgsym/admgsym.c`.
 
 The table carries the tables mods can move too. `tools/admg101/relocatable-symbols.txt` lists them, in the order
 ADMG-101 numbers them (ADMG-101's `tools/recipe/relocatable-symbols.txt` holds the same list); the Makefile passes it
@@ -43,18 +44,18 @@ lets no guess start a function inside them. Multiboot images with a cartridge he
 `--not-covered <symbol>` stay outside coverage, as does any code the tool finds in no function (other than padding),
 of which it prints the first ten stretches when it runs.
 
-It is off by default until the next build, because it changes the ROM's bytes: with it on, the ROM isn't build 40.
-Changing the value rebuilds the ROM. The build fails, and the ROM is deleted, if the table doesn't fit in the padding
-or the padding isn't all 0xFF. `admgsym sidecar [--relocatable <list>] <elf> <rom> <out.admgsym>` writes the same
-table to its own file instead, with the ROM CRC-32 taken over the whole ROM, leaving the ROM as it is.
+It is on by default from build 41, except with LTO (`RELEASE=1` turns that on), which removes at least one table it has
+to find (`gADMG_AddedTrainers`). `ADMG_SYMBOLS=0` leaves it out, which changes the ROM's bytes. Changing the value
+rebuilds the ROM. A `.gba` build fails, and the ROM is deleted, if the table doesn't fit in the padding or the padding
+isn't all 0xFF. `admgsym sidecar [--relocatable <list>] <elf> <rom> <out.admgsym>` writes the same table to its own file
+instead, with the ROM CRC-32 taken over the whole ROM, leaving the ROM as it is.
 
 ## Going past 32 MiB (ADMG-101 only)
 
 A GBA cartridge holds at most 32 MiB. On ADMG-101 a hack can have more: data the linker puts in the extended ROM, a
-region at `0x40000000` of up to 256 MiB that ADMG-101 is to map when the game starts. The build then writes
+region at `0x40000000` of up to 256 MiB that ADMG-101 maps when the game starts. The build then writes
 `pokeemerald.admgrom` instead of `pokeemerald.gba`: the 32 MiB cartridge image, then the extended ROM's data. Only
-ADMG-101 will run it, and ADMG-101 doesn't read `.admgrom` files yet. No GBA or emulator can run it, and the
-build's tests still link everything into the cartridge.
+ADMG-101 can run it: no GBA or emulator can. The build's tests still link everything into the cartridge.
 
 Move whole groups of data with `ADMG_ROMX`:
 
@@ -89,9 +90,9 @@ so the object must be `const`. A build whose ELF has extended ROM data can't mak
 
 `tools/admgext` writes the `.admgrom` and refuses code in the extended ROM (an executable section, a function or an
 `$a`/`$t` mapping symbol there) and writable data. Its refusals and the format are described at the top of
-`tools/admgext/admgext.c`. With `ADMG_ROMX` empty and no `EXTENDED_DATA`, the default, the build writes the same `.gba`
-as before, byte for byte. With `ADMG_SYMBOLS=1` too, `admgsym` appends the symbol table to the `.admgrom`, after its last
-segment, without changing the extended ROM's own header or segments.
+`tools/admgext/admgext.c`. With `ADMG_ROMX` empty and no `EXTENDED_DATA`, the default, the build writes a plain `.gba`.
+Unless `ADMG_SYMBOLS=0`, `admgsym` appends the symbol table to the `.admgrom`, after its last segment, without changing
+the extended ROM's own header or segments.
 
 ## When you change code that reads a configuration option
 
@@ -160,7 +161,7 @@ ADMG-101 recompiles each build into a native game. It needs these from the build
 | Each fixed option's data per value | `extract_r38_config_variants.py <source> <API descriptor> <output>` (the descriptor comes from ADMG-101) |
 | Layout changes of assembly-emitted structs | `asm_layout_probe.sh <previous build's tree> <new tree>` |
 | Content IDs narrowed below 32 bits | `audit/run_audit.sh` (see `audit/README.md`), for a new content category |
-| Computed jumps the recompiler couldn't follow | `check_r38_dispatch.py <coverage-r1.json> pokeemerald.gba`, after ADMG-101 recompiles |
+| Computed jumps the recompiler couldn't follow | `check_r38_dispatch.py <coverage-r1.json> pokeemerald.admgrom`, after ADMG-101 recompiles |
 
 ADMG-101 does the rest (the recipe, the API descriptor, the target profile) with its own tools.
 
@@ -170,11 +171,11 @@ A build is released as a BPS patch from the retail Pokémon Emerald (USA, Europe
 release (tag `build-N`). Never the ROM or the ELF. Make it after building, from your own retail ROM:
 
 ```bash
-bash tools/admg101/make_bps.sh <retail Emerald ROM> pokeemerald.gba emerald-expansion-build-N.bps
+bash tools/admg101/make_bps.sh <retail Emerald ROM> pokeemerald.admgrom emerald-expansion-build-N.bps
 ```
 
-For a build with `ADMG_ROMX`, give it `pokeemerald.admgrom` instead, and record the `.admgrom`'s SHA-1 in
-`rom-sha1.txt`. The build workflow below then has to build with the same `ADMG_ROMX`.
+`rom-sha1.txt` holds the `.admgrom`'s SHA-1, and the build workflow below builds with the same `ADMG_ROMX`, so change
+them together.
 
 It refuses a retail ROM or build with the wrong SHA-1, builds Floating IPS from its source at a pinned commit, and checks
 that the patch applied to the retail ROM gives the build exactly. `tools/admg101/rom-sha1.txt` is the build's SHA-1; the

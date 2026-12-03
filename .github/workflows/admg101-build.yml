@@ -39,11 +39,11 @@ jobs:
       - name: Build
         run: |
           touch .histignore
-          make -j"$(nproc)" -O
+          make -j"$(nproc)" -O ADMG_ROMX="sound pokemon graphics maps"
 
       - name: Check the ROM is the recorded build
         run: |
           want="$(tr -d '[:space:]' < tools/admg101/rom-sha1.txt)"
-          got="$(sha1sum pokeemerald.gba | cut -d' ' -f1)"
+          got="$(sha1sum pokeemerald.admgrom | cut -d' ' -f1)"
           echo "ROM SHA-1 $got (recorded $want)"
           test "$got" = "$want"

@@ -46,12 +46,13 @@ LTO          ?= 0
 # Makes an optimized build for release, also enabling NDEBUG macro and disabling other debugging features
 # Enables LTO by default, but can be changed in the config.mk file
 RELEASE      ?= 0
-# ADMG-101: write the ELF's ROM functions and data objects into the ROM's 0xFF padding as an ADMGSYM1 symbol table
-# (tools/admgsym), for ADMG-101's Ghidra loader. Off until the next build, so the branch still builds build 40.
-ADMG_SYMBOLS ?= 0
+# ADMG-101: write the ELF's named symbols into the ROM's 0xFF padding as an ADMGSYM1 symbol table (tools/admgsym), for
+# ADMG-101's recipe tools and its Ghidra loader. In an extended ROM it goes after the file's data. Off with LTO, which
+# removes at least one table admgsym has to find (gADMG_AddedTrainers).
+ADMG_SYMBOLS ?= $(if $(filter 0,$(LTO)),1,0)
 # ADMG-101: move groups of data into the extended ROM at 0x40000000: graphics, maps, pokemon and sound, or extended
 # for only the data marked EXTENDED_DATA (see tools/admg101/romx-groups). The build then writes a .admgrom, which runs
-# only on ADMG-101 (once ADMG-101 supports it), instead of a .gba. Not with LTO.
+# only on ADMG-101, instead of a .gba. Not with LTO. Build 41 is made with "sound pokemon graphics maps".
 ADMG_ROMX ?=
 
 ifeq (compare,$(MAKECMDGOALS))
