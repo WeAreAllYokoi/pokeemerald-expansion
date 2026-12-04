@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_character.h"
 #include "scanline_effect.h"
 #include "palette.h"
 #include "task.h"
@@ -1439,9 +1440,16 @@ static void LoadStickerGfx(void)
     LoadBgTiles(3, sData->stickerTiles, 1024, 128);
 }
 
+static bool32 HasCustomCharacter(void)
+{
+    return !sData->isLink && sData->cardType == CARD_TYPE_EMERALD && ADMG_IsPlayerCustom();
+}
+
 static void DrawTrainerCardWindow(u8 windowId)
 {
     PutWindowTilemap(windowId);
+    if (windowId == WIN_TRAINER_PIC && HasCustomCharacter())
+        PutWindowRectTilemapOverridePalette(windowId, 0, 0, 9, CHARACTER_PICTURE_HEAD_HEIGHT / 8, 9);
     CopyWindowToVram(windowId, COPYWIN_FULL);
 }
 
@@ -1918,6 +1926,14 @@ static void CreateTrainerCardTrainerPic(void)
                     sTrainerPicOffset[sData->isHoenn][sData->trainerCard.gender][1],
                     8,
                     WIN_TRAINER_PIC);
+    }
+    else if (HasCustomCharacter())
+    {
+        ADMG_DrawPlayerOnWindow(WIN_TRAINER_PIC,
+                    sTrainerPicOffset[sData->isHoenn][sData->trainerCard.gender][0],
+                    sTrainerPicOffset[sData->isHoenn][sData->trainerCard.gender][1],
+                    9,
+                    8);
     }
     else
     {

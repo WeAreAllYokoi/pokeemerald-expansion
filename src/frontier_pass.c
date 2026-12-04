@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_character.h"
 #include "gpu_regs.h"
 #include "main.h"
 #include "trainer_card.h"
@@ -1706,7 +1707,9 @@ static void InitFrontierMapSprites(void)
 
         sMapData->playerHeadSprite = &gSprites[spriteId];
         sMapData->playerHeadSprite->oam.priority = 0;
-        if (gSaveBlock2Ptr->playerGender != MALE)
+        if (ADMG_IsPlayerCustom())
+            ADMG_ShowPlayerIconOnSprite(spriteId);
+        else if (gSaveBlock2Ptr->playerGender != MALE)
             StartSpriteAnim(sMapData->playerHeadSprite, 1);
     }
 }

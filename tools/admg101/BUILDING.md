@@ -67,7 +67,7 @@ make -j$(nproc) ADMG_ROMX="sound pokemon graphics maps"
 |---|---|---|
 | `sound` | `data/sound_data.o` (voice groups, samples, the song and music player tables) and the songs | 10.64 |
 | `pokemon` | `src/pokemon.o`'s data: the species pictures and palettes, and the species tables | 7.04 |
-| `graphics` | `src/graphics.o`, the overworld object graphics (`src/event_object_movement.o`) and the fonts | 2.09 |
+| `graphics` | `src/graphics.o`, the overworld object graphics (`src/event_object_movement.o`), the fonts and the parts of created characters (`src/admg_character_draw.o`) | 2.09 |
 | `maps` | Map layouts and headers (`data/maps.o`), map events, tilesets and animated tiles | 2.52 |
 | `extended` | Nothing more: only the objects marked `EXTENDED_DATA`, which every `ADMG_ROMX` build moves | 0 |
 

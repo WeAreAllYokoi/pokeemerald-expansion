@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_character.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
 #include "field_effect.h"
@@ -1197,16 +1198,20 @@ static void UpdateAshFieldEffect_End(struct Sprite *sprite)
 u32 FldEff_SurfBlob(void)
 {
     u8 spriteId;
+    bool32 isCharacter = ADMG_IsPlayerCharacter(&gObjectEvents[gFieldEffectArguments[2]]);
+    const struct SpriteTemplate *template = isCharacter ? &gCharacterSurfBlobTemplate : gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SURF_BLOB];
 
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 8);
-    spriteId = CreateSpriteAtEndUnchecked(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SURF_BLOB], gFieldEffectArguments[0], gFieldEffectArguments[1], 150);
+    spriteId = CreateSpriteAtEndUnchecked(template, gFieldEffectArguments[0], gFieldEffectArguments[1], 150);
     if (spriteId != MAX_SPRITES)
     {
         struct Sprite *sprite = &gSprites[spriteId];
         sprite->coordOffsetEnabled = TRUE;
         sprite->sPlayerObjId = gFieldEffectArguments[2];
-        // Can use either gender's palette, so try to use the one that should be loaded
-        sprite->oam.paletteNum = LoadPlayerObjectEventPalette(gSaveBlock2Ptr->playerGender);
+        if (isCharacter)
+            sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_CHARACTER_SURF_BLOB);
+        else // Can use either gender's palette, so try to use the one that should be loaded
+            sprite->oam.paletteNum = LoadPlayerObjectEventPalette(gSaveBlock2Ptr->playerGender);
         sprite->sVelocity = -1;
         sprite->sPrevX = -1;
         sprite->sPrevY = -1;

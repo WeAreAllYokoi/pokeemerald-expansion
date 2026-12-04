@@ -1,7 +1,18 @@
 LittlerootTown_BrendansHouse_2F_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, LittlerootTown_BrendansHouse_2F_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_BrendansHouse_2F_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, LittlerootTown_BrendansHouse_2F_OnWarp
 	.byte 0
+
+LittlerootTown_BrendansHouse_2F_OnLoad:
+	specialvar VAR_RESULT, ADMG_IsCharacterCreationOn
+	call_if_eq VAR_RESULT, TRUE, LittlerootTown_BrendansHouse_2F_EventScript_HangMirror
+	end
+
+LittlerootTown_BrendansHouse_2F_EventScript_HangMirror::
+	setmetatile 2, 0, METATILE_BrendansMaysHouse_Mirror_Top, TRUE
+	setmetatile 2, 1, METATILE_BrendansMaysHouse_Mirror_Bottom, TRUE
+	return
 
 LittlerootTown_BrendansHouse_2F_OnTransition:
 	call_if_lt VAR_LITTLEROOT_RIVAL_STATE, 2, LittlerootTown_BrendansHouse_2F_EventScript_CheckSetReadyToMeetBrendan

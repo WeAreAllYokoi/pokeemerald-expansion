@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_character.h"
 #include "admg_developer_tools.h"
 #include "admg_region.h"
 #include "admg_feature_settings.h"
@@ -505,6 +506,8 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
         return Route110_TrickHousePuzzle_EventScript_Door;
     if (MetatileBehavior_IsRegionMap(metatileBehavior) == TRUE)
         return EventScript_RegionMap;
+    if (metatileBehavior == MB_MIRROR && ADMG_IsPlayersRoom())
+        return EventScript_Mirror;
     if (MetatileBehavior_IsRunningShoesManual(metatileBehavior) == TRUE)
         return EventScript_RunningShoesManual;
     if (MetatileBehavior_IsPictureBookShelf(metatileBehavior) == TRUE)

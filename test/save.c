@@ -6,7 +6,7 @@
 // Please note that this simple check is not 100% foolproof, but should be able to catch most unintended shifts.
 // ADMG-101's sizes: its save blocks are larger than upstream's by design (32-bit content IDs, its own save format).
 #define T_SAVEBLOCK1_SIZE 19476
-#define T_SAVEBLOCK2_SIZE 4644
+#define T_SAVEBLOCK2_SIZE 4664
 #define T_SAVEBLOCK3_SIZE 4
 #define T_POKEMONSTORAGE_SIZE 59760
 

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_character.h"
 #include "main.h"
 #include "text.h"
 #include "menu.h"
@@ -1802,6 +1803,8 @@ void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag)
     LoadSpritePalette(&palette);
     spriteId = CreateSprite(&template, 0, 0, 1);
     sRegionMap->playerIconSprite = &gSprites[spriteId];
+    if (!IS_FRLG && ADMG_IsPlayerCustom())
+        ADMG_ShowPlayerIconOnSprite(spriteId);
     if (!sRegionMap->zoomed)
     {
         sRegionMap->playerIconSprite->x = sRegionMap->playerIconSpritePosX * 8 + 4;

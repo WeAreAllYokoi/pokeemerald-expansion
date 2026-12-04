@@ -1254,6 +1254,21 @@ Common_EventScript_OutOfCenterPartyHeal::
 	fadescreenswapbuffers FADE_FROM_BLACK
 	return
 
+EventScript_Mirror::
+	lockall
+	msgbox EventScript_Text_Mirror, MSGBOX_YESNO
+	closemessage
+	goto_if_eq VAR_RESULT, NO, EventScript_Mirror_End
+	fadescreen FADE_TO_BLACK
+	special ADMG_UseMirror
+EventScript_Mirror_End::
+	releaseall
+	end
+
+EventScript_Text_Mirror:
+	.string "It's a mirror.\n"
+	.string "Change how you look?$"
+
 EventScript_RegionMap::
 	lockall
 	msgbox Common_Text_LookCloserAtMap, MSGBOX_DEFAULT

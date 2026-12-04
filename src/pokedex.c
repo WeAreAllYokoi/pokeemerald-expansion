@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_character.h"
 #include "admg_feature_policies.h"
 #include "battle_main.h"
 #include "battle_script_commands.h"
@@ -3803,6 +3804,7 @@ void Task_LoadSizeScreen(u8 taskId)
         break;
     case 5:
         spriteId = CreateSizeScreenTrainerPic(PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender), 152, 56, 0);
+        ADMG_ShowPlayerSilhouetteOnSprite(spriteId);
         gSprites[spriteId].oam.affineMode = ST_OAM_AFFINE_NORMAL;
         gSprites[spriteId].oam.matrixNum = 1;
         gSprites[spriteId].oam.priority = 0;

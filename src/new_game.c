@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_character.h"
 #include "admg_feature_state.h"
 #include "admg_feature_bindings.h"
 #include "admg_extended.h"
@@ -150,6 +151,7 @@ void Sav2_ClearSetDefault(void)
 {
     ClearSav2();
     SetDefaultOptions();
+    ADMG_ResetPlayerCharacter();
 }
 
 void ResetMenuAndMonGlobals(void)

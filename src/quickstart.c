@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_character.h"
 #include "admg_developer_tools.h"
 #include "admg_retention.h"
 #include "config/general.h"
@@ -98,6 +99,7 @@ static void CB2_SkipToNewGame(void)
         ResetSpriteData();
         FreeAllSpritePalettes();
         ResetTasks();
+        ADMG_ResetPlayerCharacter();
         ADMG_SetQuickstartPending();
         SetMainCallback2(CB2_NewGame);
     }

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_character.h"
 #include "trainer_pokemon_sprites.h"
 #include "bg.h"
 #include "constants/rgb.h"
@@ -227,6 +228,9 @@ static void Task_NewGameBirchSpeech_WaitForWhatsYourNameToPrint(u8);
 static void Task_NewGameBirchSpeech_WaitPressBeforeNameChoice(u8);
 static void Task_NewGameBirchSpeech_StartNamingScreen(u8);
 static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void);
+static void CB2_NewGameBirchSpeech_ReturnFromCharacterBooth(void);
+static void Task_NewGameBirchSpeech_ChooseLook(u8);
+static void Task_NewGameBirchSpeech_OpenCharacterBooth(u8);
 static void Task_NewGameBirchSpeech_CreateNameYesNo(u8);
 static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8);
 void CreateYesNoMenuParameterized(u8, u8, u16, u16, u8, u8);
@@ -1297,6 +1301,7 @@ static void HighlightSelectedMainMenuItem(enum PartyMenuType menuType, u8 select
 
 static void Task_NewGameBirchSpeech_Init(u8 taskId)
 {
+    ADMG_ResetPlayerCharacter(); // the last save's is still there
     SetGpuReg(REG_OFFSET_DISPCNT, 0);
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
     InitBgFromTemplate(&sBirchBgTemplate);
@@ -1542,13 +1547,13 @@ static void Task_NewGameBirchSpeech_ChooseGender(u8 taskId)
         PlaySE(SE_SELECT);
         gSaveBlock2Ptr->playerGender = gender;
         NewGameBirchSpeech_ClearGenderWindow(1, 1);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+        gTasks[taskId].func = OW_CHARACTER_CREATION ? Task_NewGameBirchSpeech_ChooseLook : Task_NewGameBirchSpeech_WhatsYourName;
         break;
     case FEMALE:
         PlaySE(SE_SELECT);
         gSaveBlock2Ptr->playerGender = gender;
         NewGameBirchSpeech_ClearGenderWindow(1, 1);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+        gTasks[taskId].func = OW_CHARACTER_CREATION ? Task_NewGameBirchSpeech_ChooseLook : Task_NewGameBirchSpeech_WhatsYourName;
         break;
     default: //repeat task if nothing is selected
         break;
@@ -1603,6 +1608,23 @@ static void Task_NewGameBirchSpeech_SlideInNewGenderSprite(u8 taskId)
             gSprites[spriteId].oam.objMode = ST_OAM_OBJ_NORMAL;
             gTasks[taskId].func = Task_NewGameBirchSpeech_ChooseGender;
         }
+    }
+}
+
+static void Task_NewGameBirchSpeech_ChooseLook(u8 taskId)
+{
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+    gTasks[taskId].func = Task_NewGameBirchSpeech_OpenCharacterBooth;
+}
+
+static void Task_NewGameBirchSpeech_OpenCharacterBooth(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        FreeAllWindowBuffers();
+        FreeAndDestroyMonPicSprite(gTasks[taskId].tLotadSpriteId);
+        DestroyTask(taskId);
+        ADMG_OpenCharacterBooth(CB2_NewGameBirchSpeech_ReturnFromCharacterBooth, TRUE);
     }
 }
 
@@ -1871,6 +1893,7 @@ static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void)
     gSprites[spriteId].y = 60;
     gSprites[spriteId].invisible = FALSE;
     gTasks[taskId].tPlayerSpriteId = spriteId;
+    ADMG_ShowPlayerOnSprite(spriteId, 13);
     SetGpuReg(REG_OFFSET_BG1HOFS, -60);
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     SetGpuReg(REG_OFFSET_WIN0H, 0);
@@ -2307,6 +2330,21 @@ static void Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox(u8 taskId)
         DrawDialogFrameWithCustomTile(0, TRUE, BIRCH_DLG_BASE_TILE_NUM);
         gTasks[taskId].func = Task_NewGameBirchSpeech_SoItsPlayerName;
     }
+}
+
+static void Task_NewGameBirchSpeech_ReturnFromCharacterBoothShowTextbox(u8 taskId)
+{
+    if (gTasks[taskId].tTimer-- <= 0)
+    {
+        DrawDialogFrameWithCustomTile(0, TRUE, BIRCH_DLG_BASE_TILE_NUM);
+        gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+    }
+}
+
+static void CB2_NewGameBirchSpeech_ReturnFromCharacterBooth(void)
+{
+    CB2_NewGameBirchSpeech_ReturnFromNamingScreen();
+    gTasks[FindTaskIdByFunc(Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox)].func = Task_NewGameBirchSpeech_ReturnFromCharacterBoothShowTextbox;
 }
 
 #undef tTimer

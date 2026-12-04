@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_character.h"
 #include "admg_state.h"
 #include "admg_trainer_actor.h"
 #include "battle.h"
@@ -2683,6 +2684,7 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
 
     SetOamMatrixRotationScaling(opponentSpriteA->oam.matrixNum, opponentARotationScales, opponentARotationScales, 0);
     SetOamMatrixRotationScaling(playerSprite->oam.matrixNum, -512, 512, 0);
+    ADMG_ShowPlayerOnSprite(task->tPlayerSpriteId, ADMG_AllocHeadPalette());
 }
 
 static void SpriteCB_MugshotTrainerPic(struct Sprite *sprite)

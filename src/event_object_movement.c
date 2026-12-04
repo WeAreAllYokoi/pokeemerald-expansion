@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_character.h"
 #include "admg_feature_settings.h"
 #include "admg_feature_bindings.h"
 #include "constants/event_object_movement.h"
@@ -607,6 +608,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPaletteLight2,             OBJ_EVENT_PAL_TAG_LIGHT_2},
     {gObjectEventPaletteEmotes,             OBJ_EVENT_PAL_TAG_EMOTES},
     {gObjectEventPaletteNeonLight,          OBJ_EVENT_PAL_TAG_NEON_LIGHT},
+    {gCharacterSurfBlobPalette,             OBJ_EVENT_PAL_TAG_CHARACTER_SURF_BLOB},
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else
@@ -3337,6 +3339,8 @@ static void SetBerryTreeGraphics(struct ObjectEvent *objectEvent, struct Sprite 
 
 const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u32 graphicsId)
 {
+    const struct ObjectEventGraphicsInfo *playerCharacter;
+
     if (graphicsId >= OBJ_EVENT_GFX_VARS && graphicsId <= OBJ_EVENT_GFX_VAR_F
      && !ADMG_TryReadObjectGraphicsVar(graphicsId - OBJ_EVENT_GFX_VARS, &graphicsId))
         return gObjectEventGraphicsInfoPointers[OBJ_EVENT_GFX_NINJA_BOY];
@@ -3356,6 +3360,10 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u32 graphicsId)
 
     if (graphicsId >= NUM_OBJ_EVENT_GFX)
         graphicsId = OBJ_EVENT_GFX_NINJA_BOY;
+
+    playerCharacter = ADMG_GetPlayerCharacterGraphicsInfo(graphicsId);
+    if (playerCharacter != NULL)
+        return playerCharacter;
 
     return gObjectEventGraphicsInfoPointers[graphicsId];
 }
@@ -3541,6 +3549,8 @@ static const struct SpritePalette *FindObjectEventPaletteByTag(u16 tag)
     if (tag >= FIRST_ADDED_OBJ_EVENT_PAL_TAG && tag - FIRST_ADDED_OBJ_EVENT_PAL_TAG < RUNTIME_ADDED_OBJ_EVENT_PALS_COUNT
      && gADMG_AddedObjectEventPalettes[tag - FIRST_ADDED_OBJ_EVENT_PAL_TAG].data != NULL)
         return &gADMG_AddedObjectEventPalettes[tag - FIRST_ADDED_OBJ_EVENT_PAL_TAG];
+    if (tag == OBJ_EVENT_PAL_TAG_PLAYER_CHARACTER)
+        return ADMG_GetPlayerCharacterPalette();
     return NULL;
 }
 

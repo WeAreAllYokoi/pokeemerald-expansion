@@ -27,6 +27,7 @@
 #include "constants/moves.h"
 #include "config/save.h"
 #include "constants/admg_config_extra.h"
+#include "admg_character_look.h"
 #if !TESTING
 #include "admg_native.h"
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetConfig(ADMG_Word tag); // ADMG_CONFIG_EXTRA reads through here
@@ -665,7 +666,8 @@ struct SaveBlock2
 #endif //FREE_RECORD_MIXING_HALL_RECORDS
     /*0x624*/ u16 contestLinkResults[CONTEST_CATEGORIES_COUNT][CONTESTANT_COUNT];
     /*0x64C*/ struct BattleFrontier frontier;
-}; // sizeof=0xF2C
+    struct CharacterLook characterLook;
+};
 
 extern struct SaveBlock2 *gSaveBlock2Ptr;
 

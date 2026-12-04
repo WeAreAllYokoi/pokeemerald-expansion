@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_character.h"
 #include "constants/songs.h"
 #include "bg.h"
 #include "decoration.h"
@@ -36,6 +37,7 @@ enum {
     MENU_ITEMSTORAGE,
     MENU_MAILBOX,
     MENU_DECORATION,
+    MENU_CLOSET,
     MENU_TURNOFF
 };
 
@@ -101,6 +103,7 @@ static void Mailbox_MailOptionsProcessInput(u8);
 static void PlayerPC_ItemStorage(u8);
 static void PlayerPC_Mailbox(u8);
 static void PlayerPC_Decoration(u8);
+static void PlayerPC_Closet(u8);
 static void PlayerPC_TurnOff(u8);
 
 static void Mailbox_DoMailMoveToBag(u8);
@@ -191,6 +194,7 @@ static const struct MenuAction sPlayerPCMenuActions[] =
     [MENU_ITEMSTORAGE] = { COMPOUND_STRING("ITEM STORAGE"), {PlayerPC_ItemStorage} },
     [MENU_MAILBOX]     = { sText_Mailbox,                   {PlayerPC_Mailbox} },
     [MENU_DECORATION]  = { COMPOUND_STRING("DECORATION"),   {PlayerPC_Decoration} },
+    [MENU_CLOSET]      = { COMPOUND_STRING("CLOSET"),       {PlayerPC_Closet} },
     [MENU_TURNOFF]     = { COMPOUND_STRING("TURN OFF"),     {PlayerPC_TurnOff} }
 };
 
@@ -210,6 +214,14 @@ static const u8 sPlayerPC_OptionOrder[] =
     MENU_TURNOFF
 };
 #define NUM_PLAYER_PC_OPTIONS ARRAY_COUNT(sPlayerPC_OptionOrder)
+
+static const u8 sPlayerPCWithCloset_OptionOrder[] =
+{
+    MENU_ITEMSTORAGE,
+    MENU_MAILBOX,
+    MENU_CLOSET,
+    MENU_TURNOFF
+};
 
 static const struct MenuAction sItemStorage_MenuActions[] =
 {
@@ -377,8 +389,16 @@ void BedroomPC(void)
 
 void PlayerPC(void)
 {
-    sTopMenuOptionOrder = sPlayerPC_OptionOrder;
-    sTopMenuNumOptions = NUM_PLAYER_PC_OPTIONS;
+    if (OW_CHARACTER_CREATION)
+    {
+        sTopMenuOptionOrder = sPlayerPCWithCloset_OptionOrder;
+        sTopMenuNumOptions = ARRAY_COUNT(sPlayerPCWithCloset_OptionOrder);
+    }
+    else
+    {
+        sTopMenuOptionOrder = sPlayerPC_OptionOrder;
+        sTopMenuNumOptions = NUM_PLAYER_PC_OPTIONS;
+    }
     DisplayItemMessageOnField(CreateTask(TaskDummy, 0), gText_WhatWouldYouLike, InitPlayerPCMenu);
 }
 
@@ -396,7 +416,7 @@ static void InitPlayerPCMenu(u8 taskId)
 
     if (sTopMenuNumOptions == NUM_PLAYER_PC_OPTIONS)
         windowTemplate = sWindowTemplates_MainMenus[WIN_MAIN_MENU];
-    else // Bedroom PC
+    else
         windowTemplate = sWindowTemplates_MainMenus[WIN_MAIN_MENU_BEDROOM];
 
     windowTemplate.width = GetMaxWidthInSubsetOfMenuTable(sPlayerPCMenuActions, sTopMenuOptionOrder, sTopMenuNumOptions);
@@ -487,9 +507,44 @@ static void PlayerPC_Decoration(u8 taskId)
     DoPlayerRoomDecorationMenu(taskId);
 }
 
+static void Task_ReshowPlayerPCAfterFade(u8 taskId)
+{
+    if (IsWeatherNotFadingIn() == TRUE)
+        ReshowPlayerPC(taskId);
+}
+
+static void ReshowPlayerPCAfterCloset(void)
+{
+    LoadMessageBoxAndBorderGfx();
+    CreateTask(Task_ReshowPlayerPCAfterFade, 0);
+    FadeInFromBlack();
+}
+
+static void CB2_ReturnToPlayerPC(void)
+{
+    gFieldCallback = ReshowPlayerPCAfterCloset;
+    SetMainCallback2(CB2_ReturnToField);
+}
+
+static void Task_OpenClosetAfterFade(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        CleanupOverworldWindowsAndTilemaps();
+        ADMG_OpenCharacterBooth(CB2_ReturnToPlayerPC, FALSE);
+        DestroyTask(taskId);
+    }
+}
+
+static void PlayerPC_Closet(u8 taskId)
+{
+    FadeScreen(FADE_TO_BLACK, 0);
+    gTasks[taskId].func = Task_OpenClosetAfterFade;
+}
+
 static void PlayerPC_TurnOff(u8 taskId)
 {
-    if (sTopMenuNumOptions == NUM_BEDROOM_PC_OPTIONS) // Flimsy way to determine if Bedroom PC is in use
+    if (sTopMenuOptionOrder == sBedroomPC_OptionOrder)
     {
         if (gMapHeader.mapLayoutId == LAYOUT_PALLET_TOWN_PLAYERS_HOUSE_2F_FRLG)
             ScriptContext_SetupScript(EventScript_PalletTown_PlayersHouse_2F_ShutDownPC);

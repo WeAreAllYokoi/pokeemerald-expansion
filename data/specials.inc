@@ -636,6 +636,8 @@ gSpecials::
 	def_special UpdateTrainerCardPhotoIcons
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
+	def_special ADMG_IsCharacterCreationOn
+	def_special ADMG_UseMirror, waitstate=1
 
 .if ALLOCATE_SPECIAL_TABLE
 gSpecialsEnd::

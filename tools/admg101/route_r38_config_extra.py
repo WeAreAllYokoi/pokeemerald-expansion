@@ -226,6 +226,7 @@ OPTIONS = [
     # Overworld: Rock Smash loot (every table is built; an item rate fits its byte) and the Safari Zone
     ('OW_ROCK_SMASH_ITEMS', GENERATION), ('OW_ROCK_SMASH_ITEMS_USE_DEFAULT_CHANCE', '255'), ('OW_POKEFEEDER_FORCE_NATURE_CHANCE', '100'),
     ('OW_ALLOW_CRITICAL_CAPTURE_SAFARI', '1'),
+    ('OW_CHARACTER_CREATION', '1'),
 ]
 HEADER = 'include/constants/admg_config_extra.h'
 FIRST_TAG = 0x1000

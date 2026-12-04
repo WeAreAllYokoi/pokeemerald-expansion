@@ -607,6 +607,10 @@ enum
 #endif //ADMG_DEFAULT_OW_FOLLOWERS_POKEBALLS
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
+// The player's own character
+#define OBJ_EVENT_PAL_TAG_PLAYER_CHARACTER        0x7612
+#define OBJ_EVENT_PAL_TAG_CHARACTER_SURF_BLOB     0x7613
+#define OBJ_EVENT_PAL_TAG_CHARACTER_HEAD          0x7614
 #define OBJ_EVENT_PAL_TAG_LIGHT                   0x8001
 #define OBJ_EVENT_PAL_TAG_LIGHT_2                 0x8002
 #define OBJ_EVENT_PAL_TAG_EMOTES                  0x8003

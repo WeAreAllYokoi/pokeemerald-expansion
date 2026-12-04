@@ -235,4 +235,8 @@
 #define ADMG_DEFAULT_OW_POKEFEEDER_FORCE_NATURE_CHANCE 80 // Percentage chance for an active pokefeeder in range to affect the nature of the encountered Pokemon
 #define OW_POKEFEEDER_FORCE_NATURE_CHANCE ADMG_CONFIG_EXTRA(OW_POKEFEEDER_FORCE_NATURE_CHANCE)
 
+// Character creation
+#define ADMG_DEFAULT_OW_CHARACTER_CREATION FALSE // If TRUE, players can put together their own character instead of playing as Brendan or May.
+#define OW_CHARACTER_CREATION ADMG_CONFIG_EXTRA(OW_CHARACTER_CREATION)
+
 #endif // GUARD_CONFIG_OVERWORLD_H
