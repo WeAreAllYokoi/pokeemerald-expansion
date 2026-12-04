@@ -35,8 +35,7 @@ directory keeps the clang logs (`clang/`), the DINFO build (`dinfo/`), each filt
 `run_map_identity.sh <tree> <audit dir> <report prefix>` lists, from the DINFO ELF `run_audit.sh` built and from the tree,
 every place a build keeps, passes or encodes a map identity: members, globals, parameters and locals, which of them the
 native save reaches, map lookups and warp setters, `MAP_GROUP()`/`MAP_NUM()` uses, script macros whose bytecode carries a
-map, and the capacity constants of map content. It is an inventory for the map identity width design
-(ADMG-101's `docs/admg101-f3.3a-map-identity.md`), not a pass/fail gate.
+map, and the capacity constants of map content. It is an inventory, not a pass/fail gate.
 
 ## The allowlist
 

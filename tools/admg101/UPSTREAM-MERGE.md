@@ -170,9 +170,12 @@ The old workspace's test checks were bounded ARM compiles of single source units
 runner had not run since. Build 40 fixed the compile (a test `ADMG_GetConfig` that returns each option's default) and
 the link.
 
-Then on the ADMG-101 side, its configuration inventory with `ADMG_GAME_TOOLS` set to this folder:
-`tools/recipe/inventory_r38_config.py <this clone> --check`. Its status counts should match the previous build's,
-with nothing half-applied. Also search the merged diff for upstream compile-time guards that don't use our names (rule 3).
+Then on the ADMG-101 side, its configuration inventory with `ADMG_GAME_TOOLS` set to this folder and `EESDK_ROOT` to
+an SDK checkout: `tools/recipe/inventory_r38_config.py <this clone> --build <the new build's folder> --check`. The
+folder is in ADMG-101's `target-sources/emerald-expansion/`, and starts as a copy of the previous build's. Its status
+counts should match the previous build's, with no half-applied option that ADMG-101's `config-inventory-accepted.json`
+doesn't list with a reason. Also search the merged diff for upstream compile-time guards that don't use our names
+(rule 3).
 
 If the audit's catalog changed, regenerate the two committed headers (`--emit`, and the router without `--check`) and
 commit them with the merge.
@@ -190,4 +193,5 @@ The fork is public. Push only after the owner has seen the diff and the review.
 ## 9. ADMG-101's side
 
 The new build then becomes a recipe in ADMG-101: symbols, measured config variants, the API descriptor, regenerated SDK
-views, the target profile and ROM hash. See ADMG-101's `docs/admg101-new-build.md`.
+views, the target profile and ROM hash. The steps are on the SDK's wiki, in
+"New Emerald Expansion build".
