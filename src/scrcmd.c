@@ -1010,8 +1010,8 @@ bool8 ScrCmd_warp(struct ScriptContext *ctx)
 {
     MapId mapId = ScriptReadMapId(ctx);
     u8 warpId = ScriptReadByte(ctx);
-    u16 x = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
-    u16 y = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 x = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 y = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE | SCREFF_HARDWARE);
 
@@ -1025,8 +1025,8 @@ bool8 ScrCmd_warpsilent(struct ScriptContext *ctx)
 {
     MapId mapId = ScriptReadMapId(ctx);
     u8 warpId = ScriptReadByte(ctx);
-    u16 x = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
-    u16 y = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 x = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 y = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE | SCREFF_HARDWARE);
 
@@ -1040,8 +1040,8 @@ bool8 ScrCmd_warpdoor(struct ScriptContext *ctx)
 {
     MapId mapId = ScriptReadMapId(ctx);
     u8 warpId = ScriptReadByte(ctx);
-    u16 x = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
-    u16 y = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 x = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 y = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE | SCREFF_HARDWARE);
 
@@ -1074,8 +1074,8 @@ bool8 ScrCmd_warpteleport(struct ScriptContext *ctx)
 {
     MapId mapId = ScriptReadMapId(ctx);
     u8 warpId = ScriptReadByte(ctx);
-    u16 x = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
-    u16 y = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 x = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 y = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE | SCREFF_HARDWARE);
 
@@ -1089,8 +1089,8 @@ bool8 ScrCmd_warpmossdeepgym(struct ScriptContext *ctx)
 {
     MapId mapId = ScriptReadMapId(ctx);
     u8 warpId = ScriptReadByte(ctx);
-    u16 x = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
-    u16 y = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 x = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 y = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE | SCREFF_HARDWARE);
 
@@ -1104,8 +1104,8 @@ bool8 ScrCmd_setwarp(struct ScriptContext *ctx)
 {
     MapId mapId = ScriptReadMapId(ctx);
     u8 warpId = ScriptReadByte(ctx);
-    u16 x = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
-    u16 y = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 x = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 y = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
 
     Script_RequestEffects(SCREFF_V1);
 
@@ -1117,8 +1117,8 @@ bool8 ScrCmd_setdynamicwarp(struct ScriptContext *ctx)
 {
     MapId mapId = ScriptReadMapId(ctx);
     u8 warpId = ScriptReadByte(ctx);
-    u16 x = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
-    u16 y = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 x = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 y = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
 
@@ -1130,8 +1130,8 @@ bool8 ScrCmd_setdivewarp(struct ScriptContext *ctx)
 {
     MapId mapId = ScriptReadMapId(ctx);
     u8 warpId = ScriptReadByte(ctx);
-    u16 x = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
-    u16 y = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 x = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 y = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
 
     Script_RequestEffects(SCREFF_V1);
 
@@ -1143,8 +1143,8 @@ bool8 ScrCmd_setholewarp(struct ScriptContext *ctx)
 {
     MapId mapId = ScriptReadMapId(ctx);
     u8 warpId = ScriptReadByte(ctx);
-    u16 x = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
-    u16 y = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 x = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 y = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
 
     Script_RequestEffects(SCREFF_V1);
 
@@ -1156,8 +1156,8 @@ bool8 ScrCmd_setescapewarp(struct ScriptContext *ctx)
 {
     MapId mapId = ScriptReadMapId(ctx);
     u8 warpId = ScriptReadByte(ctx);
-    u16 x = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
-    u16 y = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 x = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 y = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
 
@@ -3090,8 +3090,8 @@ bool8 ScrCmd_warpspinenter(struct ScriptContext *ctx)
 {
     MapId mapId = ScriptReadMapId(ctx);
     u8 warpId = ScriptReadByte(ctx);
-    u16 x = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
-    u16 y = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 x = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 y = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE | SCREFF_HARDWARE);
 
@@ -3175,8 +3175,8 @@ bool8 ScrCmd_warpwhitefade(struct ScriptContext *ctx)
 {
     MapId mapId = ScriptReadMapId(ctx);
     u8 warpId = ScriptReadByte(ctx);
-    u16 x = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
-    u16 y = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 x = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
+    u16 y = ADMG_SCRIPT_SIGNED_BYTE_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE | SCREFF_HARDWARE);
 
