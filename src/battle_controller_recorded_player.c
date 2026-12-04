@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_character.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -328,6 +329,10 @@ static void RecordedPlayerHandleDrawTrainerPic(enum BattlerId battler)
         isFrontPic = FALSE;
 
     BtlController_HandleDrawTrainerPic(battler, trainerPicId, isFrontPic, xPos, yPos, -1);
+    // In a link multi battle, this can be another player
+    if (!HasAnyBattleFlags(BATTLE_TYPE_RECORDED_LINK) || !HasAnyBattleFlags(BATTLE_TYPE_MULTI)
+     || battler == gLinkPlayers[gRecordedBattleMultiplayerId].id)
+        ADMG_HideCharacterInBattle(gBattleStruct->trainerSlideSpriteIds[battler]);
 }
 
 static void RecordedPlayerHandleTrainerSlideBack(enum BattlerId battler)

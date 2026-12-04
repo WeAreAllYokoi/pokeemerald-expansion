@@ -1,7 +1,12 @@
 #include "global.h"
 #include "admg_character.h"
+#include "battle.h"
+#include "battle_anim.h"
+#include "battle_gfx_sfx_util.h"
+#include "event_object_movement.h"
 #include "malloc.h"
 #include "palette.h"
+#include "pokemon.h"
 #include "sprite.h"
 #include "window.h"
 #include "constants/event_objects.h"
@@ -70,7 +75,7 @@ static void SpriteCB_FollowBody(struct Sprite *sprite)
 
 bool32 ADMG_IsPlayerCustom(void)
 {
-    return OW_CHARACTER_CREATION && !ADMG_GetCharacterChoice(&gSaveBlock2Ptr->characterLook, CHARACTER_IS_ORIGINAL);
+    return OW_CHARACTER_CREATION && !IS_FRLG && !ADMG_GetCharacterChoice(&gSaveBlock2Ptr->characterLook, CHARACTER_IS_ORIGINAL);
 }
 
 // Free it after use
@@ -146,6 +151,46 @@ void ADMG_ShowPlayerSilhouetteOnSprite(u32 spriteId)
     picture = DrawPlayerPicture();
     SetSpriteTiles(&gSprites[spriteId], picture->tiles);
     Free(picture);
+}
+
+void ADMG_HideCharacterInBattle(u32 spriteId)
+{
+    if (ADMG_IsPlayerCustom() && spriteId < MAX_SPRITES)
+        gSprites[spriteId].invisible = TRUE;
+}
+
+#define sTrainerSpriteId data[0]
+
+static void SpriteCB_FollowTrainer(struct Sprite *sprite)
+{
+    sprite->x2 = gSprites[sprite->sTrainerSpriteId].x2; // it slides in when the battle starts
+}
+
+void ADMG_ShowPokemonInSafari(enum BattlerId battler)
+{
+    struct Pokemon *mon = GetFirstLiveMon();
+    enum Species species;
+    u32 spriteId;
+
+    if (!ADMG_IsPlayerCustom())
+        return;
+    ADMG_HideCharacterInBattle(gBattlerSpriteIds[battler]);
+    if (mon == NULL)
+        return;
+
+    species = GetMonData(mon, MON_DATA_SPECIES);
+    gBattleStruct->illusion[battler].state = ILLUSION_OFF; // show the Pokémon itself
+    BattleLoadMonSpriteGfx(mon, battler);
+    SetMultiuseSpriteTemplateToPokemon(species, GetBattlerPosition(battler));
+    spriteId = CreateSprite(&gMultiuseSpriteTemplate, GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2),
+                            GetBattlerSpriteFinal_Y(battler, species, FALSE), GetBattlerSpriteSubpriority(battler));
+    if (spriteId == MAX_SPRITES)
+        return;
+    gSprites[spriteId].oam.paletteNum = battler;
+    gSprites[spriteId].sTrainerSpriteId = gBattlerSpriteIds[battler];
+    gSprites[spriteId].callback = SpriteCB_FollowTrainer;
+    StartSpriteAnim(&gSprites[spriteId], 0);
+    SpriteCB_FollowTrainer(&gSprites[spriteId]);
 }
 
 void ADMG_ShowPlayerIconOnSprite(u32 spriteId)

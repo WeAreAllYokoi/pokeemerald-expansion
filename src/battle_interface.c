@@ -724,6 +724,7 @@ u8 CreateSafariPlayerHealthboxSprites(void)
     gSprites[healthboxRightSpriteId].oam.tileNum += 64;
 
     gSprites[healthboxLeftSpriteId].oam.affineParam = healthboxRightSpriteId;
+    gSprites[healthboxLeftSpriteId].hMain_HealthBarSpriteId = healthboxRightSpriteId; // it has no health bar, and after a menu sprite 0 is the trainer
     gSprites[healthboxRightSpriteId].hOther_HealthBoxSpriteId = healthboxLeftSpriteId;
 
     gSprites[healthboxRightSpriteId].callback = SpriteCB_HealthBoxOther;

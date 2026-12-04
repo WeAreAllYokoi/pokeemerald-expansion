@@ -389,7 +389,7 @@ void BedroomPC(void)
 
 void PlayerPC(void)
 {
-    if (OW_CHARACTER_CREATION)
+    if (OW_CHARACTER_CREATION && !IS_FRLG)
     {
         sTopMenuOptionOrder = sPlayerPCWithCloset_OptionOrder;
         sTopMenuNumOptions = ARRAY_COUNT(sPlayerPCWithCloset_OptionOrder);

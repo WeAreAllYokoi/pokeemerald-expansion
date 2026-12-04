@@ -5,6 +5,7 @@
 
 #include "admg_character_look.h"
 #include "main.h"
+#include "constants/battle.h"
 #include "sprite.h"
 
 // Values of CHARACTER_CLOTHES
@@ -114,6 +115,11 @@ void ADMG_SplitCharacterPicture(const struct CharacterPicture *picture, u8 *head
 void ADMG_ShowPlayerOnSprite(u32 spriteId, u32 headPaletteSlot);
 u32 ADMG_AllocHeadPalette(void); // a slot for the head, or 0xFF if there's none left or the player is Brendan or May
 void ADMG_ShowPlayerSilhouetteOnSprite(u32 spriteId);
+// Created characters have no back picture, so battles don't show them. Front pictures are hidden too, to match. The sprite
+// stays, because the battle waits for it.
+void ADMG_HideCharacterInBattle(u32 spriteId);
+// In the Safari Zone, the first Pokémon in the party that can battle stands in the character's place
+void ADMG_ShowPokemonInSafari(enum BattlerId battler);
 // The 16x16 head that maps show
 void ADMG_ShowPlayerIconOnSprite(u32 spriteId);
 void ADMG_DrawPlayerOnWindow(u32 windowId, u32 x, u32 y, u32 headPalette, u32 bodyPalette);

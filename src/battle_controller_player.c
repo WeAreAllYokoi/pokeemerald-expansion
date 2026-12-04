@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_character.h"
 #include "admg_developer_tools.h"
 #include "admg_feature_policies.h"
 #include "admg_trainer_actor.h"
@@ -2034,6 +2035,7 @@ static void PlayerHandleDrawTrainerPic(enum BattlerId battler)
     enum TrainerPicID picture; bool32 front; s16 x, y;
     if (!ADMG_TryGetPlayerControllerPicture(battler, TRUE, &picture, &front, &x, &y)) return;
     BtlController_HandleDrawTrainerPic(battler, picture, front, x, y, -1);
+    ADMG_HideCharacterInBattle(gBattleStruct->trainerSlideSpriteIds[battler]);
 }
 
 static void PlayerHandleTrainerSlide(enum BattlerId battler)
@@ -2041,6 +2043,7 @@ static void PlayerHandleTrainerSlide(enum BattlerId battler)
     enum TrainerPicID picture; bool32 front; s16 x, y;
     if (!ADMG_TryGetPlayerControllerPicture(battler, FALSE, &picture, &front, &x, &y)) return;
     BtlController_HandleTrainerSlide(battler, picture);
+    ADMG_HideCharacterInBattle(gBattleStruct->trainerSlideSpriteIds[battler]);
 }
 
 static void PlayerHandleTrainerSlideBack(enum BattlerId battler)

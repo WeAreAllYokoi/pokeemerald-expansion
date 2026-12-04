@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_character.h"
 #include "admg_state.h"
 #include "reshow_battle_screen.h"
 #include "battle.h"
@@ -381,6 +382,8 @@ void CreateBattlerSprite(enum BattlerId battler)
         }
 
         gSprites[gBattlerSpriteIds[battler]].invisible = gBattleSpritesDataPtr->battlerData[battler].invisible;
+        if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI) && position == B_POSITION_PLAYER_LEFT)
+            ADMG_ShowPokemonInSafari(battler);
     }
 }
 

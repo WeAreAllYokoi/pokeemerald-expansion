@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_character.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -268,6 +269,7 @@ static void SafariHandleDrawTrainerPic(enum BattlerId battler)
     BtlController_HandleDrawTrainerPic(battler, trainerPicId, FALSE,
                                        80, 80 + 4 * (8 - GetTrainerBackPicCoords(trainerPicId)->size),
                                        30);
+    ADMG_ShowPokemonInSafari(battler);
 }
 
 static void HandleChooseActionAfterDma3(enum BattlerId battler)
