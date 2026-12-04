@@ -204,7 +204,9 @@ void InitBattleControllers(void)
 static void SetBattlerControllerFunc(enum BattlerPosition position, BattleControllerFunc func)
 {
     assertf(position < MAX_POSITION_COUNT, "invalid battler position: %d", position);
-    gBattlerControllerFuncs[GetBattlerAtPosition(position)] = func;
+    // The position's number is used as the battler's ID. For the second player of a link battle, battler 0 is at
+    // position 1, so the player's controller goes to battler 1, their own.
+    gBattlerControllerFuncs[position] = func;
 }
 
 static void InitBtlControllersInternal(void)

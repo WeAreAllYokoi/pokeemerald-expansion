@@ -1,7 +1,7 @@
 # Merging upstream Emerald Expansion
 
 How to bring a new upstream release into this fork. It was first done for 1.17.2 (build 40, November 2026); the
-examples below are from that merge. Build 41 merged 1.18.0.
+examples below are from that merge. Build 41 merged 1.18.0, and build 42 adds fixes to it.
 
 ## What makes this fork different
 

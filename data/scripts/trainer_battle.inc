@@ -132,7 +132,6 @@ EventScript_EndTrainerBattle::
 @ Event Snippets for dynamic trainer battle scripting
 EventSnippet_Lock::
 	lock
-	setflag FLAG_SAFE_FOLLOWER_MOVEMENT
 	return
 
 EventSnippet_FacePlayer::
@@ -149,6 +148,7 @@ EventSnippet_TrainerApproach::
 	return
 
 EventSnippet_RevealTrainer::
+	setflag FLAG_SAFE_FOLLOWER_MOVEMENT
 	applymovement VAR_LAST_TALKED, Movement_RevealTrainer
 	waitmovement 0
 	clearflag FLAG_SAFE_FOLLOWER_MOVEMENT
