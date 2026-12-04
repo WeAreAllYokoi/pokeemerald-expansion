@@ -1,6 +1,8 @@
 #ifndef GUARD_HALL_OF_FAME_H
 #define GUARD_HALL_OF_FAME_H
 
+#define HALL_OF_FAME_MAX_TEAMS 30
+
 struct HallofFameMon
 {
     u32 tid;
