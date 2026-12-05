@@ -45,7 +45,7 @@ enum
 
 enum
 {
-    HAT_MASK, // where the hair shows
+    HAT_MASK, // where hair would stick out around the hat, so it isn't drawn
     HAT_MAIN,
     HAT_LAYER_COUNT,
 };
@@ -419,10 +419,7 @@ static void LoadHead(struct Drawing *drawing)
     if (hair < ARRAY_COUNT(sHair))
     {
         for (i = 0; i < HAIR_LAYER_COUNT; i++)
-        {
-            if (i != HAIR_BACK || hat == 0) // hats hide the hair behind the head
-                LoadPart(drawing, PART_HAIR + i, &sHair[hair][i], hairTie, NextClothColor(hairTie, 1));
-        }
+            LoadPart(drawing, PART_HAIR + i, &sHair[hair][i], hairTie, NextClothColor(hairTie, 1));
     }
     if (hat != 0)
     {
@@ -475,7 +472,7 @@ static u32 GetShownPixels(u32 pixels)
     return (pixels & 0x11111111) * 0xF;
 }
 
-// Draws part of a sheet where the mask, if there is one, isn't transparent. Empty pixels are skipped eight at a time.
+// Draws part of a sheet where the mask, if there is one, is transparent. Empty pixels are skipped eight at a time.
 static void DrawPart(u8 *dest, u32 destSize, const struct LoadedPart *part, const struct LoadedPart *mask,
                      u32 left, u32 top, u32 width, u32 height, s32 destX, s32 destY)
 {
@@ -504,8 +501,8 @@ static void DrawPart(u8 *dest, u32 destSize, const struct LoadedPart *part, cons
                 pixels &= firstShown;
             if (tile == lastTile)
                 pixels &= lastShown;
-            if (mask != NULL)
-                pixels &= tile < mask->width ? GetShownPixels(mask->tiles[((top + y) / 8 * mask->width + tile) * 8 + (top + y) % 8]) : 0;
+            if (mask != NULL && tile < mask->width)
+                pixels &= ~GetShownPixels(mask->tiles[((top + y) / 8 * mask->width + tile) * 8 + (top + y) % 8]);
             for (; pixels != 0; pixels >>= 4, pixel++)
             {
                 u32 color = pixels & 0xF;
