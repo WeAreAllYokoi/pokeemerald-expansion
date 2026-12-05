@@ -2498,7 +2498,7 @@ static void Cmd_jumpifmovetypeequal(void)
 static void Cmd_createdragondartsprite(void)
 {
     s32 i;
-    struct SpriteTemplate template;
+    struct SpriteTemplate template = {0};
     u8 argVar;
     u8 argsCount;
     s16 subpriority;

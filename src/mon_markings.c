@@ -583,7 +583,7 @@ struct Sprite *CreateMonMarkingComboSprite(u16 tileTag, u16 paletteTag, const u1
 static struct Sprite *CreateMarkingComboSprite(u16 tileTag, u16 paletteTag, const u16 *palette, u16 size)
 {
     u8 spriteId;
-    struct SpriteTemplate template;
+    struct SpriteTemplate template = {0};
     struct SpriteSheet sheet = { sMonMarkings_Gfx, 0x80, tileTag };
     struct SpritePalette sprPalette = { palette, paletteTag };
 

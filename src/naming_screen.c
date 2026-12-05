@@ -1438,7 +1438,7 @@ static void NamingScreen_CreateRivalIcon(void)
     const struct SpritePalette palette = {
         sRival_Pal, PALTAG_RIVAL
     };
-    struct SpriteTemplate template;
+    struct SpriteTemplate template = {0};
     const struct SubspriteTable * tables_p;
     u8 spriteId;
 
