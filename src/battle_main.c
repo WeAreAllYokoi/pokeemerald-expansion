@@ -5,6 +5,7 @@
 #include "admg_feature_bindings.h"
 #include "admg_state.h"
 #include "admg_trainer_actor.h"
+#include "admg_battle_intro.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_main.h"
@@ -520,6 +521,31 @@ void CB2_InitBattle(void)
     }
 }
 
+// The battlefield's two halves start off the screen's sides, or in place when there's no trainer to slide in with them
+void ADMG_PrepareIntroSlideScanlines(void)
+{
+    s32 i;
+    u16 offset = ADMG_IsBattlefieldEmpty() ? 0 : DISPLAY_WIDTH;
+
+    ScanlineEffect_Clear();
+    if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
+    {
+        for (i = 0; i < DISPLAY_HEIGHT / 2; i++)
+        {
+            gScanlineEffectRegBuffers[0][i] = offset;
+            gScanlineEffectRegBuffers[1][i] = offset;
+        }
+
+        for (; i < DISPLAY_HEIGHT; i++)
+        {
+            gScanlineEffectRegBuffers[0][i] = -offset;
+            gScanlineEffectRegBuffers[1][i] = -offset;
+        }
+
+        ScanlineEffect_SetParams(sIntroScanlineParams16Bit);
+    }
+}
+
 static void CB2_InitBattleInternal(void)
 {
     s32 i;
@@ -546,23 +572,7 @@ static void CB2_InitBattleInternal(void)
     else
     {
         gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2 + 1);
-        ScanlineEffect_Clear();
-        if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
-        {
-            for (i = 0; i < DISPLAY_HEIGHT / 2; i++)
-            {
-                gScanlineEffectRegBuffers[0][i] = 0xF0;
-                gScanlineEffectRegBuffers[1][i] = 0xF0;
-            }
-
-            for (; i < DISPLAY_HEIGHT; i++)
-            {
-                gScanlineEffectRegBuffers[0][i] = 0xFF10;
-                gScanlineEffectRegBuffers[1][i] = 0xFF10;
-            }
-
-            ScanlineEffect_SetParams(sIntroScanlineParams16Bit);
-        }
+        ADMG_PrepareIntroSlideScanlines();
     }
 
     ResetPaletteFade();
@@ -1857,7 +1867,7 @@ static void SpriteCB_VsLetter(struct Sprite *sprite)
 
 void SpriteCB_VsLetterInit(struct Sprite *sprite)
 {
-    StartSpriteAffineAnim(sprite, 1);
+    StartSpriteAffineAnim(sprite, max(sprite->sGrowAnim, 1));
     sprite->callback = SpriteCB_VsLetter;
     PlaySE(SE_MUGSHOT);
 }
@@ -1908,6 +1918,11 @@ void CB2_InitEndLinkBattle(void)
 
     SetHBlankCallback(NULL);
     SetVBlankCallback(NULL);
+    if (ADMG_IsBattleIntroActive()) // a battle can end while it's opening
+    {
+        ScanlineEffect_Stop();
+        gADMG_BattleIntro.style = ADMG_BATTLE_INTRO_NONE;
+    }
     gBattleTypeFlags &= ~BATTLE_TYPE_LINK_IN_BATTLE;
 
     if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER))
@@ -3231,7 +3246,9 @@ static void DoBattleIntro(void)
                 BattleArena_InitPoints();
         }
 
-        if (IsTrainerBattle())
+        if (ADMG_IsBattlefieldEmpty())
+            gBattleStruct->eventState.battleIntro = BATTLE_INTRO_STATE_WAIT_FOR_PARTY_SUMMARY;
+        else if (IsTrainerBattle())
             gBattleStruct->eventState.battleIntro++;
         else // Skip party summary since it is a wild battle.
             gBattleStruct->eventState.battleIntro = BATTLE_INTRO_STATE_INTRO_TEXT;
@@ -3278,7 +3295,12 @@ static void DoBattleIntro(void)
         break;
     case BATTLE_INTRO_STATE_WAIT_FOR_PARTY_SUMMARY:
         if (!gBattleControllerExecFlags)
-            gBattleStruct->eventState.battleIntro++;
+        {
+            if (ADMG_IsBattlefieldEmpty()) // the opening has shown the opponent and the parties
+                gBattleStruct->eventState.battleIntro = BATTLE_INTRO_STATE_TRAINER_SEND_OUT_TEXT;
+            else
+                gBattleStruct->eventState.battleIntro++;
+        }
         break;
     case BATTLE_INTRO_STATE_INTRO_TEXT:
         if (!IsBattlerMarkedForControllerExec(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)))

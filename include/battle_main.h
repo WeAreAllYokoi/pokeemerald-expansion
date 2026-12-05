@@ -68,8 +68,10 @@ void CB2_InitBattle(void);
 void BattleMainCB2(void);
 void CB2_QuitRecordedBattle(void);
 void VBlankCB_Battle(void);
+#define sGrowAnim data[3] // the animation a VS letter grows with, or 0 for the VS screen's
 void SpriteCB_VsLetterDummy(struct Sprite *sprite);
 void SpriteCB_VsLetterInit(struct Sprite *sprite);
+void ADMG_PrepareIntroSlideScanlines(void);
 void CB2_InitEndLinkBattle(void);
 u32 GetBattleBgTemplateData(u8 arrayId, u8 caseId);
 u32 GetBattleWindowTemplatePixelWidth(u32 windowsType, u32 tableId);

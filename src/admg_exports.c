@@ -1,5 +1,7 @@
 #include "global.h"
 #include "admg_native.h"
+#include "admg_battle_intro.h"
+#include "battle_transition.h"
 #include "admg_retention.h"
 #include "admg_state.h"
 #include "admg_script.h"
@@ -50,6 +52,8 @@ ADMG_RETAIN_FUNCTION(ADMG_BeginStateAccessCheck);
 ADMG_RETAIN_FUNCTION(ADMG_EndStateAccessCheck);
 ADMG_RETAIN_FUNCTION(ADMG_StopInvalidStateCommand);
 ADMG_RETAIN_FUNCTION(ADMG_TryGetSSTidalLocation);
+ADMG_RETAIN_DATA(gADMG_BattleIntro);
+ADMG_RETAIN_FUNCTION(ADMG_FinishBattleTransition);
 ADMG_RETAIN_DATA(gADMG_KantoFlags);
 ADMG_RETAIN_DATA(gADMG_KantoVars);
 ADMG_RETAIN_DATA(gADMG_UnionVisibility);

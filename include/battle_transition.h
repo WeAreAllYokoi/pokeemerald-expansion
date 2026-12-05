@@ -4,6 +4,8 @@
 void BattleTransition_StartOnField(u8 transitionId);
 void BattleTransition_Start(u8 transitionId);
 bool8 IsBattleTransitionDone(void);
+// For a host that cancels a battle as it starts: TRUE once no transition is running
+bool32 ADMG_FinishBattleTransition(void);
 bool8 FldEff_PokeballTrail(void);
 void Task_BattleTransition_Intro(u8 taskId);
 void GetBg0TilesDst(u16 **tilemap, u16 **tileset);
@@ -61,6 +63,7 @@ enum BattleTransition
     B_TRANSITION_FRONTIER_CIRCLES_CROSS_IN_SEQ,
     B_TRANSITION_FRONTIER_CIRCLES_ASYMMETRIC_SPIRAL_IN_SEQ,
     B_TRANSITION_FRONTIER_CIRCLES_SYMMETRIC_SPIRAL_IN_SEQ,
+    B_TRANSITION_FAST_POKEBALLS_TRAIL, // a faster one, for link battles
     B_TRANSITION_COUNT
 };
 

@@ -113,6 +113,8 @@ bool32 ADMG_IsPlayerCustom(void);
 void ADMG_SplitCharacterPicture(const struct CharacterPicture *picture, u8 *headTiles, u8 *bodyTiles);
 // These change Brendan's or May's picture into the player's character, if they have one. A second sprite shows the head.
 void ADMG_ShowPlayerOnSprite(u32 spriteId, u32 headPaletteSlot);
+// Returns the head's sprite, or MAX_SPRITES
+u32 ADMG_ShowLookOnSprite(const struct CharacterLook *look, u32 gender, u32 spriteId, u32 headPaletteSlot);
 u32 ADMG_AllocHeadPalette(void); // a slot for the head, or 0xFF if there's none left or the player is Brendan or May
 void ADMG_ShowPlayerSilhouetteOnSprite(u32 spriteId);
 // Created characters have no back picture, so battles don't show them. Front pictures are hidden too, to match. The sprite

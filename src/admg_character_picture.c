@@ -79,14 +79,19 @@ bool32 ADMG_IsPlayerCustom(void)
 }
 
 // Free it after use
-static struct CharacterPicture *DrawPlayerPicture(void)
+static struct CharacterPicture *DrawPicture(const struct CharacterLook *look, u32 gender)
 {
     struct CharacterPicture *picture = Alloc(sizeof(*picture));
-    struct CharacterLook look = gSaveBlock2Ptr->characterLook;
+    struct CharacterLook copy = *look;
 
-    look.choices[CHARACTER_GENDER] = gSaveBlock2Ptr->playerGender;
-    ADMG_DrawCharacterPicture(&look, picture);
+    copy.choices[CHARACTER_GENDER] = gender;
+    ADMG_DrawCharacterPicture(&copy, picture);
     return picture;
+}
+
+static struct CharacterPicture *DrawPlayerPicture(void)
+{
+    return DrawPicture(&gSaveBlock2Ptr->characterLook, gSaveBlock2Ptr->playerGender);
 }
 
 static void SetSpriteTiles(struct Sprite *sprite, const u8 *tiles)
@@ -114,19 +119,19 @@ u32 ADMG_AllocHeadPalette(void)
     return slot != 0xFF ? slot : AllocSpritePalette(OBJ_EVENT_PAL_TAG_CHARACTER_HEAD);
 }
 
-void ADMG_ShowPlayerOnSprite(u32 spriteId, u32 headPaletteSlot)
+u32 ADMG_ShowLookOnSprite(const struct CharacterLook *look, u32 gender, u32 spriteId, u32 headPaletteSlot)
 {
     struct CharacterPicture *picture;
     u8 *bodyTiles;
     u32 headSpriteId;
 
-    if (!ADMG_IsPlayerCustom() || headPaletteSlot == 0xFF)
-        return;
+    if (headPaletteSlot == 0xFF)
+        return MAX_SPRITES;
 
     headSpriteId = CreateSprite(&sSpriteTemplate_Head, 0, 0, 0);
     if (headSpriteId == MAX_SPRITES)
-        return;
-    picture = DrawPlayerPicture();
+        return MAX_SPRITES;
+    picture = DrawPicture(look, gender);
     bodyTiles = Alloc(PICTURE_SIZE);
     ADMG_SplitCharacterPicture(picture, sHeadTiles, bodyTiles);
     SetSpriteTiles(&gSprites[spriteId], bodyTiles);
@@ -140,6 +145,13 @@ void ADMG_ShowPlayerOnSprite(u32 spriteId, u32 headPaletteSlot)
     gSprites[headSpriteId].sBodyPalette = gSprites[spriteId].oam.paletteNum;
     gSprites[headSpriteId].affineAnimPaused = TRUE; // the body's animation scales both
     SpriteCB_FollowBody(&gSprites[headSpriteId]);
+    return headSpriteId;
+}
+
+void ADMG_ShowPlayerOnSprite(u32 spriteId, u32 headPaletteSlot)
+{
+    if (ADMG_IsPlayerCustom())
+        ADMG_ShowLookOnSprite(&gSaveBlock2Ptr->characterLook, gSaveBlock2Ptr->playerGender, spriteId, headPaletteSlot);
 }
 
 void ADMG_ShowPlayerSilhouetteOnSprite(u32 spriteId)

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_battle_intro.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_environment.h"
@@ -34,7 +35,7 @@ void HandleIntroSlide(u8 environment)
     }
     else if (HasAnyBattleFlags(BATTLE_TYPE_LINK))
     {
-        taskId = CreateTask(BattleIntroSlideLink, 0);
+        taskId = CreateTask(ADMG_IsBattleIntroActive() ? Task_ADMG_OpenBattlefield : BattleIntroSlideLink, 0);
     }
     else if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER))
     {
@@ -57,7 +58,7 @@ void HandleIntroSlide(u8 environment)
     gTasks[taskId].data[6] = 0;
 }
 
-static void BattleIntroSlideEnd(u8 taskId)
+void BattleIntroSlideEnd(u8 taskId)
 {
     DestroyTask(taskId);
     gBattle_BG1_X = 0;

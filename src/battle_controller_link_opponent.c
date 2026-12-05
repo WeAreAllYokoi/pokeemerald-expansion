@@ -1,6 +1,7 @@
 #include "global.h"
 #include "admg_trainer_actor.h"
 #include "admg_state.h"
+#include "admg_battle_intro.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -392,6 +393,7 @@ static void LinkOpponentHandleDrawTrainerPic(enum BattlerId battler)
     enum TrainerPicID trainerPicId; s16 xPos;
     if (!ADMG_TryGetLinkOpponentPicture(battler, &trainerPicId, &xPos)) return;
     BtlController_HandleDrawTrainerPic(battler, trainerPicId, TRUE, xPos, 40, -1);
+    ADMG_HideOpponentInBattle(gBattleStruct->trainerSlideSpriteIds[battler]);
 }
 
 static void LinkOpponentHandleTrainerSlide(enum BattlerId battler)
@@ -400,6 +402,7 @@ static void LinkOpponentHandleTrainerSlide(enum BattlerId battler)
     u64 generation = ADMG_BeginStateAccessCheck();
     if (!ADMG_TryGetLinkOpponentPicture(battler, &trainerPicId, &xPos)) return;
     BtlController_HandleTrainerSlide(battler, trainerPicId);
+    ADMG_HideOpponentInBattle(gBattleStruct->trainerSlideSpriteIds[battler]);
     if (!ADMG_EndStateAccessCheck(generation)) return;
     BtlController_Complete(battler); // Possibly a bug, because execution should be completed after the slide in finishes. See Controller_WaitForTrainerPic.
 }

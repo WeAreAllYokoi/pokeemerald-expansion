@@ -1,5 +1,6 @@
 #include "global.h"
 #include "admg_feature_policies.h"
+#include "admg_battle_intro.h"
 #include "battle.h"
 #include "battle_controllers.h"
 #include "battle_ai_main.h"
@@ -826,6 +827,8 @@ bool8 BattleInitAllSprites(u8 *state1, u8 *battler)
             gHealthboxSpriteIds[*battler] = CreateSafariPlayerHealthboxSprites();
         else
             gHealthboxSpriteIds[*battler] = CreateBattlerHealthboxSprites(*battler);
+        if (ADMG_IsBattleIntroActive()) // it would show until it's hidden below
+            SetHealthboxSpriteInvisible(gHealthboxSpriteIds[*battler]);
 
         (*battler)++;
         if (*battler == gBattlersCount)

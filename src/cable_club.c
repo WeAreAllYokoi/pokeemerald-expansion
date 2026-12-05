@@ -1,6 +1,8 @@
 #include "global.h"
 #include "main.h"
+#include "admg_battle_intro.h"
 #include "battle.h"
+#include "battle_transition.h"
 #include "battle_records.h"
 #include "battle_setup.h"
 #include "cable_club.h"
@@ -837,14 +839,29 @@ static void Task_StartWiredCableClubBattle(u8 taskId)
     switch (task->tState)
     {
     case 0:
-        FadeScreen(FADE_TO_BLACK, 0);
+        if (ADMG_IsBattleIntroActive())
+        {
+            ADMG_RememberIntroPlayers();
+            BattleTransition_StartOnField(B_TRANSITION_FAST_POKEBALLS_TRAIL);
+            task->tState = 6;
+        }
+        else
+        {
+            FadeScreen(FADE_TO_BLACK, 0);
+            task->tState++;
+        }
         gLinkType = LINKTYPE_BATTLE;
         ClearLinkCallback_2();
-        task->tState++;
         break;
     case 1:
         if (!gPaletteFade.active)
             task->tState++;
+        break;
+    case 6: // the link closes at about the same time as after a fade
+        if (++task->tTimer == 36)
+            SetCloseLinkCallback();
+        if (ADMG_FinishBattleTransition() && task->tTimer > 36 && !gReceivedRemoteLinkPlayers)
+            task->tState = 5;
         break;
     case 2:
         task->tTimer++;
@@ -989,6 +1006,8 @@ static void CB2_ReturnFromUnionRoomBattle(void)
 
 void CB2_ReturnFromCableClubBattle(void)
 {
+    gADMG_BattleIntro.style = ADMG_BATTLE_INTRO_NONE;
+    gADMG_BattleIntro.hasOpponentLook = FALSE;
     gBattleTypeFlags &= ~BATTLE_TYPE_LINK_IN_BATTLE;
     Overworld_ResetMapMusic();
     LoadPlayerParty();
