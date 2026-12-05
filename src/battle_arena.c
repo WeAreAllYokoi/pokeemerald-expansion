@@ -390,29 +390,42 @@ void BattleArena_AddSkillPoints(enum BattlerId battlerAtk)
         return;
     }
 
-    for (enum BattlerId battlerDef = 0; battlerDef < gBattlersCount; battlerDef++)
+    // The move's result on the opponent counts, or on the user if the move didn't target the opponent.
+    enum BattlerId battlerDef = GetOppositeBattler(battlerAtk);
+    if (IsBattlerMoveResultSet(battlerDef, MOVE_RESULT_NOT_TARGETED))
+        battlerDef = battlerAtk;
+
+    // Once a strike of a multi-strike move has landed, a later miss doesn't count against it.
+    bool32 missed = IsBattlerMoveResultSet(battlerDef, MOVE_RESULT_MISSED) && !gSpecialStatuses[battlerAtk].multiHitOn;
+
+    // Attacking a Pokémon that is in the air, underground or underwater counts as a miss.
+    if (IsBattlerMoveResultSet(battlerDef, MOVE_RESULT_FAILED) && IsSemiInvulnerable(battlerDef, CHECK_ALL))
+        missed = TRUE;
+
+    // Thunder Wave is the only status move that can be marked super effective or not very effective. That doesn't count.
+    bool32 isStatusMove = IsBattleMoveStatus(gCurrentMove);
+    bool32 highEffectiveness = !isStatusMove && IsBattlerMoveResultSet(battlerDef, MOVE_RESULT_HIGH_EFFECTIVENESS);
+    bool32 lowEffectiveness = !isStatusMove && IsBattlerMoveResultSet(battlerDef, MOVE_RESULT_LOW_EFFECTIVENESS);
+
+    if (missed || IsBattlerMoveResultSet(battlerDef, MOVE_RESULT_DOESNT_AFFECT_FOE))
     {
-        if (IsBattlerUnaffectedByMove(battlerDef))
-        {
-            if (IsBattlerMoveResultSet(battlerDef, MOVE_RESULT_MISSED))
-                skillPoints[battlerAtk] -= 2;
-        }
-        else if (IsBattlerMoveResultSet(battlerDef, (MOVE_RESULT_HIGH_EFFECTIVENESS | MOVE_RESULT_LOW_EFFECTIVENESS)))
-        {
-            skillPoints[battlerAtk] += 1;
-        }
-        else if (IsBattlerMoveResultSet(battlerDef, MOVE_RESULT_HIGH_EFFECTIVENESS))
-        {
-            skillPoints[battlerAtk] += 2;
-        }
-        else if (IsBattlerMoveResultSet(battlerDef, MOVE_RESULT_LOW_EFFECTIVENESS))
-        {
-            skillPoints[battlerAtk] -= 1;
-        }
-        else if (!gProtectStructs[battlerDef].protected)
-        {
-            skillPoints[battlerAtk] += 1;
-        }
+        skillPoints[battlerAtk] -= 2;
+    }
+    else if (IsBattlerMoveResultSet(battlerDef, MOVE_RESULT_FAILED | MOVE_RESULT_PROTECTED))
+    {
+        // Blocked, protected against or bounced back: no points either way.
+    }
+    else if (highEffectiveness)
+    {
+        skillPoints[battlerAtk] += 2;
+    }
+    else if (lowEffectiveness)
+    {
+        skillPoints[battlerAtk] -= 1;
+    }
+    else if (!gProtectStructs[battlerAtk].protected)
+    {
+        skillPoints[battlerAtk] += 1;
     }
 }
 
