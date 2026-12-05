@@ -602,7 +602,7 @@ BattleScript_MoveEffectSkillSwapAfterAbilityPopUp::
 	waitmessage B_WAIT_TIME_LONG
 	jumpifgenconfiglowerthan CONFIG_B_SKILL_SWAP, GEN_4, BattleScript_MoveEffectSkillSwapEnd
 	switchinabilities BS_ATTACKER
-	switchinabilities BS_EFFECT_BATTLER
+	switchinabilities BS_TARGET
 BattleScript_MoveEffectSkillSwapEnd:
 	return
 

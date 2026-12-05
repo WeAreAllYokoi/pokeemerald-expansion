@@ -1913,8 +1913,6 @@ static void HandleSetEffectSpeedSwap(struct BattleCalcValues *cv, struct SetEffe
 
     u32 temp;
     SWAP(gBattleMons[cv->battlerAtk].speed, gBattleMons[se->effectBattler].speed, temp);
-    gBattleMons[cv->battlerAtk].volatiles.speedSwapped = TRUE;
-    gBattleMons[se->effectBattler].volatiles.speedSwapped = TRUE;
     PrepareStringBattleWithWait(STRINGID_ATTACKERSWITCHEDSTATWITHTARGET, se->effectBattler);
     BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
 }
@@ -3062,7 +3060,9 @@ static void HandleSetEffectPsychoShift(struct BattleCalcValues *cv, struct SetEf
 
         gBattleScripting.savedStringId = GetStatus1String(attackerStatus);
 
-        TryActivateSleepClause(se->effectBattler, gBattlerPartyIndexes[se->effectBattler]);
+        if (attackerStatus & STATUS1_SLEEP)
+            TryActivateSleepClause(se->effectBattler, gBattlerPartyIndexes[se->effectBattler]);
+
         TrySynchronizeActivation(cv->battlerAtk, se->effectBattler, synchronizeEffect);
 
         BattleScriptPushAndSet(se->script, BattleScript_MoveEffectPsychoShift);
