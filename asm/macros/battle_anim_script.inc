@@ -317,7 +317,7 @@
 
 	.macro jumpifmovetypeequal type:req, jumpInstr:req
 	.byte 0x33
-	.byte \type
+	.4byte \type
 	.4byte \jumpInstr
 	.endm
 
@@ -340,7 +340,7 @@
 
 	.macro jumpifuseroftype type:req, jumpInstr:req
 	.byte 0x36
-	.byte \type
+	.4byte \type
 	.4byte \jumpInstr
 	.endm
 

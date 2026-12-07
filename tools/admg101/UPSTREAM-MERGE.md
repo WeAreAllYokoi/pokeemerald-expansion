@@ -159,7 +159,10 @@ The checks after a merge or any ID widening:
 - `gBattleScripting` offsets: `STATIC_ASSERT`s in `src/battle_script_commands.c` check every hand-written offset in
   `include/constants/battle_script_commands.h` against the struct, and the multi-byte fields' sizes, so a field that is
   widened or moved fails the build until the offsets and the scripts' write widths follow.
-- Animation scripts carry no content IDs; their commands read explicit widths.
+- Animation scripts carry content IDs in three commands. `jumpifuseroftype` and `jumpifmovetypeequal` write a type
+  with `.4byte` and read it at 32 bits. `jumpargeq` writes 16 bits and compares them with the low 16 bits of
+  `gBattleAnimArgs`, which is `s16`, so it can tell apart types and items only below 65536.
+  `check_script_widths.py` doesn't check animation commands, so a new one that carries an ID is checked by hand.
 
 This is why the suite runs natively: it ran the game's own battle code and found bugs in the shipped game that no
 compile, link or static gate had caught.

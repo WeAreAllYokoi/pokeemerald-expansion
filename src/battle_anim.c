@@ -2487,8 +2487,8 @@ static void Cmd_stopsound(void)
 
 static void Cmd_jumpifmovetypeequal(void)
 {
-    enum Type type = sBattleAnimScriptPtr[1];
-    sBattleAnimScriptPtr += 2;
+    enum Type type = T2_READ_32(sBattleAnimScriptPtr + 1);
+    sBattleAnimScriptPtr += 5;
     if (type != GetBattleMoveType(gCurrentMove))
         sBattleAnimScriptPtr += 4;
     else
@@ -2559,10 +2559,21 @@ static void Cmd_createdragondartsprite(void)
 
 static void Cmd_jumpifuseroftype(void)
 {
-    // The script stores the type in one byte (jumpifuseroftype's .byte), while enum Type is wider here
-    enum Type type = sBattleAnimScriptPtr[1];
-    sBattleAnimScriptPtr += 2;
-    if (IS_BATTLER_OF_TYPE(gBattleAnimAttacker, type))
+    enum Type type = T2_READ_32(sBattleAnimScriptPtr + 1);
+    bool32 isOfType;
+
+    sBattleAnimScriptPtr += 5;
+    // A Contest has no battle, so its Pokémon's types come from the species
+    if (IsContest())
+    {
+        enum Species species = gContestResources->moveAnim->species;
+        isOfType = GetSpeciesType(species, 0) == type || GetSpeciesType(species, 1) == type;
+    }
+    else
+    {
+        isOfType = IS_BATTLER_OF_TYPE(gBattleAnimAttacker, type);
+    }
+    if (isOfType)
         sBattleAnimScriptPtr = T2_READ_PTR(sBattleAnimScriptPtr);
     else
         sBattleAnimScriptPtr += 4;
