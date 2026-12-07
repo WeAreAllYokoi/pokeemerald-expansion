@@ -52,7 +52,7 @@ RELEASE      ?= 0
 ADMG_SYMBOLS ?= $(if $(filter 0,$(LTO)),1,0)
 # ADMG-101: move groups of data into the extended ROM at 0x40000000: graphics, maps, pokemon and sound, or extended
 # for only the data marked EXTENDED_DATA (see tools/admg101/romx-groups). The build then writes a .admgrom, which runs
-# only on ADMG-101, instead of a .gba. Not with LTO. Builds 41 to 44 are made with "sound pokemon graphics maps".
+# only on ADMG-101, instead of a .gba. Not with LTO. Builds 41 to 45 are made with "sound pokemon graphics maps".
 ADMG_ROMX ?=
 
 ifeq (compare,$(MAKECMDGOALS))

@@ -17,8 +17,8 @@ a Python with `pyelftools`.
 make -j$(nproc) ADMG_ROMX="sound pokemon graphics maps"
 ```
 
-This writes `pokeemerald.admgrom` and `pokeemerald.elf` at the root. A build reproduces exactly: build 44 (branch
-`admg-101`) gives SHA-1 `a3da21ac84d4a14eb66929d361b94b1a5c833b1d`. Check that before changing anything. Without
+This writes `pokeemerald.admgrom` and `pokeemerald.elf` at the root. A build reproduces exactly: build 45 (branch
+`admg-101`) gives SHA-1 `7c6acaaee753beb3bf23ac14f1973ba0ebcb7fd3`. Check that before changing anything. Without
 `ADMG_ROMX` the same source builds a plain `pokeemerald.gba` (see "Going past 32 MiB" below).
 
 ## The symbol table in the ROM
