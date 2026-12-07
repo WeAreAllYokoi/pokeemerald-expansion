@@ -92,7 +92,8 @@ def rewrite(text, catalog, rules, initial_source):
                     labels[source + ":owner"] = rule["owner"]
         if file_rules:
             owner = labels.get(source + ":owner", "hoenn")
-        if owner in {"kanto", "engine"} and not code.lstrip().startswith(("#", ".", '"')) and not label:
+        # A line upstream has commented out with // reaches here before the C preprocessor removes it
+        if owner in {"kanto", "engine"} and not code.lstrip().startswith(("#", ".", '"', "//")) and not label:
             match = re.match(r"(\s*)(\w+)(\s+)(.*?)(\r?\n)?$", code)
             symbols = SYMBOL.findall(code)
             if symbols:

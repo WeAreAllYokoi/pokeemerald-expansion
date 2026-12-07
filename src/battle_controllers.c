@@ -40,6 +40,9 @@
 #include "test/battle.h"
 #include "test/test.h"
 
+// CONTROLLER_MOVEANIMATION's byte for the animation's target, after the LinkBattleAnim that starts at byte 16
+#define MOVE_ANIM_TARGET_BYTE (16 + sizeof(struct LinkBattleAnim))
+
 static EWRAM_DATA u8 sLinkSendTaskId = 0;
 static EWRAM_DATA u8 sLinkReceiveTaskId = 0;
 
@@ -1019,7 +1022,7 @@ static void UNUSED BtlController_EmitPause(enum BattlerId battler, u32 bufferId,
     PrepareBufferDataTransfer(battler, bufferId, gBattleResources->transferBuffer, toWait * 3 + 2);
 }
 
-void BtlController_EmitMoveAnimation(enum BattlerId battler, u32 bufferId, enum Move move, u8 turnOfMove, u16 movePower, s32 dmg, u8 friendship, u8 multihit)
+void BtlController_EmitMoveAnimation(enum BattlerId battler, enum BattlerId animTarget, u32 bufferId, enum Move move, u8 turnOfMove, u16 movePower, s32 dmg, u8 friendship, u8 multihit)
 {
     gBattleResources->transferBuffer[0] = CONTROLLER_MOVEANIMATION;
     // Move ID layout: low 16 bits in bytes 1-2, high 16 bits in bytes 14-15
@@ -1046,7 +1049,6 @@ void BtlController_EmitMoveAnimation(enum BattlerId battler, u32 bufferId, enum 
     }
     gBattleResources->transferBuffer[14] = (move >> 16) & 0xFF;
     gBattleResources->transferBuffer[15] = (move >> 24) & 0xFF;
-    gBattleResources->transferBuffer[15] = 0;
 
     struct LinkBattleAnim anim = {0};
     anim.isTransformedMonShiny = gBattleMons[battler].volatiles.isTransformedMonShiny;
@@ -1057,8 +1059,10 @@ void BtlController_EmitMoveAnimation(enum BattlerId battler, u32 bufferId, enum 
     anim.isTransformedMonShiny = gBattleMons[battler].volatiles.isTransformedMonShiny;
     anim.stockpileCounter = gBattleMons[battler].volatiles.stockpileCounter;
     memcpy(&gBattleResources->transferBuffer[16], &anim, sizeof(struct LinkBattleAnim));
+    // Bytes 14-15 carry the move, so the target goes after the LinkBattleAnim, which stays at byte 16 for its reader
+    gBattleResources->transferBuffer[MOVE_ANIM_TARGET_BYTE] = animTarget;
 
-    PrepareBufferDataTransfer(battler, bufferId, gBattleResources->transferBuffer, 16 + sizeof(struct LinkBattleAnim));
+    PrepareBufferDataTransfer(battler, bufferId, gBattleResources->transferBuffer, MOVE_ANIM_TARGET_BYTE + 1);
 }
 
 bool8 ADMG_TryAdmitBattlePrint(enum BattlerId battler, u32 bufferId, enum StringID stringID,
@@ -2220,6 +2224,8 @@ static void Controller_DoMoveAnimation(enum BattlerId battler)
     case 1:
         if (!gBattleSpritesDataPtr->healthBoxesData[battler].specialAnimActive)
         {
+            gBattleAnimAttacker = battler;
+            gBattleAnimTarget = gBattleResources->bufferA[battler][MOVE_ANIM_TARGET_BYTE];
             SetBattlerSpriteAffineMode(ST_OAM_AFFINE_OFF);
             DoMoveAnim(move);
             gBattleSpritesDataPtr->healthBoxesData[battler].animationState = 2;
