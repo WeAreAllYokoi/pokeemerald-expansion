@@ -404,7 +404,7 @@ static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, st
 // code
 void DoWhiteOut(void)
 {
-    if (IS_FRLG)
+    if (ADMG_IsFrlgContext())
         RunScriptImmediately(EventScript_ResetEliteFourEnd);
     else
         RunScriptImmediately(EventScript_WhiteOut);
