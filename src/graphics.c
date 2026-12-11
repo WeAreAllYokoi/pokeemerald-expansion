@@ -1964,6 +1964,8 @@ const u16 gHoennTrainerCardGreen_Pal[] = INCGFX_U16("graphics/trainer_card/green
 const u32 gHoennTrainerCard_Gfx[] = INCGFX_U32("graphics/trainer_card/tiles.png", ".4bpp.smol");
 const u32 gHoennTrainerCardBg_Tilemap[] = INCGFX_U32("graphics/trainer_card/bg.bin", ".smolTM");
 const u32 gHoennTrainerCardFront_Tilemap[] = INCGFX_U32("graphics/trainer_card/front.bin", ".smolTM");
+const u32 gHoennTrainerCardClusterFront_Tilemap[] = INCGFX_U32("graphics/trainer_card/cluster_front.bin", ".smolTM");
+const u32 gHoennTrainerCardClusterBack_Tilemap[] = INCGFX_U32("graphics/trainer_card/cluster_back.bin", ".smolTM");
 const u32 gHoennTrainerCardBack_Tilemap[] = INCGFX_U32("graphics/trainer_card/back.bin", ".smolTM");
 const u32 gHoennTrainerCardFrontLink_Tilemap[] = INCGFX_U32("graphics/trainer_card/front_link.bin", ".smolTM");
 

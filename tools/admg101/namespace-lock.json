@@ -1,6 +1,6 @@
 {
-  "allocation_proposal_sha256": "b267fcf240b8bea7be734a3e971776d6493902561b86f118faefb0dae317b5a5",
-  "approval": "Human accepted reviewed ranges and three alias treatments; bounded source integration and V3-B2 only; 2026-10-23 amendment, human approved: feature_binding_flags reservation 40 -> 48 and feature_binding_vars 8 -> 12 for the badge stat boost flags, B_EV_CAP_VARIABLE and the three OW_FOLLOWERS_ALLOWED_* variables; existing identities unchanged",
+  "allocation_proposal_sha256": "8a1244e05c0c9c2605064c3eb817bbc1a0592255a42a6c1f8ca43a8a2dc5d72d",
+  "approval": "Human accepted reviewed ranges and three alias treatments; bounded source integration and V3-B2 only; 2026-10-23 amendment, human approved: feature_binding_flags reservation 40 -> 48 and feature_binding_vars 8 -> 12 for the badge stat boost flags, B_EV_CAP_VARIABLE and the three OW_FOLLOWERS_ALLOWED_* variables; existing identities unchanged; 2026-12-11 amendment, human approved: bind OW_FLAG_CLUSTER_TRAINER_CARD (the cluster Trainer Card) within the existing feature_binding_flags reservation; existing identities unchanged",
   "consumer_safety_verified": false,
   "coverage": {
     "audited_flags": 763,
@@ -18989,6 +18989,16 @@
       "consumer_adaptation_gate": "source control semantics in owning S2/S3 package",
       "kind": "var",
       "name": "OW_FOLLOWERS_ALLOWED_SPECIES",
+      "presence_default": "absent",
+      "route": "feature_binding",
+      "source_binding_remains": 0
+    },
+    {
+      "activation": "none",
+      "assigned_id": 4747,
+      "consumer_adaptation_gate": "source control semantics in owning S2/S3 package",
+      "kind": "flag",
+      "name": "OW_FLAG_CLUSTER_TRAINER_CARD",
       "presence_default": "absent",
       "route": "feature_binding",
       "source_binding_remains": 0

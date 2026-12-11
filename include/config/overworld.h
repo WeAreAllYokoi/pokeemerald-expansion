@@ -239,4 +239,7 @@
 #define ADMG_DEFAULT_OW_CHARACTER_CREATION FALSE // If TRUE, players can put together their own character instead of playing as Brendan or May.
 #define OW_CHARACTER_CREATION ADMG_CONFIG_EXTRA(OW_CHARACTER_CREATION)
 
+// Cluster Trainer Card
+#define OW_FLAG_CLUSTER_TRAINER_CARD 0 // If bound to a set flag, uses the cluster Trainer Card layout and look hooks.
+
 #endif // GUARD_CONFIG_OVERWORLD_H

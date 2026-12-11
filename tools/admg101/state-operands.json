@@ -8994,6 +8994,12 @@
       "id": 4723,
       "route": "feature_binding"
     },
+    "OW_FLAG_CLUSTER_TRAINER_CARD": {
+      "canonical_target": null,
+      "generated": "ADMG_BINDING_OW_FLAG_CLUSTER_TRAINER_CARD",
+      "id": 4747,
+      "route": "feature_binding"
+    },
     "OW_FLAG_MOVE_UNION_ROOM_CHECK": {
       "canonical_target": null,
       "generated": "ADMG_BINDING_OW_FLAG_MOVE_UNION_ROOM_CHECK",
@@ -11855,7 +11861,7 @@
     "VAR_WONDER_NEWS_STEP_COUNTER": 16430,
     "VAR_WONDER_NEWS_STEP_COUNTER_FRLG": 16424
   },
-  "lock_sha256": "339558c2529f03ed8afcad43da9e520ed63a2f1406b53f9f82f7028be9a05e27",
+  "lock_sha256": "d44b3979fb04182015e510570a4915321226a3c64b8e1d98437f0d8ddad50f0c",
   "map_fields": {
     "bg_events.hidden_item.flag": "flag",
     "coord_events.var": "var",

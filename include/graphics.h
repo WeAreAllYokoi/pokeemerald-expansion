@@ -3340,6 +3340,8 @@ extern const u32 gKantoTrainerCardBg_Tilemap[];
 extern const u32 gHoennTrainerCardBack_Tilemap[];
 extern const u32 gKantoTrainerCardBack_Tilemap[];
 extern const u32 gHoennTrainerCardFront_Tilemap[];
+extern const u32 gHoennTrainerCardClusterFront_Tilemap[];
+extern const u32 gHoennTrainerCardClusterBack_Tilemap[];
 extern const u32 gKantoTrainerCardFront_Tilemap[];
 extern const u32 gHoennTrainerCardFrontLink_Tilemap[];
 extern const u32 gKantoTrainerCardFrontLink_Tilemap[];

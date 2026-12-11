@@ -638,6 +638,7 @@ gSpecials::
 	def_special CheckAddCoins
 	def_special ADMG_IsCharacterCreationOn
 	def_special ADMG_UseMirror, waitstate=1
+	def_special ADMG_TrainerCardChooseLook, waitstate=1
 
 .if ALLOCATE_SPECIAL_TABLE
 gSpecialsEnd::

@@ -1,5 +1,7 @@
 #include "global.h"
 #include "admg_character.h"
+#include "admg_retention.h"
+#include "admg_trainer_card.h"
 #include "scanline_effect.h"
 #include "palette.h"
 #include "task.h"
@@ -13,8 +15,10 @@
 #include "overworld.h"
 #include "menu.h"
 #include "text.h"
+#include "text_window.h"
 #include "event_data.h"
 #include "admg_state.h"
+#include "constants/admg_state_ids.h"
 #include "easy_chat.h"
 #include "money.h"
 #include "strings.h"
@@ -92,6 +96,18 @@ struct TrainerCardData
     u16 bgTilemapBuffer[0x1000];
     u16 cardTop;
     u8 language;
+    bool8 isCluster;
+    bool8 isFlipping;
+    bool8 isChooseLook;
+    u8 swatchWindowId;
+    u8 yesNoWindowId;
+    u8 swatchPage;
+    bool8 swatchNeedsPreview;
+    u8 swatchColourIndex;
+    u16 swatchDesignIndex;
+    u16 swatchDesignScroll;
+    u8 kantoBadgeCount[NUM_BADGES];
+    u8 kantoBadgeTiles[0x80 * NUM_BADGES];
 };
 
 // EWRAM
@@ -169,6 +185,15 @@ static bool8 Task_AnimateCardFlipUp(struct Task *task);
 static bool8 Task_EndCardFlip(struct Task *task);
 static void UpdateCardFlipRegs(u16);
 static void LoadMonIconGfx(void);
+static bool32 UseLookHooks(void);
+static void LoadCardBasePalettes(void);
+static void StartChooseLookFlow(void);
+static void HandleChoosePromptInput(void);
+static void HandleChooseAnimationPromptInput(void);
+static void HandleChooseSwatchInput(void);
+static void HandleChooseConfirmInput(void);
+static void CommitSwatchWindow(void);
+static void CommitChooseConfirm(void);
 
 static const u32 sTrainerCardStickers_Gfx[]      = INCGFX_U32("graphics/trainer_card/frlg/stickers.png", ".4bpp.smol");
 static const u16 sUnused_Pal[]                   = INCGFX_U16("graphics/trainer_card/unused.pal", ".gbapal");
@@ -185,6 +210,8 @@ static const u16 sKantoTrainerCardFemaleBg_Pal[] = INCGFX_U16("graphics/trainer_
 static const u16 sHoennTrainerCardBadges_Pal[]   = INCGFX_U16("graphics/trainer_card/badges.png", ".gbapal");
 static const u16 sKantoTrainerCardBadges_Pal[]   = INCGFX_U16("graphics/trainer_card/frlg/badges.png", ".gbapal");
 static const u16 sTrainerCardStar_Pal[]          = INCGFX_U16("graphics/trainer_card/star.pal", ".gbapal");
+static const u16 sTrainerCardRedStar_Pal[]       = INCGFX_U16("graphics/trainer_card/star_red.pal", ".gbapal");
+static const u16 sClusterKantoBlue_Pal[]         = INCGFX_U16("graphics/trainer_card/cluster_kanto_blue.pal", ".gbapal");
 static const u16 sTrainerCardSticker1_Pal[]      = INCGFX_U16("graphics/trainer_card/frlg/stickers1.pal", ".gbapal");
 static const u16 sTrainerCardSticker2_Pal[]      = INCGFX_U16("graphics/trainer_card/frlg/stickers2.pal", ".gbapal");
 static const u16 sTrainerCardSticker3_Pal[]      = INCGFX_U16("graphics/trainer_card/frlg/stickers3.pal", ".gbapal");
@@ -339,32 +366,51 @@ static void VblankCb_TrainerCard(void)
         DmaCopy16(3, &gScanlineEffectRegBuffers[0], &gScanlineEffectRegBuffers[1], 0x140);
 }
 
+// The cluster card's band (source lines 104-145) has 8 px of colour above the
+// badge grid (source 112-143) and 2 px below it, so the grid is drawn 3 px
+// higher to sit centred: 5 px of band above it and 5 below. The GBA samples a
+// BG pixel at source = (line + VOFS) & 0x1FF, so a positive VOFS pulls the
+// content up. The band's stripes are 2 px with a period of 4 (source 104 is the
+// top edge, then 105-106 dark, 107-108 light, 109-110 dark, ...).
+//   - Lines 105-140 show source 108-143, so the band above the grid and the
+//     grid itself keep one unbroken stripe run.
+//   - Lines 141-143 show source 108-110 (light, dark, dark), which continues
+//     the stripes from line 140 down to the unshifted line 144.
+#define CLUSTER_SHIFT_FIRST_LINE       105
+#define CLUSTER_SHIFT_LAST_LINE        140
+#define CLUSTER_GRID_SHIFT_PX          3
+#define CLUSTER_BAND_BOTTOM_FIRST_LINE 141
+#define CLUSTER_BAND_BOTTOM_LAST_LINE  143
+#define CLUSTER_BAND_BOTTOM_VOFS       ((u16)(-33) & 0x1FF) // (141 - 33) = source 108
+
+static u16 GetClusterCardVOffset(u16 line)
+{
+    if (line >= CLUSTER_SHIFT_FIRST_LINE && line <= CLUSTER_SHIFT_LAST_LINE)
+        return CLUSTER_GRID_SHIFT_PX;
+    if (line >= CLUSTER_BAND_BOTTOM_FIRST_LINE && line <= CLUSTER_BAND_BOTTOM_LAST_LINE)
+        return CLUSTER_BAND_BOTTOM_VOFS;
+    return 0;
+}
+
 static void HblankCb_TrainerCard(void)
 {
     u16 backup;
     u16 bgVOffset;
+    u16 clusterVOffset;
 
     backup = REG_IME;
     REG_IME = 0;
     bgVOffset = gScanlineEffectRegBuffers[1][REG_VCOUNT & 0xFF];
-    REG_BG0VOFS = bgVOffset;
+    clusterVOffset = (sData->isCluster && !sData->onBack) ? GetClusterCardVOffset((REG_VCOUNT + 1) & 0xFF) : 0;
+    if (!sData->isCluster)
+        REG_BG0VOFS = bgVOffset;
+    else if (sData->isFlipping)
+        REG_BG0VOFS = (bgVOffset + clusterVOffset) & 0x1FF; // fold offset plus the grid shift
+    else
+        REG_BG0VOFS = clusterVOffset;
+    if (sData->isCluster)
+        REG_BG3VOFS = sData->isFlipping ? 0 : clusterVOffset; // badges follow the grid; nothing on BG3 during a flip
     REG_IME = backup;
-}
-
-static void CB2_TrainerCard(void)
-{
-    RunTasks();
-    AnimateSprites();
-    BuildOamBuffer();
-    UpdatePaletteFade();
-}
-
-static void CloseTrainerCard(u8 taskId)
-{
-    SetMainCallback2(sData->callback2);
-    FreeAllWindowBuffers();
-    FREE_AND_SET_NULL(sData);
-    DestroyTask(taskId);
 }
 
 // States for Task_TrainerCard. Skips the initial states, which are done once in order
@@ -375,6 +421,43 @@ static void CloseTrainerCard(u8 taskId)
 #define STATE_CLOSE_CARD          14
 #define STATE_WAIT_LINK_PARTNER   15
 #define STATE_CLOSE_CARD_LINK     16
+#define STATE_CHOOSE_PROMPT           17
+#define STATE_CHOOSE_SWATCH           18
+#define STATE_CHOOSE_CONFIRM          19
+#define STATE_CHOOSE_ANIMATION_PROMPT 20
+#define STATE_CHOOSE_SWATCH_COMMIT    21
+#define STATE_CHOOSE_CONFIRM_COMMIT   22
+
+static void CB2_TrainerCard(void)
+{
+    RunTasks();
+    if (sData != NULL && UseLookHooks() && !gPaletteFade.active
+     && sData->mainState >= STATE_HANDLE_INPUT_FRONT
+     && sData->mainState != STATE_CLOSE_CARD)
+        ADMG_TrainerCardFrame();
+    AnimateSprites();
+    BuildOamBuffer();
+    UpdatePaletteFade();
+}
+
+static void CloseTrainerCard(u8 taskId)
+{
+    if (sData->isCluster)
+    {
+        SetHBlankCallback(NULL);
+        REG_BG0VOFS = 0;
+        REG_BG3VOFS = 0;
+    }
+    if (UseLookHooks())
+    {
+        ADMG_TrainerCardSetActiveFrontTilemap(NULL);
+        ADMG_TrainerCardResetLook();
+    }
+    SetMainCallback2(sData->callback2);
+    FreeAllWindowBuffers();
+    FREE_AND_SET_NULL(sData);
+    DestroyTask(taskId);
+}
 
 static void Task_TrainerCard(u8 taskId)
 {
@@ -430,7 +513,10 @@ static void Task_TrainerCard(u8 taskId)
         if (!UpdatePaletteFade() && !IsDma3ManagerBusyWithBgCopy())
         {
             PlaySE(SE_RG_CARD_OPEN);
-            sData->mainState = STATE_HANDLE_INPUT_FRONT;
+            if (sData->isChooseLook)
+                StartChooseLookFlow();
+            else
+                sData->mainState = STATE_HANDLE_INPUT_FRONT;
         }
         break;
     case 9:
@@ -528,6 +614,24 @@ static void Task_TrainerCard(u8 taskId)
             PlaySE(SE_RG_CARD_OPEN);
         }
         break;
+    case STATE_CHOOSE_PROMPT:
+        HandleChoosePromptInput();
+        break;
+    case STATE_CHOOSE_ANIMATION_PROMPT:
+        HandleChooseAnimationPromptInput();
+        break;
+    case STATE_CHOOSE_SWATCH:
+        HandleChooseSwatchInput();
+        break;
+    case STATE_CHOOSE_CONFIRM:
+        HandleChooseConfirmInput();
+        break;
+    case STATE_CHOOSE_SWATCH_COMMIT:
+        CommitSwatchWindow();
+        break;
+    case STATE_CHOOSE_CONFIRM_COMMIT:
+        CommitChooseConfirm();
+        break;
    }
 }
 
@@ -542,7 +646,9 @@ static bool8 LoadCardGfx(void)
             DecompressDataWithHeaderWram(gKantoTrainerCardBg_Tilemap, sData->bgTilemap);
         break;
     case 1:
-        if (sData->cardType != CARD_TYPE_FRLG)
+        if (sData->isCluster)
+            DecompressDataWithHeaderWram(gHoennTrainerCardClusterBack_Tilemap, sData->backTilemap);
+        else if (sData->cardType != CARD_TYPE_FRLG)
             DecompressDataWithHeaderWram(gHoennTrainerCardBack_Tilemap, sData->backTilemap);
         else
             DecompressDataWithHeaderWram(gKantoTrainerCardBack_Tilemap, sData->backTilemap);
@@ -550,7 +656,9 @@ static bool8 LoadCardGfx(void)
     case 2:
         if (!sData->isLink)
         {
-            if (sData->cardType != CARD_TYPE_FRLG)
+            if (sData->isCluster)
+                DecompressDataWithHeaderWram(gHoennTrainerCardClusterFront_Tilemap, sData->frontTilemap);
+            else if (sData->cardType != CARD_TYPE_FRLG)
                 DecompressDataWithHeaderWram(gHoennTrainerCardFront_Tilemap, sData->frontTilemap);
             else
                 DecompressDataWithHeaderWram(gKantoTrainerCardFront_Tilemap, sData->frontTilemap);
@@ -568,6 +676,8 @@ static bool8 LoadCardGfx(void)
             DecompressDataWithHeaderWram(sHoennTrainerCardBadges_Gfx, sData->badgeTiles);
         else
             DecompressDataWithHeaderWram(sKantoTrainerCardBadges_Gfx, sData->badgeTiles);
+        if (sData->isCluster)
+            DecompressDataWithHeaderWram(sKantoTrainerCardBadges_Gfx, sData->kantoBadgeTiles);
         break;
     case 4:
         if (sData->cardType != CARD_TYPE_FRLG)
@@ -872,6 +982,17 @@ static void SetDataFromTrainerCard(void)
         if (FlagGet(badgeFlag))
             sData->badgeCount[i]++;
     }
+
+    if (sData->isCluster)
+    {
+        ADMG_REQUIRE_FLAG_RANGE(ADMG_KANTO_FLAG_BADGE01_GET, NUM_BADGES, 1);
+        memset(sData->kantoBadgeCount, 0, sizeof(sData->kantoBadgeCount));
+        for (i = 0, badgeFlag = ADMG_KANTO_FLAG_BADGE01_GET; badgeFlag < ADMG_KANTO_FLAG_BADGE01_GET + NUM_BADGES; badgeFlag++, i++)
+        {
+            if (FlagGet(badgeFlag))
+                sData->kantoBadgeCount[i]++;
+        }
+    }
 }
 
 static void InitGpuRegs(void)
@@ -927,7 +1048,24 @@ static void InitBgsAndWindows(void)
     ChangeBgY(2, 0, BG_COORD_SET);
     ChangeBgX(3, 0, BG_COORD_SET);
     ChangeBgY(3, 0, BG_COORD_SET);
-    InitWindows(sTrainerCardWindowTemplates);
+    if (sData->isCluster || sData->isChooseLook)
+    {
+        struct WindowTemplate templates[ARRAY_COUNT(sTrainerCardWindowTemplates)];
+
+        memcpy(templates, sTrainerCardWindowTemplates, sizeof(templates));
+        if (sData->isCluster)
+        {
+            templates[WIN_TRAINER_PIC].tilemapTop = 4;
+            templates[WIN_TRAINER_PIC].height = 8;
+        }
+        if (sData->isChooseLook)
+            templates[WIN_CARD_TEXT].height = 13;
+        InitWindows(templates);
+    }
+    else
+    {
+        InitWindows(sTrainerCardWindowTemplates);
+    }
     DeactivateAllTextPrinters();
     LoadMessageBoxAndBorderGfx();
 }
@@ -935,6 +1073,8 @@ static void InitBgsAndWindows(void)
 static void SetTrainerCardCb2(void)
 {
     SetMainCallback2(CB2_TrainerCard);
+    if (sData->isCluster)
+        SetHBlankCallback(HblankCb_TrainerCard);
 }
 
 static void SetUpTrainerCardTask(void)
@@ -1038,7 +1178,7 @@ static void PrintNameOnCardFront(void)
     if (sData->cardType == CARD_TYPE_FRLG)
         AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 20, 28, sTrainerCardTextColors, TEXT_SKIP_DRAW, buffer);
     else
-        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, 33, sTrainerCardTextColors, TEXT_SKIP_DRAW, buffer);
+        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, sData->isCluster ? 24 : 33, sTrainerCardTextColors, TEXT_SKIP_DRAW, buffer);
 }
 
 static void PrintIdOnCard(void)
@@ -1071,7 +1211,7 @@ static void PrintMoneyOnCard(void)
     if (!sData->isHoenn)
         AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 20, 56, sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardMoney);
     else
-        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, 57, sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardMoney);
+        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, sData->isCluster ? 48 : 57, sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardMoney);
 
     ConvertIntToDecimalStringN(gStringVar1, sData->trainerCard.money, STR_CONV_MODE_LEFT_ALIGN, MAX_MONEY_DIGITS);
     StringExpandPlaceholders(gStringVar4, gText_PokedollarVar1);
@@ -1083,7 +1223,7 @@ static void PrintMoneyOnCard(void)
     else
     {
         xOffset = GetStringRightAlignXOffset(FONT_NORMAL, gStringVar4, 128);
-        top = 57;
+        top = sData->isCluster ? 48 : 57;
     }
     AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, xOffset, top, sTrainerCardTextColors, TEXT_SKIP_DRAW, gStringVar4);
 }
@@ -1105,7 +1245,7 @@ static void PrintPokedexOnCard(void)
         if (!sData->isHoenn)
             AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 20, 72, sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardPokedex);
         else
-            AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, 73, sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardPokedex);
+            AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, sData->isCluster ? 64 : 73, sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardPokedex);
         StringCopy(ConvertIntToDecimalStringN(gStringVar4, sData->trainerCard.caughtMonsCount, STR_CONV_MODE_LEFT_ALIGN, 4), gText_EmptyString6);
         if (!sData->isHoenn)
         {
@@ -1115,7 +1255,7 @@ static void PrintPokedexOnCard(void)
         else
         {
             xOffset = GetStringRightAlignXOffset(FONT_NORMAL, gStringVar4, 128);
-            top = 73;
+            top = sData->isCluster ? 64 : 73;
         }
         AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, xOffset, top, sTrainerCardTextColors, TEXT_SKIP_DRAW, gStringVar4);
     }
@@ -1133,7 +1273,7 @@ static void PrintTimeOnCard(void)
     if (!sData->isHoenn)
         AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 20, 88, sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardTime);
     else
-        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, 89, sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardTime);
+        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, sData->isCluster ? 80 : 89, sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardTime);
 
     if (sData->isLink)
     {
@@ -1160,7 +1300,7 @@ static void PrintTimeOnCard(void)
     else
     {
         x = 128;
-        y = 89;
+        y = sData->isCluster ? 80 : 89;
     }
     totalWidth = width + 30;
     x -= totalWidth;
@@ -1453,32 +1593,62 @@ static void DrawTrainerCardWindow(u8 windowId)
     CopyWindowToVram(windowId, COPYWIN_FULL);
 }
 
+static bool32 UseLookHooks(void)
+{
+    return sData != NULL && (sData->isCluster || sData->isChooseLook);
+}
+
+static void LoadCardBasePalettes(void)
+{
+    u32 basePalCount = sData->isChooseLook ? 2 : 3;
+
+    if (sData->cardType != CARD_TYPE_FRLG)
+    {
+        bool32 useKantoStartPal = sData->isCluster && sData->trainerCard.stars == 0
+            && ADMG_TrainerCardHomeRegion() == ADMG_TRAINER_CARD_REGION_KANTO;
+        const u16 *cardPal = useKantoStartPal
+            ? sClusterKantoBlue_Pal
+            : sHoennTrainerCardPals[sData->trainerCard.stars];
+
+        LoadPalette(cardPal, BG_PLTT_ID(0), basePalCount * PLTT_SIZE_4BPP);
+        LoadPalette(sHoennTrainerCardBadges_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
+        // A female character keeps Emerald's pink surround in both regions; the
+        // Kanto start palette changes only the card body.
+        if (sData->trainerCard.gender != MALE)
+            LoadPalette(sHoennTrainerCardFemaleBg_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
+    }
+    else
+    {
+        LoadPalette(sKantoTrainerCardPals[sData->trainerCard.stars], BG_PLTT_ID(0), basePalCount * PLTT_SIZE_4BPP);
+        LoadPalette(sKantoTrainerCardBadges_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
+        if (sData->trainerCard.gender != MALE)
+            LoadPalette(sKantoTrainerCardFemaleBg_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
+    }
+    LoadPalette(sTrainerCardStar_Pal, BG_PLTT_ID(4), PLTT_SIZE_4BPP);
+    if (sData->isCluster)
+        LoadPalette(sKantoTrainerCardBadges_Pal, BG_PLTT_ID(ADMG_TRAINER_CARD_PAL_KANTO_BADGES), PLTT_SIZE_4BPP);
+    if (UseLookHooks())
+        LoadPalette(sTrainerCardRedStar_Pal, BG_PLTT_ID(ADMG_TRAINER_CARD_PAL_RED_STAR), PLTT_SIZE_4BPP);
+    if (sData->isChooseLook)
+        LoadPalette(GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType)->pal, BG_PLTT_ID(ADMG_TRAINER_CARD_PAL_SWATCH_FRAME), PLTT_SIZE_4BPP);
+}
+
 static u8 SetCardBgsAndPals(void)
 {
     switch (sData->bgPalLoadState)
     {
     case 0:
         LoadBgTiles(3, sData->badgeTiles, ARRAY_COUNT(sData->badgeTiles), 0);
+        if (sData->isCluster)
+            LoadBgTiles(3, sData->kantoBadgeTiles, ARRAY_COUNT(sData->kantoBadgeTiles), 32);
         break;
     case 1:
         LoadBgTiles(0, sData->cardTiles, 0x1800, 0);
         break;
     case 2:
-        if (sData->cardType != CARD_TYPE_FRLG)
-        {
-            LoadPalette(sHoennTrainerCardPals[sData->trainerCard.stars], BG_PLTT_ID(0), 3 * PLTT_SIZE_4BPP);
-            LoadPalette(sHoennTrainerCardBadges_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
-            if (sData->trainerCard.gender != MALE)
-                LoadPalette(sHoennTrainerCardFemaleBg_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
-        }
-        else
-        {
-            LoadPalette(sKantoTrainerCardPals[sData->trainerCard.stars], BG_PLTT_ID(0), 3 * PLTT_SIZE_4BPP);
-            LoadPalette(sKantoTrainerCardBadges_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
-            if (sData->trainerCard.gender != MALE)
-                LoadPalette(sKantoTrainerCardFemaleBg_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
-        }
-        LoadPalette(sTrainerCardStar_Pal, BG_PLTT_ID(4), PLTT_SIZE_4BPP);
+        LoadCardBasePalettes();
+        if (UseLookHooks())
+            ADMG_TrainerCardAfterPalettes();
         break;
     case 3:
         SetBgTilemapBuffer(0, sData->cardTilemapBuffer);
@@ -1519,41 +1689,69 @@ static void DrawCardFrontOrBack(u16 *ptr)
     s16 i, j;
     u16 *dst = sData->cardTilemapBuffer;
 
-    for (i = 0; i < 20; i++)
+    if (UseLookHooks() && ptr == sData->frontTilemap)
     {
-        for (j = 0; j < 32; j++)
+        ADMG_TrainerCardSetActiveFrontTilemap(ptr);
+        ADMG_TrainerCardApplyTilePalettesToBuffer(dst, ptr);
+    }
+    else
+    {
+        if (UseLookHooks())
+            ADMG_TrainerCardSetActiveFrontTilemap(NULL);
+        for (i = 0; i < 20; i++)
         {
-            if (j < 30)
-                dst[32 * i + j] = ptr[30 * i + j];
-            else
-                dst[32 * i + j] = ptr[0];
+            for (j = 0; j < 32; j++)
+            {
+                if (j < 30)
+                    dst[32 * i + j] = ptr[30 * i + j];
+                else
+                    dst[32 * i + j] = ptr[0];
+            }
         }
     }
     CopyBgTilemapBufferToVram(0);
+}
+
+static void DrawBadgeRow(const u8 *badgeCount, u16 tileNum, u8 palNum, s16 y)
+{
+    s16 i, x = 4;
+
+    for (i = 0; i < NUM_BADGES; i++, tileNum += 2, x += 3)
+    {
+        if (badgeCount[i])
+        {
+            FillBgTilemapBufferRect(3, tileNum, x, y, 1, 1, palNum);
+            FillBgTilemapBufferRect(3, tileNum + 1, x + 1, y, 1, 1, palNum);
+            FillBgTilemapBufferRect(3, tileNum + 16, x, y + 1, 1, 1, palNum);
+            FillBgTilemapBufferRect(3, tileNum + 17, x + 1, y + 1, 1, 1, palNum);
+        }
+    }
 }
 
 static void DrawStarsAndBadgesOnCard(void)
 {
     static const u8 yOffsets[] = {7, 7};
 
-    s16 i, x, y;
-    u16 tileNum = 192;
-    u8 palNum = 3;
+    u8 starY = sData->isCluster ? 6 : yOffsets[sData->isHoenn];
 
-    FillBgTilemapBufferRect(3, 143, 15, yOffsets[sData->isHoenn], sData->trainerCard.stars, 1, 4);
+    FillBgTilemapBufferRect(3, 143, 15, starY, sData->trainerCard.stars, 1, 4);
+    if (UseLookHooks() && sData->trainerCard.stars > 0
+     && GetGameStat(GAME_STAT_ENTERED_HOF) && ADMG_TrainerCardHofStarRed())
+        FillBgTilemapBufferRect(3, 143, 15, starY, 1, 1, ADMG_TRAINER_CARD_PAL_RED_STAR);
     if (!sData->isLink)
     {
-        x = 4;
-        y = IS_FRLG ? 16 : 15;
-        for (i = 0; i < NUM_BADGES; i++, tileNum += 2, x += 3)
+        if (sData->isCluster)
         {
-            if (sData->badgeCount[i])
-            {
-                FillBgTilemapBufferRect(3, tileNum, x, y, 1, 1, palNum);
-                FillBgTilemapBufferRect(3, tileNum + 1, x + 1, y, 1, 1, palNum);
-                FillBgTilemapBufferRect(3, tileNum + 16, x, y + 1, 1, 1, palNum);
-                FillBgTilemapBufferRect(3, tileNum + 17, x + 1, y + 1, 1, 1, palNum);
-            }
+            bool32 kantoFirst = ADMG_TrainerCardHomeRegion() == ADMG_TRAINER_CARD_REGION_KANTO;
+            s16 hoennY = kantoFirst ? 16 : 14;
+            s16 kantoY = kantoFirst ? 14 : 16;
+
+            DrawBadgeRow(sData->badgeCount, 192, 3, hoennY);
+            DrawBadgeRow(sData->kantoBadgeCount, 224, ADMG_TRAINER_CARD_PAL_KANTO_BADGES, kantoY);
+        }
+        else
+        {
+            DrawBadgeRow(sData->badgeCount, 192, 3, IS_FRLG ? 16 : 15);
         }
     }
     CopyBgTilemapBufferToVram(3);
@@ -1625,6 +1823,7 @@ static void FlipTrainerCard(void)
 {
     u8 taskId = CreateTask(Task_DoCardFlipTask, 0);
     Task_DoCardFlipTask(taskId);
+    sData->isFlipping = TRUE;
     SetHBlankCallback(HblankCb_TrainerCard);
 }
 
@@ -1765,6 +1964,12 @@ static bool8 Task_SetCardFlipped(struct Task *task)
     // If on back of card, draw front of card because its being flipped
     if (sData->onBack)
     {
+        if (UseLookHooks())
+        {
+            ADMG_TrainerCardResetLook();
+            LoadCardBasePalettes();
+            ADMG_TrainerCardAfterPalettes();
+        }
         DrawTrainerCardWindow(WIN_TRAINER_PIC);
         DrawCardScreenBackground(sData->bgTilemap);
         DrawCardFrontOrBack(sData->frontTilemap);
@@ -1827,7 +2032,15 @@ static bool8 Task_EndCardFlip(struct Task *task)
 {
     ShowBg(1);
     ShowBg(3);
-    SetHBlankCallback(NULL);
+    if (sData->isCluster)
+    {
+        sData->isFlipping = FALSE;
+        SetHBlankCallback(HblankCb_TrainerCard);
+    }
+    else
+    {
+        SetHBlankCallback(NULL);
+    }
     DestroyTask(FindTaskIdByFunc(Task_DoCardFlipTask));
     return FALSE;
 }
@@ -1871,6 +2084,16 @@ static void InitTrainerCardData(void)
     sData->onBack = FALSE;
     sData->flipBlendY = 0;
     sData->cardType = GetSetCardType();
+    sData->isCluster = !sData->isLink && sData->cardType != CARD_TYPE_FRLG && ADMG_IsClusterTrainerCardOn();
+    sData->isFlipping = FALSE;
+    sData->swatchWindowId = WINDOW_NONE;
+    sData->yesNoWindowId = WINDOW_NONE;
+    sData->swatchNeedsPreview = FALSE;
+    if (UseLookHooks())
+    {
+        ADMG_TrainerCardSetActiveFrontTilemap(NULL);
+        ADMG_TrainerCardResetLook();
+    }
     for (i = 0; i < TRAINER_CARD_PROFILE_LENGTH; i++)
         CopyEasyChatWord(sData->easyChatProfile[i], sData->trainerCard.easyChatProfile[i]);
 }
@@ -1945,3 +2168,619 @@ static void CreateTrainerCardTrainerPic(void)
                     WIN_TRAINER_PIC);
     }
 }
+
+#define SWATCH_GRID_COLS           4
+#define SWATCH_GRID_ROWS           4
+#define SWATCH_GRID_MAX            (SWATCH_GRID_COLS * SWATCH_GRID_ROWS)
+#define SWATCH_DESIGN_VISIBLE_ROWS 5
+#define SWATCH_WIN_BASE_BLOCK      0x16D
+#define YESNO_WIN_BASE_BLOCK       0x21D
+
+#define SWATCH_PAL_TOP             5
+#define SWATCH_PAL_BOTTOM          6
+#define SWATCH_COLOR_BORDER        4
+#define SWATCH_COLOR_SELECTED      5
+#define SWATCH_COLOR_FIRST         6
+
+static const struct WindowTemplate sSwatchColoursWindowTemplate =
+{
+    .bg = 1,
+    .tilemapLeft = 20,
+    .tilemapTop = 1,
+    .width = 9,
+    .height = 12,
+    .paletteNum = SWATCH_PAL_TOP,
+    .baseBlock = SWATCH_WIN_BASE_BLOCK,
+};
+
+static const struct WindowTemplate sSwatchDesignsWindowTemplate =
+{
+    .bg = 1,
+    .tilemapLeft = 17,
+    .tilemapTop = 1,
+    .width = 12,
+    .height = 12,
+    .paletteNum = DLG_WINDOW_PALETTE_NUM,
+    .baseBlock = SWATCH_WIN_BASE_BLOCK,
+};
+
+static const struct WindowTemplate sChooseLookYesNoWindowTemplate =
+{
+    .bg = 1,
+    .tilemapLeft = 23,
+    .tilemapTop = 9,
+    .width = 6,
+    .height = 4,
+    .paletteNum = DLG_WINDOW_PALETTE_NUM,
+    .baseBlock = YESNO_WIN_BASE_BLOCK,
+};
+
+static void UpdateChooseLookTimeColon(void)
+{
+    if (!gReceivedRemoteLinkPlayers && sData->timeColonNeedDraw)
+    {
+        PrintTimeOnCard();
+        CopyWindowToVram(WIN_CARD_TEXT, COPYWIN_GFX);
+        sData->timeColonNeedDraw = FALSE;
+    }
+}
+
+static void CloseSwatchWindow(bool8 copyToVram)
+{
+    if (sData->swatchWindowId != WINDOW_NONE)
+    {
+        ClearStdWindowAndFrameToTransparent(sData->swatchWindowId, FALSE);
+        RemoveWindow(sData->swatchWindowId);
+        sData->swatchWindowId = WINDOW_NONE;
+        PutWindowTilemap(WIN_CARD_TEXT);
+        if (copyToVram)
+            CopyBgTilemapBufferToVram(1);
+    }
+}
+
+static void CloseYesNoWindow(bool8 copyToVram)
+{
+    if (sData->yesNoWindowId != WINDOW_NONE)
+    {
+        ClearStdWindowAndFrameToTransparent(sData->yesNoWindowId, FALSE);
+        RemoveWindow(sData->yesNoWindowId);
+        sData->yesNoWindowId = WINDOW_NONE;
+        PutWindowTilemap(WIN_CARD_TEXT);
+        if (copyToVram)
+            CopyBgTilemapBufferToVram(1);
+    }
+}
+
+static u32 GetSelectedLookIndex(void)
+{
+    return sData->swatchPage == ADMG_TRAINER_CARD_PAGE_COLOURS
+        ? sData->swatchColourIndex
+        : sData->swatchDesignIndex;
+}
+
+static void PreviewCurrentLook(void)
+{
+    ADMG_TrainerCardResetLook();
+    LoadCardBasePalettes();
+    if (sData->swatchPage == ADMG_TRAINER_CARD_PAGE_ANIMATIONS)
+        ADMG_TrainerCardAfterPalettes();
+    ADMG_TrainerCardPreviewLook(sData->swatchPage, GetSelectedLookIndex());
+    ADMG_TrainerCardApplyTilePalettes();
+}
+
+static void LoadSwatchGridPalette(u8 palSlot, u32 startIdx, u32 count)
+{
+    u16 pal[16];
+    u32 j;
+
+    memcpy(pal, gStandardMenuPalette, 4 * sizeof(u16));
+    pal[SWATCH_COLOR_BORDER] = RGB(12, 12, 12);
+    pal[SWATCH_COLOR_SELECTED] = RGB_BLACK;
+    for (j = 0; j < 8; j++)
+    {
+        u32 idx = startIdx + j;
+        pal[SWATCH_COLOR_FIRST + j] = idx < count ? ADMG_TrainerCardLookSwatch(idx) : RGB_WHITE;
+    }
+    pal[14] = RGB_WHITE;
+    pal[15] = RGB_BLACK;
+    LoadPalette(pal, BG_PLTT_ID(palSlot), PLTT_SIZE_4BPP);
+}
+
+static void LoadSwatchGridPalettes(void)
+{
+    u32 count = ADMG_TrainerCardLookCount(ADMG_TRAINER_CARD_PAGE_COLOURS);
+
+    if (count > SWATCH_GRID_MAX)
+        count = SWATCH_GRID_MAX;
+    LoadSwatchGridPalette(SWATCH_PAL_TOP, 0, count);
+    LoadSwatchGridPalette(SWATCH_PAL_BOTTOM, 8, count);
+}
+
+static void RenderSwatchWindowPixels(void)
+{
+    u8 win = sData->swatchWindowId;
+
+    if (win == WINDOW_NONE)
+        return;
+
+    FillWindowPixelBuffer(win, PIXEL_FILL(TEXT_COLOR_WHITE));
+
+    if (sData->swatchPage == ADMG_TRAINER_CARD_PAGE_COLOURS)
+    {
+        u32 count = ADMG_TrainerCardLookCount(ADMG_TRAINER_CARD_PAGE_COLOURS);
+        u32 designCount = ADMG_TrainerCardLookCount(ADMG_TRAINER_CARD_PAGE_DESIGNS);
+        const u8 *header = ADMG_TrainerCardText(ADMG_TRAINER_CARD_TEXT_COLOURS);
+        u32 i;
+
+        if (count > SWATCH_GRID_MAX)
+            count = SWATCH_GRID_MAX;
+
+        if (header != NULL && header[0] != EOS)
+        {
+            u32 fontId = GetFontIdToFit(header, FONT_NORMAL, 0, 68);
+            AddTextPrinterParameterized3(win, fontId, 2, 0, sTrainerCardTextColors, TEXT_SKIP_DRAW, header);
+        }
+
+        for (i = 0; i < count; i++)
+        {
+            u32 col = i % SWATCH_GRID_COLS;
+            u32 row = i / SWATCH_GRID_COLS;
+            u32 x = 1 + col * 18;
+            u32 y = 16 + row * 16;
+            u8 fillColor = PIXEL_FILL(SWATCH_COLOR_FIRST + (i & 7));
+
+            if (i == sData->swatchColourIndex)
+            {
+                FillWindowPixelRect(win, PIXEL_FILL(SWATCH_COLOR_SELECTED), x, y, 16, 15);
+                FillWindowPixelRect(win, fillColor, x + 2, y + 2, 12, 11);
+            }
+            else
+            {
+                FillWindowPixelRect(win, PIXEL_FILL(SWATCH_COLOR_BORDER), x, y, 16, 15);
+                FillWindowPixelRect(win, fillColor, x + 1, y + 1, 14, 13);
+            }
+        }
+
+        if (designCount > 0)
+        {
+            const u8 *designs = ADMG_TrainerCardText(ADMG_TRAINER_CARD_TEXT_DESIGNS);
+            u8 footer[64];
+            u8 *end = footer;
+            u32 fontId;
+
+            if (designs != NULL && designs[0] != EOS)
+            {
+                end = StringCopy(footer, designs);
+                *end++ = CHAR_SPACE;
+            }
+            StringCopy(end, gText_SelectorArrow2);
+            fontId = GetFontIdToFit(footer, FONT_NORMAL, 0, 68);
+            AddTextPrinterParameterized3(win, fontId, 2, 80, sTrainerCardTextColors, TEXT_SKIP_DRAW, footer);
+        }
+    }
+    else
+    {
+        u8 page = sData->swatchPage;
+        u32 count = ADMG_TrainerCardLookCount(page);
+        u32 headerText = page == ADMG_TRAINER_CARD_PAGE_ANIMATIONS
+            ? ADMG_TRAINER_CARD_TEXT_ANIMATIONS
+            : ADMG_TRAINER_CARD_TEXT_DESIGNS;
+        const u8 *header = ADMG_TrainerCardText(headerText);
+        u32 row;
+
+        if (count > 0 && sData->swatchDesignIndex >= count)
+            sData->swatchDesignIndex = count - 1;
+        if (sData->swatchDesignIndex < sData->swatchDesignScroll)
+            sData->swatchDesignScroll = sData->swatchDesignIndex;
+        else if (sData->swatchDesignIndex >= sData->swatchDesignScroll + SWATCH_DESIGN_VISIBLE_ROWS)
+            sData->swatchDesignScroll = sData->swatchDesignIndex - SWATCH_DESIGN_VISIBLE_ROWS + 1;
+
+        if (header != NULL && header[0] != EOS)
+        {
+            u32 fontId = GetFontIdToFit(header, FONT_NORMAL, 0, 92);
+            AddTextPrinterParameterized3(win, fontId, 2, 0, sTrainerCardTextColors, TEXT_SKIP_DRAW, header);
+        }
+
+        for (row = 0; row < SWATCH_DESIGN_VISIBLE_ROWS && sData->swatchDesignScroll + row < count; row++)
+        {
+            u32 idx = sData->swatchDesignScroll + row;
+            u32 y = 16 + row * 16;
+            u8 nameBuf[64];
+            u32 fontId;
+
+            nameBuf[0] = EOS;
+            ADMG_TrainerCardLookName(page, idx, nameBuf);
+            fontId = GetFontIdToFit(nameBuf, FONT_NORMAL, 0, 86);
+            AddTextPrinterParameterized3(win, fontId, 8, y, sTrainerCardTextColors, TEXT_SKIP_DRAW, nameBuf);
+            if (idx == sData->swatchDesignIndex)
+                AddTextPrinterParameterized3(win, FONT_NORMAL, 0, y, sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_SelectorArrow2);
+        }
+    }
+}
+
+static void PutSwatchWindowTilemap(void)
+{
+    u8 win = sData->swatchWindowId;
+
+    if (win == WINDOW_NONE)
+        return;
+
+    DrawTextBorderOuter(win, STD_WINDOW_BASE_TILE_NUM, ADMG_TRAINER_CARD_PAL_SWATCH_FRAME);
+    PutWindowTilemap(win);
+    if (sData->swatchPage == ADMG_TRAINER_CARD_PAGE_COLOURS)
+    {
+        SetBgTilemapPalette(1, sSwatchColoursWindowTemplate.tilemapLeft,
+                            sSwatchColoursWindowTemplate.tilemapTop + 6,
+                            sSwatchColoursWindowTemplate.width,
+                            sSwatchColoursWindowTemplate.height - 6,
+                            SWATCH_PAL_BOTTOM);
+    }
+}
+
+static void BeginOpenSwatchWindow(u8 page, bool8 needsPreview)
+{
+    if (sData->swatchWindowId != WINDOW_NONE)
+        CloseSwatchWindow(TRUE);
+
+    sData->swatchPage = page;
+    sData->swatchNeedsPreview = needsPreview;
+    if (page == ADMG_TRAINER_CARD_PAGE_COLOURS)
+        sData->swatchWindowId = AddWindow(&sSwatchColoursWindowTemplate);
+    else
+        sData->swatchWindowId = AddWindow(&sSwatchDesignsWindowTemplate);
+
+    RenderSwatchWindowPixels();
+    CopyWindowToVram(sData->swatchWindowId, COPYWIN_GFX);
+    sData->mainState = STATE_CHOOSE_SWATCH_COMMIT;
+}
+
+static void CommitSwatchWindow(void)
+{
+    if (IsDma3ManagerBusyWithBgCopy())
+        return;
+
+    CloseYesNoWindow(FALSE);
+    ClearDialogWindowAndFrameToTransparent(WIN_MSG, FALSE);
+    PutWindowTilemap(WIN_CARD_TEXT);
+    if (sData->swatchNeedsPreview)
+    {
+        PreviewCurrentLook();
+        sData->swatchNeedsPreview = FALSE;
+    }
+    if (sData->swatchPage == ADMG_TRAINER_CARD_PAGE_COLOURS)
+        LoadSwatchGridPalettes();
+    PutSwatchWindowTilemap();
+    CopyBgTilemapBufferToVram(1);
+    sData->mainState = STATE_CHOOSE_SWATCH;
+}
+
+static void EnterSwatchMenu(void)
+{
+    u32 colourCount = ADMG_TrainerCardLookCount(ADMG_TRAINER_CARD_PAGE_COLOURS);
+    u32 designCount = ADMG_TrainerCardLookCount(ADMG_TRAINER_CARD_PAGE_DESIGNS);
+
+    sData->swatchColourIndex = 0;
+    sData->swatchDesignIndex = 0;
+    sData->swatchDesignScroll = 0;
+
+    if (colourCount == 0 && designCount == 0)
+    {
+        ClearDialogWindowAndFrameToTransparent(WIN_MSG, TRUE);
+        sData->mainState = STATE_CHOOSE_SWATCH;
+        return;
+    }
+
+    BeginOpenSwatchWindow(colourCount > 0 ? ADMG_TRAINER_CARD_PAGE_COLOURS : ADMG_TRAINER_CARD_PAGE_DESIGNS, TRUE);
+}
+
+static void StartChooseLookFlow(void)
+{
+    const u8 *prompt = ADMG_TrainerCardText(ADMG_TRAINER_CARD_TEXT_PROMPT);
+
+    if (prompt != NULL && prompt[0] != EOS)
+    {
+        DrawDialogueFrame(WIN_MSG, FALSE);
+        AddTextPrinterParameterized3(WIN_MSG, FONT_NORMAL, 0, 1, sTrainerCardTextColors, TEXT_SKIP_DRAW, prompt);
+        CopyWindowToVram(WIN_MSG, COPYWIN_FULL);
+        sData->mainState = STATE_CHOOSE_PROMPT;
+    }
+    else
+    {
+        EnterSwatchMenu();
+    }
+}
+
+static void SwitchSwatchPage(u8 newPage)
+{
+    BeginOpenSwatchWindow(newPage, TRUE);
+}
+
+static void EnterChooseConfirm(void)
+{
+    const u8 *confirm = ADMG_TrainerCardText(ADMG_TRAINER_CARD_TEXT_CONFIRM);
+
+    FillWindowPixelBuffer(WIN_MSG, PIXEL_FILL(1));
+    if (confirm != NULL && confirm[0] != EOS)
+        AddTextPrinterParameterized3(WIN_MSG, FONT_NORMAL, 0, 1, sTrainerCardTextColors, TEXT_SKIP_DRAW, confirm);
+    CopyWindowToVram(WIN_MSG, COPYWIN_GFX);
+
+    CloseYesNoWindow(FALSE);
+    sData->yesNoWindowId = AddWindow(&sChooseLookYesNoWindowTemplate);
+    FillWindowPixelBuffer(sData->yesNoWindowId, PIXEL_FILL(1));
+    AddTextPrinterParameterized(sData->yesNoWindowId, FONT_NORMAL, gText_YesNo, 8, 1, TEXT_SKIP_DRAW, NULL);
+    InitMenuInUpperLeftCornerNormal(sData->yesNoWindowId, 2, 0);
+
+    sData->mainState = STATE_CHOOSE_CONFIRM_COMMIT;
+}
+
+static void CommitChooseConfirm(void)
+{
+    if (IsDma3ManagerBusyWithBgCopy())
+        return;
+
+    CloseSwatchWindow(FALSE);
+    if (sData->swatchPage == ADMG_TRAINER_CARD_PAGE_COLOURS)
+        PreviewCurrentLook();
+
+    DrawDialogueFrame(WIN_MSG, FALSE);
+    if (sData->yesNoWindowId != WINDOW_NONE)
+    {
+        DrawTextBorderOuter(sData->yesNoWindowId, STD_WINDOW_BASE_TILE_NUM, ADMG_TRAINER_CARD_PAL_SWATCH_FRAME);
+        PutWindowTilemap(sData->yesNoWindowId);
+    }
+    CopyBgTilemapBufferToVram(1);
+    sData->mainState = STATE_CHOOSE_CONFIRM;
+}
+
+static void EnterAnimationMenu(void)
+{
+    sData->swatchDesignIndex = 0;
+    sData->swatchDesignScroll = 0;
+    BeginOpenSwatchWindow(ADMG_TRAINER_CARD_PAGE_ANIMATIONS, TRUE);
+}
+
+static void StartChooseAnimationFlow(void)
+{
+    const u8 *prompt = ADMG_TrainerCardText(ADMG_TRAINER_CARD_TEXT_ANIMATION_PROMPT);
+
+    if (prompt != NULL && prompt[0] != EOS)
+    {
+        CloseYesNoWindow(FALSE);
+        FillWindowPixelBuffer(WIN_MSG, PIXEL_FILL(1));
+        AddTextPrinterParameterized3(WIN_MSG, FONT_NORMAL, 0, 1, sTrainerCardTextColors, TEXT_SKIP_DRAW, prompt);
+        CopyWindowToVram(WIN_MSG, COPYWIN_FULL);
+        sData->mainState = STATE_CHOOSE_ANIMATION_PROMPT;
+    }
+    else
+    {
+        EnterAnimationMenu();
+    }
+}
+
+static void HandleChoosePromptInput(void)
+{
+    UpdateChooseLookTimeColon();
+    if (JOY_NEW(A_BUTTON | B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        EnterSwatchMenu();
+    }
+}
+
+static void HandleChooseAnimationPromptInput(void)
+{
+    UpdateChooseLookTimeColon();
+    if (JOY_NEW(A_BUTTON | B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        EnterAnimationMenu();
+    }
+}
+
+static void HandleChooseSwatchInput(void)
+{
+    u32 colourCount;
+    u32 designCount;
+
+    UpdateChooseLookTimeColon();
+
+    if (sData->swatchPage == ADMG_TRAINER_CARD_PAGE_ANIMATIONS)
+    {
+        u32 animCount = ADMG_TrainerCardLookCount(ADMG_TRAINER_CARD_PAGE_ANIMATIONS);
+
+        if (animCount == 0)
+        {
+            if (JOY_NEW(A_BUTTON | B_BUTTON))
+            {
+                CloseSwatchWindow(TRUE);
+                BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, sData->blendColor);
+                sData->mainState = STATE_CLOSE_CARD;
+            }
+            return;
+        }
+        if (JOY_NEW(A_BUTTON))
+        {
+            PlaySE(SE_SELECT);
+            EnterChooseConfirm();
+            return;
+        }
+        if (JOY_REPEAT(DPAD_UP))
+        {
+            if (sData->swatchDesignIndex > 0)
+            {
+                PlaySE(SE_SELECT);
+                sData->swatchDesignIndex--;
+                PreviewCurrentLook();
+                RenderSwatchWindowPixels();
+                CopyWindowToVram(sData->swatchWindowId, COPYWIN_GFX);
+            }
+        }
+        else if (JOY_REPEAT(DPAD_DOWN))
+        {
+            if (sData->swatchDesignIndex + 1 < animCount)
+            {
+                PlaySE(SE_SELECT);
+                sData->swatchDesignIndex++;
+                PreviewCurrentLook();
+                RenderSwatchWindowPixels();
+                CopyWindowToVram(sData->swatchWindowId, COPYWIN_GFX);
+            }
+        }
+        return;
+    }
+
+    colourCount = ADMG_TrainerCardLookCount(ADMG_TRAINER_CARD_PAGE_COLOURS);
+    designCount = ADMG_TrainerCardLookCount(ADMG_TRAINER_CARD_PAGE_DESIGNS);
+
+    if (colourCount > SWATCH_GRID_MAX)
+        colourCount = SWATCH_GRID_MAX;
+
+    if (colourCount == 0 && designCount == 0)
+    {
+        if (JOY_NEW(A_BUTTON | B_BUTTON))
+        {
+            gSpecialVar_Result = 0xFFFF;
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, sData->blendColor);
+            sData->mainState = STATE_CLOSE_CARD;
+        }
+        return;
+    }
+
+    if (sData->swatchPage == ADMG_TRAINER_CARD_PAGE_COLOURS)
+    {
+        u32 idx = sData->swatchColourIndex;
+
+        if (JOY_NEW(A_BUTTON) && colourCount > 0)
+        {
+            PlaySE(SE_SELECT);
+            EnterChooseConfirm();
+            return;
+        }
+        if (JOY_REPEAT(DPAD_LEFT))
+        {
+            if ((idx % SWATCH_GRID_COLS) > 0)
+                idx--;
+        }
+        else if (JOY_REPEAT(DPAD_RIGHT))
+        {
+            if ((idx % SWATCH_GRID_COLS) + 1 < SWATCH_GRID_COLS && idx + 1 < colourCount)
+            {
+                idx++;
+            }
+            else if (designCount > 0)
+            {
+                PlaySE(SE_SELECT);
+                SwitchSwatchPage(ADMG_TRAINER_CARD_PAGE_DESIGNS);
+                return;
+            }
+        }
+        else if (JOY_REPEAT(DPAD_UP))
+        {
+            if (idx >= SWATCH_GRID_COLS)
+                idx -= SWATCH_GRID_COLS;
+        }
+        else if (JOY_REPEAT(DPAD_DOWN))
+        {
+            if (idx + SWATCH_GRID_COLS < colourCount)
+                idx += SWATCH_GRID_COLS;
+        }
+
+        if (idx != sData->swatchColourIndex)
+        {
+            PlaySE(SE_SELECT);
+            sData->swatchColourIndex = idx;
+            PreviewCurrentLook();
+            LoadSwatchGridPalettes();
+            RenderSwatchWindowPixels();
+            CopyWindowToVram(sData->swatchWindowId, COPYWIN_GFX);
+        }
+    }
+    else
+    {
+        if (JOY_NEW(A_BUTTON) && designCount > 0)
+        {
+            PlaySE(SE_SELECT);
+            EnterChooseConfirm();
+            return;
+        }
+        if (JOY_REPEAT(DPAD_LEFT) && colourCount > 0)
+        {
+            PlaySE(SE_SELECT);
+            SwitchSwatchPage(ADMG_TRAINER_CARD_PAGE_COLOURS);
+            return;
+        }
+        else if (JOY_REPEAT(DPAD_UP))
+        {
+            if (sData->swatchDesignIndex > 0)
+            {
+                PlaySE(SE_SELECT);
+                sData->swatchDesignIndex--;
+                PreviewCurrentLook();
+                RenderSwatchWindowPixels();
+                CopyWindowToVram(sData->swatchWindowId, COPYWIN_GFX);
+            }
+        }
+        else if (JOY_REPEAT(DPAD_DOWN))
+        {
+            if (sData->swatchDesignIndex + 1 < designCount)
+            {
+                PlaySE(SE_SELECT);
+                sData->swatchDesignIndex++;
+                PreviewCurrentLook();
+                RenderSwatchWindowPixels();
+                CopyWindowToVram(sData->swatchWindowId, COPYWIN_GFX);
+            }
+        }
+    }
+}
+
+static void HandleChooseConfirmInput(void)
+{
+    s8 choice;
+
+    UpdateChooseLookTimeColon();
+    choice = Menu_ProcessInputNoWrap();
+    switch (choice)
+    {
+    case 0: // YES
+    {
+        u32 index = GetSelectedLookIndex();
+
+        gSpecialVar_Result = ((u16)sData->swatchPage << 8) | (index & 0xFF);
+        ADMG_TrainerCardLookChosen(sData->swatchPage, index);
+        if (sData->swatchPage != ADMG_TRAINER_CARD_PAGE_ANIMATIONS
+         && ADMG_TrainerCardLookCount(ADMG_TRAINER_CARD_PAGE_ANIMATIONS) > 0)
+        {
+            StartChooseAnimationFlow();
+            break;
+        }
+        CloseYesNoWindow(FALSE);
+        ClearDialogWindowAndFrameToTransparent(WIN_MSG, FALSE);
+        PutWindowTilemap(WIN_CARD_TEXT);
+        CopyBgTilemapBufferToVram(1);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, sData->blendColor);
+        sData->mainState = STATE_CLOSE_CARD;
+        break;
+    }
+    case MENU_B_PRESSED:
+        PlaySE(SE_SELECT);
+        [[fallthrough]];
+    case 1: // NO
+        BeginOpenSwatchWindow(sData->swatchPage, FALSE);
+        break;
+    }
+}
+
+NOINLINE ADMG_NATIVE_ENTRY void ADMG_ShowTrainerCardChooseLook(void (*callback)(void))
+{
+    sData = AllocZeroed(sizeof(*sData));
+    sData->callback2 = callback;
+    sData->blendColor = RGB_BLACK;
+    sData->isLink = FALSE;
+    sData->isChooseLook = TRUE;
+    sData->language = GAME_LANGUAGE;
+    TrainerCard_GenerateCardForPlayer(&sData->trainerCard);
+    SetMainCallback2(CB2_InitTrainerCard);
+}
+
+ADMG_RETAIN_FUNCTION(ADMG_ShowTrainerCardChooseLook);
