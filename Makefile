@@ -705,25 +705,33 @@ $(shell mkdir -p $(BUILD_DIR); [ "$$(cat $(ADMG_SYMBOLS_FLAG) 2>/dev/null)" = "$
 # The data tables mods can move, in the order ADMG-101's preparation numbers them (admgsym --relocatable)
 ADMG_RELOCATABLE := tools/admg101/relocatable-symbols.txt
 
+# The game's metadata (title, version, languages, authors, the SHA-1 of the ROM the hack was made from), which admgsym
+# writes into the symbol table when the file exists; tools/admg101/admg-meta.example.txt shows every key
+ADMG_META ?= admg-meta.txt
+# Records which metadata file the ROM was built with, rewritten only when that changes, so removing the file or naming
+# another one rebuilds the ROM (an edit to the file rebuilds it through the prerequisite below)
+ADMG_META_FLAG := $(BUILD_DIR)/admg_meta.flag
+$(shell [ -f $(ADMG_META_FLAG) ] && [ "$$(cat $(ADMG_META_FLAG))" = "$(wildcard $(ADMG_META))" ] || echo "$(wildcard $(ADMG_META))" > $(ADMG_META_FLAG))
+
 # Builds the rom from the elf file. An ELF with extended ROM data (.romx) can't be one: the data would be left out.
-$(ROM): $(ELF) $(ADMG_SYMBOLS_FLAG) $(if $(filter 1,$(ADMG_SYMBOLS)),$(ADMGSYM) $(ADMG_RELOCATABLE))
+$(ROM): $(ELF) $(ADMG_SYMBOLS_FLAG) $(if $(filter 1,$(ADMG_SYMBOLS)),$(ADMGSYM) $(ADMG_RELOCATABLE) $(ADMG_META_FLAG) $(wildcard $(ADMG_META)))
 	rm -f $(ADMGROM)
 	@if $(OBJDUMP) -h $< | grep ' \.romx ' > /dev/null; then echo "$< links data into the extended ROM (EXTENDED_DATA), so it can't be a .gba; set ADMG_ROMX (ADMG_ROMX=extended for that data alone) to build a .admgrom." >&2; rm -f $@; exit 1; fi
 	$(OBJCOPY) -O binary -R .romx $< $@
 	$(FIX) $@ -p --silent
 ifeq ($(ADMG_SYMBOLS),1)
-	$(ADMGSYM) embed --relocatable $(ADMG_RELOCATABLE) $< $@
+	$(ADMGSYM) embed --relocatable $(ADMG_RELOCATABLE) $(if $(wildcard $(ADMG_META)),--meta $(ADMG_META)) $< $@
 endif
 
 # Builds the extended ROM (ADMG_ROMX): the cartridge image without .romx, padded, then admgext appends .romx after it;
 # with ADMG_SYMBOLS=1, admgsym appends the symbol table after that
-$(ADMGROM): $(ELF) $(ADMGEXT) $(ADMG_SYMBOLS_FLAG) $(if $(filter 1,$(ADMG_SYMBOLS)),$(ADMGSYM) $(ADMG_RELOCATABLE))
+$(ADMGROM): $(ELF) $(ADMGEXT) $(ADMG_SYMBOLS_FLAG) $(if $(filter 1,$(ADMG_SYMBOLS)),$(ADMGSYM) $(ADMG_RELOCATABLE) $(ADMG_META_FLAG) $(wildcard $(ADMG_META)))
 	rm -f $(ROM)
 	$(OBJCOPY) -O binary -R .romx $< $(OBJ_DIR)/cartridge.gba
 	$(FIX) $(OBJ_DIR)/cartridge.gba -p --silent
 	$(ADMGEXT) $< $(OBJ_DIR)/cartridge.gba $@
 ifeq ($(ADMG_SYMBOLS),1)
-	$(ADMGSYM) embed --relocatable $(ADMG_RELOCATABLE) $< $@
+	$(ADMGSYM) embed --relocatable $(ADMG_RELOCATABLE) $(if $(wildcard $(ADMG_META)),--meta $(ADMG_META)) $< $@
 endif
 
 emerald: all

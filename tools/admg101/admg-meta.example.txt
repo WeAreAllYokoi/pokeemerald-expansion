@@ -1,0 +1,23 @@
+# ADMGSYM1 metadata: what the build writes into the symbol table about the game itself (see "The symbol table in the
+# ROM" in BUILDING.md). Copy this file to the repository's root as admg-meta.txt and edit it; the build passes it to
+# admgsym when it exists (ADMG_META names a file elsewhere). One key=value per line, each value on one line; blank
+# lines and lines starting with # are skipped, and spaces around the key and the value are dropped. This example
+# describes a hack that doesn't exist.
+
+# The game's name. ADMG-101's launcher shows it as the game's name, with the version below.
+title=Cinder Hollow
+
+# The game's version, shown with the title.
+version=0.4.1
+
+# The language of the game's text, as a language tag: 2-3 lowercase ASCII letters, then any number of "-" and 1-8
+# ASCII letters or digits, as en, es or pt-BR. One line per language, up to 16.
+language=en
+language=pt-BR
+
+# Who made the hack, one line each, up to 16.
+author=Sam Example
+author=R. K. Placeholder
+
+# The SHA-1 of the ROM the hack was made from, 40 lowercase hexadecimal digits.
+base-sha1=0123456789abcdef0123456789abcdef01234567

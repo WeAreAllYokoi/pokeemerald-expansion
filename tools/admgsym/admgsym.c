@@ -1,13 +1,14 @@
 /*
  * admgsym: writes an ADMGSYM1 symbol table: the named symbols of a GBA game's ELF, the ranges in which its functions are
- * complete, and the relocations into the tables mods can move. ADMG-101's Ghidra loader (ThumbPrint) and its
- * preparation read it, so a build needs no ELF to be prepared.
+ * complete, the relocations into the tables mods can move, and, with --meta, a short description of the game.
+ * ADMG-101's Ghidra loader (ThumbPrint) and its preparation read it, so a build needs no ELF to be prepared.
  *
  *   admgsym embed [options] <elf> <rom>                  write the table into the ROM's 0xFF padding
  *   admgsym sidecar [options] <elf> <rom> <out.admgsym>  write the table to its own file
  * Options:
  *   --not-covered <symbol>   leave the symbol's bytes out of coverage (any number of times)
  *   --relocatable <file>     the data objects mods can move, one name per line, in the order they are numbered
+ *   --meta <file>            the game's metadata (title, version, languages, authors, base SHA-1), one field per line
  *
  * The format, little-endian throughout:
  *
@@ -19,8 +20,8 @@
  *     16  4  string table length
  *     20  4  CRC-32 of the ROM: embedded, the file from 0 up to the table; a sidecar, the whole ROM file
  *     24  4  CRC-32 of the header and the stored payload, with this field read as 0
- *     28  4  reserved, 0
- *   Payload: a zlib stream (RFC 1950) holding the entries, then the string table.
+ *     28  4  metadata length: the bytes of metadata at the end of the payload, 0 when there is none, at most 4096
+ *   Payload: a zlib stream (RFC 1950) holding the entries, then the string table, then the metadata.
  *   Entry, 20 bytes, sorted by address, with bit 0 of a function's address ignored; entries at one address keep the
  *   order this tool wrote them in, which for the ELF's symbols is the symbol table's order (the first name at an
  *   address is the one GBARecomp uses):
@@ -41,6 +42,13 @@
  *        linker computed; the name is the symbol it computed it from, or none for a section-relative one.
  *   Kinds 5-255 are unassigned.
  *   String table: NUL-terminated names of printable ASCII (0x21-0x7E), each stored once.
+ *   Metadata: UTF-8 without a byte order mark: one field per line, key=value, each line ending in one "\n", the last
+ *   one too. The keys, in this order: title (at most one, 1-128 characters), version (at most one, 1-32), language (at
+ *   most 16: a language tag of 2-3 lowercase ASCII letters, then any number of "-" followed by 1-8 ASCII letters or
+ *   digits, at most 35 characters: en, es, pt-BR), author (at most 16, 1-64) and base-sha1 (at most one: 40 lowercase
+ *   hexadecimal digits, the SHA-1 of the ROM the hack was made from). A value has no control characters (below U+0020,
+ *   or U+007F) and no space at either end, and its characters are counted as Unicode code points. A table without
+ *   metadata has none.
  *   Footer, embedded only, the last 16 bytes of the ROM:
  *     0   8  magic "ADMGSYMF"
  *     8   4  table offset in the file
@@ -91,6 +99,12 @@
  * --relocatable gives must be exactly one data object with a size, and a list that keeps no relocation at all stops the
  * tool, since GBARecomp refuses relocatable symbols without relocations.
  *
+ * --meta <file> holds the metadata described above, one field per line. The file may end its lines with \r\n and may
+ * hold blank lines and lines starting with #, which are skipped; spaces around the key and the value are dropped, #
+ * starts a comment only at the start of a line, and the keys may come in any order. Every rule above is checked, and a
+ * line that breaks one stops the tool with a message naming it. The fields are written in the order above, keeping the
+ * file's order among language lines and among author lines. Without --meta the table has no metadata.
+ *
  * The table starts at the first 16-byte boundary after the game's bytes: the end of the ELF's last segment loaded into
  * ROM. Embedding fails, and writes nothing, unless every byte from there to the end of the ROM is 0xFF and the table
  * and footer fit in it. Both modes first check that the ROM holds the ELF's ROM segments byte for byte after the
@@ -136,6 +150,8 @@
 #define NO_NAME 0xFFFFFFFFu
 #define FORMAT_VERSION 3
 #define FLAG_DERIVED 1u
+/* The most metadata the table holds, at the end of its payload. */
+#define META_MAX_LENGTH 4096u
 
 enum
 {
@@ -1499,8 +1515,10 @@ static uint8_t *buildStrings(struct Symbol *symbols, size_t count, uint32_t *len
     return strings;
 }
 
-/* The header and compressed payload, with both CRCs; romCrc is the ROM CRC-32 the caller computed. */
-static uint8_t *buildTable(struct Symbols *symbols, uint32_t romCrc, uint32_t *tableLength)
+/* The header and compressed payload, with both CRCs; romCrc is the ROM CRC-32 the caller computed, and meta the
+   normalized metadata (NULL with a length of 0 when the table has none). */
+static uint8_t *buildTable(struct Symbols *symbols, uint32_t romCrc, const uint8_t *meta, uint32_t metadataLength,
+                           uint32_t *tableLength)
 {
     size_t count = symbols->count;
     if (count == 0)
@@ -1508,7 +1526,7 @@ static uint8_t *buildTable(struct Symbols *symbols, uint32_t romCrc, uint32_t *t
     uint32_t stringLength;
     uint8_t *strings = buildStrings(symbols->items, count, &stringLength);
 
-    size_t payloadSize = count * ENTRY_SIZE + stringLength;
+    size_t payloadSize = count * ENTRY_SIZE + stringLength + metadataLength;
     uint8_t *payload = allocate(payloadSize);
     for (size_t i = 0; i < count; i++)
     {
@@ -1523,6 +1541,8 @@ static uint8_t *buildTable(struct Symbols *symbols, uint32_t romCrc, uint32_t *t
         put32(e + 16, s->nameOffset);
     }
     memcpy(payload + count * ENTRY_SIZE, strings, stringLength);
+    if (metadataLength)
+        memcpy(payload + count * ENTRY_SIZE + stringLength, meta, metadataLength);
 
     mz_ulong stored = mz_compressBound((mz_ulong)payloadSize);
     uint8_t *table = allocate(HEADER_SIZE + stored);
@@ -1543,7 +1563,7 @@ static uint8_t *buildTable(struct Symbols *symbols, uint32_t romCrc, uint32_t *t
     put32(table + 16, stringLength);
     put32(table + 20, romCrc);
     put32(table + 24, 0);
-    put32(table + 28, 0);
+    put32(table + 28, metadataLength);
     *tableLength = HEADER_SIZE + (uint32_t)stored;
     put32(table + 24, crc32Of(table, *tableLength));
 
@@ -1591,8 +1611,226 @@ static char **readNameList(const char *path, int *count)
     return names;
 }
 
+/* The metadata's keys, in the order the format writes them. */
+enum
+{
+    META_TITLE,
+    META_VERSION,
+    META_LANGUAGE,
+    META_AUTHOR,
+    META_BASE_SHA1,
+    META_KEY_COUNT,
+    META_MAX_FIELDS = 16,
+};
+
+static const char *const META_KEYS[META_KEY_COUNT] = { "title", "version", "language", "author", "base-sha1" };
+/* How many times a key may appear, and the most characters its value takes (Unicode code points). */
+static const size_t META_LIMITS[META_KEY_COUNT] = { 1, 1, 16, 16, 1 };
+static const size_t META_LENGTHS[META_KEY_COUNT] = { 128, 32, 35, 64, 40 };
+
+/*
+ * Reads the UTF-8 sequence at s, within end, into *out, and returns the bytes it takes, or 0 when the bytes aren't UTF-8:
+ * a bad leading or continuation byte, an overlong form, a surrogate, or a code point past U+10FFFF.
+ */
+static size_t utf8Sequence(const uint8_t *s, const uint8_t *end, uint32_t *out)
+{
+    uint32_t c = s[0], min;
+    size_t extra;
+    if (c < 0x80)
+    {
+        *out = c;
+        return 1;
+    }
+    else if (c >= 0xC2 && c <= 0xDF)
+    {
+        extra = 1;
+        min = 0x80;
+    }
+    else if (c >= 0xE0 && c <= 0xEF)
+    {
+        extra = 2;
+        min = 0x800;
+    }
+    else if (c >= 0xF0 && c <= 0xF4)
+    {
+        extra = 3;
+        min = 0x10000;
+    }
+    else
+        return 0;
+    if ((size_t)(end - s) <= extra)
+        return 0;
+    c &= 0x3Fu >> extra;
+    for (size_t i = 1; i <= extra; i++)
+    {
+        if ((s[i] & 0xC0) != 0x80)
+            return 0;
+        c = c << 6 | (s[i] & 0x3F);
+    }
+    if (c < min || c > 0x10FFFF || (c >= 0xD800 && c <= 0xDFFF))
+        return 0;
+    *out = c;
+    return extra + 1;
+}
+
+/* Whether value is a language tag: 2-3 lowercase ASCII letters, then any number of "-" and 1-8 ASCII letters or digits,
+   at most 35 characters in all (en, es, pt-BR). */
+static int isLanguageTag(const uint8_t *value, size_t length)
+{
+    if (length < 2 || length > 35)
+        return 0;
+    size_t i = 0;
+    while (i < length && value[i] >= 'a' && value[i] <= 'z')
+        i++;
+    if (i < 2 || i > 3)
+        return 0;
+    while (i < length)
+    {
+        if (value[i] != '-')
+            return 0;
+        size_t start = ++i;
+        while (i < length && ((value[i] >= 'a' && value[i] <= 'z') || (value[i] >= 'A' && value[i] <= 'Z') ||
+                              (value[i] >= '0' && value[i] <= '9')))
+            i++;
+        if (i == start || i - start > 8)
+            return 0;
+    }
+    return 1;
+}
+
+/*
+ * Reads a --meta file and returns its metadata as the table holds it: key=value lines, each ending in a newline, the keys
+ * in the order the format writes them (among language lines and among author lines, the file's order), and *length the
+ * bytes it takes. Stops the tool, naming the line, when the file breaks a rule of the format.
+ */
+static uint8_t *readMeta(const char *path, uint32_t *length)
+{
+    char *values[META_KEY_COUNT][META_MAX_FIELDS];
+    size_t counts[META_KEY_COUNT] = { 0 };
+    size_t size;
+    uint8_t *text = readFile(path, &size);
+    if (size >= 3 && text[0] == 0xEF && text[1] == 0xBB && text[2] == 0xBF)
+        fail("%s: the metadata is UTF-8 without a byte order mark, and the file starts with one", path);
+    size_t line = 0;
+    for (size_t at = 0; at < size;)
+    {
+        size_t next = at;
+        while (next < size && text[next] != '\n')
+            next++;
+        line++;
+        const uint8_t *start = text + at, *end = text + next;
+        at = next + 1;
+        if (end > start && end[-1] == '\r')
+            end--;
+        while (start < end && *start == ' ')
+            start++;
+        while (end > start && end[-1] == ' ')
+            end--;
+        if (start == end || *start == '#')
+            continue;
+        const uint8_t *equals = memchr(start, '=', (size_t)(end - start));
+        if (equals == NULL)
+            fail("%s:%zu: the line has no \"=\"; a metadata line is key=value", path, line);
+        const uint8_t *keyEnd = equals;
+        while (keyEnd > start && keyEnd[-1] == ' ')
+            keyEnd--;
+        const uint8_t *value = equals + 1;
+        while (value < end && *value == ' ')
+            value++;
+        size_t keyLength = (size_t)(keyEnd - start);
+        int which = -1;
+        for (int k = 0; k < META_KEY_COUNT && which < 0; k++)
+        {
+            if (strlen(META_KEYS[k]) == keyLength && memcmp(META_KEYS[k], start, keyLength) == 0)
+                which = k;
+        }
+        if (which < 0)
+        {
+            for (size_t i = 0; i < keyLength; i++)
+            {
+                if (start[i] < 0x21 || start[i] > 0x7E)
+                    fail("%s:%zu: the metadata's key has a character outside printable ASCII", path, line);
+            }
+            fail("%s:%zu: \"%.*s\" isn't a metadata key (title, version, language, author or base-sha1)", path, line,
+                 (int)keyLength, (const char *)start);
+        }
+        if (counts[which] == META_LIMITS[which])
+        {
+            if (META_LIMITS[which] == 1)
+                fail("%s:%zu: the metadata gives %s more than once", path, line, META_KEYS[which]);
+            fail("%s:%zu: the metadata gives %s more than %zu times", path, line, META_KEYS[which],
+                 META_LIMITS[which]);
+        }
+        if (value == end)
+            fail("%s:%zu: %s has an empty value", path, line, META_KEYS[which]);
+        size_t characters = 0;
+        for (const uint8_t *p = value; p < end;)
+        {
+            uint32_t c;
+            size_t bytes = utf8Sequence(p, end, &c);
+            if (bytes == 0)
+                fail("%s:%zu: %s's value isn't UTF-8", path, line, META_KEYS[which]);
+            if (c < 0x20 || c == 0x7F)
+                fail("%s:%zu: %s's value has a control character", path, line, META_KEYS[which]);
+            characters++;
+            p += bytes;
+        }
+        if (characters > META_LENGTHS[which])
+            fail("%s:%zu: %s's value is %zu characters; it has at most %zu", path, line, META_KEYS[which],
+                 characters, META_LENGTHS[which]);
+        if (which == META_LANGUAGE && !isLanguageTag(value, (size_t)(end - value)))
+            fail("%s:%zu: %s's value isn't a language tag: 2-3 lowercase ASCII letters, then \"-\" and 1-8 ASCII "
+                 "letters or digits, any number of times, as en, es or pt-BR",
+                 path, line, META_KEYS[which]);
+        if (which == META_BASE_SHA1)
+        {
+            int hex = (end - value) == 40;
+            for (const uint8_t *p = value; p < end && hex; p++)
+                hex = (*p >= '0' && *p <= '9') || (*p >= 'a' && *p <= 'f');
+            if (!hex)
+                fail("%s:%zu: base-sha1 has to be 40 lowercase hexadecimal digits", path, line);
+        }
+        size_t valueLength = (size_t)(end - value);
+        char *copy = allocate(valueLength + 1);
+        memcpy(copy, value, valueLength);
+        copy[valueLength] = '\0';
+        values[which][counts[which]++] = copy;
+    }
+    size_t total = 0;
+    for (int k = 0; k < META_KEY_COUNT; k++)
+    {
+        for (size_t i = 0; i < counts[k]; i++)
+            total += strlen(META_KEYS[k]) + strlen(values[k][i]) + 2;
+    }
+    if (total > META_MAX_LENGTH)
+        fail("%s: the metadata is %zu bytes; the table holds at most %u", path, total, META_MAX_LENGTH);
+    uint8_t *bytes = allocate(total);
+    size_t used = 0;
+    for (int k = 0; k < META_KEY_COUNT; k++)
+    {
+        for (size_t i = 0; i < counts[k]; i++)
+        {
+            size_t keySize = strlen(META_KEYS[k]), valueSize = strlen(values[k][i]);
+            memcpy(bytes + used, META_KEYS[k], keySize);
+            used += keySize;
+            bytes[used++] = '=';
+            memcpy(bytes + used, values[k][i], valueSize);
+            used += valueSize;
+            bytes[used++] = '\n';
+            free(values[k][i]);
+        }
+    }
+    free(text);
+    *length = (uint32_t)used;
+    return bytes;
+}
+
 static char **relocatableNames;
 static int relocatableCount, relocatableGiven;
+/* The metadata --meta read, in the form the table holds it; NULL with a length of 0 when there is none. */
+static uint8_t *metaText;
+static uint32_t metaLength;
+static int metaGiven;
 
 /*
  * Embeds into an extended ROM: its table goes after the file's last byte, at the next 16-byte boundary with zeros
@@ -1617,7 +1855,7 @@ static void embedExtended(const struct Elf *elf, uint8_t *file, size_t fileSize,
     memcpy(out, file, fileSize);
     memset(out + fileSize, 0, tableOffset - fileSize);
     uint32_t tableLength;
-    uint8_t *table = buildTable(&symbols, crc32Of(out, tableOffset), &tableLength);
+    uint8_t *table = buildTable(&symbols, crc32Of(out, tableOffset), metaText, metaLength, &tableLength);
     size_t outSize = tableOffset + tableLength + FOOTER_SIZE;
     out = realloc(out, outSize);
     if (out == NULL)
@@ -1662,7 +1900,7 @@ static void embed(const char *elfPath, const char *romPath, char **notCovered, i
     struct Symbols symbols = readTable(&elf, rom, romSize, notCovered, notCoveredCount, relocatableNames,
                                        relocatableCount, &summary);
     uint32_t tableLength;
-    uint8_t *table = buildTable(&symbols, crc32Of(rom, tableOffset), &tableLength);
+    uint8_t *table = buildTable(&symbols, crc32Of(rom, tableOffset), metaText, metaLength, &tableLength);
     size_t needed = (size_t)(tableOffset - gameEnd) + tableLength + FOOTER_SIZE;
     if (needed > romSize - gameEnd)
         fail("the symbol table needs %zu bytes, but only %zu bytes of 0xFF padding follow the game at 0x%X", needed,
@@ -1693,7 +1931,7 @@ static void sidecar(const char *elfPath, const char *romPath, const char *outPat
     struct Symbols symbols = readTable(&elf, rom, cartridgeSize, notCovered, notCoveredCount, relocatableNames,
                                        relocatableCount, &summary);
     uint32_t tableLength;
-    uint8_t *table = buildTable(&symbols, crc32Of(rom, romSize), &tableLength);
+    uint8_t *table = buildTable(&symbols, crc32Of(rom, romSize), metaText, metaLength, &tableLength);
     writeFile(outPath, table, tableLength);
     printSummary(&summary);
     free(table);
@@ -1702,8 +1940,9 @@ static void sidecar(const char *elfPath, const char *romPath, const char *outPat
 
 static int usage(void)
 {
-    fputs("Usage: admgsym embed [--not-covered <symbol>]... [--relocatable <file>] <elf> <rom>\n"
-          "       admgsym sidecar [--not-covered <symbol>]... [--relocatable <file>] <elf> <rom> <out.admgsym>\n",
+    fputs("Usage: admgsym embed [--not-covered <symbol>]... [--relocatable <file>] [--meta <file>] <elf> <rom>\n"
+          "       admgsym sidecar [--not-covered <symbol>]... [--relocatable <file>] [--meta <file>] <elf> <rom>\n"
+          "           <out.admgsym>\n",
           stderr);
     return 2;
 }
@@ -1729,6 +1968,13 @@ int main(int argc, char **argv)
                 return usage();
             relocatableGiven = 1;
             relocatableNames = readNameList(argv[++i], &relocatableCount);
+        }
+        else if (strcmp(argv[i], "--meta") == 0)
+        {
+            if (i + 1 >= argc || metaGiven)
+                return usage();
+            metaGiven = 1;
+            metaText = readMeta(argv[++i], &metaLength);
         }
         else
             paths[pathCount++] = argv[i];

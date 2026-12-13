@@ -30,6 +30,12 @@ file's last segment instead, with the footer still the file's last 16 bytes. ADM
 it, and so do ADMG-101's recipe tools, so a recipe's symbols can be made without the ELF. The format is described at the
 top of `tools/admgsym/admgsym.c`.
 
+The build passes `admg-meta.txt` from the repository's root to admgsym when it exists (`ADMG_META` names another file):
+the game's title, version, languages, authors and the SHA-1 of the ROM the hack was made from. ADMG-101's launcher shows
+the title and version as the game's name. Without the file, or with `ADMG_SYMBOLS=0`, the ROM has no metadata. The fork
+ships no `admg-meta.txt`; a hack's author writes one.
+`tools/admg101/admg-meta.example.txt` shows every key.
+
 The table carries the tables mods can move too. `tools/admg101/relocatable-symbols.txt` lists them, in the order
 ADMG-101 numbers them (ADMG-101's `tools/recipe/relocatable-symbols.txt` holds the same list); the Makefile passes it
 as `--relocatable`. The table numbers each one from 1 and keeps the relocations ADMG-101's recompiler reads for them:
@@ -47,7 +53,7 @@ of which it prints the first ten stretches when it runs.
 It is on by default from build 41, except with LTO (`RELEASE=1` turns that on), which removes at least one table it has
 to find (`gADMG_AddedTrainers`). `ADMG_SYMBOLS=0` leaves it out, which changes the ROM's bytes. Changing the value
 rebuilds the ROM. A `.gba` build fails, and the ROM is deleted, if the table doesn't fit in the padding or the padding
-isn't all 0xFF. `admgsym sidecar [--relocatable <list>] <elf> <rom> <out.admgsym>` writes the same table to its own file
+isn't all 0xFF. `admgsym sidecar [--relocatable <list>] [--meta <file>] <elf> <rom> <out.admgsym>` writes the same table to its own file
 instead, with the ROM CRC-32 taken over the whole ROM, leaving the ROM as it is.
 
 ## Going past 32 MiB (ADMG-101 only)
