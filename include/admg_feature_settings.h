@@ -47,6 +47,10 @@ enum ADMG_FeatureSettingId
 #define ADMG_BERRY_MUTATION_CHANCE_MIN 0
 #define ADMG_BERRY_MUTATION_CHANCE_MAX 100
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetFeatureSetting(ADMG_Word setting);
+#if TESTING
+void ADMG_TestSetFeatureSetting(u32 setting, u32 value);
+void ADMG_TestClearFeatureSettings(void);
+#endif
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetFeatureSettingDefault(ADMG_Word setting);
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_IsFeatureSettingKnown(ADMG_Word setting);
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetKantoVersion(void);

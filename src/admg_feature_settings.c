@@ -8,8 +8,55 @@
 #include "admg_retention.h"
 #include "script.h"
 
+#if TESTING
+#define ADMG_TEST_FEATURE_SETTING_OVERRIDES_MAX 16
+
+struct ADMG_TestFeatureSettingOverride
+{
+    u32 setting;
+    u32 value;
+};
+
+static struct ADMG_TestFeatureSettingOverride sTestFeatureSettingOverrides[ADMG_TEST_FEATURE_SETTING_OVERRIDES_MAX];
+static u32 sTestFeatureSettingOverrideCount;
+
+void ADMG_TestSetFeatureSetting(u32 setting, u32 value)
+{
+    for (u32 i = 0; i < sTestFeatureSettingOverrideCount; i++)
+    {
+        if (sTestFeatureSettingOverrides[i].setting == setting)
+        {
+            sTestFeatureSettingOverrides[i].value = value;
+            return;
+        }
+    }
+    if (sTestFeatureSettingOverrideCount < ADMG_TEST_FEATURE_SETTING_OVERRIDES_MAX)
+    {
+        sTestFeatureSettingOverrides[sTestFeatureSettingOverrideCount].setting = setting;
+        sTestFeatureSettingOverrides[sTestFeatureSettingOverrideCount].value = value;
+        sTestFeatureSettingOverrideCount++;
+    }
+    else
+    {
+        Test_ExitWithResult(TEST_RESULT_ERROR, __LINE__, "ADMG_TestSetFeatureSetting: override table full");
+    }
+}
+
+void ADMG_TestClearFeatureSettings(void)
+{
+    sTestFeatureSettingOverrideCount = 0;
+}
+#endif
+
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetFeatureSetting(ADMG_Word setting)
 {
+#if TESTING
+    for (u32 i = 0; i < sTestFeatureSettingOverrideCount; i++)
+    {
+        if (sTestFeatureSettingOverrides[i].setting == setting)
+            return sTestFeatureSettingOverrides[i].value;
+    }
+#endif
     return ADMG_GetFeatureSettingDefault(setting);
 }
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetFeatureSettingDefault(ADMG_Word setting)

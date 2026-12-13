@@ -13,6 +13,8 @@
 #include "test_runner.h"
 #include "test/test.h"
 #include "test/battle.h"
+#include "admg_feature_settings.h"
+#include "admg_state.h"
 
 #define TIMEOUT_SECONDS 60
 
@@ -200,6 +202,9 @@ static void ClearSaveBlocks(void)
     ClearSav3();
     // Game strings use EOS, so a zeroed player name is not terminated.
     gSaveBlock2Ptr->playerName[0] = EOS;
+    ADMG_InitRegionalEventData();
+    ADMG_TestClearFeatureSettings();
+    memset(&gMapHeader, 0, sizeof(gMapHeader));
 }
 
 void CB2_TestRunner(void)
