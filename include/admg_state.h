@@ -1,8 +1,10 @@
 #ifndef ADMG_STATE_H
 #define ADMG_STATE_H
 
+#include "global.h"
 #include "admg_native.h"
 #include "constants/admg_state_ids.h"
+#include "constants/trainer_tower.h"
 
 /* Checked interfaces retain a success channel independent of the stored value.
  * Producers must use the wide ID before narrowing. Zero flags are intentional
@@ -77,7 +79,7 @@ ADMG_NATIVE_ENTRY bool8 ADMG_EndStateAccessCheck(u64 generation);
 
 // Keep these banks outside the legacy save roots
 // Of the banks declared here, native save slots include Kanto flags and vars,
-// Union Room visibility and regional context
+// Union Room visibility, regional context and Kanto services
 // Scratch and feature-binding banks are not included; mod persistence is separate
 extern u8 gADMG_KantoFlags[288];
 extern u32 gADMG_KantoVars[224];
@@ -87,6 +89,35 @@ extern u8 gADMG_NativeSpecialScratch[1];
 extern u32 gADMG_TextColorScratch[2];
 extern u8 gADMG_FeatureBindingFlags[(ADMG_STATE_FEATURE_BINDING_FLAGS_COUNT + 7) / 8];
 extern u32 gADMG_FeatureBindingVars[ADMG_STATE_FEATURE_BINDING_VARS_COUNT];
+
+// FireRed's per-run service state keeps its own saved section so SaveBlock1's
+// layout stays the same in every build
+struct ADMG_KantoServices
+{
+    u32 towerChallengeId;
+    struct TrainerTower trainerTower[NUM_TOWER_CHALLENGE_TYPES];
+    u8 rivalName[PLAYER_NAME_LENGTH + 1];
+    struct DaycareMon route5DayCareMon;
+    struct Roamer kantoRoamer;
+};
+
+extern struct ADMG_KantoServices gADMG_KantoServices;
+
+// FireRed builds keep this state inside SaveBlock1; every other build uses the saved section
+#if IS_FRLG && FREE_TRAINER_TOWER == FALSE
+#define ADMG_TOWER_CHALLENGE_ID (gSaveBlock1Ptr->towerChallengeId)
+#define ADMG_TRAINER_TOWER (gSaveBlock1Ptr->trainerTower)
+#else
+#define ADMG_TOWER_CHALLENGE_ID (gADMG_KantoServices.towerChallengeId)
+#define ADMG_TRAINER_TOWER (gADMG_KantoServices.trainerTower)
+#endif
+#if IS_FRLG
+#define ADMG_RIVAL_NAME (gSaveBlock1Ptr->rivalName)
+#define ADMG_ROUTE5_DAYCARE_MON (gSaveBlock1Ptr->route5DayCareMon)
+#else
+#define ADMG_RIVAL_NAME (gADMG_KantoServices.rivalName)
+#define ADMG_ROUTE5_DAYCARE_MON (gADMG_KantoServices.route5DayCareMon)
+#endif
 
 struct ADMG_SaveRegion;
 // Describe the ADMG_SAVE_REGIONAL_REGIONS sections included in native saves

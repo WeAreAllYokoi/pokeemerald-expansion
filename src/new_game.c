@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_state.h"
 #include "admg_character.h"
 #include "admg_feature_state.h"
 #include "admg_feature_bindings.h"
@@ -173,7 +174,7 @@ void NewGameInitData(void)
         RtcReset();
 
 #if IS_FRLG
-    StringCopy(rivalName, gSaveBlock1Ptr->rivalName);
+    StringCopy(rivalName, ADMG_RIVAL_NAME);
 #endif
     gDifferentSaveFile = TRUE;
     gSaveBlock2Ptr->encryptionKey = 0;
@@ -224,7 +225,7 @@ void NewGameInitData(void)
     else
         RunScriptImmediately(EventScript_ResetAllMapFlags);
 #if IS_FRLG
-        StringCopy(gSaveBlock1Ptr->rivalName, rivalName);
+        StringCopy(ADMG_RIVAL_NAME, rivalName);
 #endif
     ResetMiniGamesRecords();
     InitUnionRoomChatRegisteredTexts();

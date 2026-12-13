@@ -442,24 +442,39 @@ ADMG_NATIVE_ENTRY u32 ADMG_GetWildEncounterHeaderCount(void)
     return count;
 }
 
-ADMG_NATIVE_ENTRY u32 GetCurrentMapWildMonHeaderId(void)
+ADMG_NATIVE_ENTRY u32 ADMG_FindWildMonHeaderForMap(u32 mapId)
 {
     u32 count = ADMG_GetWildEncounterHeaderCount();
+    u32 preferredVersion = ADMG_GetKantoVersion() + 1;
+    u32 fallback = HEADER_NONE;
+
     for (u32 i = 0; i < count; i++)
     {
-        if (gWildMonHeaders[i].mapId == gSaveBlock1Ptr->location.mapId)
-        {
-            if (gSaveBlock1Ptr->location.mapId == MAP_ALTERING_CAVE)
-            {
-                u32 variant = VarGet(VAR_ALTERING_CAVE_WILD_SET);
-                if (variant >= NUM_ALTERING_CAVE_TABLES)
-                    variant = 0;
-                return i + variant < count ? i + variant : HEADER_NONE;
-            }
+        if (gWildMonHeaders[i].mapId != mapId)
+            continue;
+        if (gWildMonHeaderVersions[i] == 0 || gWildMonHeaderVersions[i] == preferredVersion)
             return i;
-        }
+        if (fallback == HEADER_NONE)
+            fallback = i;
     }
-    return HEADER_NONE;
+    return fallback;
+}
+
+ADMG_NATIVE_ENTRY u32 GetCurrentMapWildMonHeaderId(void)
+{
+    u32 headerId = ADMG_FindWildMonHeaderForMap(gSaveBlock1Ptr->location.mapId);
+
+    if (headerId == HEADER_NONE)
+        return HEADER_NONE;
+    if (gSaveBlock1Ptr->location.mapId == MAP_ALTERING_CAVE)
+    {
+        u32 count = ADMG_GetWildEncounterHeaderCount();
+        u32 variant = VarGet(VAR_ALTERING_CAVE_WILD_SET);
+        if (variant >= NUM_ALTERING_CAVE_TABLES)
+            variant = 0;
+        return headerId + variant < count ? headerId + variant : HEADER_NONE;
+    }
+    return headerId;
 }
 
 ADMG_NATIVE_ENTRY u32 ADMG_GetTimeEncounterFallback(void)
@@ -757,7 +772,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
 
             if (TryStartRoamerEncounter())
             {
-                roamer = &gSaveBlock1Ptr->roamer[gEncounteredRoamerIndex];
+                roamer = GetRoamer(gEncounteredRoamerIndex);
                 if (!IsWildLevelAllowedByRepel(roamer->level))
                     return FALSE;
 
@@ -808,7 +823,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
 
             if (TryStartRoamerEncounter())
             {
-                roamer = &gSaveBlock1Ptr->roamer[gEncounteredRoamerIndex];
+                roamer = GetRoamer(gEncounteredRoamerIndex);
                 if (!IsWildLevelAllowedByRepel(roamer->level))
                     return FALSE;
 
@@ -1320,6 +1335,7 @@ bool32 MapHasNoEncounterData(void)
 }
 
 ADMG_RETAIN_FUNCTION(ADMG_GetWildEncounterHeaderCount);
+ADMG_RETAIN_FUNCTION(ADMG_FindWildMonHeaderForMap);
 ADMG_RETAIN_FUNCTION(GetCurrentMapWildMonHeaderId);
 ADMG_RETAIN_FUNCTION(ADMG_GetEffectiveEncounterTime);
 ADMG_RETAIN_FUNCTION(ADMG_GetEffectiveEncounterInfo);
@@ -1328,11 +1344,7 @@ ADMG_RETAIN_FUNCTION(ADMG_GetTimeEncounterFallback);
 
 ADMG_NATIVE_ENTRY u32 ADMG_FindWildEncounterHeader(u32 mapId)
 {
-    u32 count = ADMG_GetWildEncounterHeaderCount();
-    for (u32 i = 0; i < count; i++)
-        if (gWildMonHeaders[i].mapId == mapId)
-            return i;
-    return HEADER_NONE;
+    return ADMG_FindWildMonHeaderForMap(mapId);
 }
 ADMG_RETAIN_FUNCTION(ADMG_FindWildEncounterHeader);
 

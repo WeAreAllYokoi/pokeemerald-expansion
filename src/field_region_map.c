@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_region.h"
 #include "admg_feature_bindings.h"
 #include "bg.h"
 #include "event_data.h"
@@ -233,7 +234,7 @@ static void PrintTitleWindowText(void)
 {
     static const u8 FlyPromptText[] = _("{R_BUTTON} FLY");
     const u8 *region;
-    if (IS_FRLG)
+    if (ADMG_IsFrlgContext())
         region = gText_Kanto;
     else
         region = gText_Hoenn;

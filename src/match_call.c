@@ -1743,43 +1743,34 @@ static void PopulateSpeciesFromTrainerLocation(int matchCallId, u8 *destStr)
     enum Species species[2];
     int numSpecies;
     u8 slot;
-    u32 i = 0;
+    u32 i;
     enum TimeOfDay timeOfDay;
 
-    if (gWildMonHeaders[i].mapId != MAP_UNDEFINED) // Redundant: the loop and the check after it already handle an empty table.
-    {
-        while (gWildMonHeaders[i].mapId != MAP_UNDEFINED)
-        {
-            if (gWildMonHeaders[i].mapId == gRematchTable[matchCallId].mapId)
-                break;
+    i = ADMG_FindWildMonHeaderForMap(gRematchTable[matchCallId].mapId);
 
-            i++;
+    if (i != HEADER_NONE)
+    {
+        timeOfDay = GetTimeOfDayForEncounters(i, WILD_AREA_LAND);
+        numSpecies = 0;
+        if (gWildMonHeaders[i].encounterTypes[timeOfDay].landMonsInfo)
+        {
+            slot = GetLandEncounterSlotForMatchCall();
+            species[numSpecies] = gWildMonHeaders[i].encounterTypes[timeOfDay].landMonsInfo->wildPokemon[slot].species;
+            numSpecies++;
         }
 
-        if (gWildMonHeaders[i].mapId != MAP_UNDEFINED)
+        timeOfDay = GetTimeOfDayForEncounters(i, WILD_AREA_WATER);
+        if (gWildMonHeaders[i].encounterTypes[timeOfDay].waterMonsInfo)
         {
-            timeOfDay = GetTimeOfDayForEncounters(i, WILD_AREA_LAND);
-            numSpecies = 0;
-            if (gWildMonHeaders[i].encounterTypes[timeOfDay].landMonsInfo)
-            {
-                slot = GetLandEncounterSlotForMatchCall();
-                species[numSpecies] = gWildMonHeaders[i].encounterTypes[timeOfDay].landMonsInfo->wildPokemon[slot].species;
-                numSpecies++;
-            }
+            slot = GetWaterEncounterSlotForMatchCall();
+            species[numSpecies] = gWildMonHeaders[i].encounterTypes[timeOfDay].waterMonsInfo->wildPokemon[slot].species;
+            numSpecies++;
+        }
 
-            timeOfDay = GetTimeOfDayForEncounters(i, WILD_AREA_WATER);
-            if (gWildMonHeaders[i].encounterTypes[timeOfDay].waterMonsInfo)
-            {
-                slot = GetWaterEncounterSlotForMatchCall();
-                species[numSpecies] = gWildMonHeaders[i].encounterTypes[timeOfDay].waterMonsInfo->wildPokemon[slot].species;
-                numSpecies++;
-            }
-
-            if (numSpecies)
-            {
-                StringCopy(destStr, GetSpeciesName(species[Random() % numSpecies]));
-                return;
-            }
+        if (numSpecies)
+        {
+            StringCopy(destStr, GetSpeciesName(species[Random() % numSpecies]));
+            return;
         }
     }
 

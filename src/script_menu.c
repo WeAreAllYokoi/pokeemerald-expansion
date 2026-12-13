@@ -20,8 +20,12 @@
 #include "pokemon_icon.h"
 #include "pokemon.h"
 #include "admg_native.h"
+#include "admg_region.h"
 #include "admg_registry.h"
+#include "admg_feature_settings.h"
 #include "admg_retention.h"
+#include "config/overworld.h"
+#include "constants/admg_state_ids.h"
 #include "constants/field_specials.h"
 #include "constants/items.h"
 #include "constants/script_menu.h"
@@ -512,7 +516,21 @@ void DrawMultichoiceMenuInternal(u8 left, u8 top, u8 multichoiceId, bool8 ignore
 
 static void DrawMultichoiceMenu(u8 left, u8 top, u8 multichoiceId, bool8 ignoreBPress, u8 cursorPos)
 {
-    DrawMultichoiceMenuInternal(left, top, multichoiceId, ignoreBPress, cursorPos, sMultichoiceLists[multichoiceId].list, sMultichoiceLists[multichoiceId].count);
+    const struct MenuAction *actions;
+    u32 count;
+
+    if (multichoiceId == MULTI_GAME_CORNER_POKEMON_PRIZES
+     && ADMG_GetKantoVersion() == KANTO_VERSION_LEAFGREEN)
+    {
+        actions = sMultichoiceList_GameCornerPokemonPrizesLeafGreen;
+        count = ARRAY_COUNT(sMultichoiceList_GameCornerPokemonPrizesLeafGreen);
+    }
+    else
+    {
+        actions = sMultichoiceLists[multichoiceId].list;
+        count = sMultichoiceLists[multichoiceId].count;
+    }
+    DrawMultichoiceMenuInternal(left, top, multichoiceId, ignoreBPress, cursorPos, actions, count);
 }
 
 #define tLeft           data[0]
@@ -783,7 +801,7 @@ static void CreatePCMultichoice(void)
         pixelWidth = DisplayTextAndGetWidth(sPCNameStrings[i], pixelWidth);
     }
 
-    if (FlagGet(FLAG_SYS_GAME_CLEAR))
+    if (ADMG_IsFrlgContext() ? FlagGet(ADMG_KANTO_FLAG_SYS_GAME_CLEAR) : FlagGet(FLAG_SYS_GAME_CLEAR))
     {
         pixelWidth = DisplayTextAndGetWidth(gText_HallOfFame, pixelWidth);
     }
@@ -791,7 +809,7 @@ static void CreatePCMultichoice(void)
     width = ConvertPixelWidthToTileWidth(pixelWidth);
 
     // Include Hall of Fame option if player is champion
-    if (FlagGet(FLAG_SYS_GAME_CLEAR))
+    if (ADMG_IsFrlgContext() ? FlagGet(ADMG_KANTO_FLAG_SYS_GAME_CLEAR) : FlagGet(FLAG_SYS_GAME_CLEAR))
     {
         numChoices = 4;
         windowId = CreateWindowFromRect(0, 0, width, 8);
@@ -807,10 +825,10 @@ static void CreatePCMultichoice(void)
         AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_LogOff, x, 33, TEXT_SKIP_DRAW, NULL);
     }
 
-    // Change PC name if player has met Lanette
-    if (FlagGet(FLAG_SYS_PC_LANETTE))
+    // Change PC name if player has met Lanette (Bill in an FRLG context)
+    if (FlagGet(ADMG_IsFrlgContext() ? ADMG_KANTO_FLAG_SYS_PC_LANETTE : FLAG_SYS_PC_LANETTE))
     {
-        if (IS_FRLG)
+        if (ADMG_IsFrlgContext())
             AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_BillsPc, x, 1, TEXT_SKIP_DRAW, NULL);
         else
             AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_LanettesPC, x, 1, TEXT_SKIP_DRAW, NULL);

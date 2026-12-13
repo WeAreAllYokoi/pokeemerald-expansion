@@ -55,6 +55,7 @@ ADMG_RETAIN_FUNCTION(ADMG_TryGetSSTidalLocation);
 ADMG_RETAIN_DATA(gADMG_BattleIntro);
 ADMG_RETAIN_FUNCTION(ADMG_FinishBattleTransition);
 ADMG_RETAIN_DATA(gADMG_KantoFlags);
+ADMG_RETAIN_DATA(gADMG_KantoServices);
 ADMG_RETAIN_DATA(gADMG_KantoVars);
 ADMG_RETAIN_DATA(gADMG_UnionVisibility);
 ADMG_RETAIN_DATA(gADMG_NativeSpecialScratch);

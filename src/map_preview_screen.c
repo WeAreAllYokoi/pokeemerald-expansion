@@ -1,6 +1,9 @@
 #include "global.h"
 #include "admg_feature_policies.h"
+#include "admg_feature_settings.h"
+#include "admg_region.h"
 #include "admg_retention.h"
+#include "config/overworld.h"
 #include "event_data.h"
 #include "admg_state.h"
 #include "field_screen_effect.h"
@@ -345,9 +348,16 @@ static const struct BgTemplate sMapPreviewBgTemplate[1] = {
     }
 };
 
+static bool32 MapPreviewsEnabled(void)
+{
+    if (ADMG_IsFrlgContext() && ADMG_GetFeatureSetting(ADMG_SETTING_KANTO_MAP_PREVIEWS) == KANTO_MAP_PREVIEWS_ON)
+        return TRUE;
+    return ADMG_GetFeaturePolicy(ADMG_POLICY_MAP_PREVIEWS) != 0;
+}
+
 bool32 ShouldRunMapPreview(void)
 {
-    if (ADMG_GetFeaturePolicy(ADMG_POLICY_MAP_PREVIEWS) && FlagGet(FLAG_HIDE_MAP_NAME_POPUP) != TRUE && GetLastUsedWarpMapSectionId() != gMapHeader.regionMapSectionId)
+    if (MapPreviewsEnabled() && FlagGet(FLAG_HIDE_MAP_NAME_POPUP) != TRUE && GetLastUsedWarpMapSectionId() != gMapHeader.regionMapSectionId)
         return TRUE;
 
     return FALSE;

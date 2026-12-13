@@ -1479,7 +1479,7 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
             }
             if (gTasks[taskId].tIsPlayerHouse)
             {
-                if (IS_FRLG)
+                if (ADMG_IsFrlgContext())
                     StringCopy(gStringVar1, COMPOUND_STRING("PROF. OAK"));
                 else
                     StringCopy(gStringVar1, COMPOUND_STRING("PROF. BIRCH"));

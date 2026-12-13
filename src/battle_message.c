@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_region.h"
 #include "admg_native.h"
 #include "admg_retention.h"
 #include "admg_trainer_actor.h"
@@ -910,6 +911,19 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_LOSTSOMEOFITSHP]                      = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} lost some of its HP!"),
     [STRINGID_BELCHCANTUSE]                         = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} hasn't eaten any held Berries, so it can't possibly belch!\p"),
 };
+
+// The PC transfer strings name the PC's creator: Bill in an FRLG context, Lanette otherwise.
+static const u8 *GetPcTransferString(u32 stringId)
+{
+    if (ADMG_IsFrlgContext())
+    {
+        if (stringId == STRINGID_PKMNTRANSFERREDLANETTESPC)
+            return gText_PkmnTransferredBillsPC;
+        if (stringId == STRINGID_PKMNBOXLANETTESPCFULL)
+            return gText_PkmnTransferredBillsPCBoxFull;
+    }
+    return gBattleStringsTable[stringId];
+}
 
 const u16 gTrainerUsedItemStringIds[] =
 {
@@ -2824,7 +2838,7 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         }
         else
         {
-            stringPtr = gBattleStringsTable[stringID];
+            stringPtr = GetPcTransferString(stringID);
         }
         break;
     }
@@ -3072,12 +3086,11 @@ static const u8 *BattleStringGetOpponentNameByTrainerId(enum TrainerId trainerId
 
         if (trainerClass == TRAINER_CLASS_RIVAL_EARLY_FRLG || trainerClass == TRAINER_CLASS_RIVAL_LATE_FRLG || trainerClass == TRAINER_CLASS_CHAMPION_FRLG)
         {
-            if (gSaveBlock2Ptr == NULL || (IS_FRLG && gSaveBlock1Ptr == NULL))
+            if (gSaveBlock2Ptr == NULL || (ADMG_IsFrlgContext() && gSaveBlock1Ptr == NULL))
             { ADMG_StateAccessRejected(trainerId, __func__); return sText_EmptyString4; }
-#if IS_FRLG
-            if (!DoesStringProperlyTerminate(gSaveBlock1Ptr->rivalName, sizeof(gSaveBlock1Ptr->rivalName)))
+            if (ADMG_IsFrlgContext()
+                && !DoesStringProperlyTerminate(ADMG_RIVAL_NAME, sizeof(ADMG_RIVAL_NAME)))
             { ADMG_StateAccessRejected(trainerId, __func__); return sText_EmptyString4; }
-#endif
             toCpy = GetExpandedPlaceholder(PLACEHOLDER_ID_RIVAL);
         }
         else
@@ -3578,8 +3591,8 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 toCpy = text;
                 break;
             case B_TXT_PC_CREATOR_NAME: // lanette pc
-                if (FlagGet(FLAG_SYS_PC_LANETTE))
-                    toCpy = IS_FRLG ? sText_Bills : sText_Lanettes;
+                if (FlagGet(ADMG_IsFrlgContext() ? ADMG_KANTO_FLAG_SYS_PC_LANETTE : FLAG_SYS_PC_LANETTE))
+                    toCpy = ADMG_IsFrlgContext() ? sText_Bills : sText_Lanettes;
                 else
                     toCpy = sText_Someones;
                 break;
@@ -3717,7 +3730,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 toCpy = textStart;
                 if (HasAnyBattleFlags(BATTLE_TYPE_CATCH_TUTORIAL))
                 {
-                    if (IS_FRLG)
+                    if (ADMG_IsFrlgContext())
                         textStart = StringCopy(textStart, COMPOUND_STRING("The old man"));
                     else
                         textStart = StringCopy(textStart, COMPOUND_STRING("WALLY"));
@@ -3997,7 +4010,7 @@ void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
         {
         case B_BUFF_STRING: // battle string
             hword = T1_READ_16(&src[srcID + 1]);
-            do { if (!ADMG_BattleBufferAppend(dst, dstSize, &length, generation, gBattleStringsTable[hword])) goto ADMG_reject; } while (0);
+            do { if (!ADMG_BattleBufferAppend(dst, dstSize, &length, generation, GetPcTransferString(hword))) goto ADMG_reject; } while (0);
             srcID += 3;
             break;
         case B_BUFF_NUMBER: // int to string

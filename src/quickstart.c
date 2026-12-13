@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_state.h"
 #include "admg_character.h"
 #include "admg_developer_tools.h"
 #include "admg_retention.h"
@@ -93,7 +94,7 @@ static void CB2_SkipToNewGame(void)
         StringCopy_PlayerName(gSaveBlock2Ptr->playerName, textPtr);
 
 #if IS_FRLG
-        StringCopy_PlayerName(gSaveBlock1Ptr->rivalName, sText_Rival);
+        StringCopy_PlayerName(ADMG_RIVAL_NAME, sText_Rival);
 #endif  // IS_FRLG
 
         ResetSpriteData();

@@ -72,7 +72,7 @@
 enum __attribute__((packed)) CategoryOWE
 {
     // If Roamers are used, they will exist as values, implicitly, within this enum.
-    OWE_CATEGORY_MASS_OUTBREAK = ROAMER_COUNT,
+    OWE_CATEGORY_MASS_OUTBREAK = ADMG_TOTAL_ROAMER_COUNT,
     OWE_CATEGORY_FEEBAS,
     OWE_CATEGORY_WILD,
     OWE_CATEGORY_UNDEFINED
@@ -90,8 +90,8 @@ struct InfoOWE
 };
 
 
-#if WE_OW_ENCOUNTERS == TRUE && ROAMER_COUNT > OWE_MAX_ROAMERS
-#error "ROAMER_COUNT needs to be less than OWE_MAX_ROAMERS due to it being stored in the u8 field warpArrowSpriteId"
+#if WE_OW_ENCOUNTERS == TRUE && ADMG_TOTAL_ROAMER_COUNT > OWE_MAX_ROAMERS
+#error "ADMG_TOTAL_ROAMER_COUNT needs to be less than OWE_MAX_ROAMERS due to it being stored in the u8 field warpArrowSpriteId"
 #endif
 
 #if ADMG_DEFAULT_OW_POKEMON_OBJECT_EVENTS == FALSE && WE_OW_ENCOUNTERS == TRUE // Check the compiled OW_POKEMON_OBJECT_EVENTS default against WE_OW_ENCOUNTERS
@@ -248,7 +248,7 @@ ADMG_RETAIN_FUNCTION(ADMG_GetOWEBehaviorForSpecies);
 
 ADMG_NATIVE_ENTRY bool32 ADMG_OverworldEncountersAvailable(void)
 {
-    return OW_POKEMON_OBJECT_EVENTS && ROAMER_COUNT <= OWE_MAX_ROAMERS;
+    return OW_POKEMON_OBJECT_EVENTS && ADMG_TOTAL_ROAMER_COUNT <= OWE_MAX_ROAMERS;
 }
 
 ADMG_NATIVE_ENTRY bool32 ADMG_OverworldEncountersEnabled(void)
@@ -415,7 +415,7 @@ void StartWildBattleWithOWE(struct ScriptContext *ctx)
     ADMG_SCRIPT_REQUIRE_INDEX(ctx, OW_SPECIES(owe), RUNTIME_SPECIES_COUNT);
     Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
 
-    if (category < ROAMER_COUNT && StartWildBattleWithOWE_CheckRoamer(category))
+    if (category < ADMG_TOTAL_ROAMER_COUNT && StartWildBattleWithOWE_CheckRoamer(category))
         return;
 
     enum Species speciesId = OW_SPECIES(owe);
@@ -579,7 +579,7 @@ static bool32 OWE_DoesOWERoamerExist(void)
 
 static bool32 StartWildBattleWithOWE_CheckRoamer(enum CategoryOWE category)
 {
-    if (category < ROAMER_COUNT
+    if (category < ADMG_TOTAL_ROAMER_COUNT
      && IsRoamerAt(category, gSaveBlock1Ptr->location.mapId))
     {
         CreateRoamerMonInstance(category);
@@ -696,7 +696,7 @@ void TryTriggerOverworldWildEncounter(struct ObjectEvent *obstacle, struct Objec
 
     struct ObjectEvent *wildMon = playerFollowerIsColliderOWE ? obstacle : collider;
     enum CategoryOWE category = GetOWECategory(wildMon);
-    if (category < ROAMER_COUNT
+    if (category < ADMG_TOTAL_ROAMER_COUNT
      && !IsRoamerAt(category, gSaveBlock1Ptr->location.mapId))
     {
         RemoveObjectEvent(wildMon);
@@ -1072,7 +1072,7 @@ void OnOverworldWildEncounterDespawn(struct ObjectEvent *owe)
     if (type == OWE_NONE)
         return;
 
-    if (owe->sOverworldEncounterCategory < ROAMER_COUNT)
+    if (owe->sOverworldEncounterCategory < ADMG_TOTAL_ROAMER_COUNT)
         RoamerMove(owe->sOverworldEncounterCategory);
 
     owe->sOverworldEncounterLevel = 0;

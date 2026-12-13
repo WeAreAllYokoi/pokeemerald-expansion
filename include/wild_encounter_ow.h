@@ -112,7 +112,7 @@ struct ADMG_ManualEncounterResult
 u32 ADMG_SpawnManualOverworldEncounter(u32 localId, s32 x, s32 y, u32 overridePosition, struct ADMG_ManualEncounterResult *result);
 u32 ADMG_RemoveManualOverworldEncounter(u32 localId, u32 expectedMap, u32 objectEventId);
 
-/* Availability requires OW_POKEMON_OBJECT_EVENTS and ROAMER_COUNT <= OWE_MAX_ROAMERS. */
+/* Availability requires OW_POKEMON_OBJECT_EVENTS and ADMG_TOTAL_ROAMER_COUNT <= OWE_MAX_ROAMERS. */
 bool32 ADMG_OverworldEncountersAvailable(void);
 bool32 ADMG_OverworldEncountersEnabled(void);
 void UpdateOverworldWildEncounter(void);

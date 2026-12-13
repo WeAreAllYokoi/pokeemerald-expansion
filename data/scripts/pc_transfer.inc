@@ -1,3 +1,5 @@
+#include "constants/admg_state_ids.h"
+
 @ VAR_0x8004 here is used by ChangePokemonNickname
 Common_EventScript_GetGiftMonPartySlot::
 	getpartysize
@@ -16,8 +18,15 @@ Common_EventScript_NameReceivedBoxMon::
 Common_EventScript_TransferredToPC::
 	bufferboxname STR_VAR_1, VAR_PC_BOX_TO_SEND_MON
 	bufferspeciesname STR_VAR_2, VAR_TEMP_TRANSFERRED_SPECIES
+	specialvar VAR_RESULT, ADMG_ScriptIsFrlgContext
+	goto_if_eq VAR_RESULT, TRUE, EventScript_TransferredToPCFrlg
 	call_if_unset FLAG_SYS_PC_LANETTE, EventScript_TransferredSomeonesPC
 	call_if_set FLAG_SYS_PC_LANETTE, EventScript_TransferredLanettesPC
+	return
+
+EventScript_TransferredToPCFrlg:
+	call_if_unset ADMG_KANTO_FLAG_SYS_PC_LANETTE, EventScript_TransferredSomeonesPC
+	call_if_set ADMG_KANTO_FLAG_SYS_PC_LANETTE, EventScript_TransferredBillsPC
 	return
 
 EventScript_TransferredSomeonesPC::
@@ -38,10 +47,22 @@ EventScript_TransferredLanettesPC::
 	msgbox gText_PkmnTransferredLanettesPC, MSGBOX_DEFAULT
 	return
 
+EventScript_TransferredBillsPC::
+	specialvar VAR_RESULT, ShouldShowBoxWasFullMessage
+	goto_if_eq VAR_RESULT, TRUE, EventScript_BillsPCBoxFull
+	msgbox gText_PkmnTransferredBillsPC, MSGBOX_DEFAULT
+	return
+
 EventScript_LanettesPCBoxFull::
 	specialvar VAR_RESULT, GetPCBoxToSendMon
 	bufferboxname STR_VAR_3, VAR_RESULT
 	msgbox gText_PkmnTransferredLanettesPCBoxFull, MSGBOX_DEFAULT
+	return
+
+EventScript_BillsPCBoxFull::
+	specialvar VAR_RESULT, GetPCBoxToSendMon
+	bufferboxname STR_VAR_3, VAR_RESULT
+	msgbox gText_PkmnTransferredBillsPCBoxFull, MSGBOX_DEFAULT
 	return
 
 Common_EventScript_NoMoreRoomForPokemon::

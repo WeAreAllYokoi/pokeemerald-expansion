@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_state.h"
 #include "pokemon.h"
 #include "battle.h"
 #include "daycare.h"
@@ -1102,10 +1103,8 @@ static void _IncrementDaycareSteps(struct DayCare *daycare)
 
 void IncrementDaycareSteps(void)
 {
-#if IS_FRLG
-    if (GetBoxMonData(&gSaveBlock1Ptr->route5DayCareMon.mon, MON_DATA_SANITY_HAS_SPECIES))
-        gSaveBlock1Ptr->route5DayCareMon.steps++;
-#endif
+    if (GetBoxMonData(&ADMG_ROUTE5_DAYCARE_MON.mon, MON_DATA_SANITY_HAS_SPECIES))
+        ADMG_ROUTE5_DAYCARE_MON.steps++;
 
     _IncrementDaycareSteps(&gSaveBlock1Ptr->daycare);
 }
@@ -1524,46 +1523,30 @@ static u8 ModifyBreedingScoreForOvalCharm(u8 score)
 
 void PutMonInRoute5Daycare(void)
 {
-#if IS_FRLG
     u8 monIdx = GetCursorSelectionMonId();
-    StorePokemonInDaycare(&gParties[B_TRAINER_PLAYER][monIdx], &gSaveBlock1Ptr->route5DayCareMon);
-#endif
+    StorePokemonInDaycare(&gParties[B_TRAINER_PLAYER][monIdx], &ADMG_ROUTE5_DAYCARE_MON);
 }
 
 void GetCostToWithdrawRoute5DaycareMon(void)
 {
-#if IS_FRLG
-    u16 cost = PrepareDaycareCostStringForSelectedMon(&gSaveBlock1Ptr->route5DayCareMon);
-#else
-    u16 cost = 100;
-#endif
+    u16 cost = PrepareDaycareCostStringForSelectedMon(&ADMG_ROUTE5_DAYCARE_MON);
     gSpecialVar_0x8005 = cost;
 }
 
 bool8 IsThereMonInRoute5Daycare(void)
 {
-#if IS_FRLG
-    if (GetBoxMonData(&gSaveBlock1Ptr->route5DayCareMon.mon, MON_DATA_SPECIES) != SPECIES_NONE)
+    if (GetBoxMonData(&ADMG_ROUTE5_DAYCARE_MON.mon, MON_DATA_SPECIES) != SPECIES_NONE)
         return TRUE;
-#endif
 
     return FALSE;
 }
 
 u8 GetNumLevelsGainedForRoute5DaycareMon(void)
 {
-#if IS_FRLG
-    return GetNumLevelsGainedForDaycareMon(&gSaveBlock1Ptr->route5DayCareMon);
-#else
-    return 0;
-#endif
+    return GetNumLevelsGainedForDaycareMon(&ADMG_ROUTE5_DAYCARE_MON);
 }
 
 enum Species TakePokemonFromRoute5Daycare(void)
 {
-#if IS_FRLG
-    return TakeSelectedPokemonFromDaycare(&gSaveBlock1Ptr->route5DayCareMon);
-#else
-    return SPECIES_NONE;
-#endif
+    return TakeSelectedPokemonFromDaycare(&ADMG_ROUTE5_DAYCARE_MON);
 }

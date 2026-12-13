@@ -154,8 +154,23 @@ class WildEncounterAssembler:
         self.WriteLine("},", 2)
         self.WriteLine("},", 1)
 
+    def VersionCondition(self, version):
+        if version == "FIRERED":
+            return "#if defined(EMERALD) || defined(FIRERED)"
+        if version == "LEAFGREEN":
+            return "#if defined(EMERALD) || defined(LEAFGREEN)"
+        return "#ifdef EMERALD"
+
+    def VersionNumber(self, version):
+        if version == "FIRERED":
+            return 1  # KANTO_VERSION_FIRERED + 1
+        if version == "LEAFGREEN":
+            return 2  # KANTO_VERSION_LEAFGREEN + 1
+        return 0
+
     def WritePokemonHeaders(self, headers):
         label = headers["label"]
+        header_versions = []
         self.WriteLine(f"const struct WildPokemonHeader {label}[] =")
         self.WriteLine("{")
         for shared_label in headers["data"]:
@@ -169,8 +184,9 @@ class WildEncounterAssembler:
                 version = "FIRERED"
             elif "LeafGreen" in shared_label:
                 version = "LEAFGREEN"
-            
-            self.WriteLine(f"#ifdef {version}")
+
+            self.WriteLine(self.VersionCondition(version))
+            header_versions.append((self.VersionCondition(version), self.VersionNumber(version)))
 
             self.WriteLine("{", 1)
             self.WriteLine(f".mapId = MAP_ID({map_group}, {map_num}),", 2)
@@ -192,12 +208,24 @@ class WildEncounterAssembler:
                     self.WriteLine(f".{member_name} = {value},", 5)
 
                 self.WriteLine("},", 3)
-            
+
             self.WriteLine("},", 2)
             self.WriteLine("},", 1)
             self.WriteLine(f"#endif")
         self.WriteTerminator()
         self.WriteLine("};")
+
+        if label == "gWildMonHeaders":
+            self.WriteLine()
+            self.WriteLine("const u8 gWildMonHeaderVersions[] =")
+            self.WriteLine("{")
+            for condition, value in header_versions:
+                self.WriteLine(condition)
+                self.WriteLine(f"{value},", 1)
+                self.WriteLine("#endif")
+            self.WriteLine("0,", 1)
+            self.WriteLine("};")
+            self.WriteLine("ADMG_RETAIN_DATA(gWildMonHeaderVersions);")
 
 
     def WriteEncounters(self):

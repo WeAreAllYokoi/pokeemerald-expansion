@@ -9,6 +9,9 @@
 // TRUE in an FRLG build, or when the loaded map has an FRLG layout
 ADMG_NATIVE_ENTRY bool32 ADMG_IsFrlgContext(void);
 
+// Script-facing wrapper for ADMG_IsFrlgContext, which specials call through a u16 ABI
+u16 ADMG_ScriptIsFrlgContext(void);
+
 // Get a map's region from its map section, including added sections
 // Return REGION_NONE if the map cannot be loaded
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetMapRegion(ADMG_Word mapId);

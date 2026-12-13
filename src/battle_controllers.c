@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_region.h"
 #include "admg_feature_bindings.h"
 #include "admg_trainer_actor.h"
 #include "admg_state.h"
@@ -172,7 +173,7 @@ void SetUpBattleVarsAndBirchZigzagoon(void)
     { u64 setup = ADMG_BeginStateAccessCheck(); BattleAI_SetupItems(); if (!ADMG_EndStateAccessCheck(setup)) return; }
     { u64 setup = ADMG_BeginStateAccessCheck(); BattleAI_SetupFlags(); if (!ADMG_EndStateAccessCheck(setup)) return; }
 
-    if (!IS_FRLG && HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
+    if (!ADMG_IsFrlgContext() && HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
         CreateWildMon(SPECIES_ZIGZAGOON, 2);
 }
 
@@ -208,6 +209,8 @@ void InitBattleControllers(void)
 static void SetBattlerControllerFunc(enum BattlerPosition position, BattleControllerFunc func)
 {
     assertf(position < MAX_POSITION_COUNT, "invalid battler position: %d", position);
+    if (position >= MAX_POSITION_COUNT)
+        return;
     // The position's number is used as the battler's ID. For the second player of a link battle, battler 0 is at
     // position 1, so the player's controller goes to battler 1, their own.
     gBattlerControllerFuncs[position] = func;
@@ -305,8 +308,8 @@ static void InitBtlControllersInternal(void)
             else if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
                 SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToSafari);
             else if (HasAnyBattleFlags(BATTLE_TYPE_CATCH_TUTORIAL))
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), IS_FRLG ? SetControllerToOakOrOldMan : SetControllerToWally);
-            else if (IS_FRLG && HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
+                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), ADMG_IsFrlgContext() ? SetControllerToOakOrOldMan : SetControllerToWally);
+            else if (ADMG_IsFrlgContext() && HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
                 SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToOakOrOldMan);
             else if (isAIvsAI)
                 SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToPlayerPartner);
@@ -2301,7 +2304,7 @@ void Controller_WaitForHealthBar(enum BattlerId battler)
         if (IsOnPlayerSide(battler))
             HandleLowHpMusicChange(GetBattlerMon(battler), battler);
 
-        if (IS_FRLG && GetBattlerSide(battler) == B_SIDE_OPPONENT && !BtlCtrl_OakOldMan_TestState2Flag(1) && HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
+        if (ADMG_IsFrlgContext() && GetBattlerSide(battler) == B_SIDE_OPPONENT && !BtlCtrl_OakOldMan_TestState2Flag(1) && HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
         {
             BtlCtrl_OakOldMan_SetState2Flag(1);
             gBattlerControllerFuncs[battler] = PrintOakText_InflictingDamageIsKey;

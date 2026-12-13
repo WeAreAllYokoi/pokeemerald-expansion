@@ -27,6 +27,41 @@
 #define ADMG_DEFAULT_OW_ROCK_SMASH_ITEMS_USE_DEFAULT_CHANCE    10   // Only used when OW_ROCK_SMASH_ITEMS is set to GEN_4, assume the default value for rock smash item chance (0) means this number instead. Setting this config to 0 means no rock will give items unless given an explicit item chance
 #define OW_ROCK_SMASH_ITEMS_USE_DEFAULT_CHANCE ADMG_CONFIG_EXTRA(OW_ROCK_SMASH_ITEMS_USE_DEFAULT_CHANCE)
 
+// Kanto version whose data is used where FireRed and LeafGreen share a map; a mod sets it at run time.
+#define KANTO_VERSION_FIRERED  0
+#define KANTO_VERSION_LEAFGREEN 1
+#ifdef LEAFGREEN
+#define OW_KANTO_VERSION KANTO_VERSION_LEAFGREEN
+#else
+#define OW_KANTO_VERSION KANTO_VERSION_FIRERED
+#endif
+
+// Which badge set unlocks HMs in an FRLG context.
+#define KANTO_HM_BADGES_KANTO  0   // Use Kanto's badge order.
+#define KANTO_HM_BADGES_EITHER 1   // A move unlocks with the Kanto badge or the Hoenn badge.
+#define KANTO_HM_BADGES_HOENN  2   // Use Hoenn's badge order.
+#define OW_KANTO_HM_BADGES KANTO_HM_BADGES_KANTO
+
+// Whether Saffron's fan club keeps its own fan state or shares Lilycove's.
+#define KANTO_FAN_CLUB_SEPARATE 0   // Saffron tracks its fans in Kanto's own variables.
+#define KANTO_FAN_CLUB_SHARED   1   // Saffron and Lilycove share one fan counter.
+#define OW_KANTO_FAN_CLUB KANTO_FAN_CLUB_SEPARATE
+
+// Whether map previews show in a Kanto context independently of the map previews policy.
+#define KANTO_MAP_PREVIEWS_FOLLOW_POLICY 0   // Use the map previews policy.
+#define KANTO_MAP_PREVIEWS_ON            1   // Show map previews in Kanto.
+#define OW_KANTO_MAP_PREVIEWS KANTO_MAP_PREVIEWS_ON
+
+// Which credits roll after Kanto's Hall of Fame.
+#define KANTO_CREDITS_KANTO   0   // FireRed's own credits.
+#define KANTO_CREDITS_EMERALD 1   // Emerald's credits.
+#define OW_KANTO_CREDITS KANTO_CREDITS_KANTO
+
+// Which roamer Celio's Network Machine event starts in a Kanto context.
+#define KANTO_ROAMER_KANTO   0   // FireRed's beast roams Kanto.
+#define KANTO_ROAMER_EMERALD 1   // Latias or Latios roams Hoenn.
+#define OW_KANTO_ROAMER KANTO_ROAMER_KANTO
+
 // Item Obtain Description Box
 #define OW_ITEM_DESCRIPTIONS_OFF        0   // never show descriptions
 #define OW_ITEM_DESCRIPTIONS_FIRST_TIME 1   // show first time (** SAVE-BREAKING - see struct SaveBlock3 **)

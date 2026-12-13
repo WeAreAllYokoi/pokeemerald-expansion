@@ -30,6 +30,12 @@ enum ADMG_FeatureSettingId
     ADMG_SETTING_OWE_NO_REPEL_DEXNAV_COLLISION = 27,
 
     ADMG_SETTING_TIME_ENCOUNTER_FALLBACK = 34,
+    ADMG_SETTING_KANTO_VERSION = 35,
+    ADMG_SETTING_KANTO_HM_BADGES = 36,
+    ADMG_SETTING_KANTO_FAN_CLUB = 37,
+    ADMG_SETTING_KANTO_MAP_PREVIEWS = 38,
+    ADMG_SETTING_KANTO_CREDITS = 39,
+    ADMG_SETTING_KANTO_ROAMER = 40,
     ADMG_SETTING_BERRY_GROWTH_RATE = 28,
     ADMG_SETTING_BERRY_YIELD_RATE = 29,
     ADMG_SETTING_BERRY_DRAIN_RATE = 30,
@@ -43,6 +49,8 @@ enum ADMG_FeatureSettingId
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetFeatureSetting(ADMG_Word setting);
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetFeatureSettingDefault(ADMG_Word setting);
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_IsFeatureSettingKnown(ADMG_Word setting);
+ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetKantoVersion(void);
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_ItemDescriptionsEnabled(void);
+u16 ADMG_ScriptGetKantoVersion(void);
 void ADMG_ScriptTestItemDescriptions(struct ScriptContext *ctx);
 #endif

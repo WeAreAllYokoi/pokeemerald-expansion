@@ -274,12 +274,13 @@ def emit_locked(lock, registry, output, source):
              "tools/admg101/state-operands.json"}
     banks = {(r["kind"] + "_" + r["name"] if r["name"] in {"hoenn", "special", "testing"} else r["name"]): r
              for r in lock["reservations"]}
-    flags, variables = {}, {}
+    flags, variables, lock_names = {}, {}, {}
     for entry in lock["entries"]:
         names = entry.get("names", [entry.get("name")])
         for name in names:
             if not name:
                 continue
+            lock_names.setdefault(name, entry)
             target = flags if entry["kind"] == "flag" else variables
             prefix = "ADMG_BINDING_" if entry["route"] == "feature_binding" else "ADMG_KANTO_"
             generated = generated_identifier(prefix, name)
@@ -334,6 +335,40 @@ def emit_locked(lock, registry, output, source):
             definitions[name] = entry["id"]
     for name, value in sorted(definitions.items()):
         header.append(f"#define {name} 0x{value:04X}")
+    # FireRed-only names keep their reviewed identity in an Emerald build.
+    frlg_flags = set(re.findall(r"#define\s+(FLAG_\w+)\s+0\b",
+                                (source / "include/constants/flags.h").read_text(encoding="utf-8")))
+    frlg_vars = set(re.findall(r"#define\s+(VAR_\w+)\s+0x",
+                               (source / "include/constants/vars_frlg.h").read_text(encoding="utf-8")))
+    emerald_vars = set(re.findall(r"#define\s+(VAR_\w+)\s",
+                                  (source / "include/constants/vars.h").read_text(encoding="utf-8")))
+    def alias_definitions(names):
+        lines = []
+        for name in sorted(names):
+            entry = lock_names.get(name)
+            if entry is None:
+                raise ValueError("FireRed-only name without a lock identity: " + name)
+            if entry["route"] == "service_transient":
+                continue
+            if entry["route"] == "kanto_bank":
+                generated = generated_identifier("ADMG_KANTO_", name)
+                if generated not in definitions:
+                    raise ValueError("missing generated namespace identifier: " + generated)
+                value = generated
+            else:
+                value = f"0x{entry['assigned_id']:04X}"
+            lines += [f"#undef {name}", f"#define {name} {value}"]
+        return lines
+    # Each alias header is included from a different constants header, so they
+    # must be separate: a shared guard would stop one set re-applying after the
+    # other header's own unconditional definitions.
+    def build_alias_header(guard, names):
+        return ["/* Generated from the reviewed immutable S3-B lock: FireRed-only names in an Emerald build. */",
+                "#ifndef " + guard, "#define " + guard,
+                "#if !IS_FRLG", '#include "constants/admg_state_ids.h"',
+                *alias_definitions(names), "#endif", "#endif", ""]
+    flag_alias_header = build_alias_header("ADMG_FRLG_FLAG_ALIASES_H", frlg_flags)
+    var_alias_header = build_alias_header("ADMG_FRLG_VAR_ALIASES_H", frlg_vars - emerald_vars)
     reserved_flags = sorted(set(range(32)) | {r["native_ordinal"] for r in lock["entries"]
         if r["kind"] == "flag" and r.get("native_mirror_reserved") and 0 <= r.get("native_ordinal", -1) < 2304
         and r["route"] != "service_transient"})
@@ -394,7 +429,9 @@ def emit_locked(lock, registry, output, source):
         raise ValueError("complete source map ownership inventory required")
     for name, data in [("include/constants/admg_state_ids.h", "\n".join(header).encode()),
                        ("src/data/admg_state_routes.h", "\n".join(routes).encode()),
-                       ("tools/admg101/state-operands.json", canonical(catalog))]:
+                       ("tools/admg101/state-operands.json", canonical(catalog)),
+                       ("include/constants/admg_frlg_flag_aliases.h", "\n".join(flag_alias_header).encode()),
+                       ("include/constants/admg_frlg_var_aliases.h", "\n".join(var_alias_header).encode())]:
         path = output / name
         path.parent.mkdir(parents=True, exist_ok=True)
         if path.exists():

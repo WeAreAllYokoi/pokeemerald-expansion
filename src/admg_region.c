@@ -1,5 +1,6 @@
 #include "global.h"
 #include "admg_region.h"
+#include "admg_retention.h"
 #include "admg_state.h"
 #include "main.h"
 #include "new_game.h"
@@ -13,6 +14,12 @@ bool32 ADMG_IsFrlgContext(void)
 {
     return IS_FRLG || (gMapHeader.mapLayout != NULL && gMapHeader.mapLayout->isFrlg);
 }
+
+u16 ADMG_ScriptIsFrlgContext(void)
+{
+    return ADMG_IsFrlgContext();
+}
+ADMG_RETAIN_FUNCTION(ADMG_ScriptIsFrlgContext);
 
 ADMG_Word ADMG_GetMapRegion(ADMG_Word mapId)
 {
