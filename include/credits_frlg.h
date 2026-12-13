@@ -21,5 +21,6 @@ extern bool8 gHasHallOfFameRecords;
 
     
 void CB2_StartCreditsSequence(void);
+void CB2_StartCreditsSequenceFrlg(void);
 
 #endif //GUARD_CREDITS_FRLG_H

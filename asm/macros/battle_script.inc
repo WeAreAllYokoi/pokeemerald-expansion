@@ -910,6 +910,11 @@
 	.4byte \jumpInstr
 	.endm
 
+	.macro jumpifadmgfrlgcontext jumpInstr:req
+	callnative BS_JumpIfADMGFrlgContext
+	.4byte \jumpInstr
+	.endm
+
 	.macro itemrestorehp jumpInstr:req, restoreBattlerInstr:req
 	callnative BS_ItemRestoreHP
 	.4byte \jumpInstr

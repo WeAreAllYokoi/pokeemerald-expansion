@@ -19,14 +19,7 @@
 #include "constants/maps.h"
 #include "constants/rgb.h"
 #include "constants/sound.h"
-
-#if IS_FRLG
-
-#if defined(FIRERED)
-#define TITLE_TEXT gString_PokemonFireRed_Staff
-#else
-#define TITLE_TEXT gString_PokemonLeafGreen_Staff
-#endif
+#include "admg_feature_settings.h"
 
 enum CreditsSceneIdx
 {
@@ -194,7 +187,10 @@ struct CreditsTaskData
     u16 groundPalTag;
 };
 
+// Emerald's credits define this too, and both files compile in an Emerald build.
+#if IS_FRLG
 EWRAM_DATA bool8 gHasHallOfFameRecords = 0;
+#endif
 static EWRAM_DATA struct CreditsResources * sCreditsMgr = NULL;
 
 static void CB2_Credits(void);
@@ -348,6 +344,14 @@ static const struct WindowTemplate sWindowTemplates_Pikachu[] = {
 
 ALIGNED(4) const u8 gString_PokemonFireRed_Staff[] = _("Pokémon FireRed Version\nStaff");
 ALIGNED(4) const u8 gString_PokemonLeafGreen_Staff[] = _("Pokémon LeafGreen Version\nStaff");
+
+static const u8 *GetCreditsTitleText(void)
+{
+    return ADMG_GetKantoVersion() == KANTO_VERSION_LEAFGREEN
+         ? gString_PokemonLeafGreen_Staff
+         : gString_PokemonFireRed_Staff;
+}
+
 ALIGNED(4) const u8 gCreditsString_Director[] = _("\n\nDirector\n\n\n\n");
 ALIGNED(4) const u8 gCreditsString_Junichi_Masuda[] = _("\n\n\nJunichi Masuda\n\n\n");
 ALIGNED(4) const u8 gCreditsString_Art_Director_Battle_Director[] = _("\nArt Director\n\nBattle Director\n\n\n");
@@ -818,7 +822,7 @@ static const struct CreditsTextHeader sCreditsTexts[] = {
     { gText_EmptyString2, gText_EmptyString2, FALSE }
 };
 
-void CB2_StartCreditsSequence(void)
+void CB2_StartCreditsSequenceFrlg(void)
 {
     sCreditsMgr = AllocZeroed(sizeof(*sCreditsMgr));
     ResetTasks();
@@ -827,6 +831,14 @@ void CB2_StartCreditsSequence(void)
     ResetSpriteData();
     SetMainCallback2(CB2_Credits);
 }
+
+// An Emerald build reaches these credits through the dispatcher in credits.c.
+#if IS_FRLG
+void CB2_StartCreditsSequence(void)
+{
+    CB2_StartCreditsSequenceFrlg();
+}
+#endif
 
 static void CB2_Credits(void)
 {
@@ -975,7 +987,7 @@ static s32 RollCredits(void)
             
         }
         sCreditsMgr->timer = 360;
-        AddTextPrinterParameterized4(sCreditsMgr->windowId, FONT_NORMAL, 0x08, 0x29, 1, 2, sTextColor_Header, 0, TITLE_TEXT);
+        AddTextPrinterParameterized4(sCreditsMgr->windowId, FONT_NORMAL, 0x08, 0x29, 1, 2, sTextColor_Header, 0, GetCreditsTitleText());
         sCreditsMgr->mainseqno = CREDITSSCENE_WAIT_TITLE_STAFF;
         return 0;
     case CREDITSSCENE_WAIT_TITLE_STAFF:
@@ -1554,5 +1566,3 @@ static void LoadPlayerOrRivalSprite(u8 whichScene)
         gSprites[data->groundSpriteId].subpriority = 1;
     }
 }
-
-#endif // IS_FRLG

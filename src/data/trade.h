@@ -1064,9 +1064,8 @@ static const struct InGameTrade sIngameTrades[] =
         .sheen = 10,
         .requestedSpecies = SPECIES_POLIWHIRL
     },
-    [INGAME_TRADE_NIDORAN] = 
+    [INGAME_TRADE_NIDORAN] =
     {
-#if defined(FIRERED)
         .nickname = _("MS. NIDO"),
         .species = SPECIES_NIDORAN_F,
         .ivs = {22, 18, 25, 19, 15, 22},
@@ -1080,21 +1079,6 @@ static const struct InGameTrade sIngameTrades[] =
         .otGender = FEMALE,
         .sheen = 10,
         .requestedSpecies = SPECIES_NIDORAN_M
-#else
-        .nickname = _("MR. NIDO"),
-        .species = SPECIES_NIDORAN_M,
-        .ivs = {19, 25, 18, 22, 22, 15},
-        .abilityNum = 0,
-        .otId = 63184,
-        .conditions = {30, 5, 5, 5, 5},
-        .personality = 0x4c970b9e,
-        .heldItem = ITEM_TINY_MUSHROOM,
-        .mailNum = MAIL_NONE,
-        .otName = _("SAIGE"),
-        .otGender = FEMALE,
-        .sheen = 10,
-        .requestedSpecies = SPECIES_NIDORAN_F
-#endif
     },
     [INGAME_TRADE_FARFETCHD] = 
     {
@@ -1112,9 +1096,8 @@ static const struct InGameTrade sIngameTrades[] =
         .sheen = 10,
         .requestedSpecies = SPECIES_SPEAROW
     },
-    [INGAME_TRADE_NIDORINOA] = 
+    [INGAME_TRADE_NIDORINOA] =
     {
-#if defined(FIRERED)
         .nickname = _("NINA"),
         .species = SPECIES_NIDORINA,
         .ivs = {22, 25, 18, 19, 22, 15},
@@ -1128,21 +1111,6 @@ static const struct InGameTrade sIngameTrades[] =
         .otGender = MALE,
         .sheen = 10,
         .requestedSpecies = SPECIES_NIDORINO
-#else
-        .nickname = _("NINO"),
-        .species = SPECIES_NIDORINO,
-        .ivs = {19, 18, 25, 22, 15, 22},
-        .abilityNum = 0,
-        .otId = 13637,
-        .conditions = {5, 5, 5, 5, 30},
-        .personality = 0x00eeca19,
-        .heldItem = ITEM_NONE,
-        .mailNum = MAIL_NONE,
-        .otName = _("TURNER"),
-        .otGender = MALE,
-        .sheen = 10,
-        .requestedSpecies = SPECIES_NIDORINA
-#endif
     },
     [INGAME_TRADE_LICKITUNG] = 
     {
@@ -1158,11 +1126,7 @@ static const struct InGameTrade sIngameTrades[] =
         .otName = _("HADEN"),
         .otGender = MALE,
         .sheen = 10,
-#if defined(FIRERED)
         .requestedSpecies = SPECIES_GOLDUCK
-#else
-        .requestedSpecies = SPECIES_SLOWBRO
-#endif
     },
     [INGAME_TRADE_ELECTRODE] = 
     {
@@ -1212,6 +1176,65 @@ static const struct InGameTrade sIngameTrades[] =
         .sheen = 10,
         .requestedSpecies = SPECIES_PONYTA
     }
+};
+
+// LeafGreen values for the trades whose data differs between FireRed and LeafGreen.
+static const struct InGameTrade sLeafGreenInGameTradeNidoran =
+{
+    .nickname = _("MR. NIDO"),
+    .species = SPECIES_NIDORAN_M,
+    .ivs = {19, 25, 18, 22, 22, 15},
+    .abilityNum = 0,
+    .otId = 63184,
+    .conditions = {30, 5, 5, 5, 5},
+    .personality = 0x4c970b9e,
+    .heldItem = ITEM_TINY_MUSHROOM,
+    .mailNum = MAIL_NONE,
+    .otName = _("SAIGE"),
+    .otGender = FEMALE,
+    .sheen = 10,
+    .requestedSpecies = SPECIES_NIDORAN_F
+};
+
+static const struct InGameTrade sLeafGreenInGameTradeNidorino =
+{
+    .nickname = _("NINO"),
+    .species = SPECIES_NIDORINO,
+    .ivs = {19, 18, 25, 22, 15, 22},
+    .abilityNum = 0,
+    .otId = 13637,
+    .conditions = {5, 5, 5, 5, 30},
+    .personality = 0x00eeca19,
+    .heldItem = ITEM_NONE,
+    .mailNum = MAIL_NONE,
+    .otName = _("TURNER"),
+    .otGender = MALE,
+    .sheen = 10,
+    .requestedSpecies = SPECIES_NIDORINA
+};
+
+static const struct InGameTrade sLeafGreenInGameTradeLickitung =
+{
+    .nickname = _("MARC"),
+    .species = SPECIES_LICKITUNG,
+    .ivs = {24, 19, 21, 15, 23, 21},
+    .abilityNum = 0,
+    .otId = 1239,
+    .conditions = {5, 5, 5, 5, 30},
+    .personality = 0x451308ab,
+    .heldItem = ITEM_NONE,
+    .mailNum = MAIL_NONE,
+    .otName = _("HADEN"),
+    .otGender = MALE,
+    .sheen = 10,
+    .requestedSpecies = SPECIES_SLOWBRO
+};
+
+static const struct InGameTrade *const sLeafGreenInGameTradeOverrides[ARRAY_COUNT(sIngameTrades)] =
+{
+    [INGAME_TRADE_NIDORAN] = &sLeafGreenInGameTradeNidoran,
+    [INGAME_TRADE_NIDORINOA] = &sLeafGreenInGameTradeNidorino,
+    [INGAME_TRADE_LICKITUNG] = &sLeafGreenInGameTradeLickitung,
 };
 
 static const u16 sIngameTradeMail[][MAIL_WORDS_COUNT + 1] =

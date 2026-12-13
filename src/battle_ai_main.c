@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_region.h"
 #include "admg_feature_bindings.h"
 #include "admg_trainer_actor.h"
 #include "admg_state.h"
@@ -7079,7 +7080,7 @@ static s32 AI_Safari(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
 // First battle logic
 static s32 AI_FirstBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
 {
-    if (!IS_FRLG && GetHealthPercentage(battlerDef) <= 20)
+    if (!ADMG_IsFrlgContext() && GetHealthPercentage(battlerDef) <= 20)
         AI_Flee();
 
     return score;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "config/overworld.h"
 #include "config/wild_encounter.h"
 #include "config/summary_screen.h"
 #include "admg_feature_settings.h"
@@ -37,6 +38,12 @@ ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetFeatureSettingDefault(ADMG_Word setting)
     case ADMG_SETTING_OWE_NO_REPEL_DEXNAV_COLLISION: return WE_OWE_NO_REPEL_DEXNAV_COLLISION;
 
     case ADMG_SETTING_TIME_ENCOUNTER_FALLBACK: return OW_TIME_OF_DAY_FALLBACK;
+    case ADMG_SETTING_KANTO_VERSION: return OW_KANTO_VERSION;
+    case ADMG_SETTING_KANTO_HM_BADGES: return OW_KANTO_HM_BADGES;
+    case ADMG_SETTING_KANTO_FAN_CLUB: return OW_KANTO_FAN_CLUB;
+    case ADMG_SETTING_KANTO_MAP_PREVIEWS: return OW_KANTO_MAP_PREVIEWS;
+    case ADMG_SETTING_KANTO_CREDITS: return OW_KANTO_CREDITS;
+    case ADMG_SETTING_KANTO_ROAMER: return OW_KANTO_ROAMER;
     case ADMG_SETTING_BERRY_GROWTH_RATE: return OW_BERRY_GROWTH_RATE;
     case ADMG_SETTING_BERRY_YIELD_RATE: return OW_BERRY_YIELD_RATE;
     case ADMG_SETTING_BERRY_DRAIN_RATE: return OW_BERRY_DRAIN_RATE;
@@ -50,7 +57,22 @@ ADMG_NATIVE_ENTRY ADMG_Word ADMG_IsFeatureSettingKnown(ADMG_Word setting)
     return setting == ADMG_SETTING_SUMMARY_IV_PRESENTATION
         || setting == ADMG_SETTING_ITEM_DESCRIPTION_MODE
         || (setting >= ADMG_SETTING_VANILLA_RANDOM && setting <= ADMG_SETTING_BERRY_COLORS)
-        || setting == ADMG_SETTING_TIME_ENCOUNTER_FALLBACK;
+        || setting == ADMG_SETTING_TIME_ENCOUNTER_FALLBACK
+        || setting == ADMG_SETTING_KANTO_VERSION
+        || setting == ADMG_SETTING_KANTO_HM_BADGES
+        || setting == ADMG_SETTING_KANTO_FAN_CLUB
+        || setting == ADMG_SETTING_KANTO_MAP_PREVIEWS
+        || setting == ADMG_SETTING_KANTO_CREDITS
+        || setting == ADMG_SETTING_KANTO_ROAMER;
+}
+ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetKantoVersion(void)
+{
+    ADMG_Word version = ADMG_GetFeatureSetting(ADMG_SETTING_KANTO_VERSION);
+    return version == KANTO_VERSION_LEAFGREEN ? KANTO_VERSION_LEAFGREEN : KANTO_VERSION_FIRERED;
+}
+u16 ADMG_ScriptGetKantoVersion(void)
+{
+    return ADMG_GetKantoVersion();
 }
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_ItemDescriptionsEnabled(void)
 {
@@ -68,4 +90,6 @@ void ADMG_ScriptTestItemDescriptions(struct ScriptContext *ctx)
 ADMG_RETAIN_FUNCTION(ADMG_GetFeatureSetting);
 ADMG_RETAIN_FUNCTION(ADMG_GetFeatureSettingDefault);
 ADMG_RETAIN_FUNCTION(ADMG_IsFeatureSettingKnown);
+ADMG_RETAIN_FUNCTION(ADMG_GetKantoVersion);
+ADMG_RETAIN_FUNCTION(ADMG_ScriptGetKantoVersion);
 ADMG_RETAIN_FUNCTION(ADMG_ItemDescriptionsEnabled);

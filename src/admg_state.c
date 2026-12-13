@@ -12,6 +12,8 @@
 _Static_assert(ARRAY_COUNT(MAP_GROUP_COUNT) == MAP_GROUPS_COUNT + 1, "map counts must match the generated map groups");
 
 EWRAM_DATA u8 gADMG_KantoFlags[288] = {0};
+// Kanto's per-run service state (Trainer Tower, rival name, Route 5 day care, roamer)
+EWRAM_DATA struct ADMG_KantoServices gADMG_KantoServices = {0};
 EWRAM_DATA u32 gADMG_KantoVars[224] = {0};
 EWRAM_DATA u8 gADMG_UnionVisibility[2] = {0};
 EWRAM_DATA u8 gADMG_NativeSpecialScratch[1] = {0};
@@ -326,7 +328,11 @@ bool8 ADMG_ReadHiddenItemFlag(u32 offset, bool8 *collected)
 
 void ADMG_InitRegionalEventData(void)
 {
+    u32 i;
     memset(gADMG_KantoFlags, 0, sizeof(gADMG_KantoFlags));
+    memset(&gADMG_KantoServices, 0, sizeof(gADMG_KantoServices));
+    for (i = 0; i < NUM_TOWER_CHALLENGE_TYPES; ++i)
+        gADMG_KantoServices.trainerTower[i].bestTime = TRAINER_TOWER_MAX_TIME;
     memset(gADMG_KantoVars, 0, sizeof(gADMG_KantoVars));
     memset(gADMG_UnionVisibility, 0, sizeof(gADMG_UnionVisibility));
     memset(gADMG_NativeSpecialScratch, 0, sizeof(gADMG_NativeSpecialScratch));
@@ -337,7 +343,7 @@ void ADMG_InitRegionalEventData(void)
 }
 
 // Include Kanto flags and vars, Union Room visibility, rematch readiness,
-// the VS Seeker counter and regional context in native save/load
+// the VS Seeker counter, regional context and Kanto services in native save/load
 // These banks live outside the save blocks, so they need their own section descriptors
 u32 ADMG_GetRegionalSaveRegions(struct ADMG_SaveRegion *regions)
 {
@@ -347,6 +353,7 @@ u32 ADMG_GetRegionalSaveRegions(struct ADMG_SaveRegion *regions)
     regions[3] = (struct ADMG_SaveRegion){ADMG_SAVE_SECTION_REGIONAL_REMATCH, gADMG_KantoNpcReadiness, sizeof(gADMG_KantoNpcReadiness)};
     regions[4] = (struct ADMG_SaveRegion){ADMG_SAVE_SECTION_REGIONAL_VS_SEEKER, &gADMG_KantoVsSeekerCounter, sizeof(gADMG_KantoVsSeekerCounter)};
     regions[5] = (struct ADMG_SaveRegion){ADMG_SAVE_SECTION_REGIONAL_CONTEXT, gADMG_RegionalContext, sizeof(gADMG_RegionalContext)};
+    regions[6] = (struct ADMG_SaveRegion){ADMG_SAVE_SECTION_REGIONAL_KANTO_SERVICES, &gADMG_KantoServices, sizeof(gADMG_KantoServices)};
     return ADMG_SAVE_REGIONAL_REGIONS;
 }
 

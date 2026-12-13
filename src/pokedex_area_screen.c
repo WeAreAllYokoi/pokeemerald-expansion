@@ -336,7 +336,14 @@ static void FindMapsWithMon(enum Species species)
     // Add regular species to the area map
     for (i = 0; gWildMonHeaders[i].mapId != MAP_UNDEFINED; i++)
     {
-        u32 headerSectionId = GetMapHeader(gWildMonHeaders[i].mapId)->regionMapSectionId;
+        u32 headerSectionId;
+
+        // Version-specific headers only count when the current Kanto version selects them;
+        // shared (version 0) headers all count, as several maps (e.g. Altering Cave) use more than one.
+        if (gWildMonHeaderVersions[i] != 0 && ADMG_FindWildMonHeaderForMap(gWildMonHeaders[i].mapId) != i)
+            continue;
+
+        headerSectionId = GetMapHeader(gWildMonHeaders[i].mapId)->regionMapSectionId;
 
         if (GetRegionMapType(headerSectionId) != currentRegionMapType)
             continue;
@@ -360,15 +367,25 @@ static void FindMapsWithMon(enum Species species)
     }
 
     // Add roamers to the area map
-    for (i = 0; i < ROAMER_COUNT; i++)
+    for (i = 0; i < ADMG_TOTAL_ROAMER_COUNT; i++)
     {
-        roamer = &gSaveBlock1Ptr->roamer[i];
+        roamer = GetRoamer(i);
         if (species == roamer->species && roamer->active)
         {
-            // This is a roamer's species, show where this roamer is currently
-            struct OverworldArea *roamerLocation = &sPokedexAreaScreen->overworldAreasWithMons[sPokedexAreaScreen->numOverworldAreas];
-            GetRoamerLocation(i, &roamerLocation->mapId);
-            roamerLocation->regionMapSectionId = GetMapHeader(roamerLocation->mapId)->regionMapSectionId;
+            MapId roamerMapId;
+            mapsec_u16_t roamerSectionId;
+            struct OverworldArea *roamerLocation;
+
+            // This is a roamer's species; show where it is, but only on the region map
+            // it roams (Kanto's roamer on Kanto's map, Hoenn's on Hoenn's).
+            GetRoamerLocation(i, &roamerMapId);
+            roamerSectionId = GetMapHeader(roamerMapId)->regionMapSectionId;
+            if (GetRegionMapType(roamerSectionId) != currentRegionMapType)
+                continue;
+
+            roamerLocation = &sPokedexAreaScreen->overworldAreasWithMons[sPokedexAreaScreen->numOverworldAreas];
+            roamerLocation->mapId = roamerMapId;
+            roamerLocation->regionMapSectionId = roamerSectionId;
             sPokedexAreaScreen->numOverworldAreas++;
         }
     }

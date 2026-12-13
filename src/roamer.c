@@ -4,21 +4,37 @@
 #include "pokemon.h"
 #include "random.h"
 #include "roamer.h"
+#include "admg_feature_settings.h"
+#include "admg_region.h"
+#include "admg_state.h"
+#include "config/overworld.h"
+#include "constants/admg_state_ids.h"
 
-// Despite having a variable to track it, the roamer is
+// Despite having a variable to track it, Emerald's roamer is
 // hard-coded to only ever be in map group 0
 #define ROAMER_MAP_GROUP 0
 
-enum
-{
-    MAP_GRP, // map group
-    MAP_NUM, // map number
-};
+// VAR_STARTER_MON_FRLG: 0 Bulbasaur, 1 Squirtle, 2 Charmander
+#define KANTO_STARTER_COUNT 3
 
-#define ROAMER(index) (&gSaveBlock1Ptr->roamer[index])
+// Emerald's records are in SaveBlock1; the last index is Kanto's saved record
+#define ROAMER(index) (GetRoamer(index))
+
+struct Roamer *GetRoamer(u32 roamerIndex)
+{
+    if (roamerIndex < ROAMER_COUNT)
+        return &gSaveBlock1Ptr->roamer[roamerIndex];
+    return &gADMG_KantoServices.kantoRoamer;
+}
+
+static bool32 IsKantoRoamerIndex(u32 roamerIndex)
+{
+    return roamerIndex >= ROAMER_COUNT;
+}
+
 // The player's last three maps, whole: an added map's group is 256 or more
-EWRAM_DATA static MapId sLocationHistory[ROAMER_COUNT][3] = {0};
-EWRAM_DATA static u8 sRoamerLocation[ROAMER_COUNT][2] = {0};
+EWRAM_DATA static MapId sLocationHistory[ADMG_TOTAL_ROAMER_COUNT][3] = {0};
+EWRAM_DATA static MapId sRoamerLocation[ADMG_TOTAL_ROAMER_COUNT] = {0};
 EWRAM_DATA u8 gEncounteredRoamerIndex = 0;
 
 #define ___ MAP_NUM(MAP_UNDEFINED) // For empty spots in the location table
@@ -60,15 +76,52 @@ static const u8 sRoamerLocations[][6] =
     { ___, ___, ___, ___, ___, ___ },
 };
 
-#undef ___
 #define NUM_LOCATION_SETS (ARRAY_COUNT(sRoamerLocations) - 1)
 #define NUM_LOCATIONS_PER_SET (ARRAY_COUNT(sRoamerLocations[0]))
+#undef ___
+
+// FireRed's table, keyed by the first map in each row. Slots 1..6 are the
+// possible next maps; a row is looked up by the roamer's current map.
+// Its entries are full MapIds, so the empty marker is MAP_UNDEFINED itself.
+#define KANTO___ MAP_UNDEFINED // For empty spots in the FireRed location table
+static const MapId sKantoRoamerLocations[][7] =
+{
+    { MAP_ROUTE1, MAP_ROUTE2, MAP_ROUTE21_NORTH, MAP_ROUTE22, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE2, MAP_ROUTE1, MAP_ROUTE3, MAP_ROUTE22, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE3, MAP_ROUTE2, MAP_ROUTE4, KANTO___, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE4, MAP_ROUTE3, MAP_ROUTE5, MAP_ROUTE9, MAP_ROUTE24, KANTO___, KANTO___ },
+    { MAP_ROUTE5, MAP_ROUTE4, MAP_ROUTE6, MAP_ROUTE7, MAP_ROUTE8, MAP_ROUTE9, MAP_ROUTE24 },
+    { MAP_ROUTE6, MAP_ROUTE5, MAP_ROUTE7, MAP_ROUTE8, MAP_ROUTE11, KANTO___, KANTO___ },
+    { MAP_ROUTE7, MAP_ROUTE5, MAP_ROUTE6, MAP_ROUTE8, MAP_ROUTE16, KANTO___, KANTO___ },
+    { MAP_ROUTE8, MAP_ROUTE5, MAP_ROUTE6, MAP_ROUTE7, MAP_ROUTE10, MAP_ROUTE12, KANTO___ },
+    { MAP_ROUTE9, MAP_ROUTE4, MAP_ROUTE5, MAP_ROUTE10, MAP_ROUTE24, KANTO___, KANTO___ },
+    { MAP_ROUTE10, MAP_ROUTE8, MAP_ROUTE9, MAP_ROUTE12, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE11, MAP_ROUTE6, MAP_ROUTE12, KANTO___, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE12, MAP_ROUTE10, MAP_ROUTE11, MAP_ROUTE13, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE13, MAP_ROUTE12, MAP_ROUTE14, KANTO___, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE14, MAP_ROUTE13, MAP_ROUTE15, KANTO___, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE15, MAP_ROUTE14, MAP_ROUTE18, MAP_ROUTE19, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE16, MAP_ROUTE7, MAP_ROUTE17, KANTO___, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE17, MAP_ROUTE16, MAP_ROUTE18, KANTO___, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE18, MAP_ROUTE15, MAP_ROUTE17, MAP_ROUTE19, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE19, MAP_ROUTE15, MAP_ROUTE18, MAP_ROUTE20, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE20, MAP_ROUTE19, MAP_ROUTE21_NORTH, KANTO___, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE21_NORTH, MAP_ROUTE1, MAP_ROUTE20, KANTO___, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE22, MAP_ROUTE1, MAP_ROUTE2, MAP_ROUTE23, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE23, MAP_ROUTE22, MAP_ROUTE2, KANTO___, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE24, MAP_ROUTE4, MAP_ROUTE5, MAP_ROUTE9, KANTO___, KANTO___, KANTO___ },
+    { MAP_ROUTE25, MAP_ROUTE24, MAP_ROUTE9, KANTO___, KANTO___, KANTO___, KANTO___ },
+};
+#undef KANTO___
+
+#define NUM_KANTO_LOCATION_SETS ARRAY_COUNT(sKantoRoamerLocations)
+#define NUM_KANTO_LOCATIONS_PER_SET ARRAY_COUNT(sKantoRoamerLocations[0])
 
 void DeactivateAllRoamers(void)
 {
     u32 i;
 
-    for (i = 0; i < ROAMER_COUNT; i++)
+    for (i = 0; i < ADMG_TOTAL_ROAMER_COUNT; i++)
         SetRoamerInactive(i);
 }
 
@@ -84,7 +137,7 @@ void MoveAllRoamersToOtherLocationSets(void)
 {
     u32 i;
 
-    for (i = 0; i < ROAMER_COUNT; i++)
+    for (i = 0; i < ADMG_TOTAL_ROAMER_COUNT; i++)
         RoamerMoveToOtherLocationSet(i);
 }
 
@@ -92,19 +145,31 @@ void MoveAllRoamers(void)
 {
     u32 i;
 
-    for (i = 0; i < ROAMER_COUNT; i++)
+    for (i = 0; i < ADMG_TOTAL_ROAMER_COUNT; i++)
         RoamerMove(i);
 }
 
-static void CreateInitialRoamerMon(u8 index, enum Species species, u8 level)
+static void CreateInitialRoamerMon(u32 index, enum Species species, u8 level)
 {
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+
     ClearRoamerLocationHistory(index);
-    u32 personality = GetMonPersonality(species,
-        GetSynchronizedGender(ROAMER_ORIGIN, species),
-        GetSynchronizedNature(ROAMER_ORIGIN, species),
-        RANDOM_UNOWN_LETTER);
-    CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
-    GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][0]);
+    if (IsKantoRoamerIndex(index))
+    {
+        // FireRed's roaming beast gets a plain random personality and IVs.
+        // CreateRandomMonWithIVs also gives the initial moveset.
+        CreateRandomMonWithIVs(mon, species, level, USE_RANDOM_IVS);
+    }
+    else
+    {
+        u32 personality = GetMonPersonality(species,
+            GetSynchronizedGender(ROAMER_ORIGIN, species),
+            GetSynchronizedNature(ROAMER_ORIGIN, species),
+            RANDOM_UNOWN_LETTER);
+
+        CreateMonWithIVs(mon, species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
+        GiveMonInitialMoveset(mon);
+    }
     ROAMER(index)->ivs = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_IVS);
     ROAMER(index)->personality = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_PERSONALITY);
     ROAMER(index)->species = species;
@@ -119,8 +184,10 @@ static void CreateInitialRoamerMon(u8 index, enum Species species, u8 level)
     ROAMER(index)->tough = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_TOUGH);
     ROAMER(index)->shiny = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_IS_SHINY);
     ROAMER(index)->active = TRUE;
-    sRoamerLocation[index][MAP_GRP] = ROAMER_MAP_GROUP;
-    sRoamerLocation[index][MAP_NUM] = sRoamerLocations[Random() % NUM_LOCATION_SETS][0];
+    if (IsKantoRoamerIndex(index))
+        sRoamerLocation[index] = sKantoRoamerLocations[Random() % NUM_KANTO_LOCATION_SETS][0];
+    else
+        sRoamerLocation[index] = MAP_ID(ROAMER_MAP_GROUP, sRoamerLocations[Random() % NUM_LOCATION_SETS][0]);
 }
 
 static u8 GetFirstInactiveRoamerIndex(void)
@@ -150,9 +217,34 @@ bool8 TryAddRoamer(enum Species species, u8 level)
     return FALSE;
 }
 
+static void CreateKantoRoamer(void)
+{
+    u32 starter = 0;
+    enum Species species;
+
+    if (!ADMG_TryReadVarIndex(ADMG_KANTO_VAR_STARTER_MON_FRLG, KANTO_STARTER_COUNT, &starter))
+        starter = 0;
+
+    // FireRed's beast follows the starter: Bulbasaur Entei, Charmander Suicune, otherwise Squirtle Raikou
+    if (starter == 0)
+        species = SPECIES_ENTEI;
+    else if (starter == 2)
+        species = SPECIES_SUICUNE;
+    else
+        species = SPECIES_RAIKOU;
+
+    CreateInitialRoamerMon(ADMG_KANTO_ROAMER_INDEX, species, 50);
+}
+
 // gSpecialVar_0x8004 here corresponds to the options in the multichoice MULTI_TV_LATI (0 for 'Red', 1 for 'Blue')
 void InitRoamer(void)
 {
+    if (ADMG_IsFrlgContext() && ADMG_GetFeatureSetting(ADMG_SETTING_KANTO_ROAMER) != KANTO_ROAMER_EMERALD)
+    {
+        CreateKantoRoamer();
+        return;
+    }
+
     if (gSpecialVar_0x8004 == 0) // Red
         TryAddRoamer(SPECIES_LATIAS, 40);
     else
@@ -163,7 +255,7 @@ void UpdateLocationHistoryForRoamer(void)
 {
     u32 i;
 
-    for (i = 0; i < ROAMER_COUNT; i++)
+    for (i = 0; i < ADMG_TOTAL_ROAMER_COUNT; i++)
     {
         sLocationHistory[i][2] = sLocationHistory[i][1];
         sLocationHistory[i][1] = sLocationHistory[i][0];
@@ -178,20 +270,53 @@ void RoamerMoveToOtherLocationSet(u32 roamerIndex)
     if (!ROAMER(roamerIndex)->active)
         return;
 
-    sRoamerLocation[roamerIndex][MAP_GRP] = ROAMER_MAP_GROUP;
+    if (IsKantoRoamerIndex(roamerIndex))
+    {
+        MapId mapId;
+
+        do
+        {
+            mapId = sKantoRoamerLocations[Random() % NUM_KANTO_LOCATION_SETS][0];
+        } while (mapId == sRoamerLocation[roamerIndex]);
+        sRoamerLocation[roamerIndex] = mapId;
+        return;
+    }
 
     // Choose a location set that starts with a map
     // different from the roamer's current map
     do
     {
         mapNum = sRoamerLocations[Random() % NUM_LOCATION_SETS][0];
-        if (sRoamerLocation[roamerIndex][MAP_NUM] != mapNum)
+        if (MAP_NUM(sRoamerLocation[roamerIndex]) != mapNum)
         {
-            sRoamerLocation[roamerIndex][MAP_NUM] = mapNum;
+            sRoamerLocation[roamerIndex] = MAP_ID(ROAMER_MAP_GROUP, mapNum);
             return;
         }
-    } while (sRoamerLocation[roamerIndex][MAP_NUM] == mapNum);
-    sRoamerLocation[roamerIndex][MAP_NUM] = mapNum;
+    } while (MAP_NUM(sRoamerLocation[roamerIndex]) == mapNum);
+    sRoamerLocation[roamerIndex] = MAP_ID(ROAMER_MAP_GROUP, mapNum);
+}
+
+static void MoveKantoRoamer(u32 roamerIndex)
+{
+    u32 locSet;
+
+    for (locSet = 0; locSet < NUM_KANTO_LOCATION_SETS; locSet++)
+    {
+        // Find the location set that starts with the roamer's current map
+        if (sRoamerLocation[roamerIndex] == sKantoRoamerLocations[locSet][0])
+        {
+            MapId mapId;
+
+            // Choose a new map (excluding the first) within this set
+            // Also exclude empty slots and a map if the roamer was there 2 moves ago
+            do
+            {
+                mapId = sKantoRoamerLocations[locSet][(Random() % (NUM_KANTO_LOCATIONS_PER_SET - 1)) + 1];
+            } while (mapId == MAP_UNDEFINED || mapId == sLocationHistory[roamerIndex][2]);
+            sRoamerLocation[roamerIndex] = mapId;
+            return;
+        }
+    }
 }
 
 void RoamerMove(u32 roamerIndex)
@@ -207,10 +332,16 @@ void RoamerMove(u32 roamerIndex)
         if (!ROAMER(roamerIndex)->active)
             return;
 
+        if (IsKantoRoamerIndex(roamerIndex))
+        {
+            MoveKantoRoamer(roamerIndex);
+            return;
+        }
+
         while (locSet < NUM_LOCATION_SETS)
         {
             // Find the location set that starts with the roamer's current map
-            if (sRoamerLocation[roamerIndex][MAP_NUM] == sRoamerLocations[locSet][0])
+            if (MAP_NUM(sRoamerLocation[roamerIndex]) == sRoamerLocations[locSet][0])
             {
                 u32 mapNum;
                 // Choose a new map (excluding the first) within this set
@@ -220,7 +351,7 @@ void RoamerMove(u32 roamerIndex)
                     mapNum = sRoamerLocations[locSet][(Random() % (NUM_LOCATIONS_PER_SET - 1)) + 1];
                 } while (sLocationHistory[roamerIndex][2] == MAP_ID(ROAMER_MAP_GROUP, mapNum)
                         || mapNum == MAP_NUM(MAP_UNDEFINED));
-                sRoamerLocation[roamerIndex][MAP_NUM] = mapNum;
+                sRoamerLocation[roamerIndex] = MAP_ID(ROAMER_MAP_GROUP, mapNum);
                 return;
             }
             locSet++;
@@ -230,7 +361,7 @@ void RoamerMove(u32 roamerIndex)
 
 bool8 IsRoamerAt(u32 roamerIndex, MapId mapId)
 {
-    if (ROAMER(roamerIndex)->active && mapId == MAP_ID(sRoamerLocation[roamerIndex][MAP_GRP], sRoamerLocation[roamerIndex][MAP_NUM]))
+    if (ROAMER(roamerIndex)->active && mapId == sRoamerLocation[roamerIndex])
         return TRUE;
     else
         return FALSE;
@@ -255,9 +386,14 @@ void CreateRoamerMonInstance(u32 roamerIndex)
 bool8 TryStartRoamerEncounter(void)
 {
     u32 i;
+    bool32 isFrlgContext = ADMG_IsFrlgContext() != FALSE;
 
-    for (i = 0; i < ROAMER_COUNT; i++)
+    for (i = 0; i < ADMG_TOTAL_ROAMER_COUNT; i++)
     {
+        // Kanto's roamer is met only on Kanto maps, Hoenn's only on Hoenn maps
+        if (IsKantoRoamerIndex(i) != isFrlgContext)
+            continue;
+
         if (IsRoamerAt(i, gSaveBlock1Ptr->location.mapId) == TRUE && (Random() % 4) == 0)
         {
             CreateRoamerMonInstance(i);
@@ -286,5 +422,5 @@ void SetRoamerInactive(u32 roamerIndex)
 
 void GetRoamerLocation(u32 roamerIndex, MapId *mapId)
 {
-    *mapId = MAP_ID(sRoamerLocation[roamerIndex][MAP_GRP], sRoamerLocation[roamerIndex][MAP_NUM]);
+    *mapId = sRoamerLocation[roamerIndex];
 }

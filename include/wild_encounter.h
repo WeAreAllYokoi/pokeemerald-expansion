@@ -46,6 +46,7 @@ struct WildPokemonHeader
 
 
 extern const struct WildPokemonHeader gWildMonHeaders[];
+extern const u8 gWildMonHeaderVersions[];
 extern const struct WildPokemonHeader gBattlePikeWildMonHeaders[];
 extern const struct WildPokemonHeader gBattlePyramidWildMonHeaders[];
 extern const struct WildPokemon gWildFeebas;
@@ -71,6 +72,7 @@ bool8 AreLegendariesInSootopolisPreventingEncounters(void);
 ADMG_NATIVE_ENTRY u32 GetCurrentMapWildMonHeaderId(void);
 ADMG_NATIVE_ENTRY u32 ADMG_GetWildEncounterHeaderCount(void);
 ADMG_NATIVE_ENTRY u32 ADMG_FindWildEncounterHeader(u32 mapId);
+ADMG_NATIVE_ENTRY u32 ADMG_FindWildMonHeaderForMap(u32 mapId);
 ADMG_NATIVE_ENTRY u32 ADMG_GetEffectiveEncounterTime(u32 headerId, u32 area);
 ADMG_NATIVE_ENTRY const struct WildPokemonInfo *ADMG_GetEffectiveEncounterInfo(u32 headerId, u32 area);
 ADMG_NATIVE_ENTRY u32 ADMG_GetWildEncounterSlotCount(u32 area);

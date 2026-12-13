@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_region.h"
 #include "admg_state.h"
 #include "battle.h"
 #include "battle_arena.h"
@@ -2509,7 +2510,7 @@ static bool32 ShouldSkipAccuracyCalcPastFirstHit(enum BattlerId battlerAtk, enum
 
 static bool32 ShouldSkipFRLGAccuracyCheck(void)
 {
-    if (!IS_FRLG)
+    if (!ADMG_IsFrlgContext())
         return FALSE;
 
     if ((HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE)

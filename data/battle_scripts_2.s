@@ -244,9 +244,11 @@ BattleScript_RunByUsingItem::
 BattleScript_ActionWatchesCarefully:
 	printfromtable gSafariReactionStringIds
 	waitmessage B_WAIT_TIME_LONG
-#if IS_FRLG
+	jumpifadmgfrlgcontext BattleScript_ActionWatchesCarefullyFrlg
+	end
+
+BattleScript_ActionWatchesCarefullyFrlg:
 	playanimation BS_OPPONENT1, B_ANIM_SAFARI_REACTION
-#endif
 	end
 
 BattleScript_ActionGetNear:

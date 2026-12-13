@@ -1760,7 +1760,17 @@ void RemoveObjectEventByLocalIdAndMap(u8 localId, MapId mapId)
     u8 objectEventId;
     if (!TryGetObjectEventIdByLocalIdAndMap(localId, mapId, &objectEventId))
     {
-        u16 flagId = GetObjectEventFlagIdByObjectEventId(objectEventId);
+        u16 flagId;
+        if (GetObjectEventTemplateByLocalIdAndMap(localId, mapId) == NULL)
+        {
+            // Objects spawned without a map template (the script camera used by
+            // SpawnCameraObject, for instance) have no flag to set. Vanilla
+            // treats the missing template as flag 0, which is a no-op, so remove
+            // the object without a flag lookup or a state-access rejection.
+            RemoveObjectEvent(&gObjectEvents[objectEventId]);
+            return;
+        }
+        flagId = GetObjectEventFlagIdByObjectEventId(objectEventId);
         if (!ADMG_IsFlagIdValid(flagId))
         {
             ADMG_StateAccessRejected(flagId, __func__);

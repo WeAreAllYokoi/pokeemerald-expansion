@@ -8,6 +8,7 @@
 #include "overworld.h"
 #include "script_pokemon_util.h"
 #include "tv.h"
+#include "constants/admg_state_ids.h"
 #include "constants/heal_locations.h"
 
 int GameClear(void)
@@ -99,14 +100,15 @@ bool8 EnterHallOfFame(void)
     int i;
     bool8 gaveAtLeastOneRibbon;
     HealPlayerParty();
-    if (FlagGet(FLAG_SYS_GAME_CLEAR) == TRUE)
+    // Kanto's Hall of Fame keeps its own game-clear flag.
+    if (FlagGet(ADMG_KANTO_FLAG_SYS_GAME_CLEAR) == TRUE)
     {
         gHasHallOfFameRecords = TRUE;
     }
     else
     {
         gHasHallOfFameRecords = FALSE;
-        FlagSet(FLAG_SYS_GAME_CLEAR);
+        FlagSet(ADMG_KANTO_FLAG_SYS_GAME_CLEAR);
     }
     if (GetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME) == 0)
     {
