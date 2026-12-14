@@ -7902,10 +7902,10 @@ static void ObjectEventSetPokeballGfx(struct ObjectEvent *objEvent)
             ball = BALL_STRANGE;
     }
 
-    if (OW_FOLLOWERS_POKEBALLS && ball != BALL_POKE && ball < POKEBALL_COUNT)
+    if (OW_FOLLOWERS_POKEBALLS && ball != BALL_POKE && IsBallIdValid(ball))
     {
-        const struct ObjectEventGraphicsInfo *info = &gPokeballGraphics[ball];
-        if (info->tileTag == TAG_NONE)
+        const struct ObjectEventGraphicsInfo *info = GetBallFollowerGraphics(ball);
+        if (info != NULL && info->tileTag == TAG_NONE)
         {
             ObjectEventSetGraphics(objEvent, info);
             return;

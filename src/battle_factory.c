@@ -498,7 +498,7 @@ static void CreateRentalMon(struct Pokemon *dst, const struct TrainerMon *fmon, 
         SetMonData(dst, MON_DATA_TERA_TYPE, &data);
     }
 
-    if (fmon->ball < POKEBALL_COUNT)
+    if (IsBallIdValid(fmon->ball))
     {
         data = fmon->ball;
         SetMonData(dst, MON_DATA_POKEBALL, &data);

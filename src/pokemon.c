@@ -6791,7 +6791,7 @@ static u32 ResolveAbility(enum Species species, u32 abilityNum)
 
 static enum PokeBall ResolveBall(u32 ballTemplate)
 {
-    if (ballTemplate < POKEBALL_COUNT)
+    if (IsBallIdValid(ballTemplate))
         return ballTemplate;
     if (ballTemplate == BALL_RANDOM)
         return GetRandomBall();

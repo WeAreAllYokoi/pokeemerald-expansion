@@ -1,6 +1,7 @@
 #include "global.h"
 #include "admg_state.h"
 #include "pokemon.h"
+#include "pokeball.h"
 #include "battle.h"
 #include "daycare.h"
 #include "string_util.h"
@@ -707,7 +708,7 @@ static void InheritPokeball(struct Pokemon *egg, struct DayCare *daycare)
                 inheritBall = GetBoxMonData(&daycare->mons[i].mon, MON_DATA_POKEBALL);
         }
     }
-    if (inheritBall == BALL_MASTER || inheritBall == BALL_CHERISH || inheritBall == BALL_STRANGE)
+    if (!IsBallPassedToEggs(inheritBall))
         inheritBall = BALL_POKE;
     SetMonData(egg, MON_DATA_POKEBALL, &inheritBall);
 }

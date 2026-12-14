@@ -20,4 +20,5 @@ const struct ADMG_RegistryCounts gADMG_RegistryCounts =
     .addedHealLocations = 0,
     .addedObjectEventGraphics = 0,
     .addedObjectEventPalettes = 0,
+    .addedBalls = 0,
 };

@@ -19,6 +19,7 @@ SOURCE_VALUE_READS = {
     ('src/data/object_events/object_event_graphics_info_followers.h', 'ADMG_DEFAULT_OW_FOLLOWERS_POKEBALLS'): 'ball graphics info stays built',
     ('src/data/object_events/object_event_pic_tables.h', 'ADMG_DEFAULT_OW_FOLLOWERS_POKEBALLS'): 'ball frame tables stay built',
     ('src/event_object_movement.c', 'ADMG_DEFAULT_OW_FOLLOWERS_POKEBALLS'): 'ball palettes stay listed; ObjectEventSetPokeballGfx reads the selection',
+    ('src/admg_balls.c', 'ADMG_DEFAULT_OW_FOLLOWERS_POKEBALLS'): 'gPokeballGraphics is read only where it is built; the follower code reads the selection',
     ('src/data/object_events/object_event_subsprites.h', 'ADMG_DEFAULT_OW_LARGE_OW_SUPPORT'): 'large subsprite tables stay built; the sprite code reads the selection',
     ('src/data/graphics/pokemon.h', 'ADMG_DEFAULT_OW_PKMN_OBJECTS_SHARE_PALETTES'): 'overworld palettes stay built',
     ('src/data/pokemon/species_info.h', 'ADMG_DEFAULT_OW_PKMN_OBJECTS_SHARE_PALETTES'): 'species overworld palette fields stay set',

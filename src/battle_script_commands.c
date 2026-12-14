@@ -5667,6 +5667,8 @@ static void FinalizeCapture(void)
         u32 friendship = (GetConfig(B_FRIEND_BALL_MODIFIER) >= GEN_8 ? 150 : 200);
         SetMonData(caughtMon, MON_DATA_FRIENDSHIP, &friendship);
     }
+
+    ADMG_OnBallCatch(caughtMon, ballId);
 }
 
 struct BallData
@@ -5690,7 +5692,7 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
     ball->flatBonus = 0;
     ball->guaranteedCapture = FALSE;
 
-    if (gSpeciesInfo[battleMon->species].isUltraBeast && ballId != BALL_MASTER)
+    if (gSpeciesInfo[battleMon->species].isUltraBeast && !IsBallGuaranteedCapture(ballId))
     {
         if (ballId == BALL_BEAST)
             ball->multiplier = 500;
@@ -5699,6 +5701,12 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
             ball->multiplier = 410;
             ball->divider = 4096;
         }
+        return;
+    }
+
+    if ((u32)ballId >= FIRST_ADDED_BALL)
+    {
+        ball->guaranteedCapture = IsBallGuaranteedCapture(ballId);
         return;
     }
 
@@ -6016,7 +6024,7 @@ static void SetBallThrowShakes(void)
         TestRunner_Battle_RecordCatchChance(odds);
 
     enum PokeBall ballId = ItemIdToBallId(gLastUsedItem);
-    if (gBattleResults.catchAttempts[ballId] < 255)
+    if ((u32)ballId < BALL_ID_LIMIT && gBattleResults.catchAttempts[ballId] < 255)
         gBattleResults.catchAttempts[ballId]++;
 
     gBattleSpritesDataPtr->animationData->isCriticalCapture = FALSE;

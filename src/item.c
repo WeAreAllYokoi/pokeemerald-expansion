@@ -235,9 +235,9 @@ bool32 HasAtLeastOneBerry(void)
 
 bool32 HasAtLeastOnePokeBall(void)
 {
-    for (enum PokeBall ballId = BALL_STRANGE; ballId < POKEBALL_COUNT; ballId++)
+    for (enum PokeBall ballId = BALL_STRANGE; ballId < RUNTIME_BALLS_END; ballId = NEXT_BALL_ID(ballId))
     {
-        if (CheckBagHasItem(gPokeBalls[ballId].itemId, 1) == TRUE)
+        if (CheckBagHasItem(GetBallSprite(ballId)->itemId, 1) == TRUE)
             return TRUE;
     }
     return FALSE;

@@ -19,3 +19,4 @@ gADMG_AddedHealLocations
 gADMG_AddedObjectEventGraphics
 gADMG_AddedObjectEventPalettes
 gWildMonHeaders
+gADMG_AddedBalls

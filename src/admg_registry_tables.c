@@ -1,6 +1,7 @@
 #include "global.h"
 #include "event_object_movement.h"
 #include "heal_location.h"
+#include "pokeball.h"
 #include "region_map.h"
 #include "constants/event_objects.h"
 #include "constants/heal_locations.h"
@@ -45,3 +46,6 @@ const struct ADMG_AddedHealLocation gADMG_AddedHealLocations[1] =
         .respawnNpcLocalId = LOCALID_NONE,
     },
 };
+
+// Poké Balls for IDs starting at FIRST_ADDED_BALL
+const struct ADMG_AddedBall gADMG_AddedBalls[1] = {0};

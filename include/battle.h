@@ -352,7 +352,7 @@ struct BattleResults
     enum Species playerMon2Species;    // 0x26
     enum Species caughtMonSpecies;     // 0x28
     u8 caughtMonNick[POKEMON_NAME_LENGTH + 1];     // 0x2A
-    u8 catchAttempts[POKEBALL_COUNT];     // 0x35
+    u8 catchAttempts[BALL_ID_LIMIT];     // 0x35
 };
 
 struct BattleTv_Side

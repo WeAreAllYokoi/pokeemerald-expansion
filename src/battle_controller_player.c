@@ -209,37 +209,42 @@ static void CompleteOnBattlerSpritePosX_0(enum BattlerId battler)
 
 static enum Item GetPrevBall(enum Item ballId)
 {
-    s32 i;
-    enum PokeBall index = ItemIdToBallId(ballId);
+    u32 end = RUNTIME_BALLS_END;
+    enum PokeBall start = ItemIdToBallId(ballId);
+    enum PokeBall index = start;
     enum Item newBall = ITEM_NONE;
 
-    for (i = 0; i < POKEBALL_COUNT; i++)
+    do
     {
-        index--;
-        if (index == -1)
+        if (index == BALL_STRANGE)
+            index = end - 1;
+        else if (index == FIRST_ADDED_BALL)
             index = POKEBALL_COUNT - 1;
-        newBall = gPokeBalls[index].itemId;
+        else
+            index--;
+        newBall = GetBallSprite(index)->itemId;
         if (CheckBagHasItem(newBall, 1))
             return newBall;
-    }
+    } while (index != start);
     return ballId;
 }
 
 static enum Item GetNextBall(enum Item ballId)
 {
-    s32 i;
-    enum PokeBall index = ItemIdToBallId(ballId);
+    u32 end = RUNTIME_BALLS_END;
+    enum PokeBall start = ItemIdToBallId(ballId);
+    enum PokeBall index = start;
     enum Item newBall = ITEM_NONE;
 
-    for (i = 0; i < POKEBALL_COUNT; i++)
+    do
     {
-        index++;
-        if (index == POKEBALL_COUNT)
-            index = 0;
-        newBall = gPokeBalls[index].itemId;
+        index = NEXT_BALL_ID(index);
+        if (index >= end)
+            index = BALL_STRANGE;
+        newBall = GetBallSprite(index)->itemId;
         if (CheckBagHasItem(newBall, 1))
             return newBall;
-    }
+    } while (index != start);
     return ballId;
 }
 

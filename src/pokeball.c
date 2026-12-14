@@ -417,7 +417,7 @@ static void Task_DoPokeballSendOutAnim(u8 taskId)
     battler = gTasks[taskId].tBattler;
     ballId = GetBattlerPokeballItemId(battler);
     LoadBallGfx(ballId);
-    ballSpriteId = CreateSprite(&gPokeBalls[ballId].spriteTemplate, 32, 80, 29);
+    ballSpriteId = CreateSprite(&GetBallSprite(ballId)->spriteTemplate, 32, 80, 29);
     gSprites[ballSpriteId].data[0] = 0x80;
     gSprites[ballSpriteId].data[1] = 0;
     gSprites[ballSpriteId].data[7] = throwCaseId;
@@ -953,8 +953,8 @@ static void HandleBallAnimEnd(struct Sprite *sprite)
         }
         if (doneBattlers == MAX_BATTLERS_COUNT)
         {
-            for (i = 0; i < POKEBALL_COUNT; i++)
-                FreeBallGfx(i);
+            for (u32 ball = BALL_STRANGE; ball < RUNTIME_BALLS_END; ball = NEXT_BALL_ID(ball))
+                FreeBallGfx(ball);
         }
     }
 }
@@ -1393,11 +1393,13 @@ static void SpriteCB_HitAnimHealthoxEffect(struct Sprite *sprite)
 void LoadBallGfx(enum PokeBall ballId)
 {
     u16 var;
+    const struct PokeBallSprite *sprite = GetBallSprite(ballId);
+    bool32 drawsOpenBall = FALSE;
 
-    if (GetSpriteTileStartByTag(gPokeBalls[ballId].pic.tag) == 0xFFFF)
+    if (GetSpriteTileStartByTag(sprite->pic.tag) == 0xFFFF)
     {
-        LoadCompressedSpriteSheetUsingHeap(&gPokeBalls[ballId].pic);
-        LoadSpritePalette(&gPokeBalls[ballId].palette);
+        LoadCompressedSpriteSheetUsingHeap(&sprite->pic);
+        LoadSpritePalette(&sprite->palette);
     }
 
     switch (ballId)
@@ -1406,18 +1408,26 @@ void LoadBallGfx(enum PokeBall ballId)
     case BALL_NET ... BALL_NEST:
     case BALL_REPEAT:
     case BALL_SAFARI:
-        var = GetSpriteTileStartByTag(gPokeBalls[ballId].pic.tag);
-        DecompressDataWithHeaderVram(gOpenPokeballGfx, (void *)(OBJ_VRAM0 + 0x100 + var * 32));
+        drawsOpenBall = TRUE;
         break;
     default:
+        if ((u32)ballId >= FIRST_ADDED_BALL && IsBallIdValid(ballId))
+            drawsOpenBall = gADMG_AddedBalls[ballId - FIRST_ADDED_BALL].drawsOpenBall;
         break;
+    }
+
+    if (drawsOpenBall)
+    {
+        var = GetSpriteTileStartByTag(sprite->pic.tag);
+        DecompressDataWithHeaderVram(gOpenPokeballGfx, (void *)(OBJ_VRAM0 + 0x100 + var * 32));
     }
 }
 
 void FreeBallGfx(enum PokeBall ballId)
 {
-    FreeSpriteTilesByTag(gPokeBalls[ballId].pic.tag);
-    FreeSpritePaletteByTag(gPokeBalls[ballId].palette.tag);
+    const struct PokeBallSprite *sprite = GetBallSprite(ballId);
+    FreeSpriteTilesByTag(sprite->pic.tag);
+    FreeSpritePaletteByTag(sprite->palette.tag);
 }
 
 static enum PokeBall GetBattlerPokeballItemId(enum BattlerId battler)
@@ -1436,7 +1446,7 @@ enum PokeBall ItemIdToBallId(enum Item ballItem)
 {
     enum PokeBall secondaryId = GetItemSecondaryId(ballItem);
 
-    if (secondaryId <= BALL_STRANGE || secondaryId >= POKEBALL_COUNT)
+    if (secondaryId == BALL_STRANGE || !IsBallIdValid(secondaryId))
         return BALL_STRANGE;
 
     return secondaryId;

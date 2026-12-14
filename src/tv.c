@@ -833,7 +833,7 @@ void ResetGabbyAndTy(void)
 
 void GabbyAndTyBeforeInterview(void)
 {
-    u8 i;
+    u32 i;
 
     gSaveBlock1Ptr->gabbyAndTyData.mon1 = gBattleResults.playerMon1Species;
     gSaveBlock1Ptr->gabbyAndTyData.mon2 = gBattleResults.playerMon2Species;
@@ -853,7 +853,7 @@ void GabbyAndTyBeforeInterview(void)
     else
         gSaveBlock1Ptr->gabbyAndTyData.playerUsedHealingItem = FALSE;
 
-    for (i = 0; i < POKEBALL_COUNT; i++)
+    for (i = BALL_STRANGE; i < RUNTIME_BALLS_END; i = NEXT_BALL_ID(i))
     {
         if (gBattleResults.catchAttempts[i])
         {
@@ -994,7 +994,7 @@ void InterviewAfter(void)
 
 void TryPutPokemonTodayOnAir(void)
 {
-    u8 i;
+    u32 i;
     u16 ballsUsed;
     TVShow *show;
     enum Language language2;
@@ -1017,7 +1017,7 @@ void TryPutPokemonTodayOnAir(void)
             sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1Ptr->tvShows);
             if (sCurTVShowSlot != -1 && IsRecordMixShowAlreadySpawned(TVSHOW_POKEMON_TODAY_CAUGHT, FALSE) != TRUE)
             {
-                for (i = 0; i < POKEBALL_COUNT; i++)
+                for (i = BALL_STRANGE; i < RUNTIME_BALLS_END; i = NEXT_BALL_ID(i))
                     ballsUsed += gBattleResults.catchAttempts[i];
 
                 if (ballsUsed != 0)
@@ -1026,7 +1026,7 @@ void TryPutPokemonTodayOnAir(void)
                     show = &gSaveBlock1Ptr->tvShows[sCurTVShowSlot];
                     show->pokemonToday.kind = TVSHOW_POKEMON_TODAY_CAUGHT;
                     show->pokemonToday.active = FALSE; // NOTE: Show is not active until passed via Record Mix.
-                    for (i = 0; i < POKEBALL_COUNT; i++)
+                    for (i = BALL_STRANGE; i < RUNTIME_BALLS_END; i = NEXT_BALL_ID(i))
                         ballsUsed += gBattleResults.catchAttempts[i];
                     if (ballsUsed > 255)
                         ballsUsed = 255;
@@ -1067,10 +1067,10 @@ static void InitWorldOfMastersShowAttempt(void)
 static void TryPutPokemonTodayFailedOnTheAir(void)
 {
     u16 ballsUsed;
-    u8 i;
+    u32 i;
     TVShow *show;
 
-    for (i = 0, ballsUsed = 0; i < POKEBALL_COUNT; i++)
+    for (i = BALL_STRANGE, ballsUsed = 0; i < RUNTIME_BALLS_END; i = NEXT_BALL_ID(i))
         ballsUsed += gBattleResults.catchAttempts[i];
     if (ballsUsed > 255)
         ballsUsed = 255;
@@ -1955,7 +1955,7 @@ void TryPutSecretBaseVisitOnAir(void)
 void TryPutBreakingNewsOnAir(void)
 {
     TVShow *show;
-    u8 i;
+    u32 i;
     u16 balls;
 
     sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1Ptr->tvShows);
@@ -1965,7 +1965,7 @@ void TryPutBreakingNewsOnAir(void)
         show->breakingNews.kind = TVSHOW_BREAKING_NEWS;
         show->breakingNews.active = FALSE; // NOTE: Show is not active until passed via Record Mix.
         balls = 0;
-        for (i = 0; i < POKEBALL_COUNT; i++)
+        for (i = BALL_STRANGE; i < RUNTIME_BALLS_END; i = NEXT_BALL_ID(i))
             balls += gBattleResults.catchAttempts[i];
         show->breakingNews.location = gMapHeader.regionMapSectionId;
         StringCopy(show->breakingNews.playerName, gSaveBlock2Ptr->playerName);

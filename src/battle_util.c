@@ -3651,9 +3651,12 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 }
                 break;
             case ABILITY_BALL_FETCH:
+            {
+                enum PokeBall ballId = ItemIdToBallId(gLastUsedBall);
                 if (!HasAnyBattleFlags(BATTLE_TYPE_RAID)
                  && gBattleMons[battler].item == ITEM_NONE
-                 && gBattleResults.catchAttempts[ItemIdToBallId(gLastUsedBall)] >= 1
+                 && (u32)ballId < BALL_ID_LIMIT
+                 && gBattleResults.catchAttempts[ballId] >= 1
                  && !gHasFetchedBall)
                 {
                     gLastUsedItem = gLastUsedBall;
@@ -3666,6 +3669,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     effect++;
                 }
                 break;
+            }
             case ABILITY_CUD_CHEW:
                 // The 2-bit timer is 0 until a Berry is eaten: counting down from 0 would wrap to 3 and fire every 4th turn
                 if (gBattleMons[battler].volatiles.cudChewTimer != 0 && --gBattleMons[battler].volatiles.cudChewTimer == 0)

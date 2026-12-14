@@ -13,6 +13,7 @@
 #include "constants/abilities.h"
 #include "constants/trainers.h"
 #include "constants/pokedex.h"
+#include "constants/pokeball.h"
 #include "constants/battle_move_effects.h"
 
 struct ADMG_RegistryCounts
@@ -34,6 +35,7 @@ struct ADMG_RegistryCounts
     u32 addedHealLocations; // Rows of gADMG_AddedHealLocations, from FIRST_ADDED_HEAL_LOCATION
     u32 addedObjectEventGraphics; // Rows of gADMG_AddedObjectEventGraphics, from FIRST_ADDED_OBJ_EVENT_GFX
     u32 addedObjectEventPalettes; // Rows of gADMG_AddedObjectEventPalettes, tags from FIRST_ADDED_OBJ_EVENT_PAL_TAG
+    u32 addedBalls; // Rows of gADMG_AddedBalls, from FIRST_ADDED_BALL
 };
 
 // Keep the defaults in a separate source file so callers read the counts from ROM
@@ -56,6 +58,7 @@ extern const struct ADMG_RegistryCounts gADMG_RegistryCounts;
 #define RUNTIME_ADDED_HEAL_LOCATIONS_COUNT (gADMG_RegistryCounts.addedHealLocations)
 #define RUNTIME_ADDED_OBJ_EVENT_GFX_COUNT  (gADMG_RegistryCounts.addedObjectEventGraphics)
 #define RUNTIME_ADDED_OBJ_EVENT_PALS_COUNT (gADMG_RegistryCounts.addedObjectEventPalettes)
+#define RUNTIME_ADDED_BALLS_COUNT          (gADMG_RegistryCounts.addedBalls)
 
 #define FIRST_ADDED_SPECIES        (NUM_SPECIES + 1)
 #define FIRST_ADDED_MOVE           (MOVES_COUNT_ALL + 1)
@@ -83,6 +86,16 @@ extern const struct ADMG_RegistryCounts gADMG_RegistryCounts;
 // This range is above the main 0x1100-0x11FF tags and below OBJ_EVENT_MON (0x4000)
 #define FIRST_ADDED_OBJ_EVENT_PAL_TAG 0x3000
 #define MAX_ADDED_OBJ_EVENT_PAL_TAGS  0x1000
+// 28 (POKEBALL_COUNT) marks the trainer class's ball in trainer data, 29 (BALL_RANDOM) a random ball in Pokémon templates
+#define FIRST_ADDED_BALL              (BALL_RANDOM + 1)
+// Added balls end at 63: catchAttempts and the reserved tag ranges below are sized for 64 IDs
+#define BALL_ID_LIMIT                 64
+#define MAX_ADDED_BALLS               (BALL_ID_LIMIT - FIRST_ADDED_BALL)
+// Sprite and palette tags reserved for added balls, 64 each, indexed by ball ID: the ball's sprite from 0xF000, its open-animation particles from 0xF040
+#define ADMG_BALL_GFX_TAG_BASE        0xF000
+#define ADMG_BALL_PARTICLES_TAG_BASE  0xF040
+#define ADMG_BALL_GFX_TAG(ball)       (ADMG_BALL_GFX_TAG_BASE + (ball))
+#define ADMG_BALL_PARTICLES_TAG(ball) (ADMG_BALL_PARTICLES_TAG_BASE + (ball))
 
 static inline bool32 IsSpeciesIdValid(u32 species) { return species < RUNTIME_SPECIES_COUNT; }
 static inline bool32 IsMoveIdValid(u32 move) { return move < RUNTIME_MOVES_COUNT && move != MOVES_COUNT_ALL; }
@@ -95,11 +108,23 @@ static inline bool32 IsNatureIdValid(u32 nature) { return nature < RUNTIME_NATUR
 static inline bool32 IsTrainerClassIdValid(u32 trainerClass) { return trainerClass < RUNTIME_TRAINER_CLASSES_COUNT && trainerClass != TRAINER_CLASS_COUNT; }
 static inline bool32 IsTrainerPicIdValid(u32 pic) { return pic < RUNTIME_TRAINER_PICS_COUNT && pic != TRAINER_PIC_COUNT; }
 static inline bool32 IsBattleMoveEffectValid(u32 effect) { return effect < RUNTIME_MOVE_EFFECTS_COUNT && effect != NUM_BATTLE_MOVE_EFFECTS; }
+static inline u32 ADMG_RuntimeBallsEnd(void)
+{
+    u32 added = RUNTIME_ADDED_BALLS_COUNT;
+    if (added == 0)
+        return POKEBALL_COUNT;
+    if (added > MAX_ADDED_BALLS)
+        added = MAX_ADDED_BALLS;
+    return FIRST_ADDED_BALL + added;
+}
+#define RUNTIME_BALLS_END ADMG_RuntimeBallsEnd()
+static inline bool32 IsBallIdValid(u32 ball) { return ball < POKEBALL_COUNT || (ball >= FIRST_ADDED_BALL && ball < RUNTIME_BALLS_END); }
 
-// Advance past SPECIES_EGG in species loops, or the reserved base count for types and items
+// Advance past SPECIES_EGG in species loops, or the reserved base count for types, items, and balls
 #define NEXT_SPECIES_ID(i) ((i) + 1 == SPECIES_EGG ? SPECIES_EGG + 1 : (i) + 1)
 #define NEXT_TYPE_ID(i)    ((i) + 1 == NUMBER_OF_MON_TYPES ? (i) + 2 : (i) + 1)
 #define NEXT_ITEM_ID(i)    ((i) + 1 == ITEMS_COUNT ? (i) + 2 : (i) + 1)
+#define NEXT_BALL_ID(i)    ((i) + 1 == POKEBALL_COUNT ? FIRST_ADDED_BALL : (i) + 1)
 
 // Native memory, where the platform places content and assets added at run time. Code that accepts a pointer only
 // when it is in ROM accepts one here too.
