@@ -27,3 +27,19 @@ SINGLE_BATTLE_TEST("Ground-type moves do neutral damage to non-grounded Flying t
         }
     }
 }
+
+SINGLE_BATTLE_TEST("Iron Ball doesn't make Ground-type moves neutral against Flying types in inverse battles (Gen5+)")
+{
+    GIVEN {
+        WITH_CONFIG(B_IRON_BALL, GEN_5);
+        FLAG_SET(B_FLAG_INVERSE_BATTLE);
+        ASSUME(GetSpeciesType(SPECIES_TORNADUS, 0) == TYPE_FLYING && GetSpeciesType(SPECIES_TORNADUS, 1) == TYPE_FLYING);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_TORNADUS) { Item(ITEM_IRON_BALL); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_EARTHQUAKE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, player);
+        MESSAGE("It's super effective!");
+    }
+}

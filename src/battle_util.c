@@ -8302,12 +8302,12 @@ static inline void MulByTypeEffectiveness(struct DamageContext *ctx, uq4_12_t *m
                             && IsBattlerGroundedInternal(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef], ctx->isAnticipation)
                             && mod == UQ_4_12(0.0);
 
-        // Iron Ball ignores type modifiers for flying-type mons if it is the only source of grounding
+        // Iron Ball ignores type modifiers for flying-type mons if it is the only source of grounding, except in inverse battles
         bool32 isIronBall = GetConfig(B_IRON_BALL) >= GEN_5
                          && ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_IRON_BALL
                          && IS_BATTLER_OF_TYPE(ctx->battlerDef, TYPE_FLYING)
-                         && !IsBattlerGrounded(ctx->battlerDef, ctx->abilities[ctx->battlerDef], HOLD_EFFECT_NONE); // We want to ignore Iron Ball so skip item check
-                                                                                                                    //
+                         && !IsBattlerGrounded(ctx->battlerDef, ctx->abilities[ctx->battlerDef], HOLD_EFFECT_NONE) // We want to ignore Iron Ball so skip item check
+                         && !FlagGet(ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_INVERSE_BATTLE));
         if (isNotGrounded || isIronBall)
         {
             mod = UQ_4_12(1.0);
