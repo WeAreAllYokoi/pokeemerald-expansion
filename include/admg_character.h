@@ -101,6 +101,8 @@ extern const u16 gCharacterSurfBlobPalette[16];
 // A choice as it's drawn: always in range, and never CHARACTER_COLOR_AUTO
 u32 ADMG_GetCharacterChoice(const struct CharacterLook *look, enum CharacterChoice choice);
 u32 ADMG_GetCharacterChoiceCount(enum CharacterChoice choice);
+// Whether a look wears the gi with no shoe color picked
+bool32 ADMG_IsCharacterBarefoot(const struct CharacterLook *look);
 // The color that a value of one of the color choices stands for
 u32 ADMG_GetCharacterColor(enum CharacterChoice choice, u32 value);
 void ADMG_DrawCharacterSprites(const struct CharacterLook *look, struct CharacterSprites *sprites);

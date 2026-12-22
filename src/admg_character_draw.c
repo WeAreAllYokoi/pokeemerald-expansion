@@ -311,6 +311,8 @@ u32 ADMG_GetCharacterChoice(const struct CharacterLook *look, enum CharacterChoi
         return isGirl ? CLOTH_RED : CLOTH_BLUE;
     case CHARACTER_PANTS_COLOR:
         return CLOTH_DARK_GRAY;
+    case CHARACTER_SHOES_COLOR:
+        return look->choices[CHARACTER_CLOTHES] == CHARACTER_CLOTHES_DRESS ? CLOTH_DARK_GRAY : CLOTH_RED;
     case CHARACTER_HAIR_TIE_COLOR:
         return CLOTH_GREEN;
     case CHARACTER_HAT_TRIM_COLOR:
@@ -324,6 +326,17 @@ u32 ADMG_GetCharacterChoice(const struct CharacterLook *look, enum CharacterChoi
     default:
         return 0;
     }
+}
+
+static bool32 IsShoeColorPicked(const struct CharacterLook *look)
+{
+    return look->choices[CHARACTER_SHOES_COLOR] < sChoiceCounts[CHARACTER_SHOES_COLOR];
+}
+
+// The gi is worn barefoot until the player picks a shoe color, which all the clothes share
+bool32 ADMG_IsCharacterBarefoot(const struct CharacterLook *look)
+{
+    return ADMG_GetCharacterChoice(look, CHARACTER_CLOTHES) == CHARACTER_CLOTHES_GI && !IsShoeColorPicked(look);
 }
 
 u32 ADMG_GetCharacterChoiceCount(enum CharacterChoice choice)
@@ -453,6 +466,10 @@ static void LoadBody(struct Drawing *drawing)
         LoadPart(drawing, PART_CLOTHES, &sClothes[CLOTHES_DRESS][gender], top, gender == FEMALE ? top : trim);
         break;
     }
+
+    // The gi and the dress are single parts, the dress's with shoes painted in, so shoes of a picked color go over them
+    if (ADMG_GetCharacterChoice(look, CHARACTER_CLOTHES) != CHARACTER_CLOTHES_SHIRT && IsShoeColorPicked(look))
+        LoadPart(drawing, PART_CLOTHES + 1, &sClothes[CLOTHES_SHOES][gender], shoes, 0);
 }
 
 static struct Drawing *StartDrawing(const struct CharacterLook *look)
@@ -904,7 +921,7 @@ static void LoadPictureBody(struct Drawing *drawing)
     u32 clothes = ADMG_GetCharacterChoice(look, CHARACTER_CLOTHES);
     u32 top = ADMG_GetCharacterChoice(look, CHARACTER_TOP_COLOR);
     u32 pants = clothes == CHARACTER_CLOTHES_SHIRT ? ADMG_GetCharacterChoice(look, CHARACTER_PANTS_COLOR) : top;
-    u32 shoes = clothes == CHARACTER_CLOTHES_SHIRT ? ADMG_GetCharacterChoice(look, CHARACTER_SHOES_COLOR) : CLOTH_DARK_GRAY;
+    u32 shoes = ADMG_GetCharacterChoice(look, CHARACTER_SHOES_COLOR);
     u32 bag = ADMG_GetCharacterChoice(look, CHARACTER_BAG_COLOR);
     u32 i;
 
@@ -916,8 +933,8 @@ static void LoadPictureBody(struct Drawing *drawing)
     colors[BODY_PANTS] = FindColor(drawing, sPantsColors[pants][0]);
     colors[BODY_PANTS_SHADE] = FindColor(drawing, sPantsColors[pants][1]);
     colors[BODY_SHOES] = FindColor(drawing, sClothColors[shoes][0][0]);
-    if (clothes == CHARACTER_CLOTHES_GI)
-        colors[BODY_SHOES] = colors[BODY_SKIN]; // barefoot
+    if (ADMG_IsCharacterBarefoot(look))
+        colors[BODY_SHOES] = colors[BODY_SKIN];
 
     if (look->choices[CHARACTER_BAG_COLOR] == bag)
     {
