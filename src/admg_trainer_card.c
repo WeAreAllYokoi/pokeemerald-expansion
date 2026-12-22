@@ -27,6 +27,11 @@ NOINLINE ADMG_NATIVE_ENTRY bool32 ADMG_IsClusterTrainerCardOn(void)
     return flag != 0 && FlagGet(flag);
 }
 
+NOINLINE ADMG_NATIVE_ENTRY u32 ADMG_TrainerCardBadgeRegions(void)
+{
+    return ADMG_TRAINER_CARD_BADGES_BOTH;
+}
+
 NOINLINE ADMG_NATIVE_ENTRY u32 ADMG_TrainerCardHomeRegion(void)
 {
     return ADMG_TRAINER_CARD_REGION_HOENN;
@@ -182,6 +187,7 @@ ADMG_RETAIN_DATA(gADMG_TrainerCardTilePalMap);
 ADMG_RETAIN_DATA(gADMG_TrainerCardLookPalCount);
 
 ADMG_RETAIN_FUNCTION(ADMG_IsClusterTrainerCardOn);
+ADMG_RETAIN_FUNCTION(ADMG_TrainerCardBadgeRegions);
 ADMG_RETAIN_FUNCTION(ADMG_TrainerCardHomeRegion);
 ADMG_RETAIN_FUNCTION(ADMG_TrainerCardAfterPalettes);
 ADMG_RETAIN_FUNCTION(ADMG_TrainerCardFrame);
