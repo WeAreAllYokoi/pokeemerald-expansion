@@ -349,7 +349,6 @@ static bool32 HasRow(u32 row)
     case ROW_TRIM:
         return clothes == CHARACTER_CLOTHES_GI || (clothes == CHARACTER_CLOTHES_DRESS && GetChoice(CHARACTER_GENDER) == MALE);
     case ROW_BOTTOM:
-    case ROW_SHOES:
         return clothes == CHARACTER_CLOTHES_SHIRT;
     default:
         return TRUE;
@@ -410,7 +409,7 @@ static const u8 *GetRowValue(u32 row)
     case ROW_BOTTOM:
         return COMPOUND_STRING("PANTS");
     case ROW_SHOES:
-        return COMPOUND_STRING("SIMPLE");
+        return ADMG_IsCharacterBarefoot(&sBooth->look) ? COMPOUND_STRING("NONE") : COMPOUND_STRING("SIMPLE");
     default:
         return gText_EmptyString2;
     }
@@ -428,7 +427,7 @@ static void DrawMenuRow(u32 row, u32 y, u32 swatch)
     u32 right = 116, room, fontId;
 
     Print(WIN_MENU, FONT_NORMAL, 7, y, sRows[row].name);
-    if (color != NO_CHOICE)
+    if (color != NO_CHOICE && !(row == ROW_SHOES && ADMG_IsCharacterBarefoot(&sBooth->look)))
     {
         u16 rgb = ADMG_GetCharacterColor(color, GetChoice(color));
 
@@ -779,6 +778,9 @@ static void HandleColorInput(void)
         PlaySE(SE_SELECT);
         sBooth->look.choices[choice] = swatch;
         StopChoosingColor();
+        // Picking the highlighted color without moving can change the look too: it puts shoes on the gi
+        UpdateCharacter();
+        DrawMenu();
         return;
     }
     if (JOY_NEW(B_BUTTON))

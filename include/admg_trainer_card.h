@@ -7,6 +7,13 @@
 #define ADMG_TRAINER_CARD_REGION_HOENN 0
 #define ADMG_TRAINER_CARD_REGION_KANTO 1
 
+// Which regions' badges the player's card shows while OW_FLAG_CLUSTER_TRAINER_CARD's flag is set. With both, the card
+// has a row for each; with one, it's the game's own layout with that region's badges. Looks and the red star work on
+// either. Link cards, the player's own card in the Union Room and FireRed/LeafGreen cards ignore the flag.
+#define ADMG_TRAINER_CARD_BADGES_HOENN (1 << ADMG_TRAINER_CARD_REGION_HOENN)
+#define ADMG_TRAINER_CARD_BADGES_KANTO (1 << ADMG_TRAINER_CARD_REGION_KANTO)
+#define ADMG_TRAINER_CARD_BADGES_BOTH  (ADMG_TRAINER_CARD_BADGES_HOENN | ADMG_TRAINER_CARD_BADGES_KANTO)
+
 #define ADMG_TRAINER_CARD_PAGE_COLOURS    0
 #define ADMG_TRAINER_CARD_PAGE_DESIGNS    1
 #define ADMG_TRAINER_CARD_PAGE_ANIMATIONS 2
@@ -23,16 +30,16 @@
 #define ADMG_TRAINER_CARD_TILEMAP_HEIGHT    20
 #define ADMG_TRAINER_CARD_TILEMAP_SIZE      (ADMG_TRAINER_CARD_TILEMAP_WIDTH * ADMG_TRAINER_CARD_TILEMAP_HEIGHT)
 
-// Reserved BG palette slots on the cluster card front:
+// Reserved BG palette slots on the card front while the flag is set or the look chooser is open:
 //   0: card body look #0 (base)
 //   1: outer surround stripes (BG 2)
 //   2: swatch / YES-NO window frame (choose-look only; card palette 2 on normal card)
-//   3: Hoenn badges
+//   3: Hoenn badges (Kanto badges when the card shows only Kanto's)
 //   4: gold stars
 //   5, 6, 7, 10, 11, 12: extra card body look palettes #1..#6 (5-6 borrowed by COLOURS grid)
 //   8: trainer picture body
 //   9: custom character head (free when player is Brendan/May)
-//  13: Kanto badges
+//  13: Kanto badges when the card shows both regions'
 //  14: red Hall of Fame star
 //  15: card text & message box
 #define ADMG_TRAINER_CARD_PAL_SWATCH_FRAME 2
@@ -50,6 +57,8 @@ extern u8 gADMG_TrainerCardLookPalCount;
 
 // Feature toggle & SDK-wrappable hooks (all non-static, NOINLINE, ADMG_NATIVE_ENTRY)
 NOINLINE ADMG_NATIVE_ENTRY bool32 ADMG_IsClusterTrainerCardOn(void);
+// ADMG_TRAINER_CARD_BADGES_*; a value with neither region counts as both.
+NOINLINE ADMG_NATIVE_ENTRY u32 ADMG_TrainerCardBadgeRegions(void);
 NOINLINE ADMG_NATIVE_ENTRY u32 ADMG_TrainerCardHomeRegion(void);
 NOINLINE ADMG_NATIVE_ENTRY void ADMG_TrainerCardAfterPalettes(void);
 // Must not write BG palette slots 5-6 while the COLOURS page is open (borrowed by the grid).

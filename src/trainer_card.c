@@ -96,7 +96,8 @@ struct TrainerCardData
     u16 bgTilemapBuffer[0x1000];
     u16 cardTop;
     u8 language;
-    bool8 isCluster;
+    u8 badgeRegions; // ADMG_TRAINER_CARD_BADGES_*, or 0 for the game's own card
+    bool8 isCluster; // a badge row for each region
     bool8 isFlipping;
     bool8 isChooseLook;
     u8 swatchWindowId;
@@ -672,7 +673,7 @@ static bool8 LoadCardGfx(void)
         }
         break;
     case 3:
-        if (sData->cardType != CARD_TYPE_FRLG)
+        if (sData->cardType != CARD_TYPE_FRLG && sData->badgeRegions != ADMG_TRAINER_CARD_BADGES_KANTO)
             DecompressDataWithHeaderWram(sHoennTrainerCardBadges_Gfx, sData->badgeTiles);
         else
             DecompressDataWithHeaderWram(sKantoTrainerCardBadges_Gfx, sData->badgeTiles);
@@ -950,6 +951,7 @@ void CopyTrainerCardData(struct TrainerCard *dst, struct TrainerCard *src, u8 ga
 static void SetDataFromTrainerCard(void)
 {
     ADMG_REQUIRE_FLAG_RANGE(FLAG_BADGE01_GET, NUM_BADGES, 1);
+    ADMG_REQUIRE_FLAG_RANGE(ADMG_KANTO_FLAG_BADGE01_GET, NUM_BADGES, 1);
 
     u8 i;
     u32 badgeFlag;
@@ -977,7 +979,8 @@ static void SetDataFromTrainerCard(void)
     if (sData->trainerCard.battleTowerWins || sData->trainerCard.battleTowerStraightWins)
         sData->hasBattleTowerWins++;
 
-    for (i = 0, badgeFlag = FLAG_BADGE01_GET; badgeFlag < FLAG_BADGE01_GET + NUM_BADGES; badgeFlag++, i++)
+    badgeFlag = sData->badgeRegions == ADMG_TRAINER_CARD_BADGES_KANTO ? ADMG_KANTO_FLAG_BADGE01_GET : FLAG_BADGE01_GET;
+    for (i = 0; i < NUM_BADGES; badgeFlag++, i++)
     {
         if (FlagGet(badgeFlag))
             sData->badgeCount[i]++;
@@ -985,7 +988,6 @@ static void SetDataFromTrainerCard(void)
 
     if (sData->isCluster)
     {
-        ADMG_REQUIRE_FLAG_RANGE(ADMG_KANTO_FLAG_BADGE01_GET, NUM_BADGES, 1);
         memset(sData->kantoBadgeCount, 0, sizeof(sData->kantoBadgeCount));
         for (i = 0, badgeFlag = ADMG_KANTO_FLAG_BADGE01_GET; badgeFlag < ADMG_KANTO_FLAG_BADGE01_GET + NUM_BADGES; badgeFlag++, i++)
         {
@@ -1595,7 +1597,7 @@ static void DrawTrainerCardWindow(u8 windowId)
 
 static bool32 UseLookHooks(void)
 {
-    return sData != NULL && (sData->isCluster || sData->isChooseLook);
+    return sData != NULL && (sData->badgeRegions != 0 || sData->isChooseLook);
 }
 
 static void LoadCardBasePalettes(void)
@@ -1604,14 +1606,15 @@ static void LoadCardBasePalettes(void)
 
     if (sData->cardType != CARD_TYPE_FRLG)
     {
-        bool32 useKantoStartPal = sData->isCluster && sData->trainerCard.stars == 0
+        bool32 useKantoStartPal = sData->badgeRegions != 0 && sData->trainerCard.stars == 0
             && ADMG_TrainerCardHomeRegion() == ADMG_TRAINER_CARD_REGION_KANTO;
         const u16 *cardPal = useKantoStartPal
             ? sClusterKantoBlue_Pal
             : sHoennTrainerCardPals[sData->trainerCard.stars];
 
         LoadPalette(cardPal, BG_PLTT_ID(0), basePalCount * PLTT_SIZE_4BPP);
-        LoadPalette(sHoennTrainerCardBadges_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
+        LoadPalette(sData->badgeRegions == ADMG_TRAINER_CARD_BADGES_KANTO ? sKantoTrainerCardBadges_Pal : sHoennTrainerCardBadges_Pal,
+            BG_PLTT_ID(3), PLTT_SIZE_4BPP);
         // A female character keeps Emerald's pink surround in both regions; the
         // Kanto start palette changes only the card body.
         if (sData->trainerCard.gender != MALE)
@@ -2084,7 +2087,14 @@ static void InitTrainerCardData(void)
     sData->onBack = FALSE;
     sData->flipBlendY = 0;
     sData->cardType = GetSetCardType();
-    sData->isCluster = !sData->isLink && sData->cardType != CARD_TYPE_FRLG && ADMG_IsClusterTrainerCardOn();
+    sData->badgeRegions = 0;
+    if (!sData->isLink && sData->cardType != CARD_TYPE_FRLG && ADMG_IsClusterTrainerCardOn())
+    {
+        sData->badgeRegions = ADMG_TrainerCardBadgeRegions() & ADMG_TRAINER_CARD_BADGES_BOTH;
+        if (sData->badgeRegions == 0)
+            sData->badgeRegions = ADMG_TRAINER_CARD_BADGES_BOTH;
+    }
+    sData->isCluster = sData->badgeRegions == ADMG_TRAINER_CARD_BADGES_BOTH;
     sData->isFlipping = FALSE;
     sData->swatchWindowId = WINDOW_NONE;
     sData->yesNoWindowId = WINDOW_NONE;
