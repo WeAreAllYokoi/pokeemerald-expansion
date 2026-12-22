@@ -1789,6 +1789,8 @@ static void DebugAction_ExecuteScript(u8 taskId, void *script)
 static void DebugAction_ToggleFlag(u8 taskId, void *flagToggleFunc)
 {
     ((DebugFunc)flagToggleFunc)(taskId);
+    if (sDebugMenuListData == NULL) // No usable flag or var, so the toggle closed the menu to show a message
+        return;
     generateListFunctions[sDebugMenuListData->menuType](NULL);
     RedrawListMenu(gTasks[taskId].tMenuTaskId);
 }
