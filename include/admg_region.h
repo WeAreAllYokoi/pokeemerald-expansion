@@ -3,7 +3,7 @@
 
 #include "admg_native.h"
 
-// Queries for a map's region and FRLG layout, plus Kanto's once-per-save reset
+// Queries for a map's region and FRLG layout, plus setting Kanto up and starting it over
 // Kanto story flags and vars use the separate banks declared in admg_state.h
 
 // TRUE in an FRLG build, or when the loaded map has an FRLG layout
@@ -31,6 +31,13 @@ enum ADMG_RegionInitResult
 // Refuse while CB2_NewGame is active or SaveBlock1 is unavailable
 // Record completion in the saved gADMG_RegionalContext bits
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_InitRegionalContent(ADMG_Word region);
+
+// Start Kanto over in the running save: clear its flags, vars, rematches and services, then initialize it again
+// Hoenn, the party, storage, bag, money and the player's position stay; a Pokémon in the Route 5 Day Care is lost
+// Warp the player afterwards if they're in Kanto: the loaded map keeps the people and items it had
+// Not for a map script, which it would end early, nor during a battle or a Kanto Safari Game, which it doesn't end
+// Return ADMG_REGION_INITIALIZED, or refuse as ADMG_InitRegionalContent does
+ADMG_NATIVE_ENTRY ADMG_Word ADMG_RestartRegionalContent(ADMG_Word region);
 
 // Check the saved initialization bit; return FALSE for an out-of-range region
 ADMG_NATIVE_ENTRY bool32 ADMG_IsRegionInitialized(ADMG_Word region);

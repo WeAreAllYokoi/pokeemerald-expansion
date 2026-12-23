@@ -32,6 +32,8 @@ ADMG_NATIVE_ENTRY u8 *ADMG_GetRegionalFlagPointer(u16 id);
 ADMG_NATIVE_ENTRY u32 *ADMG_GetRegionalVarPointer(u16 id);
 ADMG_NATIVE_ENTRY bool8 ADMG_ReadHiddenItemFlag(u32 offset, bool8 *collected);
 ADMG_NATIVE_ENTRY void ADMG_InitRegionalEventData(void);
+// Clear Kanto's flags, vars and services; the rematches are ADMG_InitializeNativeRematchGameState's
+void ADMG_ClearKantoProgress(void);
 ADMG_NATIVE_ENTRY void ADMG_ClearRegionalDailyFlags(void);
 ADMG_NATIVE_ENTRY void ADMG_StateAccessRejected(u32 id, const char *operation);
 /* Native-special status remains independent of data. A generation snapshot

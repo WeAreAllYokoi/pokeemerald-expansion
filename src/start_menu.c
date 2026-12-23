@@ -324,6 +324,12 @@ static void AddStartMenuAction(u8 action)
     AppendToList(sCurrentStartMenuActions, &sNumStartMenuActions, action);
 }
 
+// The party decides, not FLAG_SYS_POKEMON_GET: Kanto sets its own flag, and a mod can give or take the party itself
+static bool32 HasPokemonMenu(void)
+{
+    return CalculatePlayerPartyCount() != 0;
+}
+
 static void BuildNormalStartMenu(void)
 {
     if (FlagGet(FLAG_SYS_POKEDEX_GET) == TRUE)
@@ -332,7 +338,7 @@ static void BuildNormalStartMenu(void)
     if (ADMG_DexNavEnabled() && ADMG_GetFeatureBinding(ADMG_BINDING_DN_FLAG_DEXNAV_GET) != 0 && FlagGet(ADMG_GetFeatureBinding(ADMG_BINDING_DN_FLAG_DEXNAV_GET)))
         AddStartMenuAction(MENU_ACTION_DEXNAV);
 
-    if (FlagGet(FLAG_SYS_POKEMON_GET) == TRUE)
+    if (HasPokemonMenu())
         AddStartMenuAction(MENU_ACTION_POKEMON);
 
     AddStartMenuAction(MENU_ACTION_BAG);
@@ -351,7 +357,7 @@ static void BuildDebugStartMenu(void)
     AddStartMenuAction(MENU_ACTION_DEBUG);
     if (FlagGet(FLAG_SYS_POKEDEX_GET) == TRUE)
         AddStartMenuAction(MENU_ACTION_POKEDEX);
-    if (FlagGet(FLAG_SYS_POKEMON_GET) == TRUE)
+    if (HasPokemonMenu())
         AddStartMenuAction(MENU_ACTION_POKEMON);
     AddStartMenuAction(MENU_ACTION_BAG);
     if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)

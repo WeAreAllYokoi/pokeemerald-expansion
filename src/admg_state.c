@@ -6,6 +6,7 @@
 #include "admg_rematch_state.h"
 #include "overworld.h"
 #include "data/admg_state_routes.h"
+#include "constants/characters.h"
 #include "constants/map_groups.h"
 #include "data/map_group_count.h"
 
@@ -326,14 +327,21 @@ bool8 ADMG_ReadHiddenItemFlag(u32 offset, bool8 *collected)
     return ADMG_TryReadFlag(offset + FLAG_HIDDEN_ITEMS_START, collected);
 }
 
-void ADMG_InitRegionalEventData(void)
+void ADMG_ClearKantoProgress(void)
 {
     u32 i;
     memset(gADMG_KantoFlags, 0, sizeof(gADMG_KantoFlags));
+    memset(gADMG_KantoVars, 0, sizeof(gADMG_KantoVars));
     memset(&gADMG_KantoServices, 0, sizeof(gADMG_KantoServices));
     for (i = 0; i < NUM_TOWER_CHALLENGE_TYPES; ++i)
         gADMG_KantoServices.trainerTower[i].bestTime = TRAINER_TOWER_MAX_TIME;
-    memset(gADMG_KantoVars, 0, sizeof(gADMG_KantoVars));
+    // An empty name, which a zeroed one isn't, so text uses GREEN or RED
+    gADMG_KantoServices.rivalName[0] = EOS;
+}
+
+void ADMG_InitRegionalEventData(void)
+{
+    ADMG_ClearKantoProgress();
     memset(gADMG_UnionVisibility, 0, sizeof(gADMG_UnionVisibility));
     memset(gADMG_NativeSpecialScratch, 0, sizeof(gADMG_NativeSpecialScratch));
     memset(gADMG_TextColorScratch, 0, sizeof(gADMG_TextColorScratch));

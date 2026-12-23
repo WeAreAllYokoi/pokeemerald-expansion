@@ -28,6 +28,15 @@ TEST("RIVAL placeholder uses Kanto rival name or GREEN/RED in Kanto")
     EXPECT_EQ(StringCompare(gStringVar4, COMPOUND_STRING("BLUE")), 0);
 }
 
+TEST("RIVAL placeholder uses GREEN in a Kanto that has just been initialized")
+{
+    TEST_INIT_KANTO();
+    TEST_STAND_ON_MAP(MAP_PALLET_TOWN);
+    gSaveBlock2Ptr->playerGender = MALE;
+    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{RIVAL}"));
+    EXPECT_EQ(StringCompare(gStringVar4, COMPOUND_STRING("GREEN")), 0);
+}
+
 TEST("RIVAL placeholder uses MAY/BRENDAN in Hoenn")
 {
     TEST_STAND_ON_MAP(MAP_LITTLEROOT_TOWN);
