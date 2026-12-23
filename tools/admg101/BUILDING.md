@@ -33,8 +33,9 @@ top of `tools/admgsym/admgsym.c`.
 The build passes `admg-meta.txt` from the repository's root to admgsym when it exists (`ADMG_META` names another file):
 the game's title, version, languages, authors, the SHA-1 of the ROM the hack was made from, and the hack's id. ADMG-101's
 launcher shows the title and version as the game's name. Mods for the hack put its id in their `mod.json` as `game_id`.
-Without an id, ADMG-101 makes one from the name it shows for the game, so it changes when the version does. Without the
-file, or with `ADMG_SYMBOLS=0`, the ROM has no metadata. The fork ships no `admg-meta.txt`; a hack's author writes one.
+Without an id, a mod's `game_id` for the hack is `rom-` and the first 16 hexadecimal digits of the ROM's SHA-1, so any
+change to the ROM makes it a different game to mods. Without the file, or with `ADMG_SYMBOLS=0`, the ROM has no metadata.
+The fork ships no `admg-meta.txt`; a hack's author writes one.
 `tools/admg101/admg-meta.example.txt` shows every key.
 
 The table carries the tables mods can move too. `tools/admg101/relocatable-symbols.txt` lists them, in the order
