@@ -8,7 +8,7 @@
  * Options:
  *   --not-covered <symbol>   leave the symbol's bytes out of coverage (any number of times)
  *   --relocatable <file>     the data objects mods can move, one name per line, in the order they are numbered
- *   --meta <file>            the game's metadata (title, version, languages, authors, base SHA-1), one field per line
+ *   --meta <file>            the game's metadata (title, version, languages, authors, base SHA-1, id), one field per line
  *
  * The format, little-endian throughout:
  *
@@ -45,8 +45,10 @@
  *   Metadata: UTF-8 without a byte order mark: one field per line, key=value, each line ending in one "\n", the last
  *   one too. The keys, in this order: title (at most one, 1-128 characters), version (at most one, 1-32), language (at
  *   most 16: a language tag of 2-3 lowercase ASCII letters, then any number of "-" followed by 1-8 ASCII letters or
- *   digits, at most 35 characters: en, es, pt-BR), author (at most 16, 1-64) and base-sha1 (at most one: 40 lowercase
- *   hexadecimal digits, the SHA-1 of the ROM the hack was made from). A value has no control characters (below U+0020,
+ *   digits, at most 35 characters: en, es, pt-BR), author (at most 16, 1-64), base-sha1 (at most one: 40 lowercase
+ *   hexadecimal digits, the SHA-1 of the ROM the hack was made from) and id (at most one: publisher.name, the same in
+ *   every version of the hack; each part starts with a lowercase ASCII letter or digit and goes on with those or "-", the
+ *   publisher has at most 32 characters and the whole id at most 48). A value has no control characters (below U+0020,
  *   or U+007F) and no space at either end, and its characters are counted as Unicode code points. A table without
  *   metadata has none.
  *   Footer, embedded only, the last 16 bytes of the ROM:
@@ -1619,14 +1621,15 @@ enum
     META_LANGUAGE,
     META_AUTHOR,
     META_BASE_SHA1,
+    META_ID,
     META_KEY_COUNT,
     META_MAX_FIELDS = 16,
 };
 
-static const char *const META_KEYS[META_KEY_COUNT] = { "title", "version", "language", "author", "base-sha1" };
+static const char *const META_KEYS[META_KEY_COUNT] = { "title", "version", "language", "author", "base-sha1", "id" };
 /* How many times a key may appear, and the most characters its value takes (Unicode code points). */
-static const size_t META_LIMITS[META_KEY_COUNT] = { 1, 1, 16, 16, 1 };
-static const size_t META_LENGTHS[META_KEY_COUNT] = { 128, 32, 35, 64, 40 };
+static const size_t META_LIMITS[META_KEY_COUNT] = { 1, 1, 16, 16, 1, 1 };
+static const size_t META_LENGTHS[META_KEY_COUNT] = { 128, 32, 35, 64, 40, 48 };
 
 /*
  * Reads the UTF-8 sequence at s, within end, into *out, and returns the bytes it takes, or 0 when the bytes aren't UTF-8:
@@ -1698,6 +1701,25 @@ static int isLanguageTag(const uint8_t *value, size_t length)
     return 1;
 }
 
+/* Whether value is a hack's id, publisher.name: each part starts with a lowercase ASCII letter or digit and goes on with
+   those or "-", and the publisher has at most 32 characters. */
+static int isHackId(const uint8_t *value, size_t length)
+{
+    size_t dot = 0;
+    for (size_t i = 0, start = 0; i < length; i++)
+    {
+        if (value[i] == '.' && dot == 0 && i > 0 && i <= 32)
+        {
+            dot = i;
+            start = i + 1;
+        }
+        else if (!((value[i] >= 'a' && value[i] <= 'z') || (value[i] >= '0' && value[i] <= '9') ||
+                   (value[i] == '-' && i > start)))
+            return 0;
+    }
+    return dot > 0 && dot + 1 < length;
+}
+
 /*
  * Reads a --meta file and returns its metadata as the table holds it: key=value lines, each ending in a newline, the keys
  * in the order the format writes them (among language lines and among author lines, the file's order), and *length the
@@ -1751,7 +1773,7 @@ static uint8_t *readMeta(const char *path, uint32_t *length)
                 if (start[i] < 0x21 || start[i] > 0x7E)
                     fail("%s:%zu: the metadata's key has a character outside printable ASCII", path, line);
             }
-            fail("%s:%zu: \"%.*s\" isn't a metadata key (title, version, language, author or base-sha1)", path, line,
+            fail("%s:%zu: \"%.*s\" isn't a metadata key (title, version, language, author, base-sha1 or id)", path, line,
                  (int)keyLength, (const char *)start);
         }
         if (counts[which] == META_LIMITS[which])
@@ -1790,6 +1812,10 @@ static uint8_t *readMeta(const char *path, uint32_t *length)
             if (!hex)
                 fail("%s:%zu: base-sha1 has to be 40 lowercase hexadecimal digits", path, line);
         }
+        if (which == META_ID && !isHackId(value, (size_t)(end - value)))
+            fail("%s:%zu: id has to be publisher.name: each part lowercase letters, digits and \"-\", not starting with "
+                 "\"-\", and the publisher at most 32 characters, as sam-example.cinder-hollow",
+                 path, line);
         size_t valueLength = (size_t)(end - value);
         char *copy = allocate(valueLength + 1);
         memcpy(copy, value, valueLength);
