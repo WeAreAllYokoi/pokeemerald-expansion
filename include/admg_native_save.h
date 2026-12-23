@@ -28,13 +28,14 @@ enum ADMG_SaveSection
     ADMG_SAVE_SECTION_REGIONAL_VS_SEEKER = 15,      // gADMG_KantoVsSeekerCounter
     ADMG_SAVE_SECTION_REGIONAL_CONTEXT = 16,        // gADMG_RegionalContext: which regions' content is initialized
     ADMG_SAVE_SECTION_REGIONAL_KANTO_SERVICES = 17, // gADMG_KantoServices
+    ADMG_SAVE_SECTION_REGIONAL_BELONGINGS = 18,     // gADMG_Belongings, once a set has been used
 };
 
 // Regional sections included in each native save slot
 #define ADMG_SAVE_REGIONAL_REGIONS 7
 
-// Room for the save blocks, Pokémon storage, Hall of Fame, extended stores and regional banks
-#define ADMG_SAVE_MAX_REGIONS (8 + ADMG_SAVE_REGIONAL_REGIONS)
+// Room for the save blocks, Pokémon storage, Hall of Fame, extended stores, regional belongings and regional banks
+#define ADMG_SAVE_MAX_REGIONS (9 + ADMG_SAVE_REGIONAL_REGIONS)
 
 struct ADMG_SaveRegion
 {

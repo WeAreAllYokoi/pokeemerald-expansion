@@ -3,6 +3,7 @@
 #include "admg_battle_intro.h"
 #include "battle_transition.h"
 #include "admg_retention.h"
+#include "admg_belongings.h"
 #include "admg_state.h"
 #include "admg_script.h"
 #include "admg_trainer.h"
@@ -47,6 +48,11 @@ ADMG_RETAIN_FUNCTION(ADMG_GetRegionalVarPointer);
 ADMG_RETAIN_FUNCTION(ADMG_ReadHiddenItemFlag);
 ADMG_RETAIN_FUNCTION(ADMG_InitRegionalEventData);
 ADMG_RETAIN_FUNCTION(ADMG_ClearRegionalDailyFlags);
+ADMG_RETAIN_FUNCTION(ADMG_HasBelongings);
+ADMG_RETAIN_FUNCTION(ADMG_SetBelongingsAside);
+ADMG_RETAIN_FUNCTION(ADMG_TakeBelongingsBack);
+ADMG_RETAIN_FUNCTION(ADMG_JoinBelongings);
+ADMG_RETAIN_FUNCTION(ADMG_ClearBelongings);
 ADMG_RETAIN_FUNCTION(ADMG_StateAccessRejected);
 ADMG_RETAIN_FUNCTION(ADMG_BeginStateAccessCheck);
 ADMG_RETAIN_FUNCTION(ADMG_EndStateAccessCheck);
@@ -54,6 +60,7 @@ ADMG_RETAIN_FUNCTION(ADMG_StopInvalidStateCommand);
 ADMG_RETAIN_FUNCTION(ADMG_TryGetSSTidalLocation);
 ADMG_RETAIN_DATA(gADMG_BattleIntro);
 ADMG_RETAIN_FUNCTION(ADMG_FinishBattleTransition);
+ADMG_RETAIN_DATA(gADMG_Belongings);
 ADMG_RETAIN_DATA(gADMG_KantoFlags);
 ADMG_RETAIN_DATA(gADMG_KantoServices);
 ADMG_RETAIN_DATA(gADMG_KantoVars);

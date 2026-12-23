@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_belongings.h"
 #include "admg_native_save.h"
 #include "admg_state.h"
 #include "agb_flash.h"
@@ -111,7 +112,11 @@ static u8 WriteNativeSave(bool32 withPokemonStorage, bool32 withHallOfFame, u32 
     struct ADMG_SaveRegion regions[ADMG_SAVE_MAX_REGIONS];
     u32 count;
     CopyPartyAndObjectsToSave();
+    // The PC and the belongings set aside from it have to come from the same moment
+    withPokemonStorage |= ADMG_BelongingsNeedStorage();
     count = GetSaveSlotRegions(regions, withPokemonStorage);
+    if (ADMG_GetBelongingsSaveRegion(&regions[count]))
+        count++;
     if (withHallOfFame && gHoFSaveBuffer != NULL)
         regions[count++] = (struct ADMG_SaveRegion){ADMG_SAVE_SECTION_HALL_OF_FAME, gHoFSaveBuffer, gHoFSaveBufferSize};
     if (ADMG_NativeSaveWrite(regions, count, mode) != SAVE_STATUS_OK)
@@ -751,6 +756,7 @@ u8 HandleSavingData(u8 saveType)
     case SAVE_LINK:
     case SAVE_EREADER: // Dummied, now duplicate of SAVE_LINK
         // Link and Battle Frontier saves write SaveBlocks 1-3 and keep the last saved PC boxes
+        // Once a set of belongings has been used, they write the PC too
         WriteNativeSave(FALSE, FALSE, ADMG_SAVE_KEEP_OTHER_SECTIONS);
         break;
     case SAVE_OVERWRITE_DIFFERENT_FILE:
@@ -826,6 +832,7 @@ u8 LoadGameSave(u8 saveType)
     case SAVE_NORMAL:
     default:
         status = ADMG_NativeSaveRead(regions, GetSaveSlotRegions(regions, TRUE));
+        status = ADMG_LoadBelongings(status);
         CopyPartyAndObjectsFromSave();
         gSaveFileStatus = status;
         gGameContinueCallback = NULL;

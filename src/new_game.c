@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_belongings.h"
 #include "admg_state.h"
 #include "admg_character.h"
 #include "admg_feature_state.h"
@@ -191,6 +192,7 @@ void NewGameInitData(void)
     PlayTimeCounter_Reset();
     ClearPokedexFlags();
     ADMG_ClearExtendedStores();
+    ADMG_FreeAllBelongings();
     InitEventData();
     ClearTVShowData();
     ResetGabbyAndTy();
