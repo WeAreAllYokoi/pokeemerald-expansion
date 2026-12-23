@@ -707,8 +707,8 @@ $(shell mkdir -p $(BUILD_DIR); [ "$$(cat $(ADMG_SYMBOLS_FLAG) 2>/dev/null)" = "$
 # The data tables mods can move, in the order ADMG-101's preparation numbers them (admgsym --relocatable)
 ADMG_RELOCATABLE := tools/admg101/relocatable-symbols.txt
 
-# The game's metadata (title, version, languages, authors, the SHA-1 of the ROM the hack was made from), which admgsym
-# writes into the symbol table when the file exists; tools/admg101/admg-meta.example.txt shows every key
+# The game's metadata (title, version, languages, authors, the SHA-1 of the ROM the hack was made from, the hack's id),
+# which admgsym writes into the symbol table when the file exists; tools/admg101/admg-meta.example.txt shows every key
 ADMG_META ?= admg-meta.txt
 # Records which metadata file the ROM was built with, rewritten only when that changes, so removing the file or naming
 # another one rebuilds the ROM (an edit to the file rebuilds it through the prerequisite below)

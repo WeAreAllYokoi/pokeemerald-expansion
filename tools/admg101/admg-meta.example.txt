@@ -21,3 +21,10 @@ author=R. K. Placeholder
 
 # The SHA-1 of the ROM the hack was made from, 40 lowercase hexadecimal digits.
 base-sha1=0123456789abcdef0123456789abcdef01234567
+
+# The hack's permanent id, publisher.name. The publisher is you: your GitHub name in lowercase, as on ADMG Exchange. The
+# name is the hack's. Replace this example, because two hacks with the same id look like one game to mods. Each part is
+# lowercase letters, digits and hyphens and can't start with a hyphen; the publisher has at most 32 characters and the
+# whole id at most 48. Choose it once and never change it: mods made for the hack name this id, so with it they keep
+# loading when the version above changes.
+id=sam-example.cinder-hollow
