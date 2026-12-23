@@ -860,6 +860,17 @@ static void CountFrame(struct Drawing *drawing, const u8 *frame)
     }
 }
 
+// Skin colors merge into each other where they can, so faces don't turn gray or take a hair or clothes color
+static void FlagSkinColors(struct Drawing *drawing)
+{
+    const u16 *skin = sSkinColors[ADMG_GetCharacterChoice(drawing->look, CHARACTER_SKIN)];
+    u32 i;
+
+    // All but the last, which is the darker of the two outlines
+    for (i = 0; i < ARRAY_COUNT(sSkinColors[0]) - 1; i++)
+        drawing->flags[FindColor(drawing, skin[i])] |= COLOR_IS_SKIN;
+}
+
 static void WriteFrames(struct Drawing *drawing, u8 *tiles, u32 firstPose, u32 count, u32 width, u32 cropY)
 {
     u32 i, cropX = width == 16 ? 12 : 4;
@@ -883,6 +894,7 @@ void ADMG_DrawStandingCharacter(const struct CharacterLook *look, struct Standin
         DrawFrame(drawing, drawing->frames[i], &sPoses[POSES_WALK + i]);
         CountFrame(drawing, drawing->frames[i]);
     }
+    FlagSkinColors(drawing);
     MakePalette(drawing, character->palette, FALSE);
     WriteFrames(drawing, character->tiles[0], POSES_WALK, CHARACTER_STANDING_FRAMES, 16, 5);
     Free(drawing);
@@ -901,6 +913,7 @@ void ADMG_DrawCharacterSprites(const struct CharacterLook *look, struct Characte
         if (i < POSES_DIVE)
             CountFrame(drawing, drawing->frames[i]);
     }
+    FlagSkinColors(drawing);
     MakePalette(drawing, sprites->palette, FALSE);
 
     WriteFrames(drawing, sprites->walk[0], POSES_WALK, CHARACTER_WALK_FRAMES, 16, 5);
@@ -1090,8 +1103,7 @@ static void FlagPictureColors(struct Drawing *drawing, bool32 isBody)
     u32 iris = ADMG_GetCharacterChoice(drawing->look, CHARACTER_EYE_COLOR);
     u32 i;
 
-    for (i = 0; i < 4; i++)
-        drawing->flags[colors[BODY_SKIN + i]] |= COLOR_IS_SKIN;
+    FlagSkinColors(drawing);
     for (i = 0; i < ARRAY_COUNT(sIrisColors[iris]); i++)
         drawing->flags[FindColor(drawing, sIrisColors[iris][i])] |= COLOR_IS_SKIN;
     if (!isBody)
