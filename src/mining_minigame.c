@@ -1750,7 +1750,7 @@ static void GetRandomTile(u32 *x, u32 *y)
 {
     u32 rand = RandomUniform(RNG_NONE, 0, MINING_WALL_HEIGHT * MINING_WALL_WIDTH - 1);
     *x = rand % MINING_WALL_WIDTH;
-    *y = rand % MINING_WALL_HEIGHT;
+    *y = rand / MINING_WALL_WIDTH;
 }
 
 static void DoDrawRandomStone(enum MiningEntity miningEntity)
