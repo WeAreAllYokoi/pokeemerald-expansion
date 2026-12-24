@@ -54,7 +54,7 @@ const u8 *GetPokedexRatingText(u32 count)
     // doesNotCountForRegionalPokedex
     for (u32 i = 0; i < REGIONAL_DEX_COUNT; i++)
     {
-        enum NationalDexOrder natDexNum = RegionalToNationalOrder(i + 1);
+        enum NationalDexOrder natDexNum = IS_FRLG ? KantoToNationalOrder(i + 1) : HoennToNationalOrder(i + 1);
         enum Species species = NationalPokedexNumToSpecies(natDexNum);
         if (gSpeciesInfo[species].isMythical && !gSpeciesInfo[species].dexForceRequired)
         {

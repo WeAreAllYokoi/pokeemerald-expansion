@@ -1,6 +1,7 @@
 #include "global.h"
 #include "admg_character.h"
 #include "admg_feature_policies.h"
+#include "admg_region_menus.h"
 #include "battle_main.h"
 #include "battle_script_commands.h"
 #include "bg.h"
@@ -39,6 +40,7 @@
 EWRAM_DATA struct PokedexView *sPokedexView = NULL;
 static EWRAM_DATA u16 sLastSelectedPokemon = 0;
 static EWRAM_DATA u8 sPokeBallRotation = 0;
+static EWRAM_DATA bool8 sLastListWasKantos = FALSE;
 EWRAM_DATA struct PokedexListItem *sPokedexListItem = NULL;
 
 COMMON_DATA void (*gPokedexVBlankCB)(void) = NULL;
@@ -1473,13 +1475,19 @@ void CB2_OpenPokedex(void)
         if (!IsNationalPokedexEnabled())
             sPokedexView->dexMode = DEX_MODE_HOENN;
         sPokedexView->dexOrder = gSaveBlock2Ptr->pokedex.order;
+        // The place in one region's list means nothing in the other's, which can end before it
+        if (sLastListWasKantos != ADMG_ShowsKantoPokedex())
+        {
+            sLastListWasKantos = !sLastListWasKantos;
+            ResetPokedexScrollPositions();
+        }
         sPokedexView->selectedPokemon = sLastSelectedPokemon;
         sPokedexView->pokeBallRotation = sPokeBallRotation;
         sPokedexView->selectedScreen = AREA_SCREEN;
         if (!IsNationalPokedexEnabled())
         {
-            sPokedexView->seenCount = GetRegionalPokedexCount(FLAG_GET_SEEN);
-            sPokedexView->ownCount = GetRegionalPokedexCount(FLAG_GET_CAUGHT);
+            sPokedexView->seenCount = ADMG_CountInShownPokedex(FLAG_GET_SEEN);
+            sPokedexView->ownCount = ADMG_CountInShownPokedex(FLAG_GET_CAUGHT);
         }
         else
         {
@@ -2093,7 +2101,7 @@ void CreatePokedexList(u8 dexMode, u8 order)
     {
     default:
     case DEX_MODE_HOENN:
-        temp_dexCount = REGIONAL_DEX_COUNT;
+        temp_dexCount = ADMG_ShowsKantoPokedex() ? KANTO_DEX_COUNT : HOENN_DEX_COUNT;
         temp_isHoennDex = TRUE;
         break;
     case DEX_MODE_NATIONAL:
@@ -2104,7 +2112,7 @@ void CreatePokedexList(u8 dexMode, u8 order)
         }
         else
         {
-            temp_dexCount = REGIONAL_DEX_COUNT;
+            temp_dexCount = ADMG_ShowsKantoPokedex() ? KANTO_DEX_COUNT : HOENN_DEX_COUNT;
             temp_isHoennDex = TRUE;
         }
         break;

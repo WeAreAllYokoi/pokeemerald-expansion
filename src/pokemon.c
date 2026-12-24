@@ -1,6 +1,7 @@
 #include "global.h"
 #include "admg_feature_bindings.h"
 #include "admg_feature_policies.h"
+#include "admg_region_menus.h"
 #include "admg_trainer_actor.h"
 #include "admg_state.h"
 #include "admg_native.h"
@@ -4624,7 +4625,7 @@ enum Species NationalPokedexNumToSpecies(enum NationalDexOrder nationalNum)
 
 u32 NationalToRegionalOrder(enum NationalDexOrder nationalNum)
 {
-    if (IS_FRLG)
+    if (ADMG_ShowsKantoPokedex())
         return NationalToKantoOrder(nationalNum);
     return NationalToHoennOrder(nationalNum);
 }
@@ -4676,7 +4677,7 @@ enum NationalDexOrder SpeciesToNationalPokedexNum(enum Species species)
 
 u32 SpeciesToRegionalPokedexNum(enum Species species)
 {
-    if (IS_FRLG)
+    if (ADMG_ShowsKantoPokedex())
         return SpeciesToKantoPokedexNum(species);
     return SpeciesToHoennPokedexNum(species);
 }
@@ -4697,7 +4698,7 @@ enum HoennDexOrder SpeciesToHoennPokedexNum(enum Species species)
 
 enum NationalDexOrder RegionalToNationalOrder(u32 regionalNum)
 {
-    if (IS_FRLG)
+    if (ADMG_ShowsKantoPokedex())
         return KantoToNationalOrder(regionalNum);
     return HoennToNationalOrder(regionalNum);
 }

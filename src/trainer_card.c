@@ -1,5 +1,6 @@
 #include "global.h"
 #include "admg_character.h"
+#include "admg_region_menus.h"
 #include "admg_retention.h"
 #include "admg_trainer_card.h"
 #include "scanline_effect.h"
@@ -826,7 +827,7 @@ static void SetPlayerCardData(struct TrainerCard *trainerCard, u8 cardType)
         trainerCard->hofDebutSeconds = 59;
     }
 
-    trainerCard->hasPokedex = FlagGet(FLAG_SYS_POKEDEX_GET);
+    trainerCard->hasPokedex = ADMG_HasPokedex();
     trainerCard->caughtAllHoenn = HasAllRegionalMons();
     trainerCard->caughtMonsCount = GetCaughtMonsCount();
 
@@ -1232,17 +1233,14 @@ static void PrintMoneyOnCard(void)
 
 static u16 GetCaughtMonsCount(void)
 {
-    if (IsNationalPokedexEnabled())
-        return GetNationalPokedexCount(FLAG_GET_CAUGHT);
-    else
-        return GetRegionalPokedexCount(FLAG_GET_CAUGHT);
+    return ADMG_CountCaughtForMenus();
 }
 
 static void PrintPokedexOnCard(void)
 {
     s32 xOffset;
     u8 top;
-    if (FlagGet(FLAG_SYS_POKEDEX_GET))
+    if (ADMG_HasPokedex())
     {
         if (!sData->isHoenn)
             AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 20, 72, sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardPokedex);

@@ -25,7 +25,7 @@ NATIVE_DATA struct ADMG_Belongings gADMG_Belongings[ADMG_BELONGINGS_SETS] = {0};
 static EWRAM_DATA bool8 sNeverSavedSets = FALSE;
 
 // Link partners have copies of the party, and a Frontier challenge keeps the whole party elsewhere
-static bool32 CanChangeBelongings(void)
+bool32 ADMG_CanChangeBelongings(void)
 {
     return gSaveBlock1Ptr != NULL
         && !gMain.inBattle
@@ -146,16 +146,77 @@ static void ClearUnheldMail(void)
     }
 }
 
-// Key items aside
+static void ReadPocket(enum Pocket pocket, struct ItemSlot *slots)
+{
+    for (u32 i = 0; i < gBagPockets[pocket].capacity; i++)
+        slots[i] = BagPocket_GetSlotData(&gBagPockets[pocket], i);
+}
+
+static void WritePocket(enum Pocket pocket, const struct ItemSlot *slots)
+{
+    for (u32 i = 0; i < gBagPockets[pocket].capacity; i++)
+        BagPocket_SetSlotData(&gBagPockets[pocket], i, slots != NULL ? slots[i] : (struct ItemSlot){0});
+}
+
+static bool32 IsHm(enum Item item)
+{
+    return GetItemTMHMIndex(item) > NUM_TECHNICAL_MACHINES;
+}
+
+static u32 ReadHms(struct ItemSlot *hms)
+{
+    struct BagPocket *pocket = &gBagPockets[POCKET_TM_HM];
+    u32 count = 0;
+
+    for (u32 i = 0; i < pocket->capacity; i++)
+    {
+        struct ItemSlot slot = BagPocket_GetSlotData(pocket, i);
+        if (IsHm(slot.itemId))
+            hms[count++] = slot;
+    }
+    return count;
+}
+
+// Whether every HM is in the slots now, as one that was there already or in a free slot
+static bool32 AddMissingHms(struct ItemSlot *slots, const struct ItemSlot *hms, u32 count)
+{
+    for (u32 i = 0; i < count; i++)
+    {
+        struct ItemSlot *free = NULL;
+        bool32 isThere = FALSE;
+
+        for (u32 j = 0; j < BAG_TMHM_COUNT; j++)
+        {
+            isThere |= slots[j].itemId == hms[i].itemId;
+            if (free == NULL && slots[j].itemId == ITEM_NONE)
+                free = &slots[j];
+        }
+        if (isThere)
+            continue;
+        if (free == NULL)
+            return FALSE;
+        *free = hms[i];
+    }
+    return TRUE;
+}
+
+// Key items and HMs aside
 static bool32 IsPlayerCarryingAnything(void)
 {
+    struct ItemSlot tmsHms[BAG_TMHM_COUNT];
+
+    ReadPocket(POCKET_TM_HM, tmsHms);
+    for (u32 i = 0; i < ARRAY_COUNT(tmsHms); i++)
+    {
+        if (tmsHms[i].itemId != ITEM_NONE && !IsHm(tmsHms[i].itemId))
+            return TRUE;
+    }
     return CalculatePlayerPartyCount() != 0
         || HasMons(gPokemonStoragePtr)
         || HasDaycareMons(&gSaveBlock1Ptr->daycare)
         || HasMail(gSaveBlock1Ptr->mail)
         || IsBagPocketNonEmpty(POCKET_ITEMS)
         || IsBagPocketNonEmpty(POCKET_POKE_BALLS)
-        || IsBagPocketNonEmpty(POCKET_TM_HM)
         || IsBagPocketNonEmpty(POCKET_BERRIES)
         || HasItems(gSaveBlock1Ptr->pcItems, PC_ITEMS_COUNT)
         || HasPokeblocks(gSaveBlock1Ptr->pokeblocks)
@@ -181,18 +242,6 @@ static bool32 IsSetEmpty(struct ADMG_Belongings *set)
         && !HasPokeblocks(set->pokeblocks)
         && set->money == 0
         && set->coins == 0;
-}
-
-static void ReadPocket(enum Pocket pocket, struct ItemSlot *slots)
-{
-    for (u32 i = 0; i < gBagPockets[pocket].capacity; i++)
-        slots[i] = BagPocket_GetSlotData(&gBagPockets[pocket], i);
-}
-
-static void WritePocket(enum Pocket pocket, const struct ItemSlot *slots)
-{
-    for (u32 i = 0; i < gBagPockets[pocket].capacity; i++)
-        BagPocket_SetSlotData(&gBagPockets[pocket], i, slots != NULL ? slots[i] : (struct ItemSlot){0});
 }
 
 static void ClearWhatThePlayerHas(void)
@@ -221,7 +270,7 @@ ADMG_Word ADMG_SetBelongingsAside(ADMG_Word region)
 {
     struct ADMG_Belongings *set;
 
-    if (!IsRegion(region) || !CanChangeBelongings())
+    if (!IsRegion(region) || !ADMG_CanChangeBelongings())
         return ADMG_BELONGINGS_REFUSED;
     if (FindSet(region) != NULL)
         return ADMG_BELONGINGS_HAS_SET;
@@ -254,14 +303,16 @@ ADMG_Word ADMG_SetBelongingsAside(ADMG_Word region)
 ADMG_Word ADMG_TakeBelongingsBack(ADMG_Word region)
 {
     struct ADMG_Belongings *set;
+    struct ItemSlot tmsHms[BAG_TMHM_COUNT], hms[BAG_TMHM_COUNT];
 
-    if (!IsRegion(region) || !CanChangeBelongings())
+    if (!IsRegion(region) || !ADMG_CanChangeBelongings())
         return ADMG_BELONGINGS_REFUSED;
     set = FindSet(region);
     if (set == NULL)
         return ADMG_BELONGINGS_NO_SET;
     ClearUnheldMail();
-    if (IsPlayerCarryingAnything())
+    memcpy(tmsHms, set->tmsHms, sizeof(tmsHms));
+    if (IsPlayerCarryingAnything() || !AddMissingHms(tmsHms, hms, ReadHms(hms)))
         return ADMG_BELONGINGS_CARRYING;
 
     memcpy(gParties[B_TRAINER_PLAYER], set->party, sizeof(set->party));
@@ -275,7 +326,7 @@ ADMG_Word ADMG_TakeBelongingsBack(ADMG_Word region)
     memcpy(gSaveBlock1Ptr->mail, set->mail, sizeof(set->mail));
     WritePocket(POCKET_ITEMS, set->items);
     WritePocket(POCKET_POKE_BALLS, set->pokeBalls);
-    WritePocket(POCKET_TM_HM, set->tmsHms);
+    WritePocket(POCKET_TM_HM, tmsHms);
     WritePocket(POCKET_BERRIES, set->berries);
     memcpy(gSaveBlock1Ptr->pcItems, set->pcItems, sizeof(set->pcItems));
     memcpy(gSaveBlock1Ptr->pokeblocks, set->pokeblocks, sizeof(set->pokeblocks));
@@ -363,7 +414,7 @@ ADMG_Word ADMG_JoinBelongings(ADMG_Word region)
     struct ADMG_Belongings *set;
     u32 moved;
 
-    if (!IsRegion(region) || !CanChangeBelongings())
+    if (!IsRegion(region) || !ADMG_CanChangeBelongings())
         return ADMG_BELONGINGS_REFUSED;
     set = FindSet(region);
     if (set == NULL)
@@ -450,8 +501,9 @@ static void KeepListedKeyItems(const struct ItemSlot *listed)
 ADMG_Word ADMG_ClearBelongings(ADMG_Word keyItemsOf)
 {
     struct ADMG_Belongings *set = NULL;
+    struct ItemSlot hms[BAG_TMHM_COUNT] = {0};
 
-    if (keyItemsOf >= REGIONS_COUNT || !CanChangeBelongings())
+    if (keyItemsOf >= REGIONS_COUNT || !ADMG_CanChangeBelongings())
         return ADMG_BELONGINGS_REFUSED;
     if (keyItemsOf != REGION_NONE)
     {
@@ -460,10 +512,16 @@ ADMG_Word ADMG_ClearBelongings(ADMG_Word keyItemsOf)
             return ADMG_BELONGINGS_NO_SET;
     }
 
+    ReadHms(hms);
     ClearWhatThePlayerHas();
     // After a partial join the player has gone on with the set's key items, and the list no longer says which are new
-    if (set != NULL && !set->isPartlyJoined)
+    if (set == NULL || set->isPartlyJoined)
     {
+        WritePocket(POCKET_TM_HM, hms);
+    }
+    else
+    {
+        // The set took the HMs the player had then, so the ones they have now are new
         KeepListedKeyItems(set->keyItems);
         if (gSaveBlock1Ptr->registeredItem != ITEM_NONE && !CheckBagHasItem(gSaveBlock1Ptr->registeredItem, 1))
             gSaveBlock1Ptr->registeredItem = ITEM_NONE;

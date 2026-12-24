@@ -44,11 +44,11 @@ static void RecordStateRejection(void)
         ++sADMG_StateRejectionGeneration;
 }
 
-static bool8 IsReserved(u16 ordinal, const u16 *positions, u32 count)
+static bool8 IsListed(u16 id, const u16 *list, u32 count)
 {
     u32 i;
     for (i = 0; i < count; ++i)
-        if (positions[i] == ordinal)
+        if (list[i] == id)
             return TRUE;
     return FALSE;
 }
@@ -58,7 +58,7 @@ u8 *ADMG_GetRegionalFlagPointer(u16 id)
     if (id >= ADMG_STATE_KANTO_NATIVE_FLAGS_FIRST && id <= ADMG_STATE_KANTO_NATIVE_FLAGS_LAST)
     {
         u16 ordinal = id - ADMG_STATE_KANTO_NATIVE_FLAGS_FIRST;
-        if (IsReserved(ordinal, sADMG_ReservedFlagMirrors, ARRAY_COUNT(sADMG_ReservedFlagMirrors)))
+        if (IsListed(ordinal, sADMG_ReservedFlagMirrors, ARRAY_COUNT(sADMG_ReservedFlagMirrors)))
             return NULL;
         if (ordinal >= ADMG_UNION_NATIVE_FIRST && ordinal <= ADMG_UNION_NATIVE_LAST)
             return &gADMG_UnionVisibility[ordinal / 8 - ADMG_UNION_NATIVE_FIRST / 8];
@@ -76,7 +76,7 @@ u32 *ADMG_GetRegionalVarPointer(u16 id)
     if (id >= ADMG_STATE_KANTO_NATIVE_VARS_FIRST && id <= ADMG_STATE_KANTO_NATIVE_VARS_LAST)
     {
         u16 ordinal = id - ADMG_STATE_KANTO_NATIVE_VARS_FIRST;
-        if (IsReserved(ordinal, sADMG_ReservedVarMirrors, ARRAY_COUNT(sADMG_ReservedVarMirrors)))
+        if (IsListed(ordinal, sADMG_ReservedVarMirrors, ARRAY_COUNT(sADMG_ReservedVarMirrors)))
             return NULL;
         return &gADMG_KantoVars[ordinal];
     }
@@ -338,6 +338,88 @@ void ADMG_ClearKantoProgress(void)
     // An empty name, which a zeroed one isn't, so text uses GREEN or RED
     gADMG_KantoServices.rivalName[0] = EOS;
 }
+
+#if !IS_FRLG
+struct IdRange
+{
+    u16 first;
+    u16 last;
+};
+
+// The player's career, and what comes from outside the story
+static const struct IdRange sCareerFlags[] =
+{
+    {FLAG_COOL_PAINTING_MADE, FLAG_TOUGH_PAINTING_MADE},
+    {FLAG_RECEIVED_GLASS_ORNAMENT, FLAG_RECEIVED_GOLD_SHIELD},
+    // Battle Frontier
+    {FLAG_COLLECTED_ALL_SILVER_SYMBOLS, FLAG_COLLECTED_ALL_SILVER_SYMBOLS},
+    {FLAG_COLLECTED_ALL_GOLD_SYMBOLS, FLAG_COLLECTED_ALL_GOLD_SYMBOLS},
+    {FLAG_SYS_TOWER_SILVER, FLAG_SYS_FRONTIER_PASS},
+    {FLAG_LANDMARK_BATTLE_FRONTIER, FLAG_LANDMARK_BATTLE_FRONTIER},
+    {FLAG_SCOTT_GIVES_BATTLE_POINTS, FLAG_SCOTT_GIVES_BATTLE_POINTS},
+    {FLAG_BATTLE_FRONTIER_TRADE_DONE, FLAG_BATTLE_FRONTIER_TRADE_DONE},
+    {FLAG_MET_BATTLE_FRONTIER_BREEDER, FLAG_MET_BATTLE_FRONTIER_MANIAC},
+    {FLAG_MET_BATTLE_FRONTIER_GAMBLER, FLAG_MET_BATTLE_FRONTIER_GAMBLER},
+    {FLAG_MET_FRONTIER_BEAUTY_MOVE_TUTOR, FLAG_MET_FRONTIER_SWIMMER_MOVE_TUTOR},
+    // Mystery Gift, the tickets' ferries, record mixing, and the player's own words and trends
+    {FLAG_RECEIVED_AURORA_TICKET, FLAG_WONDER_CARD_UNUSED_17},
+    {FLAG_MYSTERY_GIFT_DONE, FLAG_MYSTERY_GIFT_15},
+    {FLAG_ENABLE_SHIP_SOUTHERN_ISLAND, FLAG_ENABLE_SHIP_SOUTHERN_ISLAND},
+    {FLAG_ENABLE_SHIP_BIRTH_ISLAND, FLAG_ENABLE_SHIP_FARAWAY_ISLAND},
+    {FLAG_ENABLE_SHIP_NAVEL_ROCK, FLAG_ENABLE_SHIP_NAVEL_ROCK},
+    {FLAG_SYS_CHAT_USED, FLAG_UNLOCKED_TRENDY_SAYINGS},
+    {FLAG_SYS_CHANGED_DEWFORD_TREND, FLAG_SYS_MIX_RECORD},
+};
+
+static const struct IdRange sCareerVars[] =
+{
+    {VAR_CYCLING_ROAD_RECORD_COLLISIONS, VAR_CYCLING_ROAD_RECORD_TIME_H},
+    {VAR_FRONTIER_MANIAC_FACILITY, VAR_FRONTIER_GAMBLER_STATE},
+    {VAR_ALTERING_CAVE_WILD_SET, VAR_DISTRIBUTE_EON_TICKET},
+    {VAR_LILYCOVE_MUSEUM_2F_STATE, VAR_LILYCOVE_MUSEUM_2F_STATE},
+    {VAR_FRONTIER_BATTLE_MODE, VAR_HAS_ENTERED_BATTLE_FRONTIER},
+    {VAR_GIFT_PICHU_SLOT, VAR_GIFT_UNUSED_7},
+};
+
+static bool32 IsInRanges(u32 id, const struct IdRange *ranges, u32 count)
+{
+    for (u32 i = 0; i < count; i++)
+    {
+        if (id >= ranges[i].first && id <= ranges[i].last)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static bool32 IsHoennProgressFlag(u32 id)
+{
+    return !IsListed(id, sADMG_SharedFlags, ARRAY_COUNT(sADMG_SharedFlags))
+        && !IsListed(id, sADMG_UnusedFlags, ARRAY_COUNT(sADMG_UnusedFlags))
+        && !IsInRanges(id, sCareerFlags, ARRAY_COUNT(sCareerFlags));
+}
+
+static bool32 IsHoennProgressVar(u32 id)
+{
+    return !IsListed(id, sADMG_SharedVars, ARRAY_COUNT(sADMG_SharedVars))
+        && !IsListed(id, sADMG_UnusedVars, ARRAY_COUNT(sADMG_UnusedVars))
+        && !IsInRanges(id, sCareerVars, ARRAY_COUNT(sCareerVars));
+}
+
+void ADMG_ClearHoennProgress(void)
+{
+    for (u32 id = TEMP_FLAGS_END + 1; id < FLAGS_COUNT; id++)
+    {
+        if (IsHoennProgressFlag(id))
+            FlagClear(id);
+    }
+    // The graphics variables after the temporary ones belong to the loaded map
+    for (u32 id = VAR_OBJ_GFX_ID_F + 1; id <= VARS_END; id++)
+    {
+        if (IsHoennProgressVar(id))
+            VarSet(id, 0);
+    }
+}
+#endif
 
 void ADMG_InitRegionalEventData(void)
 {

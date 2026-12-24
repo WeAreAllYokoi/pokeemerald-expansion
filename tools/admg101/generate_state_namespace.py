@@ -385,6 +385,17 @@ def emit_locked(lock, registry, output, source):
         and r["route"] != "service_transient"})
     reserved_vars = sorted({r["native_ordinal"] - 0x4020 for r in lock["entries"]
         if r["kind"] == "var" and r.get("native_mirror_reserved")})
+    # Kanto uses these where Hoenn's saved flags and vars are, past the temporary ones, so starting Hoenn over keeps them.
+    # They go by name, as in admg_state_ids.h: the lock's number is the flag's before a hack moves it
+    shared_flags, shared_vars = (sorted({r["canonical_target"] for r in lock["entries"]
+        if r["kind"] == kind and r["route"] == "canonical_alias" and first <= r["assigned_id"] <= banks[bank]["last"]})
+        for kind, bank, first in (("flag", "flag_hoenn", 0x20), ("var", "var_hoenn", 0x4020)))
+    # Hoenn's story sets none of these, so what is in one is a mod's. A hack that takes one gives it a name of its own.
+    # The list has numbers because ADMG-101 offers mods the flags and vars whose names no source file has
+    macros = {name: value.split("//")[0].strip() for header_name in ("opponents.h", "flags.h", "vars.h")
+              for name, value in read_macros(source / "include/constants" / header_name).items()}
+    unused_flags, unused_vars = (sorted(evaluate(macros[name], macros) for name in defined if name.startswith(prefix))
+                                 for prefix in ("FLAG_UNUSED_", "VAR_UNUSED_"))
     # Compiler operand classification uses the same approved backing domains
     # and mirror exclusions as runtime routing. It does not allocate identifiers.
     valid_variables = set()
@@ -418,6 +429,14 @@ def emit_locked(lock, registry, output, source):
     routes = ["/* Generated routing exceptions; raw alias mirrors have no writable authority. */",
               "static const u16 sADMG_ReservedFlagMirrors[] = {" + ", ".join(map(str, reserved_flags)) + "};",
               "static const u16 sADMG_ReservedVarMirrors[] = {" + ", ".join(map(str, reserved_vars)) + "};",
+              "#if !IS_FRLG",
+              "// Hoenn flags and vars that Kanto shares",
+              "static const u16 sADMG_SharedFlags[] = {" + ", ".join(shared_flags) + "};",
+              "static const u16 sADMG_SharedVars[] = {" + ", ".join(shared_vars) + "};",
+              "// Hoenn flags and vars named UNUSED, where mods keep their own",
+              "static const u16 sADMG_UnusedFlags[] = {" + ", ".join(f"0x{value:04X}" for value in unused_flags) + "};",
+              "static const u16 sADMG_UnusedVars[] = {" + ", ".join(f"0x{value:04X}" for value in unused_vars) + "};",
+              "#endif",
               f"#define ADMG_UNION_NATIVE_FIRST {transient[0]}", f"#define ADMG_UNION_NATIVE_LAST {transient[-1]}",
               "#define ADMG_UNION_STORAGE_BYTES 2", "#define ADMG_KANTO_DAILY_FIRST 912", "#define ADMG_KANTO_DAILY_COUNT 64", ""]
     catalog = {"format": "admg101-state-operands", "source_commit": PIN,

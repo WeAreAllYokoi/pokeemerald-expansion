@@ -55,12 +55,17 @@ enum ADMG_BelongingsResult
 // Call these only where the START menu offers SAVE, never from a menu that shows the party, bag or PC
 // Each one changes all of it or, unless it says otherwise, nothing
 
+// Whether nothing else is keeping part of the player's game: a battle, link play, the Safari Zone, a Frontier challenge or
+// a new game's set-up
+bool32 ADMG_CanChangeBelongings(void);
+
 ADMG_NATIVE_ENTRY bool32 ADMG_HasBelongings(ADMG_Word region);
 
 // Move what the player has into the region's set, and leave them with nothing but their key items
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_SetBelongingsAside(ADMG_Word region);
 
-// Give the player the region's set back as it was, and free it; the player must have nothing but key items
+// Give the player the region's set back as it was, and free it; the player must have nothing but key items and HMs
+// The HMs they have stay with them
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_TakeBelongingsBack(ADMG_Word region);
 
 // Add the region's set to what the player has: Pokémon and mail to the PC, items to where they were, the bag or the PC
@@ -69,9 +74,10 @@ ADMG_NATIVE_ENTRY ADMG_Word ADMG_TakeBelongingsBack(ADMG_Word region);
 // Half of a fused Pokémon waits while the player has another fused with the same item
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_JoinBelongings(ADMG_Word region);
 
-// Delete what the player has. With a region that has a set, key items found since it was set aside go too, unless it
-// has been partly joined. A key item exchanged for another since then is lost: neither one is left
-// REGION_NONE keeps every key item
+// Delete what the player has but key items and HMs, which a region's story gives only once
+// With a region that has a set, the ones found since it was set aside go too, unless it has been partly joined. A key
+// item exchanged for another since then is lost: neither one is left
+// REGION_NONE keeps every key item and HM
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_ClearBelongings(ADMG_Word keyItemsOf);
 
 // Free every set, as a new game does

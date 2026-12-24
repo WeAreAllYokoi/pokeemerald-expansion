@@ -222,7 +222,8 @@ static const struct ListMenuTemplate sRegistryListMenuTemplate =
 static void ClearSecretBase(struct SecretBase *secretBase)
 {
     u16 i;
-    CpuFastFill16(0, secretBase, sizeof(struct SecretBase));
+    // CpuFastFill16 writes whole groups of 32 bytes, which would reach into the next base
+    memset(secretBase, 0, sizeof(*secretBase));
     for (i = 0; i < PLAYER_NAME_LENGTH; i++)
         secretBase->trainerName[i] = EOS;
 }
@@ -869,6 +870,15 @@ void SetPlayerSecretBaseParty(void)
             }
         }
     }
+}
+
+// Without leaving it or closing its entrance on the loaded map
+void ClearPlayersSecretBase(void)
+{
+    u16 timesReceived = gSaveBlock1Ptr->secretBases[0].numSecretBasesReceived;
+
+    ClearSecretBase(&gSaveBlock1Ptr->secretBases[0]);
+    gSaveBlock1Ptr->secretBases[0].numSecretBasesReceived = timesReceived;
 }
 
 void ClearAndLeaveSecretBase(void)

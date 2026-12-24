@@ -62,6 +62,12 @@
 #define KANTO_ROAMER_EMERALD 1   // Latias or Latios roams Hoenn.
 #define OW_KANTO_ROAMER KANTO_ROAMER_KANTO
 
+// Whose Pokédex and badges the START menu, the save window, the title menu and the Trainer Card's POKéDEX line go by, and
+// whether the Pokédex lists Kanto's Pokémon before the National Pokédex.
+#define MENU_REGIONS_BOTH  0   // Hoenn's and Kanto's.
+#define MENU_REGIONS_HOENN 1   // Hoenn's only.
+#define OW_MENU_REGIONS MENU_REGIONS_BOTH
+
 // Item Obtain Description Box
 #define OW_ITEM_DESCRIPTIONS_OFF        0   // never show descriptions
 #define OW_ITEM_DESCRIPTIONS_FIRST_TIME 1   // show first time (** SAVE-BREAKING - see struct SaveBlock3 **)

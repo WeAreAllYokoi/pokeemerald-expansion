@@ -264,6 +264,10 @@ class HackEdits(unittest.TestCase):
         self.generate_all()
         ids = self.text("include/constants/admg_state_ids.h")
         self.assertIn("#define ADMG_KANTO_FLAG_SYS_B_DASH FLAG_SYS_B_DASH\n", ids)
+        routes = self.text("src/data/admg_state_routes.h")
+        shared = next(line for line in routes.splitlines() if "sADMG_SharedFlags" in line)
+        self.assertIn(" FLAG_SYS_B_DASH,", shared)
+        self.assertNotIn("0x", shared)
 
     def test_a_count_written_as_a_sum_is_accepted(self):
         self.edit_trainers(

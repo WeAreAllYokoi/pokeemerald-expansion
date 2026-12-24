@@ -1,15 +1,48 @@
 #include "global.h"
+#include "admg_belongings.h"
 #include "admg_region.h"
 #include "admg_retention.h"
 #include "admg_state.h"
+#include "berry.h"
+#include "event_data.h"
+#include "item.h"
 #include "main.h"
+#include "mass_outbreak.h"
+#include "match_call.h"
 #include "new_game.h"
 #include "overworld.h"
+#include "pokemon_size_record.h"
 #include "regions.h"
+#include "roamer.h"
 #include "script.h"
+#include "secret_base.h"
+#include "tv.h"
 #include "vs_seeker.h"
+#include "constants/decorations.h"
+#include "constants/items.h"
 
+extern const u8 EventScript_ResetAllMapFlags[];
 extern const u8 EventScript_ResetAllMapFlagsFrlg[];
+
+#if !IS_FRLG
+// Hoenn's story gives these again, and having some of them early opens a later part of it.
+// METEORITE and SS_TICKET aren't here: Kanto's story has them too
+static const enum Item sHoennPlotItems[] =
+{
+    ITEM_LETTER,
+    ITEM_DEVON_PARTS,
+    ITEM_GO_GOGGLES,
+    ITEM_DEVON_SCOPE,
+    ITEM_MAGMA_EMBLEM,
+    ITEM_BASEMENT_KEY,
+    ITEM_STORAGE_KEY,
+    ITEM_KEY_TO_ROOM_1,
+    ITEM_KEY_TO_ROOM_2,
+    ITEM_KEY_TO_ROOM_4,
+    ITEM_KEY_TO_ROOM_6,
+    ITEM_SCANNER,
+};
+#endif
 
 bool32 ADMG_IsFrlgContext(void)
 {
@@ -56,8 +89,62 @@ ADMG_Word ADMG_InitRegionalContent(ADMG_Word region)
     return ADMG_REGION_INITIALIZED;
 }
 
+#if !IS_FRLG
+static void TakeHoennPlotItems(void)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sHoennPlotItems); i++)
+    {
+        enum Item item = sHoennPlotItems[i];
+
+        u32 count = CountTotalItemQuantityInBag(item);
+
+        if (count != 0)
+            RemoveBagItem(item, count);
+        for (u32 slot = 0; slot < PC_ITEMS_COUNT; slot++)
+        {
+            if (gSaveBlock1Ptr->pcItems[slot].itemId == item)
+                gSaveBlock1Ptr->pcItems[slot] = (struct ItemSlot){0};
+        }
+    }
+    CompactPCItems();
+}
+
+static ADMG_Word RestartHoenn(void)
+{
+    // 1 is a contest going on. It stays at 2 after one, until the player goes outside
+    if (!ADMG_CanChangeBelongings() || VarGet(VAR_CONTEST_HALL_STATE) == 1)
+        return ADMG_REGION_INIT_REFUSED;
+
+    ADMG_ClearHoennProgress();
+    InitSeedotSizeRecord();
+    TakeHoennPlotItems();
+#if FREE_MATCH_CALL == FALSE
+    // The step counter stays, because it's also the VS Seeker's charge, which Kanto uses
+    memset(gSaveBlock1Ptr->trainerRematches, 0, sizeof(gSaveBlock1Ptr->trainerRematches));
+#endif
+    for (u32 i = 0; i < ROAMER_COUNT; i++)
+        SetRoamerInactive(i);
+    ClearPlayersSecretBase();
+    // The decorations themselves are in the player's PC, which marks the ones placed
+    memset(gSaveBlock1Ptr->playerRoomDecorations, DECOR_NONE, sizeof(gSaveBlock1Ptr->playerRoomDecorations));
+    memset(gSaveBlock1Ptr->playerRoomDecorationPositions, 0, sizeof(gSaveBlock1Ptr->playerRoomDecorationPositions));
+    ClearTVShowData();
+    ResetGabbyAndTy();
+    ZeroMassOutbreak();
+    InitMatchCallCounters();
+    // This plants the new game's berries too
+    ClearBerryTrees();
+    RunScriptImmediately(EventScript_ResetAllMapFlags);
+    return ADMG_REGION_INITIALIZED;
+}
+#endif
+
 ADMG_Word ADMG_RestartRegionalContent(ADMG_Word region)
 {
+#if !IS_FRLG
+    if (region == REGION_HOENN)
+        return RestartHoenn();
+#endif
     if (!CanInitRegionalContent(region))
         return ADMG_REGION_INIT_REFUSED;
     // First: it cancels a VS Seeker scan and forgets a rematch battle's trainer, which would write to the new Kanto

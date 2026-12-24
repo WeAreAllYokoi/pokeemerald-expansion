@@ -486,7 +486,7 @@ ADMG_STATE_TOOL := tools/admg101/generate_state_namespace.py
 ADMG_STATE_INPUTS := tools/admg101/namespace-lock.json tools/admg101/state-semantics.json tools/admg101/source-ownership.json
 ADMG_STATE_OUTPUTS := include/constants/admg_state_ids.h src/data/admg_state_routes.h tools/admg101/state-operands.json include/constants/admg_frlg_flag_aliases.h include/constants/admg_frlg_var_aliases.h
 AUTO_GEN_TARGETS += $(ADMG_STATE_OUTPUTS)
-$(ADMG_STATE_OUTPUTS) &: $(ADMG_STATE_TOOL) $(ADMG_STATE_INPUTS) $(MAP_JSONS) .map_list include/constants/flags.h include/constants/vars.h include/constants/vars_frlg.h
+$(ADMG_STATE_OUTPUTS) &: $(ADMG_STATE_TOOL) $(ADMG_STATE_INPUTS) $(MAP_JSONS) .map_list include/constants/flags.h include/constants/opponents.h include/constants/vars.h include/constants/vars_frlg.h
 	$(PYTHON) $(ADMG_STATE_TOOL) --registry tools/admg101/state-semantics.json --lock tools/admg101/namespace-lock.json --source . --emit-directory .
 $(C_OBJS) $(DATA_ASM_OBJS): include/constants/admg_state_ids.h include/constants/admg_frlg_flag_aliases.h include/constants/admg_frlg_var_aliases.h
 $(C_BUILDDIR)/admg_state.o: src/data/admg_state_routes.h

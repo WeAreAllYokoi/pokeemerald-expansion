@@ -1,0 +1,27 @@
+#ifndef GUARD_ADMG_REGION_MENUS_H
+#define GUARD_ADMG_REGION_MENUS_H
+
+#include "admg_native.h"
+
+// What the START menu, the save window, the title menu, the Trainer Card and the Pokédex show in a game with Hoenn and
+// Kanto. With OW_MENU_REGIONS set to MENU_REGIONS_HOENN, Kanto's part is left out. A FireRed or LeafGreen build has only
+// its own flags, and its regional Pokédex is always Kanto's
+
+// Whether the player has a Pokédex from Professor Birch or Professor Oak
+NOINLINE ADMG_NATIVE_ENTRY bool32 ADMG_HasPokedex(void);
+
+// Both regions' badges together, up to 16
+NOINLINE ADMG_NATIVE_ENTRY u32 ADMG_CountBadges(void);
+
+// How many Pokémon the menus say the player has caught. Before the National Pokédex, those in any regional Pokédex the
+// player has, each once, so the number is the same wherever they stand
+NOINLINE ADMG_NATIVE_ENTRY u32 ADMG_CountCaughtForMenus(void);
+
+// Whether the regional Pokédex the player sees is Kanto's. Before the National Pokédex, it's the one they have, or the
+// region's they are in when they have both. With the National Pokédex, it's Hoenn's, whose name the screen has
+NOINLINE ADMG_NATIVE_ENTRY bool32 ADMG_ShowsKantoPokedex(void);
+
+// How many Pokémon of that regional Pokédex the player has seen or caught (FLAG_GET_SEEN, FLAG_GET_CAUGHT)
+u32 ADMG_CountInShownPokedex(u8 caseId);
+
+#endif // GUARD_ADMG_REGION_MENUS_H

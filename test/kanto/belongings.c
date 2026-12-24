@@ -249,6 +249,68 @@ TEST("After a partial join, clearing keeps every key item")
     EXPECT(CheckBagHasItem(ITEM_MACH_BIKE, 1));
 }
 
+TEST("Cleared belongings keep HMs, like key items")
+{
+    ClearAll();
+    GiveBelongings();
+    AddBagItem(ITEM_HM_SURF, 1);
+    AddBagItem(ITEM_TM_DRAGON_CLAW, 1);
+
+    EXPECT_EQ(ADMG_ClearBelongings(REGION_NONE), ADMG_BELONGINGS_DONE);
+
+    EXPECT(CheckBagHasItem(ITEM_HM_SURF, 1));
+    EXPECT(!CheckBagHasItem(ITEM_TM_DRAGON_CLAW, 1));
+    EXPECT(!CheckBagHasItem(ITEM_POTION, 1));
+}
+
+TEST("Cleared belongings take the HMs found since a set was kept")
+{
+    ClearAll();
+    AddBagItem(ITEM_HM_SURF, 1);
+    ADMG_SetBelongingsAside(REGION_HOENN);
+    EXPECT(!CheckBagHasItem(ITEM_HM_SURF, 1));
+    AddBagItem(ITEM_HM_CUT, 1);
+
+    EXPECT_EQ(ADMG_ClearBelongings(REGION_HOENN), ADMG_BELONGINGS_DONE);
+    EXPECT(!CheckBagHasItem(ITEM_HM_CUT, 1));
+    EXPECT_EQ(ADMG_TakeBelongingsBack(REGION_HOENN), ADMG_BELONGINGS_DONE);
+    EXPECT(CheckBagHasItem(ITEM_HM_SURF, 1));
+}
+
+TEST("After a partial join, clearing keeps every HM")
+{
+    ClearAll();
+    GiveBelongings();
+    ADMG_SetBelongingsAside(REGION_HOENN);
+    SetMoney(&gSaveBlock1Ptr->money, MAX_MONEY);
+    EXPECT_EQ(ADMG_JoinBelongings(REGION_HOENN), ADMG_BELONGINGS_SOME_LEFT);
+    AddBagItem(ITEM_HM_CUT, 1);
+
+    EXPECT_EQ(ADMG_ClearBelongings(REGION_HOENN), ADMG_BELONGINGS_DONE);
+    EXPECT(CheckBagHasItem(ITEM_HM_CUT, 1));
+}
+
+TEST("Belongings taken back join the HMs the player has, each once")
+{
+    ClearAll();
+    AddBagItem(ITEM_HM_SURF, 1);
+    AddBagItem(ITEM_TM_DRAGON_CLAW, 1);
+    ADMG_SetBelongingsAside(REGION_KANTO);
+    AddBagItem(ITEM_HM_SURF, 1);
+    AddBagItem(ITEM_HM_CUT, 1);
+
+    EXPECT_EQ(ADMG_TakeBelongingsBack(REGION_KANTO), ADMG_BELONGINGS_DONE);
+
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_HM_SURF), 1);
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_HM_CUT), 1);
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_TM_DRAGON_CLAW), 1);
+
+    // A TM is still something the set would replace
+    ADMG_SetBelongingsAside(REGION_KANTO);
+    AddBagItem(ITEM_TM_DRAGON_CLAW, 1);
+    EXPECT_EQ(ADMG_TakeBelongingsBack(REGION_KANTO), ADMG_BELONGINGS_CARRYING);
+}
+
 TEST("An egg waiting at the Day Care stays with its region")
 {
     ClearAll();
