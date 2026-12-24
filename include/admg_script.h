@@ -24,8 +24,8 @@ ADMG_NATIVE_ENTRY void ADMG_StopInvalidStateCommand(struct ScriptContext *ctx);
         admg_value; \
     })
 
-/* Signed-byte operands (a native command's stat stages, a warp's coordinates)
- * also admit negative halfword literals. Others keep their ordinary rules.
+/* Operands that can be negative (a native command's stat stages, a warp's
+ * coordinates) also admit the literals -128 to -1. Others keep their own rules.
  * Successful variable reads keep the entire stored 32-bit value. */
 #define ADMG_SCRIPT_SIGNED_BYTE_VALUE(context, operand, ...) \
     ({ \
