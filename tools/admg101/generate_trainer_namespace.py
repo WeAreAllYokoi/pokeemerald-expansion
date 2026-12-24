@@ -1,8 +1,7 @@
-"""Emit the reviewed trainer namespace. No allocation or campaign inference.
+"""Emit the IDs of the Kanto trainers, and check the names and IDs of the hack's own trainers.
 
-Array designators and trainer reference operands are distinct roles. The lock
-is an approved source adaptation input, suitable for migration into the engine
-fork; no project paths, build configurations or runtime region are inputs.
+The Kanto trainers and their IDs come from trainer-lock.json and never change. The other trainers are whatever
+include/constants/opponents.h defines, so a hack can add, rename or remove them there.
 """
 import argparse
 import hashlib
@@ -34,13 +33,26 @@ def reviewed(lock):
     return entries
 
 
+def check_own_trainers(source, kanto_names):
+    text = (source / 'include/constants/opponents.h').read_text(encoding='utf-8')
+    taken = sorted((set(re.findall(r'^[ \t]*#[ \t]*define[ \t]+(\w+)', text, re.M)) & kanto_names) - {'TRAINER_NONE'})
+    if taken:
+        raise ValueError('opponents.h defines trainers with the names of Kanto trainers; rename them: ' + ', '.join(taken))
+    # An ID or count written as an expression isn't checked here. The compiler refuses a party past the count
+    numbers = {name: int(value, 0) for name, value in re.findall(
+        r'^[ \t]*#[ \t]*define[ \t]+(\w+)[ \t]+(0x[\da-fA-F]+|\d+)[ \t]*(?=//|/\*|$)', text, re.M)}
+    trainers = {name: value for name, value in numbers.items() if name.startswith('TRAINER_')}
+    count = numbers.get('TRAINERS_COUNT_EMERALD')
+    past = sorted(name for name, value in trainers.items() if count is not None and value >= count)
+    if past:
+        raise ValueError(f'opponents.h defines trainers past TRAINERS_COUNT_EMERALD ({count}); raise it to '
+                         f'{max(trainers.values()) + 1}: ' + ', '.join(past))
+
+
 def emit(lock,source,reverse=False):
     entries=reviewed(lock)
-    hoenn={r['name']:r['native_table_index']for r in entries if r['content_namespace']=='hoenn'}
-    text=(source/'include/constants/opponents.h').read_text(encoding='utf-8')
-    declarations={m[1]:int(m[2],0)for m in re.finditer(r'^#define[ \t]+(TRAINER_\w+)[ \t]+(0x[\da-fA-F]+|\d+)[ \t]*$',text,re.M)}
-    if declarations!=hoenn:raise ValueError('all original Hoenn identities must remain unchanged')
     native=[r for r in entries if r['content_namespace']=='kanto']
+    check_own_trainers(source,{r['name']for r in native})
     if len(native)!=624:raise ValueError('complete supplied native table required')
     if reverse:native.reverse()
     native.sort(key=lambda r:r['native_table_index'])
@@ -59,7 +71,7 @@ def emit(lock,source,reverse=False):
     lines+=['#endif','']
     operands={'format':'admg101-locked-trainer-operands','format_version':1,'source_commit':PIN,
         'trainer_lock_sha256':digest(canonical(lock)),'state_namespace_lock_sha256':STATE_LOCK_HASH,
-        'entries':entries,'identity_inputs':['content_namespace','declared_symbol'],
+        'entries':native,'identity_inputs':['content_namespace','declared_symbol'],
         'array_designator_role':'native_table_index','reference_role':'proposed_canonical_id',
         'placeholder_role':'metadata only; owned table index zero; ordinary reference zero',
         'unused_positions_retained':True,'current_map_used':False,'progression_used':False,
@@ -77,9 +89,9 @@ def main():
     outputs=emit(lock,Path(args.source),args.reverse_inputs)
     for name,raw in outputs.items():
         target=Path(args.emit_directory)/name;target.parent.mkdir(parents=True,exist_ok=True)
-        if target.exists():
-            if target.read_bytes()!=raw:raise ValueError('preserve previous derived namespace; use a fresh candidate')
-        else:target.write_bytes(raw)
+        # Every C file depends on the header, so an unchanged one keeps its time
+        if not target.exists() or target.read_bytes()!=raw:
+            target.write_bytes(raw)
     print(json.dumps({'status':'PASS_LOCKED_TRAINER_NAMESPACE','outputs':{name:digest(raw)for name,raw in outputs.items()}},sort_keys=True))
 
 

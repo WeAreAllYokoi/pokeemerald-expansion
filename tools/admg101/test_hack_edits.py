@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What the generators do with a romhacker's edits: moving an NPC, and changing the maps, layouts and tilesets.
+"""What the generators do with a romhacker's edits: moving an NPC, and changing the maps, layouts, tilesets and trainers.
 Run: python test_hack_edits.py (stdlib unittest; each case edits its own copy of the files the generators read)."""
 
 import json
@@ -33,6 +33,8 @@ OUTPUTS = (
     "tools/admg101/state-operands.json",
     "include/constants/admg_frlg_flag_aliases.h",
     "include/constants/admg_frlg_var_aliases.h",
+    "include/constants/admg_trainer_ids.h",
+    "tools/admg101/trainer-operands.json",
 )
 MAPJSON = ROOT / "tools/mapjson/mapjson"
 ROOTS = ("generate_regional_roots.py",)
@@ -42,6 +44,15 @@ STATE = (
     "tools/admg101/state-semantics.json",
     "--lock",
     "tools/admg101/namespace-lock.json",
+    "--source",
+    ".",
+    "--emit-directory",
+    ".",
+)
+TRAINERS = (
+    "generate_trainer_namespace.py",
+    "--lock",
+    "tools/admg101/trainer-lock.json",
     "--source",
     ".",
     "--emit-directory",
@@ -69,7 +80,7 @@ class HackEdits(unittest.TestCase):
         )
 
     def generate_all(self):
-        for command in (ROOTS, STATE):
+        for command in (ROOTS, STATE, TRAINERS):
             result = self.generate(command)
             self.assertEqual(result.returncode, 0, result.stderr)
 
@@ -86,6 +97,12 @@ class HackEdits(unittest.TestCase):
         data = json.loads(self.text(name))
         change(data)
         (self.tree / name).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+    def edit_trainers(self, old, new):
+        path = self.tree / "include/constants/opponents.h"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, new), encoding="utf-8")
 
     def add_map(self, name):
         maps = self.tree / "data/maps"
@@ -216,6 +233,44 @@ class HackEdits(unittest.TestCase):
         roots = self.text("src/data/admg_tileset_roots.h")
         self.assertIn("ADMG_RETAIN_DATA(gTileset_New);", roots)
         self.assertNotIn("ADMG_RETAIN_DATA(gTileset_Petalburg);", roots)
+
+    def test_adding_renaming_and_removing_trainers_leaves_kanto_ids_alone(self):
+        self.generate_all()
+        before = self.text("include/constants/admg_trainer_ids.h")
+        self.edit_trainers(
+            "#define TRAINERS_COUNT_EMERALD     855", "#define TRAINER_NEW 855\n#define TRAINERS_COUNT_EMERALD 856"
+        )
+        self.edit_trainers("TRAINER_SAWYER_1 ", "TRAINER_RENAMED ")
+        self.edit_trainers("#define TRAINER_ALVARO ", "// #define TRAINER_ALVARO ")
+        self.generate_all()
+        self.assertEqual(self.text("include/constants/admg_trainer_ids.h"), before)
+
+    def test_a_trainer_past_the_count_is_refused_by_name(self):
+        self.edit_trainers(
+            "#define TRAINERS_COUNT_EMERALD ", "#define TRAINER_NEW 855\n#define TRAINERS_COUNT_EMERALD "
+        )
+        self.assert_refused(TRAINERS, "TRAINER_NEW", "raise it to 856")
+
+    def test_a_trainer_with_a_kanto_name_is_refused_by_name(self):
+        path = self.tree / "include/constants/opponents.h"
+        original = path.read_text(encoding="utf-8")
+        for value in ("1", "(1)", "TRAINER_SAWYER_1"):
+            path.write_text(original + f"\n#define TRAINER_LEADER_BROCK {value}\n", encoding="utf-8")
+            self.assert_refused(TRAINERS, "TRAINER_LEADER_BROCK")
+        path.write_text(original + "\n// #define TRAINER_LEADER_BROCK 1\n", encoding="utf-8")
+        self.generate_all()
+
+    def test_flags_shared_with_kanto_go_by_name(self):
+        self.generate_all()
+        ids = self.text("include/constants/admg_state_ids.h")
+        self.assertIn("#define ADMG_KANTO_FLAG_SYS_B_DASH FLAG_SYS_B_DASH\n", ids)
+
+    def test_a_count_written_as_a_sum_is_accepted(self):
+        self.edit_trainers(
+            "#define TRAINERS_COUNT_EMERALD     855",
+            "#define TRAINER_NEW 855\n#define TRAINERS_COUNT_EMERALD 855 + 1",
+        )
+        self.generate_all()
 
 
 if __name__ == "__main__":

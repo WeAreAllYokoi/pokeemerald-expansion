@@ -5,7 +5,12 @@ on:
     branches:
       - master
       - upcoming
+  # admg-101 has its own checks: admg101-build.yml and pull-request-checks.yml. The jobs here build separate FireRed and
+  # LeafGreen ROMs and run the tests in mGBA, and neither works in this fork.
   pull_request:
+    branches:
+      - master
+      - upcoming
 
 env:
   GAME_REVISION: 0
