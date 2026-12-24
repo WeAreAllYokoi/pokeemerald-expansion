@@ -358,9 +358,12 @@ def emit_locked(lock, registry, output, source):
     for name, value in sorted(definitions.items()):
         header.append(f"#define {name} {shared.get(name) or f'0x{value:04X}'}")
     # FireRed-only names keep their reviewed identity in an Emerald build.
-    defined = {name: value for header_name in ("flags.h", "vars.h") for name, value in re.findall(
+    definitions_read = [pair for header_name in ("flags.h", "vars.h") for pair in re.findall(
         r"^[ \t]*#[ \t]*define[ \t]+((?:FLAG|VAR)_\w+)[ \t]+(\S+)",
-        (source / "include/constants" / header_name).read_text(encoding="utf-8"), re.M)}
+        (source / "include/constants" / header_name).read_text(encoding="utf-8"), re.M)]
+    defined = dict(definitions_read)
+    # flags.h gives many of Kanto's own flags the value 0 after FLAGS_COUNT, which would hide a value given earlier
+    given_a_value = {name for name, value in definitions_read if value != "0"}
     macros = {}
     for header_name in ("opponents.h", "flags.h", "vars.h"):
         text = (source / "include/constants" / header_name).read_text(encoding="utf-8")
@@ -384,10 +387,12 @@ def emit_locked(lock, registry, output, source):
     frlg_vars = set(re.findall(r"#define\s+(VAR_\w+)\s+0x",
                                (source / "include/constants/vars_frlg.h").read_text(encoding="utf-8")))
     emerald_vars = {name for name in defined if name.startswith("VAR_")}
-    # C code would use the new value while Kanto's maps and scripts keep the lock's. A flag with a value in the lock is
-    # one Hoenn has too, such as a badge.
-    split = sorted(name for name, entry in lock_names.items() if entry["route"] == "kanto_bank" and name in defined
-                   and (entry["kind"] == "var" or defined[name] != "0" and not lock["legacy_constants"].get(name)))
+    # Kanto's maps and scripts keep the lock's value. C code would use the new one, or lose it to the 0 that flags.h
+    # gives the name later. A flag with a value in the lock is one Hoenn has too, such as a badge.
+    split = sorted(name for name, entry in lock_names.items()
+                   if entry["route"] in ("kanto_bank", "service_transient", "independent_reserved_transient")
+                   and name in defined
+                   and (entry["kind"] == "var" or name in given_a_value and not lock["legacy_constants"].get(name)))
     if split:
         raise ValueError("flags.h or vars.h gives a value to a name that belongs to Kanto; use another name: "
                          + ", ".join(split))

@@ -77,7 +77,8 @@ If you need more, add them after the daily flags and raise the count to match:
 
 Flags can go up to `0x1BFF`. Kanto's own start at `0x1C00`.
 
-Don't give your flag a name that's in `include/constants/flags_frlg.h`, because it could become Kanto's flag.
+Give your flag a name that isn't in `flags.h` or `include/constants/flags_frlg.h` yet. If only Kanto has the name, the
+build stops and tells you which flag it is.
 
 You can use your flags in Kanto's maps too. In a Kanto map, a name that both regions have, such as `FLAG_BADGE01_GET`,
 means Kanto's flag.

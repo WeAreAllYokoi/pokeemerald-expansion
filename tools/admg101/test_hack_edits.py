@@ -261,6 +261,12 @@ class HackEdits(unittest.TestCase):
         for name in ("FLAG_HIDE_BULBASAUR_BALL", "FLAG_SYS_VS_SEEKER_CHARGING"):
             flags.write_text(original + f"\n#undef {name}\n# define {name} 0x20\n", encoding="utf-8")
             self.assert_refused(STATE, name)
+        # Renaming an unused flag leaves the 0 that flags.h gives the first two names later
+        for name in ("FLAG_HIDE_BULBASAUR_BALL", "FLAG_HIDE_UNION_ROOM_PLAYER_1", "FLAG_SPECIAL_FLAG_UNUSED_0x4002"):
+            text = original.replace("#define FLAG_UNUSED_0x021 ", f"#define {name} ")
+            self.assertNotEqual(text, original)
+            flags.write_text(text, encoding="utf-8")
+            self.assert_refused(STATE, "belongs to Kanto", name)
         flags.write_text(original, encoding="utf-8")
         variables = self.tree / "include/constants/vars.h"
         original = variables.read_text(encoding="utf-8")
