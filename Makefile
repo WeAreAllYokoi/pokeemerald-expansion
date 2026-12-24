@@ -419,7 +419,7 @@ clean-assets:
 	rm -f $(MID_SUBDIR)/*.s
 	rm -f $(DATA_ASM_SUBDIR)/layouts/layouts.inc $(DATA_ASM_SUBDIR)/layouts/layouts_table.inc
 	rm -f $(DATA_ASM_SUBDIR)/maps/connections.inc $(DATA_ASM_SUBDIR)/maps/events.inc $(DATA_ASM_SUBDIR)/maps/groups.inc $(DATA_ASM_SUBDIR)/maps/headers.inc $(DATA_SRC_SUBDIR)/map_group_count.h
-	rm -f .map_version
+	rm -f .map_version .map_list
 	find sound -iname '*.bin' -exec rm {} +
 	find . \( -iname '*.1bpp' -o -iname '*.4bpp' -o -iname '*.8bpp' -o -iname '*.gbapal' -o -iname '*.lz' -o -iname '*.smol' -o -iname '*.fastSmol' -o -iname '*.smolTM' -o -iname '*.rlfast' -o -iname '*.rl' -o -iname '*.latfont' -o -iname '*.hwjpnfont' -o -iname '*.fwjpnfont' \) -exec rm {} +
 	find $(DATA_ASM_SUBDIR)/maps \( -iname 'connections.inc' -o -iname 'events.inc' -o -iname 'header.inc' \) -exec rm {} +
@@ -461,7 +461,7 @@ ADMG_ROOT_TOOL := tools/admg101/generate_regional_roots.py
 ADMG_ROOT_CATALOG := tools/admg101/required-resources.json
 ADMG_ROOT_OUTPUTS := src/data/admg_tileset_roots.h src/data/admg_object_roots.h data/maps/admg_roots.inc data/maps/admg_aux_headers.inc data/maps/admg_aux_connections.inc data/maps/admg_aux_events.inc data/maps/admg_aux_scripts.inc
 AUTO_GEN_TARGETS += $(ADMG_ROOT_OUTPUTS)
-$(ADMG_ROOT_OUTPUTS) &: $(ADMG_ROOT_TOOL) $(ADMG_ROOT_CATALOG) $(MAP_JSONS) $(LAYOUTS_DIR)/layouts.json src/data/tilesets/headers.h data/event_scripts.s
+$(ADMG_ROOT_OUTPUTS) &: $(ADMG_ROOT_TOOL) $(ADMG_ROOT_CATALOG) $(MAPS_DIR)/map_groups.json $(MAP_JSONS) .map_list $(LAYOUTS_DIR)/layouts.json src/data/tilesets/headers.h data/event_scripts.s
 	python3 $(ADMG_ROOT_TOOL)
 $(C_BUILDDIR)/tilesets.o: src/data/admg_tileset_roots.h
 $(C_BUILDDIR)/event_object_movement.o: src/data/admg_object_roots.h
@@ -474,7 +474,7 @@ ADMG_STATE_TOOL := tools/admg101/generate_state_namespace.py
 ADMG_STATE_INPUTS := tools/admg101/namespace-lock.json tools/admg101/state-semantics.json tools/admg101/source-ownership.json
 ADMG_STATE_OUTPUTS := include/constants/admg_state_ids.h src/data/admg_state_routes.h tools/admg101/state-operands.json include/constants/admg_frlg_flag_aliases.h include/constants/admg_frlg_var_aliases.h
 AUTO_GEN_TARGETS += $(ADMG_STATE_OUTPUTS)
-$(ADMG_STATE_OUTPUTS) &: $(ADMG_STATE_TOOL) $(ADMG_STATE_INPUTS) $(wildcard data/maps/*/map.json) include/constants/flags.h include/constants/vars.h include/constants/vars_frlg.h
+$(ADMG_STATE_OUTPUTS) &: $(ADMG_STATE_TOOL) $(ADMG_STATE_INPUTS) $(MAP_JSONS) .map_list include/constants/flags.h include/constants/vars.h include/constants/vars_frlg.h
 	$(PYTHON) $(ADMG_STATE_TOOL) --registry tools/admg101/state-semantics.json --lock tools/admg101/namespace-lock.json --source . --emit-directory .
 $(C_OBJS) $(DATA_ASM_OBJS): include/constants/admg_state_ids.h include/constants/admg_frlg_flag_aliases.h include/constants/admg_frlg_var_aliases.h
 $(C_BUILDDIR)/admg_state.o: src/data/admg_state_routes.h
