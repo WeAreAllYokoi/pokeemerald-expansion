@@ -333,8 +333,11 @@ def emit_locked(lock, registry, output, source):
             if name in definitions and definitions[name] != entry["id"]:
                 raise ValueError("conflicting generated state authority: " + name)
             definitions[name] = entry["id"]
+    # The flags Kanto shares with Hoenn go by name, because raising MAX_TRAINERS_COUNT_EMERALD moves them in flags.h
+    shared = {entry["generated"]: entry["canonical_target"] for entry in flags.values()
+              if entry["route"] == "canonical_alias"}
     for name, value in sorted(definitions.items()):
-        header.append(f"#define {name} 0x{value:04X}")
+        header.append(f"#define {name} {shared.get(name) or f'0x{value:04X}'}")
     # FireRed-only names keep their reviewed identity in an Emerald build.
     defined = {name: value for header_name in ("flags.h", "vars.h") for name, value in re.findall(
         r"^[ \t]*#[ \t]*define[ \t]+((?:FLAG|VAR)_\w+)[ \t]+(\S+)",
