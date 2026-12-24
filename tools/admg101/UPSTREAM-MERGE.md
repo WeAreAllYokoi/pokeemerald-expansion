@@ -58,6 +58,18 @@ No conflict is resolved by taking upstream's compile-time form:
 - **Re-express upstream's fix inside our structure** where our code was rewritten: in 1.17.2 the Factory rental fix went
   into our rental backing, and the approach-music table into our state-access check, keeping the old default for an
   out-of-range value.
+- **Every function keeps its own body.** Mods hook functions by name, so GCC is told not to fold one into its callers or
+  split it (`ADMG_ENTRY_POINT_FLAGS` in the `Makefile`; see [BUILDING.md](BUILDING.md), "Every function can be hooked").
+  A new `static inline` helper in a header under `include/` becomes `SHARED_INLINE`, and a header with its first one is
+  added to `src/admg_shared_helpers.c`; otherwise every file that calls it gets a private copy, and a hook reaches only
+  one. A new `ALWAYS_INLINE` function loses the attribute, unless it has to be part of its caller, and then it's listed
+  with the reason in `tools/admg101/check_entry_points.py`. The build stops at the link until both are done.
+- **Keep the AI's savings.** Unfolded calls cost time, and the battle AI makes a great many each turn, so our AI code
+  doesn't work out what nothing reads. One saving is `InitializeSwitchinCandidate`'s last argument: a caller
+  that reads only the damage to one foe names that foe, and one that reads more passes `MAX_BATTLERS_COUNT`. If a merge
+  makes such a caller read more, change what it passes. When `test/battle/ai/ai_thinking_time.c` fails, find repeated
+  work before raising a limit, and never read a global where upstream calls a function: a mod's hook on it would
+  be missed.
 - **Pokémon are stored unencrypted, on purpose.** This fork keeps `BoxPokemon` in a native layout with a fixed
   substructure order and no encryption (`f05da80ddc`; 136 bytes against upstream's 80, with 32-bit IDs). Upstream code
   or tests that encrypt, decrypt or reorder substructures, or carry encrypted Pokémon bytes, don't apply as they are:

@@ -267,7 +267,7 @@ extern const struct BattleMoveEffect gBattleMoveEffects[];
 
 // A move effect's row. The table grows at run time (gADMG_RegistryCounts.moveEffects); an effect it does not have reads
 // as EFFECT_PLACEHOLDER, as an invalid move reads as MOVE_NONE.
-static inline const struct BattleMoveEffect *GetBattleMoveEffectInfo(enum BattleMoveEffects effect)
+SHARED_INLINE const struct BattleMoveEffect *GetBattleMoveEffectInfo(enum BattleMoveEffects effect)
 {
     assertf(IsBattleMoveEffectValid(effect), "invalid move effect: %d", effect)
     {
@@ -278,7 +278,7 @@ static inline const struct BattleMoveEffect *GetBattleMoveEffectInfo(enum Battle
 }
 
 
-static inline enum Move SanitizeMoveId(enum Move moveId)
+SHARED_INLINE enum Move SanitizeAddedMoveId(enum Move moveId)
 {
     assertf(IsMoveIdValid(moveId), "invalid move: %d", moveId)
     {
@@ -288,17 +288,27 @@ static inline enum Move SanitizeMoveId(enum Move moveId)
     return moveId;
 }
 
-static inline const u8 *GetMoveName(enum Move moveId)
+SHARED_INLINE enum Move SanitizeMoveId(enum Move moveId)
+{
+    // Every built-in move is valid, so only an added one needs the registry: the AI looks up moves all the time. A mod
+    // that wants to refuse a built-in move hooks this function, not IsMoveIdValid.
+    if (moveId < MOVES_COUNT_ALL)
+        return moveId;
+
+    return SanitizeAddedMoveId(moveId);
+}
+
+SHARED_INLINE const u8 *GetMoveName(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].name;
 }
 
-static inline enum BattleMoveEffects GetMoveEffect(enum Move moveId)
+SHARED_INLINE enum BattleMoveEffects GetMoveEffect(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].effect;
 }
 
-static inline const u8 *GetMoveDescription(enum Move moveId)
+SHARED_INLINE const u8 *GetMoveDescription(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     if (GetMoveEffect(moveId) == EFFECT_PLACEHOLDER)
@@ -306,27 +316,27 @@ static inline const u8 *GetMoveDescription(enum Move moveId)
     return gMovesInfo[moveId].description;
 }
 
-static inline enum Type GetMoveType(enum Move moveId)
+SHARED_INLINE enum Type GetMoveType(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].type;
 }
 
-static inline enum DamageCategory GetMoveCategory(enum Move moveId)
+SHARED_INLINE enum DamageCategory GetMoveCategory(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].category;
 }
 
-static inline u32 GetMovePower(enum Move moveId)
+SHARED_INLINE u32 GetMovePower(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].power;
 }
 
-static inline u32 GetMoveAccuracy(enum Move moveId)
+SHARED_INLINE u32 GetMoveAccuracy(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].accuracy;
 }
 
-static inline enum MoveTarget GetMoveTarget(enum Move moveId)
+SHARED_INLINE enum MoveTarget GetMoveTarget(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     enum MoveTarget target = gMovesInfo[moveId].target;
@@ -334,211 +344,211 @@ static inline enum MoveTarget GetMoveTarget(enum Move moveId)
     return target;
 }
 
-static inline u32 GetMovePP(enum Move moveId)
+SHARED_INLINE u32 GetMovePP(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].pp;
 }
 
-static inline enum ZEffect GetMoveZEffect(enum Move moveId)
+SHARED_INLINE enum ZEffect GetMoveZEffect(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(GetMoveCategory(moveId) == DAMAGE_CATEGORY_STATUS, "not a status move: %S", gMovesInfo[moveId].name);
     return gMovesInfo[moveId].zMove.effect;
 }
 
-static inline u32 GetMoveZPowerOverride(enum Move moveId)
+SHARED_INLINE u32 GetMoveZPowerOverride(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(GetMoveCategory(moveId) != DAMAGE_CATEGORY_STATUS, "not a damaging move: %S", gMovesInfo[moveId].name);
     return gMovesInfo[moveId].zMove.powerOverride;
 }
 
-static inline s32 GetMovePriority(enum Move moveId)
+SHARED_INLINE s32 GetMovePriority(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].priority;
 }
 
-static inline u32 GetMoveStrikeCount(enum Move moveId)
+SHARED_INLINE u32 GetMoveStrikeCount(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].strikeCount;
 }
 
-static inline u32 IsMultiHitMove(enum Move moveId)
+SHARED_INLINE u32 IsMultiHitMove(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].multiHit;
 }
 
-static inline u32 IsExplosionMove(enum Move move)
+SHARED_INLINE u32 IsExplosionMove(enum Move move)
 {
     return gMovesInfo[SanitizeMoveId(move)].explosion;
 }
 
-static inline u32 GetMoveCriticalHitStage(enum Move moveId)
+SHARED_INLINE u32 GetMoveCriticalHitStage(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].criticalHitStage;
 }
 
-static inline bool32 MoveAlwaysCrits(enum Move moveId)
+SHARED_INLINE bool32 MoveAlwaysCrits(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].alwaysCriticalHit;
 }
 
-static inline u32 GetMoveAdditionalEffectCount(enum Move moveId)
+SHARED_INLINE u32 GetMoveAdditionalEffectCount(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].numAdditionalEffects;
 }
 
-static inline bool32 MoveMakesContact(enum Move moveId)
+SHARED_INLINE bool32 MoveMakesContact(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].makesContact;
 }
 
-static inline bool32 MoveIgnoresProtect(enum Move moveId)
+SHARED_INLINE bool32 MoveIgnoresProtect(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].ignoresProtect;
 }
 
-static inline bool32 MoveCanBeBouncedBack(enum Move moveId)
+SHARED_INLINE bool32 MoveCanBeBouncedBack(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].magicCoatAffected;
 }
 
-static inline bool32 MoveCanBeSnatched(enum Move moveId)
+SHARED_INLINE bool32 MoveCanBeSnatched(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].snatchAffected;
 }
 
-static inline bool32 MoveIgnoresKingsRock(enum Move moveId)
+SHARED_INLINE bool32 MoveIgnoresKingsRock(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].ignoresKingsRock;
 }
 
-static inline bool32 IsPunchingMove(enum Move moveId)
+SHARED_INLINE bool32 IsPunchingMove(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].punchingMove;
 }
 
-static inline bool32 IsBitingMove(enum Move moveId)
+SHARED_INLINE bool32 IsBitingMove(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].bitingMove;
 }
 
-static inline bool32 IsPulseMove(enum Move moveId)
+SHARED_INLINE bool32 IsPulseMove(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].pulseMove;
 }
 
-static inline bool32 IsSoundMove(enum Move moveId)
+SHARED_INLINE bool32 IsSoundMove(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].soundMove;
 }
 
-static inline bool32 IsBallisticMove(enum Move moveId)
+SHARED_INLINE bool32 IsBallisticMove(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].ballisticMove;
 }
 
-static inline bool32 IsPowderMove(enum Move moveId)
+SHARED_INLINE bool32 IsPowderMove(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].powderMove;
 }
 
-static inline bool32 IsDanceMove(enum Move moveId)
+SHARED_INLINE bool32 IsDanceMove(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].danceMove;
 }
 
-static inline bool32 IsWindMove(enum Move moveId)
+SHARED_INLINE bool32 IsWindMove(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].windMove;
 }
 
-static inline bool32 IsSlicingMove(enum Move moveId)
+SHARED_INLINE bool32 IsSlicingMove(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].slicingMove;
 }
 
-static inline bool32 IsHealingMove(enum Move moveId)
+SHARED_INLINE bool32 IsHealingMove(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].healingMove;
 }
 
-static inline bool32 MoveIncreasesPowerToMinimizedTargets(enum Move moveId)
+SHARED_INLINE bool32 MoveIncreasesPowerToMinimizedTargets(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].minimizeDoubleDamage;
 }
 
-static inline bool32 MoveIgnoresTargetAbility(enum Move moveId)
+SHARED_INLINE bool32 MoveIgnoresTargetAbility(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].ignoresTargetAbility;
 }
 
-static inline bool32 MoveIgnoresDefenseEvasionStages(enum Move moveId)
+SHARED_INLINE bool32 MoveIgnoresDefenseEvasionStages(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].ignoresTargetDefenseEvasionStages;
 }
 
-static inline bool32 MoveDamagesUnderground(enum Move moveId)
+SHARED_INLINE bool32 MoveDamagesUnderground(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].damagesUnderground;
 }
 
-static inline bool32 MoveDamagesUnderWater(enum Move moveId)
+SHARED_INLINE bool32 MoveDamagesUnderWater(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].damagesUnderwater;
 }
 
-static inline bool32 MoveDamagesAirborne(enum Move moveId)
+SHARED_INLINE bool32 MoveDamagesAirborne(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].damagesAirborne;
 }
 
-static inline bool32 MoveDamagesAirborneDoubleDamage(enum Move moveId)
+SHARED_INLINE bool32 MoveDamagesAirborneDoubleDamage(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].damagesAirborneDoubleDamage;
 }
 
-static inline bool32 MoveIgnoresTypeIfFlyingAndUngrounded(enum Move moveId)
+SHARED_INLINE bool32 MoveIgnoresTypeIfFlyingAndUngrounded(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].ignoreTypeIfFlyingAndUngrounded;
 }
 
-static inline bool32 MoveThawsUser(enum Move moveId)
+SHARED_INLINE bool32 MoveThawsUser(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].thawsUser;
 }
 
-static inline bool32 MoveIgnoresSubstitute(enum Move moveId)
+SHARED_INLINE bool32 MoveIgnoresSubstitute(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].ignoresSubstitute;
 }
 
-static inline bool32 MoveForcesPressure(enum Move moveId)
+SHARED_INLINE bool32 MoveForcesPressure(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].forcePressure;
 }
 
-static inline bool32 MoveCantBeUsedTwice(enum Move moveId)
+SHARED_INLINE bool32 MoveCantBeUsedTwice(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].cantUseTwice;
 }
 
-static inline bool32 MoveAlwaysHitsInRain(enum Move moveId)
+SHARED_INLINE bool32 MoveAlwaysHitsInRain(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].alwaysHitsInRain;
 }
 
-static inline bool32 MoveHas50AccuracyInSun(enum Move moveId)
+SHARED_INLINE bool32 MoveHas50AccuracyInSun(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].accuracy50InSun;
 }
 
-static inline bool32 MoveAlwaysHitsInHailSnow(enum Move moveId)
+SHARED_INLINE bool32 MoveAlwaysHitsInHailSnow(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].alwaysHitsInHailSnow;
 }
 
-static inline bool32 MoveAlwaysHitsOnSameType(enum Move moveId)
+SHARED_INLINE bool32 MoveAlwaysHitsOnSameType(enum Move moveId)
 {
     #if TESTING
     if (moveId == MOVE_TOXIC && GetConfig(B_TOXIC_NEVER_MISS) < GEN_6)
@@ -547,7 +557,7 @@ static inline bool32 MoveAlwaysHitsOnSameType(enum Move moveId)
     return gMovesInfo[SanitizeMoveId(moveId)].alwaysHitsOnSameType;
 }
 
-static inline bool32 MoveHasNoEffectOnSameType(enum Move moveId)
+SHARED_INLINE bool32 MoveHasNoEffectOnSameType(enum Move moveId)
 {
     #if TESTING
     if (moveId == MOVE_SHEER_COLD && GetConfig(B_SHEER_COLD_IMMUNITY) < GEN_7)
@@ -556,87 +566,87 @@ static inline bool32 MoveHasNoEffectOnSameType(enum Move moveId)
     return gMovesInfo[SanitizeMoveId(moveId)].noAffectOnSameTypeTarget;
 }
 
-static inline bool32 MoveDecreasesAccIfUserNotSameType(enum Move moveId)
+SHARED_INLINE bool32 MoveDecreasesAccIfUserNotSameType(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].accDecreaseIfUserNotSameType;
 }
 
-static inline bool32 IsMoveGravityBanned(enum Move moveId)
+SHARED_INLINE bool32 IsMoveGravityBanned(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].gravityBanned;
 }
 
-static inline bool32 IsMoveMirrorMoveBanned(enum Move moveId)
+SHARED_INLINE bool32 IsMoveMirrorMoveBanned(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].mirrorMoveBanned;
 }
 
-static inline bool32 IsMoveMeFirstBanned(enum Move moveId)
+SHARED_INLINE bool32 IsMoveMeFirstBanned(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].meFirstBanned;
 }
 
-static inline bool32 IsMoveMimicBanned(enum Move moveId)
+SHARED_INLINE bool32 IsMoveMimicBanned(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].mimicBanned;
 }
 
-static inline bool32 IsMoveMetronomeBanned(enum Move moveId)
+SHARED_INLINE bool32 IsMoveMetronomeBanned(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].metronomeBanned;
 }
 
-static inline bool32 IsMoveCopycatBanned(enum Move moveId)
+SHARED_INLINE bool32 IsMoveCopycatBanned(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].copycatBanned;
 }
 
-static inline bool32 IsMoveAssistBanned(enum Move moveId)
+SHARED_INLINE bool32 IsMoveAssistBanned(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].assistBanned;
 }
 
-static inline bool32 IsMoveSleepTalkBanned(enum Move moveId)
+SHARED_INLINE bool32 IsMoveSleepTalkBanned(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].sleepTalkBanned;
 }
 
-static inline bool32 IsMoveInstructBanned(enum Move moveId)
+SHARED_INLINE bool32 IsMoveInstructBanned(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].instructBanned;
 }
 
-static inline bool32 IsMoveEncoreBanned(enum Move moveId)
+SHARED_INLINE bool32 IsMoveEncoreBanned(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].encoreBanned;
 }
 
-static inline bool32 IsMoveParentalBondBanned(enum Move moveId)
+SHARED_INLINE bool32 IsMoveParentalBondBanned(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].parentalBondBanned;
 }
 
-static inline bool32 IsMoveSkyBattleBanned(enum Move moveId)
+SHARED_INLINE bool32 IsMoveSkyBattleBanned(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].skyBattleBanned;
 }
 
-static inline bool32 IsMoveSketchBanned(enum Move moveId)
+SHARED_INLINE bool32 IsMoveSketchBanned(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].sketchBanned;
 }
 
-static inline bool32 IsMoveDampBanned(enum Move moveId)
+SHARED_INLINE bool32 IsMoveDampBanned(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].dampBanned;
 }
 
-static inline bool32 IsValidApprenticeMove(enum Move moveId)
+SHARED_INLINE bool32 IsValidApprenticeMove(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].validApprenticeMove;
 }
 
-static inline u32 GetMoveTwoTurnAttackStringId(enum Move moveId)
+SHARED_INLINE u32 GetMoveTwoTurnAttackStringId(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     enum BattleMoveEffects effect = gMovesInfo[moveId].effect;
@@ -644,7 +654,7 @@ static inline u32 GetMoveTwoTurnAttackStringId(enum Move moveId)
     return gMovesInfo[moveId].argument.twoTurnAttack.stringId;
 }
 
-static inline u32 GetTwoTurnMoveSemiInvulnerability(enum Move moveId)
+SHARED_INLINE u32 GetTwoTurnMoveSemiInvulnerability(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     enum BattleMoveEffects effect = gMovesInfo[moveId].effect;
@@ -654,7 +664,7 @@ static inline u32 GetTwoTurnMoveSemiInvulnerability(enum Move moveId)
     return gMovesInfo[moveId].argument.twoTurnAttack.state;
 }
 
-static inline u32 GetTwoTurnMoveWeather(enum Move moveId)
+SHARED_INLINE u32 GetTwoTurnMoveWeather(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     enum BattleMoveEffects effect = gMovesInfo[moveId].effect;
@@ -669,89 +679,89 @@ static inline u32 GetTwoTurnMoveWeather(enum Move moveId)
 
 // Let the AI recognize added effects with semiInvulnerableEffect, like Fly, Dig and Dive
 // Keep Sky Drop excluded here to preserve upstream's behavior at each call site
-static inline bool32 IsSemiInvulnerableTwoTurnEffect(enum BattleMoveEffects effect)
+SHARED_INLINE bool32 IsSemiInvulnerableTwoTurnEffect(enum BattleMoveEffects effect)
 {
     return GetBattleMoveEffectInfo(effect)->semiInvulnerableEffect && effect != EFFECT_SKY_DROP;
 }
 
-static inline enum Species GetMoveSpeciesPowerOverride_Species(enum Move moveId)
+SHARED_INLINE enum Species GetMoveSpeciesPowerOverride_Species(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(gMovesInfo[moveId].effect == EFFECT_SPECIES_POWER_OVERRIDE, "not a species power override move: %S", GetMoveName(moveId));
     return gMovesInfo[SanitizeMoveId(moveId)].argument.speciesPowerOverride.species;
 }
 
-static inline u32 GetMoveSpeciesPowerOverride_Power(enum Move moveId)
+SHARED_INLINE u32 GetMoveSpeciesPowerOverride_Power(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(gMovesInfo[moveId].effect == EFFECT_SPECIES_POWER_OVERRIDE, "not a species power override move: %S", GetMoveName(moveId));
     return gMovesInfo[SanitizeMoveId(moveId)].argument.speciesPowerOverride.power;
 }
 
-static inline u32 GetMoveSpeciesPowerOverride_NumOfHits(enum Move moveId)
+SHARED_INLINE u32 GetMoveSpeciesPowerOverride_NumOfHits(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(gMovesInfo[moveId].effect == EFFECT_SPECIES_POWER_OVERRIDE, "not a species power override move: %S", GetMoveName(moveId));
     return gMovesInfo[SanitizeMoveId(moveId)].argument.speciesPowerOverride.numOfHits;
 }
 
-static inline u32 GetMoveReflectDamage_DamagePercent(enum Move moveId)
+SHARED_INLINE u32 GetMoveReflectDamage_DamagePercent(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(gMovesInfo[moveId].effect == EFFECT_REFLECT_DAMAGE, "not a damage reflection move: %S", GetMoveName(moveId));
     return gMovesInfo[SanitizeMoveId(moveId)].argument.reflectDamage.damagePercent;
 }
 
-static inline u32 GetMoveReflectDamage_DamageCategories(enum Move moveId)
+SHARED_INLINE u32 GetMoveReflectDamage_DamageCategories(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(gMovesInfo[moveId].effect == EFFECT_REFLECT_DAMAGE, "not a damage reflection move: %S", GetMoveName(moveId));
     return gMovesInfo[SanitizeMoveId(moveId)].argument.reflectDamage.damageCategories;
 }
 
-static inline enum BattleTerrain GetMoveTerrainBoost_Terrain(enum Move moveId)
+SHARED_INLINE enum BattleTerrain GetMoveTerrainBoost_Terrain(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(gMovesInfo[moveId].effect == EFFECT_TERRAIN_BOOST, "not a terrain boosted move: %S", GetMoveName(moveId));
     return gMovesInfo[moveId].argument.terrainBoost.terrain;
 }
 
-static inline u32 GetMoveTerrainBoost_Percent(enum Move moveId)
+SHARED_INLINE u32 GetMoveTerrainBoost_Percent(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(gMovesInfo[moveId].effect == EFFECT_TERRAIN_BOOST, "not a terrain boosted move: %S", GetMoveName(moveId));
     return gMovesInfo[moveId].argument.terrainBoost.percent;
 }
 
-static inline enum TerrainGroundCheck GetMoveTerrainBoost_GroundCheck(enum Move moveId)
+SHARED_INLINE enum TerrainGroundCheck GetMoveTerrainBoost_GroundCheck(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(gMovesInfo[moveId].effect == EFFECT_TERRAIN_BOOST, "not a terrain boosted move: %S", GetMoveName(moveId));
     return gMovesInfo[moveId].argument.terrainBoost.groundCheck;
 }
 
-static inline bool32 GetMoveTerrainBoost_HitsBothFoes(enum Move moveId)
+SHARED_INLINE bool32 GetMoveTerrainBoost_HitsBothFoes(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(gMovesInfo[moveId].effect == EFFECT_TERRAIN_BOOST, "not a terrain boosted move: %S", GetMoveName(moveId));
     return gMovesInfo[moveId].argument.terrainBoost.hitsBothFoes;
 }
 
-static inline enum Move GetPledgeComboMove(enum Move moveId)
+SHARED_INLINE enum Move GetPledgeComboMove(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(gMovesInfo[moveId].effect == EFFECT_PLEDGE, "not a pledge move: %S", GetMoveName(moveId));
     return gMovesInfo[moveId].argument.pledge.comboMove;
 }
 
-static inline enum Move GetPledgeResultMove(enum Move moveId)
+SHARED_INLINE enum Move GetPledgeResultMove(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(gMovesInfo[moveId].effect == EFFECT_PLEDGE, "not a pledge move: %S", GetMoveName(moveId));
     return gMovesInfo[moveId].argument.pledge.resultMove;
 }
 
-static inline enum ProtectMethod GetMoveProtectMethod(enum Move moveId)
+SHARED_INLINE enum ProtectMethod GetMoveProtectMethod(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     enum BattleMoveEffects effect = gMovesInfo[moveId].effect;
@@ -759,7 +769,7 @@ static inline enum ProtectMethod GetMoveProtectMethod(enum Move moveId)
     return gMovesInfo[moveId].argument.protectMethod;
 }
 
-static inline u32 GetMoveEffectArg_Status(enum Move moveId)
+SHARED_INLINE u32 GetMoveEffectArg_Status(enum Move moveId)
 {
     // Forward-declared here because 'include/battle_util.h' includes
     // this file.
@@ -771,14 +781,14 @@ static inline u32 GetMoveEffectArg_Status(enum Move moveId)
     return gMovesInfo[moveId].argument.status;
 }
 
-static inline u32 GetMoveStatusOnStatChange(enum Move moveId)
+SHARED_INLINE u32 GetMoveStatusOnStatChange(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(gMovesInfo[moveId].effect == EFFECT_STAT_CHANGE_ON_STATUS, "not a stat change on status move: %S", gMovesInfo[moveId].name);
     return gMovesInfo[moveId].argument.status;
 }
 
-static inline u32 GetMoveEffectArg_MoveProperty(enum Move moveId)
+SHARED_INLINE u32 GetMoveEffectArg_MoveProperty(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     enum BattleMoveEffects effect = gMovesInfo[moveId].effect;
@@ -786,7 +796,7 @@ static inline u32 GetMoveEffectArg_MoveProperty(enum Move moveId)
     return gMovesInfo[SanitizeMoveId(moveId)].argument.moveProperty;
 }
 
-static inline enum HoldEffect GetMoveEffectArg_HoldEffect(enum Move moveId)
+SHARED_INLINE enum HoldEffect GetMoveEffectArg_HoldEffect(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     enum BattleMoveEffects effect = gMovesInfo[moveId].effect;
@@ -794,7 +804,7 @@ static inline enum HoldEffect GetMoveEffectArg_HoldEffect(enum Move moveId)
     return gMovesInfo[moveId].argument.holdEffect;
 }
 
-static inline enum Type GetMoveArgType(enum Move moveId)
+SHARED_INLINE enum Type GetMoveArgType(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     enum BattleMoveEffects effect = gMovesInfo[moveId].effect;
@@ -808,28 +818,28 @@ static inline enum Type GetMoveArgType(enum Move moveId)
     return gMovesInfo[moveId].argument.type;
 }
 
-static inline u32 GetMoveFixedHPDamage(enum Move moveId)
+SHARED_INLINE u32 GetMoveFixedHPDamage(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(gMovesInfo[moveId].effect == EFFECT_FIXED_HP_DAMAGE, "not a fixed-damage move: %S", gMovesInfo[moveId].name);
     return gMovesInfo[moveId].argument.fixedDamage;
 }
 
-static inline u32 GetMoveRecoil(enum Move moveId)
+SHARED_INLINE u32 GetMoveRecoil(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(gMovesInfo[moveId].effect == EFFECT_RECOIL, "not a recoil move: %S", gMovesInfo[moveId].name);
     return gMovesInfo[moveId].argument.recoilPercentage;
 }
 
-static inline u32 GetMoveSecondaryEffectChance(enum Move moveId)
+SHARED_INLINE u32 GetMoveSecondaryEffectChance(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(gMovesInfo[moveId].effect == EFFECT_SECRET_POWER, "not a move with a secondary effect chance argument: %S", GetMoveName(moveId));
     return gMovesInfo[moveId].argument.secondaryEffectChance;
 }
 
-static inline enum MoveEffect GetMoveNonVolatileStatus(enum Move move)
+SHARED_INLINE enum MoveEffect GetMoveNonVolatileStatus(enum Move move)
 {
     move = SanitizeMoveId(move);
     switch (GetMoveEffect(move))
@@ -843,58 +853,58 @@ static inline enum MoveEffect GetMoveNonVolatileStatus(enum Move move)
     }
 }
 
-static inline u32 GetMoveDamagePercentage(enum Move move)
+SHARED_INLINE u32 GetMoveDamagePercentage(enum Move move)
 {
     move = SanitizeMoveId(move);
     assertf(gMovesInfo[move].effect == EFFECT_FIXED_PERCENT_DAMAGE, "not a percentage-damage move: %S", gMovesInfo[move].name);
     return gMovesInfo[move].argument.damagePercentage;
 }
 
-static inline enum Ability GetMoveOverwriteAbility(enum Move move)
+SHARED_INLINE enum Ability GetMoveOverwriteAbility(enum Move move)
 {
     move = SanitizeMoveId(move);
     assertf(gMovesInfo[move].effect == EFFECT_OVERWRITE_ABILITY, "not a move that overwrites abilities: %S", gMovesInfo[move].name);
     return gMovesInfo[move].argument.overwriteAbility;
 }
 
-static inline enum BattleWeather GetMoveWeatherType(enum Move move)
+SHARED_INLINE enum BattleWeather GetMoveWeatherType(enum Move move)
 {
     assertf(gMovesInfo[move].effect == EFFECT_WEATHER || gMovesInfo[move].effect == EFFECT_WEATHER_AND_SWITCH, "not a move that sets weather: %S", gMovesInfo[move].name);
     return gMovesInfo[SanitizeMoveId(move)].argument.weatherType;
 }
 
-static inline enum BattleTerrain GetMoveTerrainType(enum Move move)
+SHARED_INLINE enum BattleTerrain GetMoveTerrainType(enum Move move)
 {
     assertf(gMovesInfo[move].effect == EFFECT_TERRAIN, "not a move that sets terrain: %S", gMovesInfo[move].name);
     return gMovesInfo[SanitizeMoveId(move)].argument.terrainType;
 }
 
-static inline const struct AdditionalEffect *GetMoveAdditionalEffectById(enum Move moveId, u32 effect)
+SHARED_INLINE const struct AdditionalEffect *GetMoveAdditionalEffectById(enum Move moveId, u32 effect)
 {
     return &gMovesInfo[SanitizeMoveId(moveId)].additionalEffects[effect];
 }
 
-static inline u32 GetMoveContestEffect(enum Move moveId)
+SHARED_INLINE u32 GetMoveContestEffect(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].contestEffect;
 }
 
-static inline enum ContestCategories GetMoveContestCategory(enum Move moveId)
+SHARED_INLINE enum ContestCategories GetMoveContestCategory(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].contestCategory;
 }
 
-static inline u32 GetMoveContestComboStarter(enum Move moveId)
+SHARED_INLINE u32 GetMoveContestComboStarter(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].contestComboStarterId;
 }
 
-static inline u32 GetMoveContestComboMoves(enum Move moveId, u32 comboMove)
+SHARED_INLINE u32 GetMoveContestComboMoves(enum Move moveId, u32 comboMove)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].contestComboMoves[comboMove];
 }
 
-static inline const u8 *GetMoveAnimationScript(enum Move moveId)
+SHARED_INLINE const u8 *GetMoveAnimationScript(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     assertf(gMovesInfo[moveId].battleAnimScript, "No animation for %S", gMovesInfo[moveId].name)
@@ -905,7 +915,7 @@ static inline const u8 *GetMoveAnimationScript(enum Move moveId)
 }
 
 // The script of an effect a mod added, or NULL for upstream's built-in effects, which run in C
-static inline const u8 *GetMoveBattleScript(enum Move moveId)
+SHARED_INLINE const u8 *GetMoveBattleScript(enum Move moveId)
 {
     return GetBattleMoveEffectInfo(GetMoveEffect(SanitizeMoveId(moveId)))->battleScript;
 }

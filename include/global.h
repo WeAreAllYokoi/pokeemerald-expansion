@@ -166,7 +166,7 @@ u32 ADMG_GetConfig(u32 tag); // Test builds have no host: the test's value of a 
 #define READ_OTID_FROM_SAVE T1_READ_32(gSaveBlock2Ptr->playerTrainerId)
 
 // NOTE: This uses hardware timers 2 and 3; this will not work during active link connections or with the eReader
-static inline void CycleCountStart()
+SHARED_INLINE void CycleCountStart()
 {
     REG_TM2CNT_H = 0;
     REG_TM3CNT_H = 0;
@@ -179,7 +179,7 @@ static inline void CycleCountStart()
     REG_TM2CNT_H = TIMER_1CLK | TIMER_ENABLE;
 }
 
-static inline u32 CycleCountEnd()
+SHARED_INLINE u32 CycleCountEnd()
 {
     // stop timers
     REG_TM2CNT_H = 0;

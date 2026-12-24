@@ -8,7 +8,7 @@ enum KantoSubRegion GetKantoSubregion(u32 mapSecId);
 // The region of an added section (FIRST_ADDED_MAPSEC and up): its row's, or Hoenn.
 enum Region GetAddedMapSecRegion(u32 mapSecId);
 
-static inline enum Region GetRegionForSectionId(u32 sectionId)
+SHARED_INLINE enum Region GetRegionForSectionId(u32 sectionId)
 {
     if (sectionId >= FIRST_ADDED_MAPSEC)
         return GetAddedMapSecRegion(sectionId);
@@ -17,7 +17,7 @@ static inline enum Region GetRegionForSectionId(u32 sectionId)
     return REGION_HOENN;
 }
 
-static inline enum Region GetCurrentRegion(void)
+SHARED_INLINE enum Region GetCurrentRegion(void)
 {
     return GetRegionForSectionId(gMapHeader.regionMapSectionId);
 }

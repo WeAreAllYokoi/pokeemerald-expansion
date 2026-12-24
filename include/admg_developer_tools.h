@@ -54,7 +54,7 @@
 #define ADMG_VISUALIZER_KEY_COUNT           15
 
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetDeveloperTools(void);
-static inline bool32 ADMG_DeveloperToolEnabled(u32 tool)
+SHARED_INLINE bool32 ADMG_DeveloperToolEnabled(u32 tool)
 {
     return (ADMG_GetDeveloperTools() & tool) != 0;
 }

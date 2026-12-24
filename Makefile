@@ -220,6 +220,18 @@ endif
 # -fmerge-constants, which -O1 and up have by default, keeps string literals in .rodata.str* at every level, where
 # ADMG_ROMX's groups leave them in the cartridge
 override CFLAGS += -fmerge-constants
+
+# Mods hook functions by name while the game runs, so every function keeps its own code and every call goes to it. The
+# compiler may not fold a function into its callers, make changed copies of it (.part, .isra, .constprop), merge it with
+# an identical one, or shorten a caller by assuming what the function does, because a mod can change what it does.
+ADMG_ENTRY_POINT_FLAGS := -fno-inline -fno-partial-inlining -fno-ipa-sra -fno-ipa-cp -fno-ipa-bit-cp -fno-ipa-vrp \
+	-fno-ipa-icf -fno-ipa-pure-const -fno-ipa-modref -fno-ipa-ra -fno-ipa-reference -fno-ipa-stack-alignment
+override CFLAGS += $(ADMG_ENTRY_POINT_FLAGS)
+# The compiler writes the functions it folded anyway beside each object, and the link checks them. It adds to a report
+# that's already there, so each compile starts by emptying it
+FOLDED_REPORT = -fopt-info-inline-optimized=$(@:.o=.folded)
+CHECK_ENTRY_POINTS = $(PYTHON) -B tools/admg101/check_entry_points.py --nm $(PREFIX)nm $@ $(OBJ_DIR) || { rm -f $@; exit 1; }
+
 # This warning is spurious at low optimization levels
 ifneq ($(filter -O0 -O1 -Og,$(CFLAGS)),)
 override CFLAGS += -Wno-error=maybe-uninitialized
@@ -532,10 +544,10 @@ clean-teachables: clean-teachables_intermediates
 	rm -f $(ALL_LEARNABLES_JSON)
 	@touch $(C_SUBDIR)/pokemon.c
 
-$(C_BUILDDIR)/librfu_intr.o: CFLAGS := -mthumb-interwork -O2 -mabi=apcs-gnu -mtune=arm7tdmi -march=armv4t -fno-toplevel-reorder -Wno-pointer-to-int-cast
+$(C_BUILDDIR)/librfu_intr.o: CFLAGS := -mthumb-interwork -O2 -mabi=apcs-gnu -mtune=arm7tdmi -march=armv4t -fno-toplevel-reorder -Wno-pointer-to-int-cast $(ADMG_ENTRY_POINT_FLAGS)
 $(C_BUILDDIR)/berry_crush.o: override CFLAGS += -Wno-address-of-packed-member
 $(C_BUILDDIR)/agb_flash.o: override CFLAGS += -fno-toplevel-reorder
-$(C_BUILDDIR)/pokedex_plus_hgss.o: CFLAGS := -mthumb -mthumb-interwork -O2 -mabi=apcs-gnu -mtune=arm7tdmi -march=armv4t -Wno-pointer-to-int-cast -Wimplicit-fallthrough -std=gnu17 -Werror -Wall -Wno-strict-aliasing -Wno-attribute-alias -Woverride-init
+$(C_BUILDDIR)/pokedex_plus_hgss.o: CFLAGS := -mthumb -mthumb-interwork -O2 -mabi=apcs-gnu -mtune=arm7tdmi -march=armv4t -Wno-pointer-to-int-cast -Wimplicit-fallthrough -std=gnu17 -Werror -Wall -Wno-strict-aliasing -Wno-attribute-alias -Woverride-init $(ADMG_ENTRY_POINT_FLAGS)
 # Annoyingly we can't turn this on just for src/data/trainers.h
 $(C_BUILDDIR)/data.o: CFLAGS += -fno-show-column -fno-diagnostics-show-caret
 
@@ -554,12 +566,13 @@ $(C_BUILDDIR)/mining_minigame.d: $(C_SUBDIR)/mining_minigame.c $(DATA_SRC_SUBDIR
 # It doesn't look like $(shell) can be deferred so there might not be a better way (Icedude_907: there is soon).
 
 $(C_BUILDDIR)/%.o: $(C_SUBDIR)/%.c
+	@: > $(@:.o=.folded)
 ifneq ($(KEEP_TEMPS),1)
 	@echo "$(CC1) <flags> -o $@ $<"
-	@$(CPP) $(CPPFLAGS) $< | $(PREPROC) -i -g $(ASSETS_DIR_NAME) $< charmap.txt | $(CC1) $(CFLAGS) -o - - | cat - <(echo -e ".text\n\t.align\t2, 0") | $(AS) $(ASFLAGS) -o $@ -
+	@$(CPP) $(CPPFLAGS) $< | $(PREPROC) -i -g $(ASSETS_DIR_NAME) $< charmap.txt | $(CC1) $(CFLAGS) $(FOLDED_REPORT) -o - - | cat - <(echo -e ".text\n\t.align\t2, 0") | $(AS) $(ASFLAGS) -o $@ -
 else
 	@$(CPP) $(CPPFLAGS) $< -o $(C_BUILDDIR)/$*.i
-	@$(PREPROC) -g $(ASSETS_DIR_NAME) $(C_BUILDDIR)/$*.i charmap.txt | $(CC1) $(CFLAGS) -o $(C_BUILDDIR)/$*.s
+	@$(PREPROC) -g $(ASSETS_DIR_NAME) $(C_BUILDDIR)/$*.i charmap.txt | $(CC1) $(CFLAGS) $(FOLDED_REPORT) -o $(C_BUILDDIR)/$*.s
 	@echo -e ".text\n\t.align\t2, 0\n" >> $(C_BUILDDIR)/$*.s
 	$(AS) $(ASFLAGS) -o $@ $(C_BUILDDIR)/$*.s
 endif
@@ -691,6 +704,7 @@ $(ELF): $(LD_SCRIPT) $(ROMX_INPUTS) $(OBJS) libagbsyscall
 	@echo "cd $(OBJ_DIR) && $(ARMCC) $(LDFLAGS) -T ../../$< -o ../../$@ <objs> <libs>"
 	+@cd $(OBJ_DIR) && $(ARMCC) $(LDFLAGS) -T ../../$< -o ../../$@ $(OBJS_REL) $(LIB)
 	$(FIX) $@ -t"$(TITLE)" -c$(GAME_CODE) -m$(MAKER_CODE) -r$(REVISION) --silent
+	@$(CHECK_ENTRY_POINTS)
 else
 # Output .map file, memory usage readout and gc sections to clean-up unused data
 LDFLAGS = -Map ../../$(MAP) --print-memory-usage --gc-sections --emit-relocs
@@ -698,6 +712,7 @@ $(ELF): $(LD_SCRIPT) $(ROMX_INPUTS) $(OBJS) libagbsyscall
 	@cd $(OBJ_DIR) && $(LD) $(LDFLAGS) -T ../../$<  -o ../../$@ $(OBJS_REL) $(LIB) | cat
 	@echo "cd $(OBJ_DIR) && $(LD) $(LDFLAGS) -T ../../$< -o ../../$@ <objs> <libs> | cat"
 	$(FIX) $@ -t"$(TITLE)" -c$(GAME_CODE) -m$(MAKER_CODE) -r$(REVISION) --silent
+	@$(CHECK_ENTRY_POINTS)
 endif
 
 # Records ADMG_SYMBOLS, rewritten only when its value changes, so changing it rebuilds the ROM

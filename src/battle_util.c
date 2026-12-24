@@ -9250,7 +9250,8 @@ enum DamageCategory GetBattleMoveCategory(enum Move move)
     if (inBattle && gBattleStruct->dynamicMoveCategory != DAMAGE_CATEGORY_NONE)
         return gBattleStruct->dynamicMoveCategory;
 
-    if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
+    enum DamageCategory category = GetMoveCategory(move);
+    if (category == DAMAGE_CATEGORY_STATUS)
         return DAMAGE_CATEGORY_STATUS;
 
     if (GetConfig(B_PHYSICAL_SPECIAL_SPLIT) < GEN_4)
@@ -9261,7 +9262,7 @@ enum DamageCategory GetBattleMoveCategory(enum Move move)
             return gTypesInfo[GetMoveType(move)].damageCategory;
     }
 
-    return GetMoveCategory(move);
+    return category;
 }
 
 void SetDynamicMoveCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)

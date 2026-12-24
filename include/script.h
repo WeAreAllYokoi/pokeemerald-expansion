@@ -161,7 +161,7 @@ void Script_GotoBreak_Internal(void);
 void Script_RequestEffects_Internal(u32 effects);
 void Script_RequestWriteVar_Internal(u32 varId);
 
-static inline bool32 Script_IsAnalyzingEffects(void)
+SHARED_INLINE bool32 Script_IsAnalyzingEffects(void)
 {
     return gScriptEffectContext != NULL;
 }
@@ -192,7 +192,7 @@ static inline bool32 Script_IsAnalyzingEffects(void)
             Script_RequestWriteVar_Internal(varId); \
     })
 
-static inline void Script_CheckEffectInstrumentedSpecial(u32 specialId)
+SHARED_INLINE void Script_CheckEffectInstrumentedSpecial(u32 specialId)
 {
     typedef u16 (*SpecialFunc)(void);
     extern const SpecialFunc gSpecials[];
@@ -201,14 +201,14 @@ static inline void Script_CheckEffectInstrumentedSpecial(u32 specialId)
         Script_GotoBreak_Internal();
 }
 
-static inline void Script_CheckEffectInstrumentedGotoNative(bool8 (*func)(void))
+SHARED_INLINE void Script_CheckEffectInstrumentedGotoNative(bool8 (*func)(void))
 {
     // In ROM mirror 1.
     if (Script_IsAnalyzingEffects() && (((uintptr_t)func) & 0xE000000) != 0xA000000)
         Script_GotoBreak_Internal();
 }
 
-static inline void Script_CheckEffectInstrumentedCallNative(void (*func)(struct ScriptContext *))
+SHARED_INLINE void Script_CheckEffectInstrumentedCallNative(void (*func)(struct ScriptContext *))
 {
     // In ROM mirror 1.
     if (Script_IsAnalyzingEffects() && (((uintptr_t)func) & 0xE000000) != 0xA000000)

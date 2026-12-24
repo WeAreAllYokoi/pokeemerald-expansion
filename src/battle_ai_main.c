@@ -56,7 +56,8 @@ static struct ChosenAction ChooseMoveOrAction(enum BattlerId battler);
 static struct ChosenAction ChooseMoveOrAction_Singles(enum BattlerId battler);
 static struct ChosenAction ChooseMoveOrAction_Doubles(enum BattlerId battlerAtk);
 static struct ChosenAction ChooseMoveOrAction_DoublesDeep(enum BattlerId battlerAtk);
-static inline void BattleAI_DoAIProcessing(struct AiThinkingStruct *aiThink, enum BattlerId battlerAtk, enum BattlerId battlerDef);
+static inline bool32 ShouldConsiderMoveForBattler(enum BattlerId battlerAi, enum BattlerId battlerDef, enum Move move);
+static inline void BattleAI_DoAIProcessing(struct AiThinkingStruct *aiThink, enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 movesToConsider);
 static inline void BattleAI_DoAIProcessing_PredictedSwitchin(struct AiThinkingStruct *aiThink, struct AiLogicData *aiData, enum BattlerId battlerAtk, enum BattlerId battlerDef);
 static bool32 IsPinchBerryItemEffect(enum HoldEffect holdEffect);
 static bool32 DoesAbilityBenefitFromSunOrRain(enum BattlerId battler, enum Ability ability, u32 weather);
@@ -970,6 +971,16 @@ static u32 PpStallReduction(enum Move move, enum BattlerId battlerAtk, enum Batt
 {
     if (move == MOVE_NONE)
         return 0;
+
+    bool32 hasStallMon = FALSE;
+    for (enum PartySlot partyIndex = PARTY_SLOT_0; partyIndex < PARTY_SIZE; partyIndex++)
+    {
+        if (gAiBattleData->playerStallMons[partyIndex] != 0)
+            hasStallMon = TRUE;
+    }
+    if (!hasStallMon)
+        return 0;
+
     u32 tempBattleMonIndex = 0;
     u32 totalStallValue = 0;
     u32 returnValue = 0;
@@ -1019,6 +1030,15 @@ static void DoAIScoreProcessing(enum BattlerId battlerAtk, enum BattlerId battle
     else
         BattleAI_SetupAIData(0xF, battlerAtk);
 
+    // The answer is the same for every flag, so ask once per move
+    u32 movesToConsider = 0;
+    for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
+    {
+        enum Move move = gBattleMons[battlerAtk].moves[moveIndex];
+        if (move != MOVE_NONE && ShouldConsiderMoveForBattler(battlerAtk, battlerDef, move))
+            movesToConsider |= 1u << moveIndex;
+    }
+
     while (flags != 0)
     {
         if (flags & 1)
@@ -1026,7 +1046,7 @@ static void DoAIScoreProcessing(enum BattlerId battlerAtk, enum BattlerId battle
             if (IsBattlerPredictedToSwitch(battlerDef) && (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_PREDICT_INCOMING_MON))
                 BattleAI_DoAIProcessing_PredictedSwitchin(gAiThinkingStruct, gAiLogicData, battlerAtk, battlerDef);
             else
-                BattleAI_DoAIProcessing(gAiThinkingStruct, battlerAtk, battlerDef);
+                BattleAI_DoAIProcessing(gAiThinkingStruct, battlerAtk, battlerDef, movesToConsider);
         }
         flags >>= (u64)1;
         gAiThinkingStruct->aiLogicId++;
@@ -1310,7 +1330,7 @@ static inline bool32 ShouldConsiderMoveForBattler(enum BattlerId battlerAi, enum
     return TRUE;
 }
 
-static inline void BattleAI_DoAIProcessing(struct AiThinkingStruct *aiThink, enum BattlerId battlerAtk, enum BattlerId battlerDef)
+static inline void BattleAI_DoAIProcessing(struct AiThinkingStruct *aiThink, enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 movesToConsider)
 {
     do
     {
@@ -1322,7 +1342,7 @@ static inline void BattleAI_DoAIProcessing(struct AiThinkingStruct *aiThink, enu
         // There is no point in calculating scores for all 3 battlers(2 opponents + 1 ally) with certain moves.
         if (aiThink->moveConsidered != MOVE_NONE
           && aiThink->score[aiThink->movesetIndex] > 0
-          && ShouldConsiderMoveForBattler(battlerAtk, battlerDef, aiThink->moveConsidered))
+          && (movesToConsider & (1u << aiThink->movesetIndex)))
         {
             if (aiThink->aiLogicId < ARRAY_COUNT(sBattleAiFuncTable)
               && sBattleAiFuncTable[aiThink->aiLogicId] != NULL)
@@ -3430,8 +3450,8 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     // ally data
     enum BattlerId battlerAtkPartner = GetPartnerBattler(battlerAtk);
     struct AiLogicData *aiData = gAiLogicData;
-    enum Ability atkPartnerAbility = aiData->abilities[GetPartnerBattler(battlerAtk)];
-    enum HoldEffect atkPartnerHoldEffect = aiData->holdEffects[GetPartnerBattler(battlerAtk)];
+    enum Ability atkPartnerAbility = aiData->abilities[battlerAtkPartner];
+    enum HoldEffect atkPartnerHoldEffect = aiData->holdEffects[battlerAtkPartner];
     enum BattleMoveEffects partnerEffect = GetMoveEffect(aiData->partnerMove);
     bool32 partnerProtecting = IsAllyProtectingFromMove(battlerAtk, move, aiData->partnerMove) && !MoveIgnoresProtect(move);
     bool32 partnerHasBadAbility = (gAbilitiesInfo[atkPartnerAbility].aiRating < 0);
@@ -6045,6 +6065,9 @@ static s32 AI_CalcAdditionalEffectScore(enum BattlerId battlerAtk, enum BattlerI
     enum Move incomingMove = GetIncomingMove(battlerAtk, battlerDef, aiData);
     u32 additionalEffectCount = GetMoveAdditionalEffectCount(move);
     enum Move defBestMoves[MAX_MON_MOVES] = {MOVE_NONE};
+
+    if (additionalEffectCount == 0)
+        return score;
 
     // Set battlerDef best dmg moves
     GetBestDmgMovesFromBattler(battlerDef, battlerAtk, AI_DEFENDING, defBestMoves);

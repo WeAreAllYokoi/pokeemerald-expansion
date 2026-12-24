@@ -83,10 +83,10 @@ def test_hooks(elf):
         [i for i in range(4, len(jump_code) - 3, 4) if int.from_bytes(jump_code[i : i + 4], "little") == 0xE12FFF10],
         "bx in JumpToAgbMainLoop",
     )
-    runner, runner_code = symbol(elf, "CB2_TestRunner", 2) & ~1, elf.code("CB2_TestRunner")
+    leave, leave_code = symbol(elf, "MgbaExit_", 2) & ~1, elf.code("MgbaExit_")
     swi = only(
-        [i for i in range(0, len(runner_code) - 1, 2) if int.from_bytes(runner_code[i : i + 2], "little") == 0xDF03],
-        "swi 0x3 in CB2_TestRunner",
+        [i for i in range(0, len(leave_code) - 1, 2) if int.from_bytes(leave_code[i : i + 2], "little") == 0xDF03],
+        "swi 0x3 in MgbaExit_",
     )
     return (
         pad,
@@ -100,8 +100,8 @@ text = "Recomp.IndirectJump(ctx, 0x{main + pad:08X}u); return;"
 
 # The runner ends with swi 0x3 and its exit code in r0, which mGBA's rom-test reports. The host takes the code here.
 [[patches.hook]]
-func = "CB2_TestRunner"
-before_address = 0x{runner + swi:08X}
+func = "MgbaExit_"
+before_address = 0x{leave + swi:08X}
 text = "global::NativeTests.Runner.Exit(ctx.R0);"
 """,
     )

@@ -4555,14 +4555,15 @@ s32 GetChosenMovePriority(enum BattlerId battler, enum Ability ability)
 s32 GetBattleMovePriority(enum BattlerId battler, enum Ability ability, enum Move move)
 {
     s32 priority = 0;
+    enum Gimmick activeGimmick = GetActiveGimmick(battler);
 
-    if (GetActiveGimmick(battler) == GIMMICK_Z_MOVE && !IsBattleMoveStatus(move))
+    if (activeGimmick == GIMMICK_Z_MOVE && !IsBattleMoveStatus(move))
         move = GetUsableZMove(battler, move);
 
     priority = GetMovePriority(move);
 
     // Max Guard check
-    if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX && GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
+    if (activeGimmick == GIMMICK_DYNAMAX && GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
         return GetMovePriority(MOVE_MAX_GUARD);
 
     if (gProtectStructs[battler].quash)
@@ -5668,7 +5669,8 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
 
         species = gBattleMons[battler].species;
         heldItem = gBattleMons[battler].item;
-        GetBattlerTypes(battler, FALSE, types);
+        if (moveEffect == EFFECT_REVELATION_DANCE) // The only effect that reads them
+            GetBattlerTypes(battler, FALSE, types);
         gimmick = GetActiveGimmick(battler);
     }
     else

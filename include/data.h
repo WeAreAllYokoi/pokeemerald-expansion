@@ -251,14 +251,14 @@ extern const struct FollowerMsgInfo gFollowerCuriousMessages[];
 extern const struct FollowerMsgInfo gFollowerMusicMessages[];
 extern const struct FollowerMsgInfo gFollowerPoisonedMessages[];
 
-static inline bool8 IsPartnerTrainerId(enum TrainerId trainerId)
+SHARED_INLINE bool8 IsPartnerTrainerId(enum TrainerId trainerId)
 {
     if (trainerId > TRAINER_PARTNER(PARTNER_NONE) && trainerId < TRAINER_PARTNER(PARTNER_COUNT))
         return TRUE;
     return FALSE;
 }
 
-static inline bool32 IsSpecialTrainer(enum TrainerId trainerId)
+SHARED_INLINE bool32 IsSpecialTrainer(enum TrainerId trainerId)
 {
     if (trainerId == TRAINER_SECRET_BASE ||
         trainerId == TRAINER_LINK_OPPONENT ||
@@ -269,7 +269,7 @@ static inline bool32 IsSpecialTrainer(enum TrainerId trainerId)
     return FALSE;
 }
 
-static inline enum TrainerId SanitizeTrainerId(enum TrainerId trainerId)
+SHARED_INLINE enum TrainerId SanitizeTrainerId(enum TrainerId trainerId)
 {
     struct ADMG_TrainerRef ref;
     if (!ADMG_TryResolveTrainer(trainerId, &ref))
@@ -283,7 +283,7 @@ static inline enum TrainerId SanitizeTrainerId(enum TrainerId trainerId)
 }
 
 //sanitizes but also converts partner trainer ids into gBattlePartners indexes
-static inline u16 GetPartnerIdFromTrainerId(enum TrainerId trainerId)
+SHARED_INLINE u16 GetPartnerIdFromTrainerId(enum TrainerId trainerId)
 {
     assertf(IsPartnerTrainerId(trainerId), "invalid trainer id for partner: %d", trainerId)
     {
@@ -293,7 +293,7 @@ static inline u16 GetPartnerIdFromTrainerId(enum TrainerId trainerId)
     return (trainerId - TRAINER_PARTNER(PARTNER_NONE));
 }
 
-static inline const struct Trainer *GetTrainerStructFromId(enum TrainerId trainerId)
+SHARED_INLINE const struct Trainer *GetTrainerStructFromId(enum TrainerId trainerId)
 {
     const struct Trainer *trainer;
     if (gIsDebugBattle)
@@ -308,14 +308,14 @@ static inline const struct Trainer *GetTrainerStructFromId(enum TrainerId traine
     return trainer;
 }
 
-static inline const enum TrainerClassID GetTrainerClassFromId(enum TrainerId trainerId)
+SHARED_INLINE const enum TrainerClassID GetTrainerClassFromId(enum TrainerId trainerId)
 {
     const struct Trainer *trainer = GetTrainerStructFromId(trainerId);
 
     return trainer->trainerClass;
 }
 
-static inline const u8 *GetTrainerClassNameFromId(enum TrainerId trainerId)
+SHARED_INLINE const u8 *GetTrainerClassNameFromId(enum TrainerId trainerId)
 {
     u64 generation = ADMG_BeginStateAccessCheck();
     u32 trainerClass = GetTrainerClassFromId(trainerId);
@@ -325,57 +325,57 @@ static inline const u8 *GetTrainerClassNameFromId(enum TrainerId trainerId)
     return gTrainerClasses[trainerClass].name;
 }
 
-static inline const u8 *GetTrainerNameFromId(enum TrainerId trainerId)
+SHARED_INLINE const u8 *GetTrainerNameFromId(enum TrainerId trainerId)
 {
     return GetTrainerStructFromId(trainerId)->trainerName;
 }
 
-static inline const enum TrainerPicID GetTrainerPicFromId(enum TrainerId trainerId)
+SHARED_INLINE const enum TrainerPicID GetTrainerPicFromId(enum TrainerId trainerId)
 {
     return GetTrainerStructFromId(trainerId)->trainerPic;
 }
 
-static inline const struct StartingStatuses GetTrainerStartingStatusFromId(enum TrainerId trainerId)
+SHARED_INLINE const struct StartingStatuses GetTrainerStartingStatusFromId(enum TrainerId trainerId)
 {
     return GetTrainerStructFromId(trainerId)->startingStatus;
 }
 
-static inline const enum TrainerBattleType GetTrainerBattleType(enum TrainerId trainerId)
+SHARED_INLINE const enum TrainerBattleType GetTrainerBattleType(enum TrainerId trainerId)
 {
     return GetTrainerStructFromId(trainerId)->battleType;
 }
 
-static inline const u8 GetTrainerPartySizeFromId(enum TrainerId trainerId)
+SHARED_INLINE const u8 GetTrainerPartySizeFromId(enum TrainerId trainerId)
 {
     return GetTrainerStructFromId(trainerId)->partySize;
 }
 
-static inline const bool32 DoesTrainerHaveMugshot(enum TrainerId trainerId)
+SHARED_INLINE const bool32 DoesTrainerHaveMugshot(enum TrainerId trainerId)
 {
     return GetTrainerStructFromId(trainerId)->mugshotColor;
 }
 
-static inline const u8 GetTrainerMugshotColorFromId(enum TrainerId trainerId)
+SHARED_INLINE const u8 GetTrainerMugshotColorFromId(enum TrainerId trainerId)
 {
     return GetTrainerStructFromId(trainerId)->mugshotColor;
 }
 
-static inline const enum Item *GetTrainerItemsFromId(enum TrainerId trainerId)
+SHARED_INLINE const enum Item *GetTrainerItemsFromId(enum TrainerId trainerId)
 {
     return GetTrainerStructFromId(trainerId)->items;
 }
 
-static inline const struct TrainerMon *GetTrainerPartyFromId(enum TrainerId trainerId)
+SHARED_INLINE const struct TrainerMon *GetTrainerPartyFromId(enum TrainerId trainerId)
 {
     return GetTrainerStructFromId(trainerId)->party;
 }
 
-static inline const u64 GetTrainerAIFlagsFromId(enum TrainerId trainerId)
+SHARED_INLINE const u64 GetTrainerAIFlagsFromId(enum TrainerId trainerId)
 {
     return GetTrainerStructFromId(trainerId)->aiFlags;
 }
 
-static inline enum TrainerPicID SanitizeTrainerPic(enum TrainerPicID trainerPicId)
+SHARED_INLINE enum TrainerPicID SanitizeTrainerPic(enum TrainerPicID trainerPicId)
 {
     assertf(IsTrainerPicIdValid(trainerPicId), "trainerPicId %d out of range", trainerPicId)
     {
@@ -384,7 +384,7 @@ static inline enum TrainerPicID SanitizeTrainerPic(enum TrainerPicID trainerPicI
     return trainerPicId;
 }
 
-static inline enum TrainerPicID SanitizeFrontTrainerPic(enum TrainerPicID trainerPicId)
+SHARED_INLINE enum TrainerPicID SanitizeFrontTrainerPic(enum TrainerPicID trainerPicId)
 {
     trainerPicId = SanitizeTrainerPic(trainerPicId);
     assertf(gTrainerPicInfo[trainerPicId].frontPic != NULL, "trainerPicId %d does not have a front pic defined", trainerPicId)
@@ -394,7 +394,7 @@ static inline enum TrainerPicID SanitizeFrontTrainerPic(enum TrainerPicID traine
     return trainerPicId;
 }
 
-static inline enum TrainerPicID SanitizeBackTrainerPic(enum TrainerPicID trainerPicId)
+SHARED_INLINE enum TrainerPicID SanitizeBackTrainerPic(enum TrainerPicID trainerPicId)
 {
     trainerPicId = SanitizeTrainerPic(trainerPicId);
     assertf(gTrainerPicInfo[trainerPicId].backPic != NULL, "trainerPicId %d does not have a back pic defined", trainerPicId)
@@ -404,42 +404,42 @@ static inline enum TrainerPicID SanitizeBackTrainerPic(enum TrainerPicID trainer
     return trainerPicId;
 }
 
-static inline const u32 *GetTrainerFrontPicData(enum TrainerPicID trainerPic)
+SHARED_INLINE const u32 *GetTrainerFrontPicData(enum TrainerPicID trainerPic)
 {
     return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->imageData;
 }
 
-static inline const u16 *GetTrainerFrontPicPalette(enum TrainerPicID trainerPic)
+SHARED_INLINE const u16 *GetTrainerFrontPicPalette(enum TrainerPicID trainerPic)
 {
     return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->paletteData;
 }
 
-static inline const struct Coords16 GetTrainerFrontPicMugshotCoords(enum TrainerPicID trainerPic)
+SHARED_INLINE const struct Coords16 GetTrainerFrontPicMugshotCoords(enum TrainerPicID trainerPic)
 {
     return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->mugshotCoords;
 }
 
-static inline s16 GetTrainerFrontPicMugshotRotation(enum TrainerPicID trainerPic)
+SHARED_INLINE s16 GetTrainerFrontPicMugshotRotation(enum TrainerPicID trainerPic)
 {
     return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->mugshotRotation;
 }
 
-static inline const struct MonCoords *GetTrainerBackPicCoords(enum TrainerPicID trainerPic)
+SHARED_INLINE const struct MonCoords *GetTrainerBackPicCoords(enum TrainerPicID trainerPic)
 {
     return &gTrainerPicInfo[SanitizeBackTrainerPic(trainerPic)].backPic->coordinates;
 }
 
-static inline const struct SpriteFrameImage *GetTrainerBackPicImage(enum TrainerPicID trainerPic)
+SHARED_INLINE const struct SpriteFrameImage *GetTrainerBackPicImage(enum TrainerPicID trainerPic)
 {
     return &gTrainerPicInfo[SanitizeBackTrainerPic(trainerPic)].backPic->image;
 }
 
-static inline const union AnimCmd *const *GetTrainerBackPicAnims(enum TrainerPicID trainerPic)
+SHARED_INLINE const union AnimCmd *const *GetTrainerBackPicAnims(enum TrainerPicID trainerPic)
 {
     return gTrainerPicInfo[SanitizeBackTrainerPic(trainerPic)].backPic->animation;
 }
 
-static inline const u16 *GetTrainerBackPicPalette(enum TrainerPicID trainerPic)
+SHARED_INLINE const u16 *GetTrainerBackPicPalette(enum TrainerPicID trainerPic)
 {
     return gTrainerPicInfo[SanitizeBackTrainerPic(trainerPic)].backPic->paletteData;
 }

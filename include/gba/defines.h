@@ -33,6 +33,15 @@
 #define PACKED __attribute__((packed))
 #define TRANSPARENT __attribute__ ((__transparent_union__))
 #define ALWAYS_INLINE inline __attribute__((always_inline))
+
+// For a function defined in a header. Every file that includes the header calls the same copy, which
+// src/admg_shared_helpers.c compiles, so a mod that hooks it catches every use. With "static inline", each file would
+// have its own copy.
+#ifdef ADMG_COMPILE_SHARED_HELPERS
+#define SHARED_INLINE extern inline
+#else
+#define SHARED_INLINE inline
+#endif
 #define NONNULL __attribute__((__nonnull__))
 
 #define SOUND_INFO_PTR (*(struct SoundInfo **)0x3007FF0)

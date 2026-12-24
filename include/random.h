@@ -34,7 +34,7 @@ typedef struct Sfc32State rng_value_t;
 
 // Calling this function directly is discouraged.
 // Use LocalRandom() instead.
-static inline u32 _SFC32_Next(struct Sfc32State *state)
+SHARED_INLINE u32 _SFC32_Next(struct Sfc32State *state)
 {
     const u32 result = state->a + state->b + state->ctr++;
     state->a = state->b ^ (state->b >> 9);
@@ -43,7 +43,7 @@ static inline u32 _SFC32_Next(struct Sfc32State *state)
     return result;
 }
 
-static inline u32 LocalRandom32(rng_value_t *val)
+SHARED_INLINE u32 LocalRandom32(rng_value_t *val)
 {
 #if TESTING
     return 0;
@@ -52,7 +52,7 @@ static inline u32 LocalRandom32(rng_value_t *val)
 #endif
 }
 
-static inline u16 LocalRandom(rng_value_t *val)
+SHARED_INLINE u16 LocalRandom(rng_value_t *val)
 {
     return LocalRandom32(val) >> 16;
 }
@@ -60,7 +60,7 @@ static inline u16 LocalRandom(rng_value_t *val)
 u32 Random32(void);
 u32 Random2_32(void);
 
-static inline u16 Random(void)
+SHARED_INLINE u16 Random(void)
 {
     return Random32() >> 16;
 }
@@ -69,7 +69,7 @@ void SeedRng(u32 seed);
 void SeedRng2(u32 seed);
 rng_value_t LocalRandomSeed(u32 seed);
 
-static inline u16 Random2(void)
+SHARED_INLINE u16 Random2(void)
 {
     return Random2_32() >> 16;
 }
@@ -84,7 +84,7 @@ void Shuffle16(void *data, size_t n);
 void Shuffle32(void *data, size_t n);
 void ShuffleN(void *data, size_t n, size_t size);
 
-static inline void Shuffle(void *data, size_t n, size_t size)
+SHARED_INLINE void Shuffle(void *data, size_t n, size_t size)
 {
     switch (size)
     {

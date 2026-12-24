@@ -2905,7 +2905,7 @@ void SortItemsInBag(struct BagPocket *pocket, enum BagSortOptions type)
     }
 }
 
-static inline __attribute__((always_inline)) void Merge(struct BagPocket *pocket, u32 iLeft, u32 iRight, u32 iEnd, struct ItemSlot *dummySlots, s32 (*comparator)(enum Pocket, struct ItemSlot, struct ItemSlot))
+static void Merge(struct BagPocket *pocket, u32 iLeft, u32 iRight, u32 iEnd, struct ItemSlot *dummySlots, s32 (*comparator)(enum Pocket, struct ItemSlot, struct ItemSlot))
 {
     struct ItemSlot item_i, item_j;
     u32 i = iLeft, j = iRight;

@@ -114,7 +114,7 @@ extern const struct TmHmIndexKey gTMHMItemMoveIds[];
 #define UNPACK_TM_MOVE_TO_ITEM_ID(_move) case CAT(MOVE_, _move): return CAT(ITEM_TM_, _move);
 #define UNPACK_HM_MOVE_TO_ITEM_ID(_move) case CAT(MOVE_, _move): return CAT(ITEM_HM_, _move);
 
-static inline enum TMHMIndex GetItemTMHMIndex(enum Item item)
+SHARED_INLINE enum TMHMIndex GetItemTMHMIndex(enum Item item)
 {
     switch (item)
     {
@@ -131,7 +131,7 @@ static inline enum TMHMIndex GetItemTMHMIndex(enum Item item)
     }
 }
 
-static inline enum Move GetItemTMHMMoveId(enum Item item)
+SHARED_INLINE enum Move GetItemTMHMMoveId(enum Item item)
 {
     switch (item)
     {
@@ -148,7 +148,7 @@ static inline enum Move GetItemTMHMMoveId(enum Item item)
     }
 }
 
-static inline enum Item GetTMHMItemIdFromMoveId(enum Move move)
+SHARED_INLINE enum Item GetTMHMItemIdFromMoveId(enum Move move)
 {
     switch (move)
     {
@@ -172,12 +172,12 @@ static inline enum Item GetTMHMItemIdFromMoveId(enum Move move)
 #undef UNPACK_TM_MOVE_TO_ITEM_ID
 #undef UNPACK_HM_MOVE_TO_ITEM_ID
 
-static inline enum Item GetTMHMItemId(enum TMHMIndex index)
+SHARED_INLINE enum Item GetTMHMItemId(enum TMHMIndex index)
 {
     return gTMHMItemMoveIds[index].itemId;
 }
 
-static inline enum Move GetTMHMMoveId(enum TMHMIndex index)
+SHARED_INLINE enum Move GetTMHMMoveId(enum TMHMIndex index)
 {
     return gTMHMItemMoveIds[index].moveId;
 }
@@ -185,7 +185,7 @@ static inline enum Move GetTMHMMoveId(enum TMHMIndex index)
 #define GET_BERRY_ID(_berry) case ITEM_##_berry##_BERRY: return BERRY_ID_##_berry;
 #define GET_BERRY_ITEM_ID(_berry) case BERRY_ID_##_berry: return ITEM_##_berry##_BERRY;
 
-static inline enum BerryId ItemIdToBerryType(enum Item itemId)
+SHARED_INLINE enum BerryId ItemIdToBerryType(enum Item itemId)
 {
     switch (itemId)
     {
@@ -197,7 +197,7 @@ static inline enum BerryId ItemIdToBerryType(enum Item itemId)
     }
 };
 
-static inline enum Item BerryTypeToItemId(enum BerryId berryId)
+SHARED_INLINE enum Item BerryTypeToItemId(enum BerryId berryId)
 {
     switch (berryId)
     {
@@ -215,22 +215,22 @@ static inline enum Item BerryTypeToItemId(enum BerryId berryId)
 void BagPocket_SetSlotData(struct BagPocket *pocket, u32 pocketPos, struct ItemSlot newSlot);
 struct ItemSlot BagPocket_GetSlotData(struct BagPocket *pocket, u32 pocketPos);
 
-static inline void BagPocket_SetSlotItemIdAndCount(struct BagPocket *pocket, u32 pocketPos, enum Item itemId, u16 quantity)
+SHARED_INLINE void BagPocket_SetSlotItemIdAndCount(struct BagPocket *pocket, u32 pocketPos, enum Item itemId, u16 quantity)
 {
     BagPocket_SetSlotData(pocket, pocketPos, (struct ItemSlot) {itemId, quantity});
 }
 
-static inline enum Item GetBagItemId(enum Pocket pocketId, u32 pocketPos)
+SHARED_INLINE enum Item GetBagItemId(enum Pocket pocketId, u32 pocketPos)
 {
     return BagPocket_GetSlotData(&gBagPockets[pocketId], pocketPos).itemId;
 }
 
-static inline u16 GetBagItemQuantity(enum Pocket pocketId, u32 pocketPos)
+SHARED_INLINE u16 GetBagItemQuantity(enum Pocket pocketId, u32 pocketPos)
 {
     return BagPocket_GetSlotData(&gBagPockets[pocketId], pocketPos).quantity;
 }
 
-static inline struct ItemSlot GetBagItemIdAndQuantity(enum Pocket pocketId, u32 pocketPos)
+SHARED_INLINE struct ItemSlot GetBagItemIdAndQuantity(enum Pocket pocketId, u32 pocketPos)
 {
     return BagPocket_GetSlotData(&gBagPockets[pocketId], pocketPos);
 }

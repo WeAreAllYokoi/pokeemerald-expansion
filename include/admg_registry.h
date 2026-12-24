@@ -97,18 +97,18 @@ extern const struct ADMG_RegistryCounts gADMG_RegistryCounts;
 #define ADMG_BALL_GFX_TAG(ball)       (ADMG_BALL_GFX_TAG_BASE + (ball))
 #define ADMG_BALL_PARTICLES_TAG(ball) (ADMG_BALL_PARTICLES_TAG_BASE + (ball))
 
-static inline bool32 IsSpeciesIdValid(u32 species) { return species < RUNTIME_SPECIES_COUNT; }
-static inline bool32 IsMoveIdValid(u32 move) { return move < RUNTIME_MOVES_COUNT && move != MOVES_COUNT_ALL; }
+SHARED_INLINE bool32 IsSpeciesIdValid(u32 species) { return species < RUNTIME_SPECIES_COUNT; }
+SHARED_INLINE bool32 IsMoveIdValid(u32 move) { return move < RUNTIME_MOVES_COUNT && move != MOVES_COUNT_ALL; }
 // Skip the built-in Z-Move and Max Move ranges; allow registered added moves
-static inline bool32 IsRegularMoveId(u32 move) { return move < MOVES_COUNT || (move >= FIRST_ADDED_MOVE && move < RUNTIME_MOVES_COUNT); }
-static inline bool32 IsItemIdValid(u32 item) { return item < RUNTIME_ITEMS_COUNT && item != ITEMS_COUNT; }
-static inline bool32 IsAbilityIdValid(u32 ability) { return ability < RUNTIME_ABILITIES_COUNT && ability != ABILITIES_COUNT; }
-static inline bool32 IsTypeIdValid(u32 type) { return type < RUNTIME_TYPES_COUNT && type != NUMBER_OF_MON_TYPES; }
-static inline bool32 IsNatureIdValid(u32 nature) { return nature < RUNTIME_NATURES_COUNT && nature != NUM_NATURES; }
-static inline bool32 IsTrainerClassIdValid(u32 trainerClass) { return trainerClass < RUNTIME_TRAINER_CLASSES_COUNT && trainerClass != TRAINER_CLASS_COUNT; }
-static inline bool32 IsTrainerPicIdValid(u32 pic) { return pic < RUNTIME_TRAINER_PICS_COUNT && pic != TRAINER_PIC_COUNT; }
-static inline bool32 IsBattleMoveEffectValid(u32 effect) { return effect < RUNTIME_MOVE_EFFECTS_COUNT && effect != NUM_BATTLE_MOVE_EFFECTS; }
-static inline u32 ADMG_RuntimeBallsEnd(void)
+SHARED_INLINE bool32 IsRegularMoveId(u32 move) { return move < MOVES_COUNT || (move >= FIRST_ADDED_MOVE && move < RUNTIME_MOVES_COUNT); }
+SHARED_INLINE bool32 IsItemIdValid(u32 item) { return item < RUNTIME_ITEMS_COUNT && item != ITEMS_COUNT; }
+SHARED_INLINE bool32 IsAbilityIdValid(u32 ability) { return ability < RUNTIME_ABILITIES_COUNT && ability != ABILITIES_COUNT; }
+SHARED_INLINE bool32 IsTypeIdValid(u32 type) { return type < RUNTIME_TYPES_COUNT && type != NUMBER_OF_MON_TYPES; }
+SHARED_INLINE bool32 IsNatureIdValid(u32 nature) { return nature < RUNTIME_NATURES_COUNT && nature != NUM_NATURES; }
+SHARED_INLINE bool32 IsTrainerClassIdValid(u32 trainerClass) { return trainerClass < RUNTIME_TRAINER_CLASSES_COUNT && trainerClass != TRAINER_CLASS_COUNT; }
+SHARED_INLINE bool32 IsTrainerPicIdValid(u32 pic) { return pic < RUNTIME_TRAINER_PICS_COUNT && pic != TRAINER_PIC_COUNT; }
+SHARED_INLINE bool32 IsBattleMoveEffectValid(u32 effect) { return effect < RUNTIME_MOVE_EFFECTS_COUNT && effect != NUM_BATTLE_MOVE_EFFECTS; }
+SHARED_INLINE u32 ADMG_RuntimeBallsEnd(void)
 {
     u32 added = RUNTIME_ADDED_BALLS_COUNT;
     if (added == 0)
@@ -118,7 +118,7 @@ static inline u32 ADMG_RuntimeBallsEnd(void)
     return FIRST_ADDED_BALL + added;
 }
 #define RUNTIME_BALLS_END ADMG_RuntimeBallsEnd()
-static inline bool32 IsBallIdValid(u32 ball) { return ball < POKEBALL_COUNT || (ball >= FIRST_ADDED_BALL && ball < RUNTIME_BALLS_END); }
+SHARED_INLINE bool32 IsBallIdValid(u32 ball) { return ball < POKEBALL_COUNT || (ball >= FIRST_ADDED_BALL && ball < RUNTIME_BALLS_END); }
 
 // Advance past SPECIES_EGG in species loops, or the reserved base count for types, items, and balls
 #define NEXT_SPECIES_ID(i) ((i) + 1 == SPECIES_EGG ? SPECIES_EGG + 1 : (i) + 1)
@@ -130,7 +130,7 @@ static inline bool32 IsBallIdValid(u32 ball) { return ball < POKEBALL_COUNT || (
 // when it is in ROM accepts one here too.
 #define ADMG_NATIVE_MEMORY_START 0x10000000
 #define ADMG_NATIVE_MEMORY_END   0x80000000
-static inline bool32 ADMG_IsNativeAddress(u32 address) { return address >= ADMG_NATIVE_MEMORY_START && address < ADMG_NATIVE_MEMORY_END; }
+SHARED_INLINE bool32 ADMG_IsNativeAddress(u32 address) { return address >= ADMG_NATIVE_MEMORY_START && address < ADMG_NATIVE_MEMORY_END; }
 
 // Choose from [first, baseEnd), then the added species starting at FIRST_ADDED_SPECIES
 // Keep the original Random() draw when no species have been added

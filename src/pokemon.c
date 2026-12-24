@@ -1964,7 +1964,7 @@ static bool32 IsBadEgg(struct BoxPokemon *boxMon)
     return FALSE;
 }
 
-static ALWAYS_INLINE bool32 IsEggOrBadEgg(struct BoxPokemon *boxMon)
+static bool32 IsEggOrBadEgg(struct BoxPokemon *boxMon)
 {
     return GetSubstruct3(boxMon)->isEgg || IsBadEgg(boxMon);
 }

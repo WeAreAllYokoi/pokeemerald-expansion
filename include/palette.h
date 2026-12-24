@@ -115,12 +115,12 @@ void TintPalette_CustomTone(u16 *palette, u32 count, u16 rTone, u16 gTone, u16 b
 bool32 IsBlendPalettesGraduallyTaskActive(u8 id);
 void DestroyBlendPalettesGraduallyTask(void);
 
-static inline void SetBackdropFromColor(u32 color)
+SHARED_INLINE void SetBackdropFromColor(u32 color)
 {
     FillPalette(color, 0, PLTT_SIZEOF(1));
 }
 
-static inline void SetBackdropFromPalette(const u16 *palette)
+SHARED_INLINE void SetBackdropFromPalette(const u16 *palette)
 {
     LoadPalette(palette, 0, PLTT_SIZEOF(1));
 }

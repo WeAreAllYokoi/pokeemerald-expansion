@@ -84,7 +84,7 @@ ARM_FUNC u32 GetConfigInternal(enum ConfigTag _config)
 #endif
     {
 #if !TESTING
-        return ADMG_GetConfig(_config); // Battle scripts use the same selector as the GetConfig accessors
+        return ADMG_GetConfig(_config); // Battle scripts read options where GetConfig does
 #endif
         switch (_config)
         {

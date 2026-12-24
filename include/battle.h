@@ -819,17 +819,17 @@ extern const struct BattleWeatherInfo gBattleWeatherInfo[BATTLE_WEATHER_COUNT];
 // The assert below is to ensure palaceFlags is large enough to store these flags without overlap.
 STATIC_ASSERT(sizeof(((struct BattleStruct *)0)->palaceFlags) * 8 >= MAX_BATTLERS_COUNT + MAX_MON_MOVES, PalaceFlagsTooSmall)
 
-static inline bool32 IsBattleMovePhysical(enum Move move)
+SHARED_INLINE bool32 IsBattleMovePhysical(enum Move move)
 {
     return GetBattleMoveCategory(move) == DAMAGE_CATEGORY_PHYSICAL;
 }
 
-static inline bool32 IsBattleMoveSpecial(enum Move move)
+SHARED_INLINE bool32 IsBattleMoveSpecial(enum Move move)
 {
     return GetBattleMoveCategory(move) == DAMAGE_CATEGORY_SPECIAL;
 }
 
-static inline bool32 IsBattleMoveStatus(enum Move move)
+SHARED_INLINE bool32 IsBattleMoveStatus(enum Move move)
 {
     return GetBattleMoveCategory(move) == DAMAGE_CATEGORY_STATUS;
 }
@@ -1144,59 +1144,59 @@ enum BattlerId GetDefaultSelectionTarget(enum BattlerId battler, enum MoveTarget
 bool32 IsHalfTeamMultiBattle(void);
 bool32 IsFullTeamMultiBattle(void);
 
-static inline bool32 HasAnyBattleFlags(u32 flags)
+SHARED_INLINE bool32 HasAnyBattleFlags(u32 flags)
 {
     return (gBattleTypeFlags & flags) != 0;
 }
 
-static inline bool32 HasAllBattleFlags(u32 flags)
+SHARED_INLINE bool32 HasAllBattleFlags(u32 flags)
 {
     return (gBattleTypeFlags & flags) == flags;
 }
 
-static inline bool32 BattleTypeHasAi(void)
+SHARED_INLINE bool32 BattleTypeHasAi(void)
 {
     return HasAnyBattleFlags(BATTLE_TYPE_TRAINER | BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_SAFARI | BATTLE_TYPE_ROAMER | BATTLE_TYPE_INGAME_PARTNER);
 }
 
-static inline bool32 IsWildDoubleBattle(void)
+SHARED_INLINE bool32 IsWildDoubleBattle(void)
 {
     return (HasAnyBattleFlags(BATTLE_TYPE_DOUBLE) && !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_TRAINER));
 }
 
-static inline bool32 IsRecordedWildBattle(void)
+SHARED_INLINE bool32 IsRecordedWildBattle(void)
 {
     return (HasAnyBattleFlags(BATTLE_TYPE_RECORDED) && !HasAnyBattleFlags(BATTLE_TYPE_TRAINER | BATTLE_TYPE_FRONTIER));
 }
 
-static inline bool32 IsTrainerBattle(void)
+SHARED_INLINE bool32 IsTrainerBattle(void)
 {
     return HasAnyBattleFlags(BATTLE_TYPE_TRAINER);
 }
 
-static inline bool32 IsMultiBattle(void)
+SHARED_INLINE bool32 IsMultiBattle(void)
 {
     return HasAnyBattleFlags(BATTLE_TYPE_MULTI);
 }
 
-static inline bool32 IsMultiVsOneOpponentBattle(void)
+SHARED_INLINE bool32 IsMultiVsOneOpponentBattle(void)
 {
     return (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER) && TRAINER_BATTLE_PARAM.opponentB == 0xFFFF);
 }
 
 // A recorded link battle is played back with BATTLE_TYPE_RECORDED_LINK in place of BATTLE_TYPE_LINK
-static inline bool32 IsTowerLinkMulti(void)
+SHARED_INLINE bool32 IsTowerLinkMulti(void)
 {
     return HasAllBattleFlags(BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_MULTI)
         && HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK);
 }
 
-static inline bool32 IsLinkMultiBattle(void)
+SHARED_INLINE bool32 IsLinkMultiBattle(void)
 {
     return HasAllBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_MULTI);
 }
 
-static inline bool32 IsBattlerAlive(enum BattlerId battler)
+SHARED_INLINE bool32 IsBattlerAlive(enum BattlerId battler)
 {
     if (battler >= gBattlersCount)
         return FALSE;
@@ -1210,7 +1210,7 @@ static inline bool32 IsBattlerAlive(enum BattlerId battler)
 
 // Some effects, like most end of turn effects only activate on active battlers (on the field)
 // IsBattlerAlive doesn't check for queued switches, so IsBattlerPresent is used in these cases
-static inline bool32 IsBattlerPresent(enum BattlerId battler)
+SHARED_INLINE bool32 IsBattlerPresent(enum BattlerId battler)
 {
     if (!IsBattlerAlive(battler))
         return FALSE;
@@ -1220,73 +1220,73 @@ static inline bool32 IsBattlerPresent(enum BattlerId battler)
         return TRUE;
 }
 
-static inline bool32 IsBattlerTurnDamaged(enum BattlerId battler, enum SubCheck subCheck)
+SHARED_INLINE bool32 IsBattlerTurnDamaged(enum BattlerId battler, enum SubCheck subCheck)
 {
     return gSpecialStatuses[battler].damagedByAttack || ((subCheck == INCLUDING_SUBSTITUTES) && gBattleStruct->moveDamage[battler] > 0);
 }
 
-static inline bool32 IsBattlerAtMaxHp(enum BattlerId battler)
+SHARED_INLINE bool32 IsBattlerAtMaxHp(enum BattlerId battler)
 {
     return gBattleMons[battler].hp == gBattleMons[battler].maxHP;
 }
 
-static inline enum BattlerPosition GetBattlerPosition(enum BattlerId battler)
+SHARED_INLINE enum BattlerPosition GetBattlerPosition(enum BattlerId battler)
 {
     return gBattlerPositions[battler];
 }
 
-static inline enum BattleSide GetBattlerSide(enum BattlerId battler)
+SHARED_INLINE enum BattleSide GetBattlerSide(enum BattlerId battler)
 {
     return GetBattlerPosition(battler) & BIT_SIDE;
 }
 
-static inline bool32 IsOnPlayerSide(enum BattlerId battler)
+SHARED_INLINE bool32 IsOnPlayerSide(enum BattlerId battler)
 {
     return GetBattlerSide(battler) == B_SIDE_PLAYER;
 }
 
-static inline bool32 IsBattlerAlly(enum BattlerId battlerAtk, enum BattlerId battlerDef)
+SHARED_INLINE bool32 IsBattlerAlly(enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
     return GetBattlerSide(battlerAtk) == GetBattlerSide(battlerDef);
 }
 
-static inline bool32 IsDoubleBattle(void)
+SHARED_INLINE bool32 IsDoubleBattle(void)
 {
     return HasAnyBattleFlags(BATTLE_TYPE_DOUBLE | BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_TWO_OPPONENTS) != 0;
 }
 
-static inline bool32 IsMoveValid(enum Move move)
+SHARED_INLINE bool32 IsMoveValid(enum Move move)
 {
     return move != MOVE_NONE && move != MOVE_UNAVAILABLE;
 }
 
-static inline bool32 IsSpreadMove(enum MoveTarget moveTarget)
+SHARED_INLINE bool32 IsSpreadMove(enum MoveTarget moveTarget)
 {
     if (!IsDoubleBattle())
         return FALSE;
     return moveTarget == TARGET_BOTH || moveTarget == TARGET_FOES_AND_ALLY;
 }
 
-static inline enum Move GetBattlerChosenMove(enum BattlerId battler)
+SHARED_INLINE enum Move GetBattlerChosenMove(enum BattlerId battler)
 {
     return gBattleMons[battler].moves[gBattleStruct->chosenMovePositions[battler]];
 }
 
-static inline void SetPassiveDamageAmount(enum BattlerId battler, s32 value)
+SHARED_INLINE void SetPassiveDamageAmount(enum BattlerId battler, s32 value)
 {
     if (value == 0)
         value = 1;
     gBattleStruct->passiveHpUpdate[battler] = value;
 }
 
-static inline void SetHealAmount(enum BattlerId battler, s32 value)
+SHARED_INLINE void SetHealAmount(enum BattlerId battler, s32 value)
 {
     if (value == 0)
         value = 1;
     gBattleStruct->passiveHpUpdate[battler] = -1 * value;
 }
 
-static inline bool32 IsGhostBattleWithoutScope(void)
+SHARED_INLINE bool32 IsGhostBattleWithoutScope(void)
 {
     return (gBattleTypeFlags & BATTLE_TYPE_GHOST) && !CheckBagHasItem(ITEM_SILPH_SCOPE, 1);
 }

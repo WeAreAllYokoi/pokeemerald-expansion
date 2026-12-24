@@ -69,7 +69,9 @@ static enum Ability GetPartyMonAbilityForSwitchCalc(enum BattlerId battler, enum
     return ability;
 }
 
-static void InitializeSwitchinCandidate(enum BattlerId switchinBattler, enum PartySlot monIndex, struct Pokemon *mon)
+// Works out damage both ways between the candidate and every foe, or only what the candidate does to onlyTarget.
+// onlyTarget is MAX_BATTLERS_COUNT for all of it. Working out damage is slow, so ask only for what the choice reads.
+static void InitializeSwitchinCandidate(enum BattlerId switchinBattler, enum PartySlot monIndex, struct Pokemon *mon, enum BattlerId onlyTarget)
 {
     enum PartySlot storeCurrBattlerPartyIndex = gBattlerPartyIndexes[switchinBattler]; // Rage Fist fix
     PokemonToBattleMon(mon, &gBattleMons[switchinBattler]);
@@ -93,8 +95,10 @@ static void InitializeSwitchinCandidate(enum BattlerId switchinBattler, enum Par
             continue;
         SetBattlerStatStagesForSwitchin(switchinBattler, battlerIndex, switchinTerrain);
         SetBattlerHPChangeForSwitch(switchinBattler, battlerIndex);
-        CalcBattlerAiMovesData(gAiLogicData, switchinBattler, battlerIndex, switchinWeather, switchinTerrain);
-        CalcBattlerAiMovesData(gAiLogicData, battlerIndex, switchinBattler, switchinWeather, switchinTerrain);
+        if (onlyTarget == MAX_BATTLERS_COUNT || onlyTarget == battlerIndex)
+            CalcBattlerAiMovesData(gAiLogicData, switchinBattler, battlerIndex, switchinWeather, switchinTerrain);
+        if (onlyTarget == MAX_BATTLERS_COUNT)
+            CalcBattlerAiMovesData(gAiLogicData, battlerIndex, switchinBattler, switchinWeather, switchinTerrain);
     }
 
     gAiLogicData->switchInCalc = FALSE;
@@ -2151,6 +2155,8 @@ static s32 GetMaxPriorityDamagePlayerCouldDealToSwitchin(enum BattlerId battler,
 
 static bool32 AI_CanSwitchinAbilityTrapOpponent(enum Ability ability, enum BattlerId opposingBattler)
 {
+    if (ability != ABILITY_SHADOW_TAG && ability != ABILITY_ARENA_TRAP && ability != ABILITY_MAGNET_PULL)
+        return FALSE;
     if (AI_CanBattlerEscape(opposingBattler))
         return FALSE;
     if (IsTrainerBattle() && CountUsablePartyMons(opposingBattler) == 0)
@@ -2273,7 +2279,7 @@ static enum PartySlot GetBestMonIntegrated(struct SwitchAiContext *switchContext
 
         validMonIds |= (1u << monIndex);
         switchContext->partyMonIndex = monIndex;
-        InitializeSwitchinCandidate(switchContext->battler, monIndex, &switchContext->party[monIndex]);
+        InitializeSwitchinCandidate(switchContext->battler, monIndex, &switchContext->party[monIndex], MAX_BATTLERS_COUNT);
 
         u32 originalHp = gBattleMons[switchContext->battler].hp;
 
@@ -2515,6 +2521,8 @@ static enum PartySlot GetBestMonVanilla(struct SwitchAiContext *switchContext)
     u32 validMonIds = 0, batonPassIds = 0, typeMatchupIds = 0;
     enum PartySlot bestDamageId = PARTY_SLOT_NONE, aceMonId = PARTY_SLOT_NONE;
     u32 bestResist = UQ_4_12(2.0), typeMatchup, bestDamage = 0;
+    // The choice below reads only the damage to opposingBattler, but a dynamic function may read any of it
+    enum BattlerId damageTarget = (gDynamicAiMonChoiceFunc != NULL) ? MAX_BATTLERS_COUNT : switchContext->opposingBattler;
 
     // Save existing battler data
     struct AiLogicData *savedAiLogicData = AllocSaveAiLogicData();
@@ -2544,7 +2552,7 @@ static enum PartySlot GetBestMonVanilla(struct SwitchAiContext *switchContext)
         }
         validMonIds |= (1u << monIndex);
         switchContext->partyMonIndex = monIndex;
-        InitializeSwitchinCandidate(switchContext->battler, monIndex, &switchContext->party[monIndex]);
+        InitializeSwitchinCandidate(switchContext->battler, monIndex, &switchContext->party[monIndex], damageTarget);
 
         // While not really invalid per se, not really wise to switch into this mon
         if (gAiLogicData->abilities[switchContext->battler] == ABILITY_TRUANT && IsTruantMonVulnerable(switchContext->battler, switchContext->opposingBattler))
@@ -2727,7 +2735,7 @@ enum PartySlot AI_SelectRevivalBlessingMon(enum BattlerId battler)
 
         bool32 isAceMon = IsAceMon(battler, monIndex);
 
-        InitializeSwitchinCandidate(battler, monIndex, &party[monIndex]);
+        InitializeSwitchinCandidate(battler, monIndex, &party[monIndex], opposingBattler);
         gBattleMons[battler].hp = gBattleMons[battler].maxHP / 2; // Revival Blessing restores half HP
         gBattleMons[battler].status1 = 0;
 

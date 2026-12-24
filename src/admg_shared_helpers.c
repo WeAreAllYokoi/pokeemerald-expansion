@@ -1,0 +1,23 @@
+// Compiles the one copy of every SHARED_INLINE function (gba/defines.h). A header that defines one is included here; if
+// it isn't, the build stops with an undefined reference to the function.
+#define ADMG_COMPILE_SHARED_HELPERS
+#include "global.h"
+#include "admg_developer_tools.h"
+#include "admg_registry.h"
+#include "battle.h"
+#include "battle_ai_util.h"
+#include "battle_controllers.h"
+#include "battle_info.h"
+#include "config_changes.h"
+#include "data.h"
+#include "field_move.h"
+#include "field_name_box.h"
+#include "fpmath.h"
+#include "item.h"
+#include "move.h"
+#include "palette.h"
+#include "pokemon.h"
+#include "random.h"
+#include "regions.h"
+#include "script.h"
+#include "trainer.h"

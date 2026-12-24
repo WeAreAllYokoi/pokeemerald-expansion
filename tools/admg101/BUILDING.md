@@ -17,9 +17,30 @@ a Python with `pyelftools`.
 make -j$(nproc) ADMG_ROMX="sound pokemon graphics maps"
 ```
 
-This writes `pokeemerald.admgrom` and `pokeemerald.elf` at the root. A build reproduces exactly: build 47 (branch
-`admg-101`) gives SHA-1 `88ed5c92ee855f9fd85138c17d69f4deb27e535a`. Check that before changing anything. Without
+This writes `pokeemerald.admgrom` and `pokeemerald.elf` at the root. A build reproduces exactly, and
+`tools/admg101/rom-sha1.txt` has the SHA-1 the `.admgrom` must have. Check that before changing anything. Without
 `ADMG_ROMX` the same source builds a plain `pokeemerald.gba` (see "Going past 32 MiB" below).
+
+## Every function can be hooked
+
+Mods hook, wrap and replace functions by name, which only works where the game calls the function. GCC's optimizer
+normally copies small functions into their callers, or splits them and calls the pieces, and those calls then go past
+any hook. `ADMG_ENTRY_POINT_FLAGS` in the `Makefile` turns those optimizations off and keeps the rest of `-O2`. Private
+functions in different files can share a name; ADMG-101 tells them apart by file, as in `src_diploma_c__MainCB2`.
+
+Helpers defined in headers are the other way a function gets several bodies: a `static inline` function has a copy in
+every file that calls it. Those in `include/` are declared `SHARED_INLINE` (`include/gba/defines.h`) instead, and
+`src/admg_shared_helpers.c` compiles the one copy they share. Such a helper can use only what every file can see: GCC
+refuses one that uses a `static` function or variable.
+
+After each link of the game, `tools/admg101/check_entry_points.py` checks the result and removes the ELF if it finds:
+
+- a function GCC folded into a caller, which GCC reports in the `.folded` file it writes beside each object, or a C
+  object without that file. The script lists the six functions that stay part of their callers, with the reasons;
+- a function split into pieces (`.part`, `.isra` or `.constprop` in its name);
+- a function defined as `static` in a header under `include/`, other than the test headers.
+
+The script's own tests are `python3 -B tools/admg101/test_entry_points.py`.
 
 ## The symbol table in the ROM
 

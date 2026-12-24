@@ -57,9 +57,9 @@ static void TryLoseFansFromPlayTime(struct TrainerFanClub *);
 static bool16 IsFanClubMemberFanOfPlayer(struct TrainerFanClub *);
 static void SetInitialFansOfPlayer(struct TrainerFanClub *);
 #if FREE_LINK_BATTLE_RECORDS == FALSE
-static void BufferFanClubTrainerName(struct LinkBattleRecords *, u8, u8);
+static void BufferKantoFanClubTrainerName(struct LinkBattleRecords *, u8, u8);
 #else
-static void BufferFanClubTrainerName(u8 whichLinkTrainer, u8 whichNPCTrainer);
+static void BufferKantoFanClubTrainerName(u8 whichLinkTrainer, u8 whichNPCTrainer);
 #endif //FREE_LINK_BATTLE_RECORDS
 static bool8 DidPlayerGetFirstFans(struct TrainerFanClub * );
 static void SetPlayerGotFirstFans(struct TrainerFanClub *);
@@ -352,9 +352,9 @@ void Script_BufferFanClubTrainerName(void)
         break;
     }
 #if FREE_LINK_BATTLE_RECORDS == FALSE
-    BufferFanClubTrainerName(&gSaveBlock1Ptr->linkBattleRecords, whichLinkTrainer, whichNPCTrainer);
+    BufferKantoFanClubTrainerName(&gSaveBlock1Ptr->linkBattleRecords, whichLinkTrainer, whichNPCTrainer);
 #else
-    BufferFanClubTrainerName(whichLinkTrainer, whichNPCTrainer);
+    BufferKantoFanClubTrainerName(whichLinkTrainer, whichNPCTrainer);
 #endif //FREE_LINK_BATTLE_RECORDS
 }
 
@@ -372,7 +372,7 @@ static void BufferRivalName(void)
 }
 
 #if FREE_LINK_BATTLE_RECORDS == FALSE
-static void BufferFanClubTrainerName(struct LinkBattleRecords *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer)
+static void BufferKantoFanClubTrainerName(struct LinkBattleRecords *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer)
 {
     u8 *str;
     const u8 *linkTrainerName = linkRecords->entries[whichLinkTrainer].name;
@@ -412,7 +412,7 @@ static void BufferFanClubTrainerName(struct LinkBattleRecords *linkRecords, u8 w
     }
 }
 #else
-static void BufferFanClubTrainerName(u8 whichLinkTrainer, u8 whichNPCTrainer)
+static void BufferKantoFanClubTrainerName(u8 whichLinkTrainer, u8 whichNPCTrainer)
 {
     switch (whichNPCTrainer)
     {

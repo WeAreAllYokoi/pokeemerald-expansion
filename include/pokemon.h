@@ -814,7 +814,7 @@ void SetMultiuseSpriteTemplateToPokemon(enum Species species, enum BattlerPositi
 // Use the species ID as its palette tag through SPECIES_EGG
 // For IDs above SPECIES_EGG, set bit 31 to give added species their own tag range
 #define SPECIES_SPRITE_TAG_BASE 0x80000000
-static inline u32 SpeciesSpriteTag(enum Species species)
+SHARED_INLINE u32 SpeciesSpriteTag(enum Species species)
 {
     return species <= SPECIES_EGG ? species : (SPECIES_SPRITE_TAG_BASE | species);
 }
@@ -1007,49 +1007,49 @@ void CreateMonFromTemplateWithTrainerId(struct Pokemon *mon, const struct Pokemo
 bool32 IsMonValidAndAliveForBattle(struct Pokemon *mon);
 bool32 IsMonValidForBattle(struct Pokemon *mon);
 
-static inline u32 OWE_GetMovementTypeFromSpecies(enum Species speciesId)
+SHARED_INLINE u32 OWE_GetMovementTypeFromSpecies(enum Species speciesId)
 {
     speciesId = SanitizeSpeciesId(speciesId);
     enum OverworldWildEncounterBehaviors behavior = gSpeciesInfo[speciesId].overworldEncounterBehavior;
     return ADMG_GetOWEBehaviorForSpecies(speciesId, behavior)->movementType;
 }
 
-static inline u32 OWE_GetViewDistanceFromSpecies(enum Species speciesId)
+SHARED_INLINE u32 OWE_GetViewDistanceFromSpecies(enum Species speciesId)
 {
     speciesId = SanitizeSpeciesId(speciesId);
     enum OverworldWildEncounterBehaviors behavior = gSpeciesInfo[speciesId].overworldEncounterBehavior;
     return ADMG_GetOWEBehaviorForSpecies(speciesId, behavior)->viewDistance;
 }
 
-static inline u32 OWE_GetViewWidthFromSpecies(enum Species speciesId)
+SHARED_INLINE u32 OWE_GetViewWidthFromSpecies(enum Species speciesId)
 {
     speciesId = SanitizeSpeciesId(speciesId);
     enum OverworldWildEncounterBehaviors behavior = gSpeciesInfo[speciesId].overworldEncounterBehavior;
     return ADMG_GetOWEBehaviorForSpecies(speciesId, behavior)->viewWidth;
 }
 
-static inline u32 OWE_GetViewActiveDistanceFromSpecies(enum Species speciesId)
+SHARED_INLINE u32 OWE_GetViewActiveDistanceFromSpecies(enum Species speciesId)
 {
     speciesId = SanitizeSpeciesId(speciesId);
     enum OverworldWildEncounterBehaviors behavior = gSpeciesInfo[speciesId].overworldEncounterBehavior;
     return ADMG_GetOWEBehaviorForSpecies(speciesId, behavior)->activeDistance;
 }
 
-static inline enum SpeedOWE OWE_GetIdleSpeedFromSpecies(enum Species speciesId)
+SHARED_INLINE enum SpeedOWE OWE_GetIdleSpeedFromSpecies(enum Species speciesId)
 {
     speciesId = SanitizeSpeciesId(speciesId);
     enum OverworldWildEncounterBehaviors behavior = gSpeciesInfo[speciesId].overworldEncounterBehavior;
     return ADMG_GetOWEBehaviorForSpecies(speciesId, behavior)->idleSpeed;
 }
 
-static inline enum SpeedOWE OWE_GetActiveSpeedFromSpecies(enum Species speciesId)
+SHARED_INLINE enum SpeedOWE OWE_GetActiveSpeedFromSpecies(enum Species speciesId)
 {
     speciesId = SanitizeSpeciesId(speciesId);
     enum OverworldWildEncounterBehaviors behavior = gSpeciesInfo[speciesId].overworldEncounterBehavior;
     return ADMG_GetOWEBehaviorForSpecies(speciesId, behavior)->activeSpeed;
 }
 
-static inline enum ReturnToIdleOWE OWE_GetReturnToIdleFromSpecies(enum Species speciesId)
+SHARED_INLINE enum ReturnToIdleOWE OWE_GetReturnToIdleFromSpecies(enum Species speciesId)
 {
     speciesId = SanitizeSpeciesId(speciesId);
     enum OverworldWildEncounterBehaviors behavior = gSpeciesInfo[speciesId].overworldEncounterBehavior;

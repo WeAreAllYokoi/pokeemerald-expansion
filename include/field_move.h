@@ -36,14 +36,14 @@ extern const struct FieldMoveUnlock gFieldMoveUnlocks[];
 extern const u8 gText_EmptyString2[];
 ADMG_NATIVE_ENTRY const struct FieldMoveInfo *FieldMove_GetInfo(enum FieldMove fieldMove);
 
-static inline bool32 SetUpFieldMove(enum FieldMove fieldMove)
+SHARED_INLINE bool32 SetUpFieldMove(enum FieldMove fieldMove)
 {
     const struct FieldMoveInfo *info = FieldMove_GetInfo(fieldMove);
     return info != NULL && info->fieldMoveFunc != NULL ? info->fieldMoveFunc() : FALSE;
 }
 
 // Rock Climb and Defog use their runtime settings; other moves keep the table's unlock type
-static inline enum FieldMoveUnlockType FieldMove_UnlockType(enum FieldMove fieldMove, const struct FieldMoveInfo *info)
+SHARED_INLINE enum FieldMoveUnlockType FieldMove_UnlockType(enum FieldMove fieldMove, const struct FieldMoveInfo *info)
 {
     if (fieldMove == FIELD_MOVE_ROCK_CLIMB)
         return OW_ROCK_CLIMB_FIELD_MOVE ? ALWAYS_UNLOCKED : CANT_UNLOCK;
@@ -52,7 +52,7 @@ static inline enum FieldMoveUnlockType FieldMove_UnlockType(enum FieldMove field
     return info->unlockType;
 }
 
-static inline bool32 IsFieldMoveUnlocked(enum FieldMove fieldMove)
+SHARED_INLINE bool32 IsFieldMoveUnlocked(enum FieldMove fieldMove)
 {
     const struct FieldMoveInfo *info = FieldMove_GetInfo(fieldMove);
     if (info == NULL || FieldMove_UnlockType(fieldMove, info) >= FIELD_MOVE_UNLOCK_COUNT
@@ -61,7 +61,7 @@ static inline bool32 IsFieldMoveUnlocked(enum FieldMove fieldMove)
     return gFieldMoveUnlocks[FieldMove_UnlockType(fieldMove, info)].isUnlockedFunc(fieldMove);
 }
 
-static inline const u8 *FieldMove_GetLockedMessage(enum FieldMove fieldMove)
+SHARED_INLINE const u8 *FieldMove_GetLockedMessage(enum FieldMove fieldMove)
 {
     const struct FieldMoveInfo *info = FieldMove_GetInfo(fieldMove);
     if (info == NULL || FieldMove_UnlockType(fieldMove, info) >= FIELD_MOVE_UNLOCK_COUNT)
@@ -70,19 +70,19 @@ static inline const u8 *FieldMove_GetLockedMessage(enum FieldMove fieldMove)
     return message != NULL ? message : gText_EmptyString2;
 }
 
-static inline enum Move FieldMove_GetMoveId(enum FieldMove fieldMove)
+SHARED_INLINE enum Move FieldMove_GetMoveId(enum FieldMove fieldMove)
 {
     const struct FieldMoveInfo *info = FieldMove_GetInfo(fieldMove);
     return info != NULL ? info->moveID : MOVE_NONE;
 }
 
-static inline u32 FieldMove_GetPartyMsgID(enum FieldMove fieldMove)
+SHARED_INLINE u32 FieldMove_GetPartyMsgID(enum FieldMove fieldMove)
 {
     const struct FieldMoveInfo *info = FieldMove_GetInfo(fieldMove);
     return info != NULL ? info->partyMsgID : PARTY_MSG_CANT_USE_HERE;
 }
 
-static inline bool32 FieldMove_IsVisible(enum FieldMove fieldMove)
+SHARED_INLINE bool32 FieldMove_IsVisible(enum FieldMove fieldMove)
 {
     const struct FieldMoveInfo *info = FieldMove_GetInfo(fieldMove);
     return info != NULL && (!info->hideIfLocked || IsFieldMoveUnlocked(fieldMove));
