@@ -8,6 +8,8 @@ what you build yours on.
 
 - **Room past 32 MiB.** Move graphics, sound, maps and Pokémon data out of the cartridge, and your hack gets 255 MiB more
   space. [How to make a hack bigger than 32 MiB](docs/tutorials/how_to_extended_rom.md) has the steps.
+- **Saves that carry over.** Players keep their progress when they install your next version, and you can add your own data to
+  the save. [How to give a hack a native save](docs/tutorials/how_to_native_saves.md) has the steps.
 - **Options that change without a rebuild.** Upstream's settings are fixed when you compile. Here a mod, or a game server
   through its mods, can choose most of them each time the game starts.
 - **Mods in C#.** With the [Emerald Expansion SDK](https://github.com/WeAreAllYokoi/eesdk), a mod can add Pokémon, moves,
