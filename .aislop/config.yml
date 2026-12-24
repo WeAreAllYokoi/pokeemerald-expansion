@@ -1,0 +1,12 @@
+# Settings for aislop (https://github.com/scanaislop/aislop). ci-baseline.json holds the findings that were here when the
+# check was added, so the check skips them. It matches them by file and line text, so one comes back when its file is
+# renamed or its line is edited. `aislop baseline write` accepts every finding there is now.
+# A pull request is checked with the target branch's copy of this folder, not its own.
+lint:
+  cpp:
+    # aislop refuses to write a baseline when this is on and cppcheck isn't installed.
+    cppcheck: false
+ci:
+  # The score covers old findings too, so it doesn't decide whether a pull request passes.
+  failBelow: 0
+  baseline: .aislop/ci-baseline.json

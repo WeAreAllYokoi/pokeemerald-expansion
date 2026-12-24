@@ -1,0 +1,58 @@
+name: Pull request checks
+
+on:
+  pull_request:
+    branches:
+      - admg-101
+    # "edited" runs the checks again when the description changes, which the AI section check reads.
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  ai-section:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the AI section is filled in
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: python3 .github/check_ai_section.py
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check docs/SUMMARY.md lists every page
+        run: .github/docs_validate/inclusive_summary.py
+
+  aislop:
+    runs-on: ubuntu-latest
+    env:
+      DO_NOT_TRACK: 1
+      BASE: origin/${{ github.base_ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install aislop and ruff
+        run: |
+          npm install --global --ignore-scripts aislop@0.20.1
+          pipx install ruff==0.15.4
+      # The settings and accepted findings come from the target branch. A pull request can still hide findings, such as with
+      # an aislop-ignore comment, a "Do not edit" line at the top of a file or a ruff.toml, so look for those in review.
+      - name: Use the target branch's settings
+        run: |
+          rm -rf .aislop .aislopignore
+          git checkout "$BASE" -- .aislop
+      - name: Check the changed files for new findings
+        run: aislop ci --human --changes --base "$BASE"
+      # Runs even if the step above failed, so one run shows everything there is to fix.
+      - name: Check the new comments
+        if: ${{ !cancelled() }}
+        run: python3 .github/check_new_comments.py "$BASE"

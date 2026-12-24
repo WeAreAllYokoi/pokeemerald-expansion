@@ -1,0 +1,32 @@
+name: Bug report
+description: Something in this fork doesn't work the way it should.
+labels: ["bug"]
+body:
+  - type: input
+    id: build
+    attributes:
+      label: Build
+      description: The numbered build, or the commit your hack is based on.
+      placeholder: build 47
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: The steps that make it happen, starting from a save or a new game.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Add pictures, a video or the error text if you have them.
+    validations:
+      required: true
