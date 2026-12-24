@@ -929,6 +929,9 @@ static bool8 ADMG_TryGetTrainerBackgroundOverride(u8 *environment, bool8 *hasOve
      * a dependency on a destroyed battle-only provider. Keep debug queries. */
     if ((gBattleTypeFlags & BATTLE_TYPE_SECRET_BASE) && !gIsDebugBattle)
         return TRUE;
+    // Trainer Tower's opponents aren't in the trainer table, so there's no class to choose a background by
+    if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_NONE && !gIsDebugBattle)
+        return TRUE;
     u64 generation = ADMG_BeginStateAccessCheck();
     struct ADMG_TrainerActorRef actor;
     if (!ADMG_TryClassifyTrainerActor(TRAINER_BATTLE_PARAM.opponentA,

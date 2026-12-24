@@ -567,7 +567,7 @@ static enum TrainerSlideTargets ADMG_RunTrainerSlide(enum BattlerId battler, enu
         return TRAINER_SLIDE_TARGET_NONE;
 
     SetTrainerSlideParameters(battler, &lastId, &trainerId, &retValue);
-    if (IsSpecialTrainer(trainerId))
+    if ((trainerId == TRAINER_NONE && !debug) || IsSpecialTrainer(trainerId))
         return TRAINER_SLIDE_TARGET_NONE;
 
     if (!ADMG_TrainerSlideStatusBounds(battler, slideId)) return TRAINER_SLIDE_TARGET_NONE;
