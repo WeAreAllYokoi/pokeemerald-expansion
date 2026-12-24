@@ -3,16 +3,60 @@
 Thanks for helping. This is a base that other people build their games on, so what you add has to be something they can
 read, change and trust.
 
-You can use AI for any of it: code, comments, documentation, art, music. You're responsible for what you submit either way.
+An issue or pull request here should fix something or support something, not add something to the game. New content and
+features belong in a mod or in your own hack. [What belongs here](#what-belongs-here) says why.
+
+You can use AI for your change. You're responsible for what you submit either way.
 
 ## The short version
 
-1. One change per pull request. For anything large, open an issue first so we can agree on it before you do the work.
-2. Write comments a person can read.
-3. Have the change reviewed before you open the pull request.
-4. Say which AI models wrote and reviewed it, or that none did.
-5. Say what you tested and what you couldn't.
-6. The automated checks have to pass.
+1. Check that your change [belongs here](#what-belongs-here) and not in a mod.
+2. One change per pull request. For anything large, open an issue first so we can agree on it before you do the work.
+3. Write comments a person can read.
+4. Have the change reviewed before you open the pull request.
+5. Say which AI models wrote and reviewed it, or that none did.
+6. Say what you tested and what you couldn't.
+7. The automated checks have to pass.
+
+## What belongs here
+
+With upstream, adding something to the game means changing its source. We changed the source up front, so here a mod
+can do most of it without touching the source:
+
+- It can choose most of the game's options each time the game starts.
+- It can hook the game's functions by name, to run its own code before, after or instead of them.
+- It can add Pokémon, moves, items, trainers and maps, with its own pictures, music and sounds.
+
+There's also room past 32 MiB, so a hack has space for its own content.
+
+A mod reaches only the people who want it. Anything added here goes to everyone who builds on this fork, and they all have
+to merge it. So there are two kinds of change we take:
+
+- **Fix this.** Something in the game, this fork's tools or its documentation is wrong.
+- **Support this.** A mod or a hack can't do something yet, and this fork has to change before it can. That might be a hook,
+  a run-time option for something the game already does, or anything else the SDK needs from the game. Ask for it in an
+  issue, or write it yourself and send it.
+
+A new feature isn't support, even if it's off until someone turns it on. Tests and documentation for either kind are welcome.
+
+If you want something in the game and a mod can add it, make the mod. If a mod can't, ask for the missing support, not for
+the thing itself. Say you want a weather effect the game doesn't have, and the SDK has no call for adding one. Ask for that,
+and your mod can bring the weather.
+
+This is only about what goes into this repository. What you put in your own mod or hack is up to you, including art and
+music made with AI.
+
+To make a mod, start with [Your first mod](https://github.com/WeAreAllYokoi/eesdk/blob/main/wiki/Your-first-mod.md). The
+SDK also has guides to [adding content](https://github.com/WeAreAllYokoi/eesdk/blob/main/wiki/Content.md),
+[graphics](https://github.com/WeAreAllYokoi/eesdk/blob/main/wiki/Graphics.md),
+[audio](https://github.com/WeAreAllYokoi/eesdk/blob/main/wiki/Audio.md) and
+[maps](https://github.com/WeAreAllYokoi/eesdk/blob/main/wiki/Maps.md).
+
+If you're not sure whether a mod can do something, ask in an
+[issue](https://github.com/WeAreAllYokoi/pokeemerald-expansion/issues).
+
+RHH's fixes and new features come in when we merge their whole project, so don't send copies of their changes. If you need
+one soon, tell us in an issue.
 
 ## Comments and other writing
 
@@ -45,14 +89,6 @@ The pull request form asks which model wrote the change and which reviewed it. G
 Opus 5.6". If you didn't use one, write "none". We won't turn a change down for the answer, but we may turn it down for a
 false one.
 
-## Art, music and sound
-
-- AI-generated work is welcome. Say so in the pull request, and name the tool.
-- For anyone else's work, name the author, link the source and give its license. Don't submit work whose license or author
-  doesn't allow it.
-- Editing or drawing over the game's own graphics is normal ROM hacking, and fine here.
-- Look at graphics in the size and palette the game uses, and include a picture.
-
 ## Code
 
 - Follow the [style guide](docs/STYLEGUIDE.md).
@@ -62,9 +98,6 @@ false one.
 - **Don't break saves.** If your change alters what's saved, say so and explain what happens to an older save.
 - **Don't change more than you need to.** Every hack built on this fork has to merge your change.
 - Never commit a ROM, an ELF, a save, a password or a key.
-
-Something that suits one game better than every game probably belongs in a mod or in your own hack. If you're not sure, ask
-in an issue.
 
 ## Testing
 
@@ -119,5 +152,9 @@ not this one.
 
 If you'd like to be listed in [CREDITS.md](CREDITS.md), add yourself in your pull request.
 
-Files in `tools/admg101` are under the license in that folder, and so is anything you add there. Submit only work you have
-the right to share.
+Files in `tools/admg101` are under the license in that folder, and so is anything you add there.
+
+Submit only work you have the right to share. For anyone else's work, name the author, link the source and give its license.
+Don't submit work whose license or author doesn't allow it.
+
+Editing the game's own graphics to fix them is fine. Look at the result in the size and palette the game uses.

@@ -1,5 +1,5 @@
-name: Bug report
-description: Something in this fork doesn't work the way it should.
+name: Fix this
+description: Something in this fork is broken or wrong.
 labels: ["bug"]
 body:
   - type: input
@@ -14,7 +14,7 @@ body:
     id: steps
     attributes:
       label: What you did
-      description: The steps that make it happen, starting from a save or a new game.
+      description: For the game, the steps that make it happen, starting from a save or a new game. For a tool, the command you ran. For documentation, the page.
     validations:
       required: true
   - type: textarea

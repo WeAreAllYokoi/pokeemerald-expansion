@@ -102,8 +102,8 @@ rebuild, and you'd have to do that work again.
 
 ## Contributing
 
-Fixes, features, documentation and art are welcome, made with AI or without. [CONTRIBUTING.md](CONTRIBUTING.md) says what
-we ask of you.
+Ask us to fix something or to support something, not to add something to the game. New Pokémon, maps, art, music and
+features belong in a mod or in your own hack. [CONTRIBUTING.md](CONTRIBUTING.md) says why, and what we ask of you.
 
 Found a problem? Report it [here](https://github.com/WeAreAllYokoi/pokeemerald-expansion/issues), not to RHH. They don't
 maintain this fork.
