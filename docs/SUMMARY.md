@@ -51,6 +51,7 @@
   - [How to use Map Previews](tutorials/how_to_map_preview_screen.md)
   - [Quickstart Documentation](tutorials/quickstart.md)
   - [How to make a hack bigger than 32 MiB](tutorials/how_to_extended_rom.md)
+  - [How to give a hack a native save](tutorials/how_to_native_saves.md)
   - [How to use Generic Spots](tutorials/how_to_spots.md)
   - [How to use Dynamic Shop](tutorials/how_to_dynamic_shop.md)
   - [How to use Mass Outbreak](tutorials/how_to_mass_outbreak.md)
