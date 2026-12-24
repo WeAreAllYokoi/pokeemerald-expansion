@@ -7,13 +7,15 @@ can't run there. Build the test ELF first (`make pokeemerald-test.elf`), then:
         --elf pokeemerald-test.elf
     python native_tests.py run [test/battle/weather/rain.c ...]
 
-`prepare` needs a .NET SDK and takes 10 minutes or more. `run` without files runs the whole suite. Everything is written
-under --work (default build/native-tests).
+`prepare` needs a .NET SDK and about 20 GB of memory, and takes several minutes. A second `prepare` waits for the
+first one's compile to finish. `run` without files runs the whole suite. Everything is written under --work (default
+build/native-tests).
 """
 
 import argparse
 import collections
 import concurrent.futures
+import contextlib
 import importlib.util
 import os
 import re
@@ -23,6 +25,11 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+
+if os.name == "nt":
+    import msvcrt
+else:
+    import fcntl
 
 HERE = Path(__file__).resolve().parent
 FORK = HERE.parents[2]
@@ -161,6 +168,49 @@ def derive_config(args, admg, work, elf):
     return config
 
 
+def build_environment():
+    """The environment for the .NET builds, whatever the caller's asks for."""
+    # The shared compiler server would keep its memory after the build ends.
+    settings = {"UseSharedCompilation": "false"}
+    # The compiler asks for server garbage collection, which can use several heaps. This gives it one, collected in the
+    # foreground, and drops a caller's memory conservation. A compile with that and background collection was still
+    # running after 55 minutes.
+    settings |= {"DOTNET_gcServer": "0", "DOTNET_gcConcurrent": "0", "DOTNET_GCConserveMemory": "0"}
+    # Windows ignores case in these names and Python lists them in capitals, so a plain merge could hold one twice.
+    names = {name.upper() for name in settings}
+    return {name: value for name, value in os.environ.items() if name.upper() not in names} | settings
+
+
+def try_lock(file):
+    """Lock the open file without waiting. The system unlocks it when this process ends, however it ends."""
+    try:
+        if os.name == "nt":
+            file.seek(0)
+            msvcrt.locking(file.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except (BlockingIOError, PermissionError):  # what Linux and Windows raise for a held lock
+        return False
+    return True
+
+
+@contextlib.contextmanager
+def only_compile():
+    """Wait until none of this user's other `prepare` runs is compiling: two at once can use up a computer's memory.
+
+    Windows and WSL have separate temporary folders, so a compile in one doesn't hold back a compile in the other.
+    Killing `prepare` alone unlocks the file while its compile goes on.
+    """
+    user = "" if os.name == "nt" else f"-{os.getuid()}"  # Windows gives each user a temporary folder
+    path = Path(tempfile.gettempdir()) / f"admg101-native-tests{user}.lock"
+    with path.open("ab") as file:
+        if not try_lock(file):
+            print(f"Another native test build is compiling. Waiting for it to finish (it holds {path}).", flush=True)
+            while not try_lock(file):
+                time.sleep(2)
+        yield
+
+
 def prepare(args):
     admg, work = args.admg.resolve(), args.work.resolve()
     args.elf, args.template_elf = args.elf.resolve(), args.template_elf.resolve()
@@ -184,11 +234,15 @@ def prepare(args):
         ["dotnet", "run", "-c", "Release", "--project", recompiler, "--", config, "--manifest", work / "coverage.json"],
         check=True,
         cwd=work,
+        env=build_environment(),
     )
     # Built from a copy, so the project's own build folders stay out of the source tree.
     shutil.copytree(HERE / "host", host, dirs_exist_ok=True)
     command = ["dotnet", "build", host / "NativeTests.csproj", "-c", "Release", "-nologo", "-v", "q"]
-    subprocess.run([*command, f"-p:AdmgRoot={admg}", f"-p:Generated={generated}"], check=True)
+    with only_compile():
+        subprocess.run(
+            [*command, f"-p:AdmgRoot={admg}", f"-p:Generated={generated}"], check=True, env=build_environment()
+        )
     return 0
 
 

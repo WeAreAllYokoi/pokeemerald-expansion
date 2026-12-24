@@ -194,9 +194,13 @@ python3 tools/admg101/native-tests/native_tests.py prepare --admg <ADMG-101 chec
 python3 tools/admg101/native-tests/native_tests.py run
 ```
 
-`prepare` takes 10 minutes or more, most of it compiling the recompiled code; run it again after every rebuild of the
-test ELF. `run` takes the test files to run, such as `test/battle/weather/rain.c`, or runs them all. It lists each file
-that didn't finish cleanly and where its output is.
+`prepare` takes several minutes, most of it compiling the recompiled code; run it again after every rebuild of the
+test ELF. That compile needs about 20 GB of memory, so a second `prepare` waits for the first one's to finish. Windows
+and WSL don't wait for each other, so don't prepare in both at once. If you kill a `prepare`, stop its compile too: the
+next one no longer waits for it.
+
+`run` takes the test files to run, such as `test/battle/weather/rain.c`, or runs them all. It lists each file that
+didn't finish cleanly and where its output is.
 
 If a file stops with "the recompiled code can't follow it there", the function it names has a jump table the recipe
 doesn't list. Prepare again with `--add-thumb <function>` (`--add` for ARM code). `test/test_test_runner.c` always

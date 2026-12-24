@@ -7,6 +7,10 @@
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <NoWarn>$(NoWarn);CS0162;CS0164;CS0219;CS8321</NoWarn>
+    <!-- Generated code needs no analyzers. Without debug files, a crash's stack trace names the functions in this
+         project but not the lines. -->
+    <DebugType>none</DebugType>
+    <RunAnalyzers>false</RunAnalyzers>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="$(Generated)/*.cs" />
