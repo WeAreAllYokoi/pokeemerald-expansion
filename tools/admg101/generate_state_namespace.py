@@ -336,12 +336,20 @@ def emit_locked(lock, registry, output, source):
     for name, value in sorted(definitions.items()):
         header.append(f"#define {name} 0x{value:04X}")
     # FireRed-only names keep their reviewed identity in an Emerald build.
-    frlg_flags = set(re.findall(r"#define\s+(FLAG_\w+)\s+0\b",
-                                (source / "include/constants/flags.h").read_text(encoding="utf-8")))
+    defined = {name: value for header_name in ("flags.h", "vars.h") for name, value in re.findall(
+        r"^[ \t]*#[ \t]*define[ \t]+((?:FLAG|VAR)_\w+)[ \t]+(\S+)",
+        (source / "include/constants" / header_name).read_text(encoding="utf-8"), re.M)}
+    frlg_flags = {name for name, value in defined.items() if name.startswith("FLAG_") and value == "0"}
     frlg_vars = set(re.findall(r"#define\s+(VAR_\w+)\s+0x",
                                (source / "include/constants/vars_frlg.h").read_text(encoding="utf-8")))
-    emerald_vars = set(re.findall(r"#define\s+(VAR_\w+)\s",
-                                  (source / "include/constants/vars.h").read_text(encoding="utf-8")))
+    emerald_vars = {name for name in defined if name.startswith("VAR_")}
+    # C code would use the new value while Kanto's maps and scripts keep the lock's. A flag with a value in the lock is
+    # one Hoenn has too, such as a badge.
+    split = sorted(name for name, entry in lock_names.items() if entry["route"] == "kanto_bank" and name in defined
+                   and (entry["kind"] == "var" or defined[name] != "0" and not lock["legacy_constants"].get(name)))
+    if split:
+        raise ValueError("flags.h or vars.h gives a value to a name that belongs to Kanto; use another name: "
+                         + ", ".join(split))
     def alias_definitions(names):
         lines = []
         for name in sorted(names):
@@ -422,11 +430,7 @@ def emit_locked(lock, registry, output, source):
         region = data.get("region", "REGION_HOENN")
         if region not in {"REGION_HOENN", "REGION_KANTO"}:
             raise ValueError("unclassified map source owner: " + str(path))
-        catalog["map_owners"][path.parent.name] = {
-            "owner": "kanto" if region == "REGION_KANTO" else "hoenn",
-            "source_sha256": digest(path), "shared_events_map": data.get("shared_events_map")}
-    if len(catalog["map_owners"]) != 939:
-        raise ValueError("complete source map ownership inventory required")
+        catalog["map_owners"][path.parent.name] = {"owner": "kanto" if region == "REGION_KANTO" else "hoenn"}
     for name, data in [("include/constants/admg_state_ids.h", "\n".join(header).encode()),
                        ("src/data/admg_state_routes.h", "\n".join(routes).encode()),
                        ("tools/admg101/state-operands.json", canonical(catalog)),
@@ -434,10 +438,8 @@ def emit_locked(lock, registry, output, source):
                        ("include/constants/admg_frlg_var_aliases.h", "\n".join(var_alias_header).encode())]:
         path = output / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        if path.exists():
-            if path.read_bytes() != data:
-                raise ValueError("derived namespace changed; use a fresh candidate: " + str(path))
-        else:
+        # Every C file depends on three of these and every map on the catalog, so an unchanged one keeps its time
+        if not path.exists() or path.read_bytes() != data:
             path.write_bytes(data)
 
 

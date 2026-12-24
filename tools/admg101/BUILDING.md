@@ -122,6 +122,12 @@ python3 -B tools/admg101/route_r38_config_extra.py .
 
 The checks' own tests: `test_config_read_detection.py` and `test_config_variants_cache.py`.
 
+## When you change a map, layout or tileset generator
+
+`python3 -B tools/admg101/test_hack_edits.py` edits, adds and removes maps, layouts and tilesets on copies of the source,
+and checks what `generate_regional_roots.py` and `generate_state_namespace.py` do with each edit. The deleted layout also
+goes through `mapjson` when it's built. It doesn't build the game.
+
 ## When you change a script macro or a script command's arguments
 
 Content IDs (abilities, species, moves, items, map IDs) are 32 bits here. A macro that writes one at another width than

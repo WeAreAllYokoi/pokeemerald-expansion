@@ -1,7 +1,8 @@
-"""Generate passive retention roots from existing pinned regional identities.
+"""Generate the lists that keep every map in a group, layout and tileset in the built game, used by a script or not.
 
-Run from the reconstructed source root. Outputs are derived build inputs, never
-authoritative copies of map IDs, layouts, game state, or regional dispatch.
+Run from the source root. The lists come from data/maps, data/layouts/layouts.json and src/data/tilesets/headers.h, so
+adding, editing or removing one needs no change here. required-resources.json names only what those files can't say:
+the maps to keep although no group lists them, and the object event data to keep.
 """
 import json
 import re
@@ -18,28 +19,27 @@ def generate():
     catalog = json.loads(Path("tools/admg101/required-resources.json").read_text(encoding="utf-8"))
     groups = json.loads(Path("data/maps/map_groups.json").read_text(encoding="utf-8"))
     layouts = json.loads(Path("data/layouts/layouts.json").read_text(encoding="utf-8"))
-    maps = {data["name"]: data for path in sorted(Path("data/maps").glob("*/map.json"))
-            for data in [json.loads(path.read_text(encoding="utf-8"))]}
+    maps = {path.parent.name: json.loads(path.read_text(encoding="utf-8"))
+            for path in sorted(Path("data/maps").glob("*/map.json"))}
+    for folder, data in maps.items():
+        if data["name"] != folder:
+            raise ValueError(f'data/maps/{folder}/map.json is named {data["name"]}; its name must be {folder}')
     registered = [name for group in groups["group_order"] for name in groups[group]]
-    auxiliary = sorted(set(maps) - set(registered))
-    checks = {
-        "registered_maps": registered,
-        "map_groups": groups["group_order"],
-        "layouts": [layout["name"] for layout in layouts["layouts"]],
-        "auxiliary_maps": auxiliary,
-        "layout_table": layouts["layouts_table_label"],
-        "tilesets": re.findall(r"const struct Tileset (\w+)\s*=", Path("src/data/tilesets/headers.h").read_text(encoding="utf-8")),
-    }
-    for key, actual in checks.items():
-        if actual != catalog[key]:
-            raise ValueError(f"Pinned resource catalog mismatch: {key}")
+    missing = [name for name in registered if name not in maps]
+    if missing:
+        raise ValueError("data/maps/map_groups.json lists maps that have no map.json: " + ", ".join(missing))
+    # A hack can delete one of these maps, or put it in a group
+    auxiliary = [name for name in catalog["auxiliary_maps"] if name in maps and name not in registered]
+    tilesets = re.findall(r"const struct Tileset (\w+)\s*=", Path("src/data/tilesets/headers.h").read_text(encoding="utf-8"))
     for layout in layouts["layouts"]:
+        if not layout:  # The empty slot of a deleted layout, which keeps the later layouts' numbers
+            continue
         for key in ("border_filepath", "blockdata_filepath"):
             if not Path(layout[key]).is_file():
                 raise ValueError(f"Required layout input missing: {layout[key]}")
     notice = "// Derived ADMG-101 passive roots; do not edit.\n"
     emit("src/data/admg_tileset_roots.h", notice + "".join(
-        f"ADMG_RETAIN_DATA({name});\n" for name in catalog["tilesets"]))
+        f"ADMG_RETAIN_DATA({name});\n" for name in tilesets))
     emit("src/data/admg_object_roots.h", notice + "".join(
         f"ADMG_RETAIN_DATA({name});\n" for name in catalog["object_roots"]))
     roots = ["gMapGroups", layouts["layouts_table_label"]] + auxiliary
@@ -73,7 +73,8 @@ def generate():
                 raise ValueError(f"Auxiliary map scripts already defined: {name}")
             providers.append(f"{name}_MapScripts::\n\t.byte 0\n")
     emit("data/maps/admg_aux_scripts.inc", '@ Derived auxiliary script providers.\n' + "".join(providers))
-    return {key: len(value) if isinstance(value, list) else value for key, value in checks.items()}
+    return {"maps": len(registered), "map_groups": len(groups["group_order"]), "layouts": len(layouts["layouts"]),
+            "auxiliary_maps": len(auxiliary), "tilesets": len(tilesets)}
 
 
 if __name__ == "__main__":

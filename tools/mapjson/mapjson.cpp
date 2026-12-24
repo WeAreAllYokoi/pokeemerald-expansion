@@ -893,6 +893,10 @@ string generate_layouts_table_text(Json layouts_data) {
          << json_to_string(layouts_data, "layouts_table_label") << "::\n";
 
     for (auto &layout : layouts_data["layouts"].array_items()) {
+        if (layout == Json::object()) {
+            text << "\t.4byte NULL\n";
+            continue;
+        }
         if (!std::filesystem::exists(json_to_string(layout, "border_filepath"))) {
             if (retain_all_regions)
                 FATAL_ERROR("Missing required layout border: %s\n", json_to_string(layout, "border_filepath").c_str());
@@ -942,16 +946,17 @@ string generate_layouts_constants_text(Json layouts_data) {
 
     int i = 1;
     for (auto &layout : layouts_data["layouts"].array_items()) {
+        if (layout == Json::object()) {
+            i++;
+            continue;
+        }
         if (!std::filesystem::exists(json_to_string(layout, "border_filepath"))) {
             if (retain_all_regions)
                 FATAL_ERROR("Missing required layout border: %s\n", json_to_string(layout, "border_filepath").c_str());
             continue;
         }
-        if (layout != Json::object())
-        {
-            text << "#define " << json_to_string(layout, "id") << " " << i << "\n";
-            defined_layouts.push_back(json_to_string(layout, "id"));
-        }
+        text << "#define " << json_to_string(layout, "id") << " " << i << "\n";
+        defined_layouts.push_back(json_to_string(layout, "id"));
         i++;
     }
 
