@@ -11,22 +11,17 @@ It will take care of all the map constants in the c files but you will need to f
 
 # Deleting vanilla maps
 
-Separately, if you want to delete a singular map, you will need to remove 4 things:
+Separately, if you want to delete a singular map, you will need to remove 5 things:
 - the map folder in `data/maps/`
-- the map folder in `data/layouts`
+- the map folder in `data/layouts`, if no other map uses the layout
+- that layout's entry in `data/layouts/layouts.json`, or replace it with `{}` to keep the later layouts' numbers
 - the include of the mapscript in `data/event_scripts.s`
 - the name of the map in `data/maps/map_groups.json`
-
-After deleting the layout folder, you will need to run
-```shell
-touch data/layouts/layouts.json
-```
-in order for some things to update properly during compilation
 
 Because vanilla maps are referenced all over the C code, deleting references to them can prevent the project to compile. To avoid this, mapjson will check if vanilla maps are missing and create dummy values for them.
 
 **NOTE**:
-- `mapjson` will _not_ function correctly unless all four of the aforementioned are edited.
+- `mapjson` will _not_ function correctly unless you do each of these that applies.
 - `mapjson` will also modify `heal_locations.json` if one of the deleted map contained a heal_location.
 - when creating connections between maps, `mapjson` will check if the connected map exist and will not add a connection for a missing map.
 
