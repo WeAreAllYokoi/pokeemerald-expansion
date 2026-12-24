@@ -2403,7 +2403,8 @@ static void SpriteCB_BXPYType(struct Sprite *sprite)
         sprite->invisible = (type[0] == type[1]);
 
     sprite->oam.paletteNum = gTypesInfo[type[typeIndex]].palette;
-    StartSpriteAnimIfDifferent(sprite,type[typeIndex]);
+    // An added type has no icon here and shows TYPE_MYSTERY's
+    StartSpriteAnimIfDifferent(sprite, type[typeIndex] < NUMBER_OF_MON_TYPES ? type[typeIndex] : TYPE_MYSTERY);
 }
 
 static void BXPY_PrintTypes(enum BXPYWindows windowId, struct Pokemon *mon, enum BattleSide side, u32 partyMonIndex)

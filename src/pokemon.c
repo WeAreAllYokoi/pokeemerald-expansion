@@ -4613,8 +4613,8 @@ enum Species NationalPokedexNumToSpecies(enum NationalDexOrder nationalNum)
 
     species = 1;
 
-    while (species < RUNTIME_SPECIES_COUNT && (species == SPECIES_EGG || gSpeciesInfo[species].natDexNum != nationalNum))
-        species++;
+    while (species < RUNTIME_SPECIES_COUNT && gSpeciesInfo[species].natDexNum != nationalNum)
+        species = NEXT_SPECIES_ID(species);
 
     if (species >= RUNTIME_SPECIES_COUNT)
         return SPECIES_NONE;

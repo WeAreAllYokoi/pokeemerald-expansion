@@ -3444,7 +3444,7 @@ ADMG_NATIVE_ENTRY enum TrainerClassID GetFrontierOpponentClass(enum TrainerId tr
         return 0;
     }
 
-    u8 trainerClass = 0;
+    enum TrainerClassID trainerClass = 0;
     const struct Trainer *partner = NULL;
     if (IsPartnerTrainerId(trainerId))
     {

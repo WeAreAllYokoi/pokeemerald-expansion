@@ -1821,6 +1821,12 @@ void ListMenuLoadStdPalAt(u8 palOffset, u8 palId)
     LoadPalette(palette, palOffset, PLTT_SIZE_4BPP);
 }
 
+// The icon of a type; an added type has none here and shows TYPE_MYSTERY's
+u32 GetTypeMenuInfoIcon(enum Type type)
+{
+    return (type < NUMBER_OF_MON_TYPES ? type : TYPE_MYSTERY) + 1;
+}
+
 void BlitMenuInfoIcon(u8 windowId, u8 iconId, u16 x, u16 y)
 {
     BlitBitmapRectToWindow(windowId, &gMenuInfoElements_Gfx[sMenuInfoIcons[iconId].offset * 32], 0, 0, 128, 128, x, y, sMenuInfoIcons[iconId].width, sMenuInfoIcons[iconId].height);

@@ -42,6 +42,23 @@ After each link of the game, `tools/admg101/check_entry_points.py` checks the re
 
 The script's own tests are `python3 -B tools/admg101/test_entry_points.py`.
 
+## Room for content of your own
+
+Species, moves, items and the other kinds that mods can add share one table with the game's own rows. Mods' rows start
+at a fixed ID for each kind (`FIRST_ADDED_SPECIES` and the others in `include/admg_registry.h`), and the IDs below it
+are room for yours. Players' saves keep working with the mods they use when you add rows there. Add a species before
+`SPECIES_CUSTOM_END` and a move before `MOVES_COUNT`, where their headers say, and a row of any other kind after the
+last one. Trainer pictures have room up to 512, because their back pictures take the sprite tags from there to the
+start.
+
+A save records the IDs of mods' content, so once your hack is released, never change where they start. If your rows run
+out of room, the build stops with an error in `src/admg_registry.c` that names the kind, such as
+`builtInMovesReachFirstAddedMove`. Before the first release you can raise the start, which leaves mods fewer IDs: the
+last one is the kind's `LAST_ADDED_` value, or 63 for Poké Balls. Raising it doesn't help with species. The palette tags
+of reflections hold 2,048 built-in ones, and the build stops there too (`TooManySpeciesForReflectionPaletteTags`).
+
+An item hidden on a map has to be one of the game's own. The map keeps its ID in 11 bits, and mods' items start at 2048.
+
 ## The symbol table in the ROM
 
 The build ends by running `tools/admgsym` on the ROM. It writes the ELF's named symbols (functions, data objects and

@@ -107,7 +107,8 @@ static enum Species GetRandomSpeciesAtIndex(const struct RandomSpeciesGeneratorO
     if (options->dexMode == RANDOM_MON_DEX_HOENN)
         return NationalPokedexNumToSpecies(HoennToNationalOrder(index + 1));
 
-    return NationalPokedexNumToSpecies(index + 1);
+    // The built-in numbers, then the added ones
+    return NationalPokedexNumToSpecies(index < NATIONAL_DEX_COUNT ? index + 1 : index - NATIONAL_DEX_COUNT + FIRST_ADDED_NATIONAL_DEX);
 }
 
 static bool32 IsRandomSpeciesFormTableException(enum Species species)
@@ -250,7 +251,7 @@ static u32 ADMG_RandomSpeciesPoolSize(const struct RandomSpeciesGeneratorOptions
     }
     if (options->dexMode == RANDOM_MON_DEX_HOENN)
         return HOENN_DEX_COUNT - 1;
-    return RUNTIME_NATIONAL_DEX_COUNT - 1;
+    return NATIONAL_DEX_COUNT + ADDED_ROWS(RUNTIME_NATIONAL_DEX_COUNT, FIRST_ADDED_NATIONAL_DEX);
 }
 
 enum Species GetRandomSpecies(u32 optionId, const struct FilterFuncArgs *filterFuncArgs)
@@ -335,12 +336,19 @@ static bool32 IsHeldItemFilterFunc(enum Item item, const struct FilterFuncArgs *
     return GetItemHoldEffect(item) != HOLD_EFFECT_NONE;
 }
 
+// Every item except ITEM_NONE
+static u32 ADMG_RandomItemPoolSize(void)
+{
+    return ITEMS_COUNT - 1 + ADDED_ROWS(RUNTIME_ITEMS_COUNT, FIRST_ADDED_ITEM);
+}
+
 static enum Item GetRandomItemAtIndex(const struct RandomItemGeneratorOptions *options, u32 index)
 {
     if (options->heldItemPoolCount != 0)
         return options->heldItemPool[index];
 
-    return index + 1;
+    // The built-in items, then the added ones
+    return index < ITEMS_COUNT - 1 ? index + 1 : index - (ITEMS_COUNT - 1) + FIRST_ADDED_ITEM;
 }
 
 static enum Item SlowPickRandomItem(const struct RandomItemGeneratorOptions *options, u32 poolSize, const struct FilterFuncArgs *filterFuncArgs)
@@ -397,7 +405,7 @@ enum Item GetRandomItem(u32 optionId, const struct FilterFuncArgs *filterFuncArg
     }
     else
     {
-        poolSize = RUNTIME_ITEMS_COUNT - 1;
+        poolSize = ADMG_RandomItemPoolSize();
     }
 
     if (poolSize <= EXHAUSTIVE_SEARCH_POOL_MAX_SIZE)
@@ -442,7 +450,7 @@ ADMG_NATIVE_ENTRY ADMG_Word ADMG_CountRandomItemCandidates(ADMG_Word optionId, c
     u32 count = 0;
     if (options == NULL || (options->heldItemPoolCount != 0 && options->heldItemPool == NULL))
         return 0;
-    u32 poolSize = options->heldItemPoolCount != 0 ? options->heldItemPoolCount : RUNTIME_ITEMS_COUNT - 1;
+    u32 poolSize = options->heldItemPoolCount != 0 ? options->heldItemPoolCount : ADMG_RandomItemPoolSize();
     for (u32 i = 0; i < poolSize; i++)
         count += IsRandomItemAllowed(options, GetRandomItemAtIndex(options, i), filterFuncArgs);
     return count;

@@ -2520,9 +2520,9 @@ static void HandleSetEffectConversion(struct BattleCalcValues *cv, struct SetEff
     }
 }
 
-static u32 GetResistTypes(enum Type typeToCheck)
+static u64 GetResistTypes(enum Type typeToCheck)
 {
-    u32 resistTypes = 0;
+    u64 resistTypes = 0;
 
     for (u32 i = 0; i < RUNTIME_TYPES_COUNT; i = NEXT_TYPE_ID(i)) // Find all types that resist.
     {
@@ -2530,7 +2530,7 @@ static u32 GetResistTypes(enum Type typeToCheck)
         {
         case UQ_4_12(0):
         case UQ_4_12(0.5):
-            resistTypes |= 1u << i;
+            resistTypes |= 1ull << i;
             break;
         }
     }
@@ -2559,7 +2559,7 @@ static void HandleSetEffectConversion2(struct BattleCalcValues *cv, struct SetEf
         typeToCheck = gLastUsedMoveType[se->effectBattler];
     }
 
-    u32 resistTypes = GetResistTypes(typeToCheck);
+    u64 resistTypes = GetResistTypes(typeToCheck);
 
     if (moveToCheck == MOVE_NONE
      || moveToCheck == MOVE_UNAVAILABLE
@@ -2577,16 +2577,16 @@ static void HandleSetEffectConversion2(struct BattleCalcValues *cv, struct SetEf
 
         while (resistTypes != 0)
         {
-            // Draw from the base and added types, skipping the reserved base-count ID
-            type = Random() % (NUMBER_OF_MON_TYPES + (RUNTIME_TYPES_COUNT > FIRST_ADDED_TYPE ? RUNTIME_TYPES_COUNT - FIRST_ADDED_TYPE : 0));
+            // Draw from the built-in and added types, skipping the IDs between them
+            type = Random() % (NUMBER_OF_MON_TYPES + ADDED_ROWS(RUNTIME_TYPES_COUNT, FIRST_ADDED_TYPE));
             if (type >= NUMBER_OF_MON_TYPES)
                 type = type - NUMBER_OF_MON_TYPES + FIRST_ADDED_TYPE;
-            if (!(resistTypes & 1u << type))
+            if (!(resistTypes & 1ull << type))
                 continue;
 
             if (IS_BATTLER_OF_TYPE(cv->battlerAtk, type))
             {
-                resistTypes &= ~(1u << type); // Type resists, but the user is already of this type.
+                resistTypes &= ~(1ull << type); // Type resists, but the user is already of this type.
                 continue;
             }
 

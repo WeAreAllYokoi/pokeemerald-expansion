@@ -3793,7 +3793,7 @@ static void SpriteCB_LinkPlayer(struct Sprite *sprite)
 bool8 GetSetItemObtained(enum Item item, enum ItemObtainFlags caseId)
 {
     if (ADMG_GetFeatureSetting(ADMG_SETTING_ITEM_DESCRIPTION_MODE) != OW_ITEM_DESCRIPTIONS_FIRST_TIME
-        || item == ITEM_NONE || item == ITEMS_COUNT || item >= RUNTIME_ITEMS_COUNT
+        || item == ITEM_NONE || !IsItemIdValid(item)
         || (caseId != FLAG_GET_ITEM_OBTAINED && caseId != FLAG_SET_ITEM_OBTAINED)
         || ADMG_GetFeatureStateBridgeVersion() != 1)
         return FALSE;

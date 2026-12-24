@@ -66,6 +66,18 @@ ADMG_NATIVE_ENTRY void ADMG_StopInvalidStateCommand(struct ScriptContext *ctx);
         } \
     } while (0)
 
+#define ADMG_SCRIPT_REQUIRE_SPECIES(context, species) \
+    do \
+    { \
+        u32 admg_species = (species); \
+        if (!IsSpeciesIdValid(admg_species)) \
+        { \
+            ADMG_StateAccessRejected(admg_species, __func__); \
+            ADMG_StopInvalidStateCommand(context); \
+            return; \
+        } \
+    } while (0)
+
 /* A local ID is a wide operand until its byte width and lookup result have
  * been validated. Keep the original named lookup behind the checked boundary. */
 #define ADMG_SCRIPT_OBJECT_ID(context, localId, ...) \

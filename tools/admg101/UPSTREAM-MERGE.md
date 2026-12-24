@@ -64,6 +64,12 @@ No conflict is resolved by taking upstream's compile-time form:
   added to `src/admg_shared_helpers.c`; otherwise every file that calls it gets a private copy, and a hook reaches only
   one. A new `ALWAYS_INLINE` function loses the attribute, unless it has to be part of its caller, and then it's listed
   with the reason in `tools/admg101/check_entry_points.py`. The build stops at the link until both are done.
+- **Loops over content step over a gap.** Mods' rows start at a fixed ID above the built-in ones (`FIRST_ADDED_SPECIES`
+  and the others in `include/admg_registry.h`). A new upstream loop over species, items or types up to their count runs
+  to `RUNTIME_SPECIES_COUNT` and goes on with `NEXT_SPECIES_ID`, and a new check of an ID uses `IsSpeciesIdValid`. Never
+  index a table with a `FIRST_ADDED_` constant in the file that defines the table: the compiler knows how long the
+  built-in table is and puts zero there instead of reading the row. New upstream content needs nothing: it takes the
+  next built-in IDs, and mods' content keeps its own.
 - **Keep the AI's savings.** Unfolded calls cost time, and the battle AI makes a great many each turn, so our AI code
   doesn't work out what nothing reads. One saving is `InitializeSwitchinCandidate`'s last argument: a caller
   that reads only the damage to one foe names that foe, and one that reads more passes `MAX_BATTLERS_COUNT`. If a merge
