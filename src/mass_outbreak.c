@@ -160,7 +160,7 @@ ADMG_NATIVE_ENTRY ADMG_Word ADMG_ValidateOutbreak(const struct ADMG_OutbreakRequ
 {
     if (request == NULL)
         return ADMG_OUTBREAK_UNAVAILABLE;
-    if (request->species == SPECIES_NONE || request->species == SPECIES_EGG || request->species >= RUNTIME_SPECIES_COUNT
+    if (request->species == SPECIES_NONE || request->species == SPECIES_EGG || !IsSpeciesIdValid(request->species)
      || !IsSpeciesEnabled(request->species))
         return ADMG_OUTBREAK_INVALID_SPECIES;
     if (request->level < 1 || request->level > MAX_LEVEL)

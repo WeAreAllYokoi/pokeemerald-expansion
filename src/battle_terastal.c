@@ -119,15 +119,15 @@ enum Type GetBattlerTeraType(enum BattlerId battler)
 // Uses up a type's Stellar boost.
 void ExpendTypeStellarBoost(enum BattlerId battler, enum Type type)
 {
-    if (type < 32 && gBattleMons[battler].species != SPECIES_TERAPAGOS_STELLAR) // avoid OOB access
-        gBattleStruct->stellarBoostFlags[GetBattlerTrainer(battler)] |= 1u << type;
+    if (type <= LAST_ADDED_TYPE && gBattleMons[battler].species != SPECIES_TERAPAGOS_STELLAR) // avoid OOB access
+        gBattleStruct->stellarBoostFlags[GetBattlerTrainer(battler)] |= 1ull << type;
 }
 
 // Checks whether a type's Stellar boost has been expended.
 bool32 IsTypeStellarBoosted(enum BattlerId battler, enum Type type)
 {
-    if (type < 32) // avoid OOB access
-        return !(gBattleStruct->stellarBoostFlags[GetBattlerTrainer(battler)] & (1u << type));
+    if (type <= LAST_ADDED_TYPE) // avoid OOB access
+        return !(gBattleStruct->stellarBoostFlags[GetBattlerTrainer(battler)] & (1ull << type));
     else
         return FALSE;
 }

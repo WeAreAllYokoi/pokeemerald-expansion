@@ -22,3 +22,11 @@ const struct ADMG_RegistryCounts gADMG_RegistryCounts =
     .addedObjectEventPalettes = 0,
     .addedBalls = 0,
 };
+
+// Here, away from the loops that read it, so that the compiler can't put the numbers into them
+const struct ADMG_FirstAddedIds gADMG_FirstAddedIds =
+{
+    .species = FIRST_ADDED_SPECIES,
+    .types = FIRST_ADDED_TYPE,
+    .items = FIRST_ADDED_ITEM,
+};

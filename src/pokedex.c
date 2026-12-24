@@ -4521,6 +4521,10 @@ s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID)
         return 0;
     }
 
+    // The numbers between the built-in and the added ones have no flags
+    if (nationalDexNo > NATIONAL_DEX_COUNT)
+        return 0;
+
     nationalDexNo--;
     index = nationalDexNo / 8;
     bit = nationalDexNo % 8;
@@ -4550,17 +4554,16 @@ u16 GetNationalPokedexCount(u8 caseID)
     u16 count = 0;
     u32 i;
 
-    // National Pokédex numbers are dense: the added ones follow the base game's
-    for (i = 0; i < RUNTIME_NATIONAL_DEX_COUNT - 1; i++)
+    for (i = 1; i < RUNTIME_NATIONAL_DEX_COUNT; i = NEXT_NATIONAL_DEX_NUMBER(i))
     {
         switch (caseID)
         {
         case FLAG_GET_SEEN:
-            if (GetSetPokedexFlag(i + 1, FLAG_GET_SEEN))
+            if (GetSetPokedexFlag(i, FLAG_GET_SEEN))
                 count++;
             break;
         case FLAG_GET_CAUGHT:
-            if (GetSetPokedexFlag(i + 1, FLAG_GET_CAUGHT))
+            if (GetSetPokedexFlag(i, FLAG_GET_CAUGHT))
                 count++;
             break;
         }

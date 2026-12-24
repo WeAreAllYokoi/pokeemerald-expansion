@@ -723,7 +723,7 @@ struct BattleStruct
     s32 aiDelayCycles; // Number of cycles it took to choose an action.
     u8 shellSideArmCategory[MAX_BATTLERS_COUNT][MAX_BATTLERS_COUNT];
     u8 speedTieBreaks; // MAX_BATTLERS_COUNT! values.
-    u32 stellarBoostFlags[MAX_BATTLE_TRAINERS]; // bitfield
+    u64 stellarBoostFlags[MAX_BATTLE_TRAINERS]; // One bit for each type ID, up to LAST_ADDED_TYPE
     struct SleepClause monCausingSleepClause[NUM_BATTLE_SIDES]; // Stores which Pokémon on a given side is causing Sleep Clause to be active as the mon's index in the party
     u8 additionalEffectsCounter:4; // A counter for the additionalEffects applied by the current move in Move Resolution
     enum PartySlot pursuitStoredSwitch:4; // Stored id for the Pursuit target's switch

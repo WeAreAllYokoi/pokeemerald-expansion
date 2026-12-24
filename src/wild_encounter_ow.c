@@ -412,7 +412,7 @@ void StartWildBattleWithOWE(struct ScriptContext *ctx)
         return;
     }
 
-    ADMG_SCRIPT_REQUIRE_INDEX(ctx, OW_SPECIES(owe), RUNTIME_SPECIES_COUNT);
+    ADMG_SCRIPT_REQUIRE_SPECIES(ctx, OW_SPECIES(owe));
     Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
 
     if (category < ADMG_TOTAL_ROAMER_COUNT && StartWildBattleWithOWE_CheckRoamer(category))
@@ -460,7 +460,7 @@ void SetOverworldObjectSpecies(struct ScriptContext *ctx)
         speciesId = OW_SPECIES(object);
 
     assertf(speciesId != SPECIES_NONE, "species was not found for specified object. localid: %d", localId);
-    ADMG_SCRIPT_REQUIRE_INDEX(ctx, speciesId, RUNTIME_SPECIES_COUNT);
+    ADMG_SCRIPT_REQUIRE_SPECIES(ctx, speciesId);
     Script_RequestEffects(SCREFF_V1);
     Script_RequestWriteVar(varId);
     if (!VarSet(varId, speciesId))
@@ -1646,7 +1646,7 @@ void OWEApproachForBattle(struct ScriptContext *ctx)
     struct ObjectEvent *owe = &gObjectEvents[objectEventId];
 
     if (IS_OW_MON_OBJ(owe))
-        ADMG_SCRIPT_REQUIRE_INDEX(ctx, OW_SPECIES(owe), RUNTIME_SPECIES_COUNT);
+        ADMG_SCRIPT_REQUIRE_SPECIES(ctx, OW_SPECIES(owe));
     Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
     
     if (!ADMG_GetFeatureSetting(ADMG_SETTING_OWE_APPROACH_FOR_BATTLE) || !IsOverworldWildEncounter(owe, OWE_ANY))

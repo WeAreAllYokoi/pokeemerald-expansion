@@ -4731,7 +4731,7 @@ static bool32 IsDomeRareMove(enum Move move)
                 break;
             }
         }
-        if (species >= (RUNTIME_SPECIES_COUNT - 1) / 20) // Compare the learner count with one-twentieth of the registered non-Egg species count
+        if (species >= (NUM_SPECIES + ADDED_ROWS(RUNTIME_SPECIES_COUNT, FIRST_ADDED_SPECIES)) / 20) // Compare the learner count with one-twentieth of the registered non-Egg species count
             return FALSE;
     }
     return TRUE;

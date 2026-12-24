@@ -26,6 +26,7 @@
 #include "pokemon.h"
 #include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
+#include "type_icon_anim.h"
 #include "scanline_effect.h"
 #include "decompress.h"
 #include "sound.h"
@@ -1977,7 +1978,7 @@ static void Detail_RefreshTypeIcons(void)
 
     u32 spriteId = CreateSprite(&gSpriteTemplate_MoveTypes, type1LeftPx + 16, windowTopPx + 25, 0);
 
-    StartSpriteAnim(&gSprites[spriteId], type1);
+    SetTypeIconSpriteAnim(&gSprites[spriteId], type1);
     gSprites[spriteId].oam.paletteNum = gTypesInfo[type1].palette;
     gSprites[spriteId].oam.priority = 0;
     sData->typeIconSpriteIds[0] = spriteId;
@@ -1987,7 +1988,7 @@ static void Detail_RefreshTypeIcons(void)
 
     spriteId = CreateSprite(&gSpriteTemplate_MoveTypes, type2LeftPx + 16, windowTopPx + 25, 0);
 
-    StartSpriteAnim(&gSprites[spriteId], type2);
+    SetTypeIconSpriteAnim(&gSprites[spriteId], type2);
     gSprites[spriteId].oam.paletteNum = gTypesInfo[type2].palette;
     gSprites[spriteId].oam.priority = 0;
     sData->typeIconSpriteIds[1] = spriteId;
