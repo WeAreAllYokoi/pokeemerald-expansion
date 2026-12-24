@@ -359,6 +359,7 @@ bool32 AddBagItem(enum Item itemId, u16 count)
 static bool32 NONNULL BagPocket_RemoveItem(struct BagPocket *pocket, enum Item itemId, u16 count)
 {
     u32 itemLookupIndex, itemRemoveIndex = 0, totalQuantity = 0;
+    bool32 isSlotEmptied = FALSE;
     struct ItemSlot tempItem;
     u16 *tempPocketSlotQuantities = AllocZeroed(sizeof(u16) * pocket->capacity);
 
@@ -372,8 +373,12 @@ static bool32 NONNULL BagPocket_RemoveItem(struct BagPocket *pocket, enum Item i
                 itemRemoveIndex = itemLookupIndex + 1;
 
             // Gather quantities (+ 1 to tempPocketSlotQuantities so that even if setting to 0 we know which indices to target)
+            // Each slot gives only what the ones before it left to remove
+            u32 toRemove = min(tempItem.quantity, count - totalQuantity);
             totalQuantity += tempItem.quantity;
-            tempPocketSlotQuantities[itemLookupIndex] = (tempItem.quantity <= count ? 0 : tempItem.quantity - count) + 1;
+            tempPocketSlotQuantities[itemLookupIndex] = tempItem.quantity - toRemove + 1;
+            if (toRemove == tempItem.quantity)
+                isSlotEmptied = TRUE;
         }
     }
 
@@ -391,10 +396,10 @@ static bool32 NONNULL BagPocket_RemoveItem(struct BagPocket *pocket, enum Item i
             if (tempPocketSlotQuantities[itemRemoveIndex] > 0)
                 BagPocket_SetSlotItemIdAndCount(pocket, itemRemoveIndex, itemId, tempPocketSlotQuantities[itemRemoveIndex] - 1);
         }
-    }
 
-    if (totalQuantity == count)
-        BagPocket_CompactItems(pocket);
+        if (isSlotEmptied)
+            BagPocket_CompactItems(pocket);
+    }
 
     Free(tempPocketSlotQuantities);
     return totalQuantity >= count;

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "event_data.h"
+#include "item.h"
 #include "item_menu.h"
 #include "pokemon.h"
 #include "test/overworld_script.h"
@@ -162,4 +163,57 @@ TEST("Items are correctly sorted and compacted in the bag")
     EXPECT_EQ(pocket->itemSlots[4].itemId, ITEM_NONE);
     EXPECT_EQ(pocket->itemSlots[5].itemId, ITEM_NONE);
     EXPECT_EQ(pocket->itemSlots[6].itemId, ITEM_NONE);
+}
+
+TEST("Removing items from several stacks takes exactly the count")
+{
+    struct BagPocket *pocket = &gBagPockets[POCKET_ITEMS];
+    u32 first, second, count, left;
+
+    ASSUME(GetItemPocket(ITEM_NUGGET) == POCKET_ITEMS);
+    ASSUME(GetItemPocket(ITEM_PEARL) == POCKET_ITEMS);
+
+    // Within the first stack
+    PARAMETRIZE { first = 90; second = 3;  count = 5;  }
+    // Into the second stack, which has more than the count, exactly the count, or fewer
+    PARAMETRIZE { first = 3;  second = 90; count = 5;  }
+    PARAMETRIZE { first = 3;  second = 90; count = 90; }
+    PARAMETRIZE { first = 90; second = 3;  count = 91; }
+    // The whole first stack, and both stacks
+    PARAMETRIZE { first = 3;  second = 90; count = 3;  }
+    PARAMETRIZE { first = 3;  second = 90; count = 93; }
+
+    memset(pocket->itemSlots, 0, sizeof(gSaveBlock1Ptr->bag.items));
+    BagPocket_SetSlotItemIdAndCount(pocket, 0, ITEM_NUGGET, first);
+    BagPocket_SetSlotItemIdAndCount(pocket, 1, ITEM_PEARL, 1);
+    BagPocket_SetSlotItemIdAndCount(pocket, 2, ITEM_NUGGET, second);
+
+    EXPECT(RemoveBagItem(ITEM_NUGGET, count));
+
+    left = first + second - count;
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_NUGGET), left);
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_PEARL), 1);
+
+    // An emptied stack leaves no gap: the Pearl moves up when the first one goes
+    EXPECT_EQ(pocket->itemSlots[count < first ? 1 : 0].itemId, ITEM_PEARL);
+    if (count >= first && left > 0)
+    {
+        EXPECT_EQ(pocket->itemSlots[1].itemId, ITEM_NUGGET);
+        EXPECT_EQ(pocket->itemSlots[1].quantity, left);
+    }
+}
+
+TEST("Removing more items than the bag has takes none")
+{
+    struct BagPocket *pocket = &gBagPockets[POCKET_ITEMS];
+
+    ASSUME(GetItemPocket(ITEM_NUGGET) == POCKET_ITEMS);
+
+    memset(pocket->itemSlots, 0, sizeof(gSaveBlock1Ptr->bag.items));
+    BagPocket_SetSlotItemIdAndCount(pocket, 0, ITEM_NUGGET, 3);
+    BagPocket_SetSlotItemIdAndCount(pocket, 1, ITEM_NUGGET, 90);
+
+    EXPECT(!RemoveBagItem(ITEM_NUGGET, 94));
+    EXPECT_EQ(pocket->itemSlots[0].quantity, 3);
+    EXPECT_EQ(pocket->itemSlots[1].quantity, 90);
 }
