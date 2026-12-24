@@ -1,0 +1,16 @@
+name: Feature request
+description: Something you'd like this fork to do.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What you want
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What it would let people build
+    validations:
+      required: true

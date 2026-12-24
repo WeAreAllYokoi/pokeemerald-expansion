@@ -1,5 +1,8 @@
 # How to use FireRed/LeafGreen
 
+> **In this fork,** `make firered` and `make leafgreen` don't work. FireRed's Kanto is already in the normal build, so skip
+> "How to compile" and use the rest of this page for editing its maps.
+
 ## How to compile
 ```make firered -j<output of nproc>```<br>
 or<br>
