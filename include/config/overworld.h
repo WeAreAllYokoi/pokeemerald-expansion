@@ -118,12 +118,14 @@
 #define OW_LARGE_OW_SUPPORT ADMG_CONFIG_EXTRA(OW_LARGE_OW_SUPPORT)
 #define ADMG_DEFAULT_OW_PKMN_OBJECTS_SHARE_PALETTES FALSE      // [WIP!! NOT ALL PALETTES HAVE BEEN ADJUSTED FOR THIS!!] If TRUE, follower palettes are taken from battle sprites.
 #define OW_PKMN_OBJECTS_SHARE_PALETTES ADMG_CONFIG_EXTRA(OW_PKMN_OBJECTS_SHARE_PALETTES)
-#define OW_GFX_COMPRESS                OGC_SMALL  // Adds support for compressed OW graphics, (Also compresses Pokémon follower graphics).
+#define OW_GFX_COMPRESS                OGC_NONE   // Adds support for compressed OW graphics, (Also compresses Pokémon follower graphics).
                                                   // IMPORTANT: Gfx compressed with  OGC_SMALL are loaded into VRAM to avoid continous decompression.
                                                   // If you require more VRAM or want to use a lot of overworld Pokémon at once, you should set this config to OGC_NONE or OGC_FAST.
                                                   // Compressed gfx are incompatible with non-power-of-two sprite sizes:
                                                   // (You should not use 48x48 sprites/tables for compressed gfx)
                                                   // 16x32, 32x32, 64x64 etc are fine
+                                                  // Run "make clean" after changing it: the build's tools read it too.
+                                                  // A .gba needs OGC_SMALL to fit in 32 MiB (tools/admg101/BUILDING.md).
 #define ADMG_DEFAULT_OW_MON_WANDER_WALK             TRUE       // If true, OW Pokémon with MOVEMENT_TYPE_WANDER will walk-in-place in between steps.
 #define OW_MON_WANDER_WALK ADMG_CONFIG_EXTRA(OW_MON_WANDER_WALK)
 // Follower Pokémon
@@ -269,8 +271,10 @@
 #define OW_CHECK_FOR_TOTAL_EVS ADMG_CONFIG_EXTRA(OW_CHECK_FOR_TOTAL_EVS)
 
 // Safari Config
-#define OW_ALLOW_SAFARI_SAVING FALSE    // If TRUE, Safari data will be added to the savefile and you will be allowed to save during safaris
-#define OW_DISABLE_POKEFEEDERS IS_FRLG  // Make pokefeeders unusable but free 160 bytes of EWRAM (or save data if OW_ALLOW_SAFARI_SAVING if TRUE), TRUE by default for FRLG because there is no pokefeeders in that game
+#define ADMG_DEFAULT_OW_ALLOW_SAFARI_SAVING FALSE    // If TRUE, you can save during safaris, and the save keeps your steps, balls and feeders
+#define OW_ALLOW_SAFARI_SAVING ADMG_CONFIG_EXTRA(OW_ALLOW_SAFARI_SAVING)
+#define ADMG_DEFAULT_OW_DISABLE_POKEFEEDERS IS_FRLG  // Make pokefeeders unusable, TRUE by default for FRLG because there is no pokefeeders in that game
+#define OW_DISABLE_POKEFEEDERS ADMG_CONFIG_EXTRA(OW_DISABLE_POKEFEEDERS)
 #define ADMG_DEFAULT_OW_ALLOW_CRITICAL_CAPTURE_SAFARI TRUE // If TRUE, critical capture can occur during safaris (you still need the general critical capture config B_CRITICAL_CAPTURE to be enabled)
 #define OW_ALLOW_CRITICAL_CAPTURE_SAFARI ADMG_CONFIG_EXTRA(OW_ALLOW_CRITICAL_CAPTURE_SAFARI)
 #define ADMG_DEFAULT_OW_POKEFEEDER_FORCE_NATURE_CHANCE 80 // Percentage chance for an active pokefeeder in range to affect the nature of the encountered Pokemon

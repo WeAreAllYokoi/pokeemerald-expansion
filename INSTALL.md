@@ -59,15 +59,15 @@ Follow these steps to build `pokeemerald-expansion`.
     ```console
     arm-none-eabi-ld: warning: ../../pokeemerald.elf has a LOAD segment with RWX permissions
     Memory region         Used Size  Region Size  %age Used
-               EWRAM:      243354 B       256 KB     92.83%
-               IWRAM:       30492 B        32 KB     93.05%
-                 ROM:    26072244 B        32 MB     77.70%
+               EWRAM:       66048 B       256 KB     25.20%
+               IWRAM:       27652 B        32 KB     84.39%
+                 ROM:     7566112 B        32 MB     22.55%
+                ROMX:    27014636 B       256 MB     10.06%
     cd build/modern && arm-none-eabi-ld  -T ../../ld_script_modern.ld --print-memory-usage -o ../../pokeemerald.elf <objs> <libs> | cat
     tools/gbafix/gbafix pokeemerald.elf -t"POKEMON EMER" -cBPEE -m01 -r0 --silent
-    arm-none-eabi-objcopy -O binary pokeemerald.elf pokeemerald.gba
-    tools/gbafix/gbafix pokeemerald.gba -p --silent
     ```
-    And the build ROM will be in the directory as `pokeemerald.gba`.
+    And the build ROM will be in the directory as `pokeemerald.admgrom`, which only ADMG-101 can run.
+    [Building for ADMG-101](tools/admg101/BUILDING.md) says how to build a `.gba`.
 
 # Building guidance
 

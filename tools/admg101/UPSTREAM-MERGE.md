@@ -76,6 +76,11 @@ No conflict is resolved by taking upstream's compile-time form:
   makes such a caller read more, change what it passes. When `test/battle/ai/ai_thinking_time.c` fails, find repeated
   work before raising a limit, and never read a global where upstream calls a function: a mod's hook on it would
   be missed.
+- **The Safari's state has its own save section** (`ADMG_SAVE_SECTION_SAFARI`), because saving in a Safari is a run-time
+  option here. Upstream adds fields to `SaveBlock3` when `OW_ALLOW_SAFARI_SAVING` is on. If it adds more, put them in
+  `struct ADMG_SafariState` (`include/safari_zone.h`), and save and load them in `src/safari_zone.c`.
+- **Overworld graphics aren't compressed** (`OW_GFX_COMPRESS` is `OGC_NONE`): the extended ROM has room, and it leaves
+  more video memory for overworld Pokémon. Keep it that way when upstream changes its default.
 - **Pokémon are stored unencrypted, on purpose.** This fork keeps `BoxPokemon` in a native layout with a fixed
   substructure order and no encryption (`f05da80ddc`; 136 bytes against upstream's 80, with 32-bit IDs). Upstream code
   or tests that encrypt, decrypt or reorder substructures, or carry encrypted Pokémon bytes, don't apply as they are:
@@ -95,7 +100,7 @@ All of these must pass before the merge is committed:
 ```bash
 python3 -B tools/admg101/audit_r38_config_reads.py . --check     # no direct code reads of an option
 python3 -B tools/admg101/route_r38_config_extra.py --check .     # the extra routes header is current
-make -j$(nproc) ADMG_ROMX="sound pokemon graphics maps"          # the game builds
+make -j$(nproc)                                                  # the game builds
 make check-script-widths                                         # script macros match their commands
 ```
 

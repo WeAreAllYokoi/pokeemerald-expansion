@@ -3102,8 +3102,9 @@
 	@ This mimics Battle Stadium behavior in official titles (Scarlet/Violet, Sword/Shield, etc.)
 	@ which is also used for tournament settings like VGC.
 	.macro bringxpicky battleType:req, bringSize:req, pickSize:req, trainer_a: req, lose_text_a:req, trainer_b = TRAINER_NONE, lose_text_b=NULL, partnerId=PARTNER_NONE
-	.if B_FLAG_BXPY == 0 || B_FLAG_BXPY > FLAGS_COUNT
-		.error "bringxpicky B_FLAG_BXPY must be assigned to a flag for the feature to function"
+	@ B_FLAG_BXPY can be set at run time too, so ScrCmd_bringxpicky checks that there is one
+	.if B_FLAG_BXPY > FLAGS_COUNT
+		.error "bringxpicky B_FLAG_BXPY must be a flag"
 	.endif
 	.if \battleType > BXPY_BATTLE_DOUBLE
 		.error "bringxpicky battleType (\battleType) must be either BXPY_BATTLE_SINGLE (\BXPY_BATTLE_SINGLE) or BXPY_BATTLE_DOUBLE (\BXPY_BATTLE_DOUBLE)"

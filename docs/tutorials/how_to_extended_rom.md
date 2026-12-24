@@ -23,11 +23,12 @@ git pull --no-rebase https://github.com/WeAreAllYokoi/pokeemerald-expansion admg
 ## 1. Build it
 
 ```console
-make -j$(nproc) ADMG_ROMX="sound pokemon graphics maps"
+make -j$(nproc)
 ```
 
-This writes `pokeemerald.admgrom`. Without `ADMG_ROMX`, the build puts everything in the cartridge and writes
-`pokeemerald.gba`, or fails if you've used `EXTENDED_DATA` (step 4).
+This writes `pokeemerald.admgrom`. With `ADMG_ROMX=`, the build puts everything in the cartridge and writes
+`pokeemerald.gba`. That needs [a change to your graphics setting](../../tools/admg101/BUILDING.md#building-a-gba), and
+fails if you've used `EXTENDED_DATA` (step 4).
 
 ## 2. Keep the symbol table
 
@@ -53,7 +54,7 @@ Memory region         Used Size  Region Size  %age Used
 
 ## 4. Move more data
 
-If `ROM` fills up, move more out of it. These groups are ready to use in `ADMG_ROMX`:
+The build moves these four groups:
 
 | Group | What it moves |
 |---|---|
@@ -62,17 +63,23 @@ If `ROM` fills up, move more out of it. These groups are ready to use in `ADMG_R
 | `graphics` | Most other graphics: trainers, move animations, items, menus, battle backgrounds, overworld objects and the fonts |
 | `maps` | Map layouts, events, tilesets and animated tiles |
 
-To move one piece of data, put `EXTENDED_DATA` in front of it. It must be `const`.
+If `ROM` fills up, move more out of it. To move one piece of data, put `EXTENDED_DATA` in front of it. It must be `const`.
 
 ```c
 EXTENDED_DATA const u32 gMyPicture[] = INCGFX_U32("graphics/my_hack/picture.png", ".4bpp.smol");
 ```
 
 To move all the constant data in `src/my_file.c`, create `tools/admg101/romx-groups/myhack.ld` containing this line,
-brackets included, then add `myhack` to `ADMG_ROMX`:
+brackets included:
 
 ```
 src/my_file[.]o(.rodata)
+```
+
+Then build with the four groups and yours. The list you give replaces the default one:
+
+```bash
+make -j$(nproc) ADMG_ROMX="sound pokemon graphics maps myhack"
 ```
 
 ## Limits

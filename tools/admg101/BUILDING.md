@@ -14,12 +14,12 @@ a Python with `pyelftools`.
 ## Build
 
 ```bash
-make -j$(nproc) ADMG_ROMX="sound pokemon graphics maps"
+make -j$(nproc)
 ```
 
 This writes `pokeemerald.admgrom` and `pokeemerald.elf` at the root. A build reproduces exactly, and
-`tools/admg101/rom-sha1.txt` has the SHA-1 the `.admgrom` must have. Check that before changing anything. Without
-`ADMG_ROMX` the same source builds a plain `pokeemerald.gba` (see "Going past 32 MiB" below).
+`tools/admg101/rom-sha1.txt` has the SHA-1 the `.admgrom` must have. Check that before changing anything. A plain
+`pokeemerald.gba` needs a change first (see "Building a `.gba`" below).
 
 ## Every function can be hooked
 
@@ -103,7 +103,7 @@ region at `0x40000000` of up to 256 MiB that ADMG-101 maps when the game starts.
 `pokeemerald.admgrom` instead of `pokeemerald.gba`: the 32 MiB cartridge image, then the extended ROM's data. Only
 ADMG-101 can run it: no GBA or emulator can. The build's tests still link everything into the cartridge.
 
-Move whole groups of data with `ADMG_ROMX`:
+`ADMG_ROMX` names the groups of data to move. By default it names the four that hold the game's data, as if you had run:
 
 ```bash
 make -j$(nproc) ADMG_ROMX="sound pokemon graphics maps"
@@ -136,9 +136,21 @@ so the object must be `const`. A build whose ELF has extended ROM data can't mak
 
 `tools/admgext` writes the `.admgrom` and refuses code in the extended ROM (an executable section, a function or an
 `$a`/`$t` mapping symbol there) and writable data. Its refusals and the format are described at the top of
-`tools/admgext/admgext.c`. With `ADMG_ROMX` empty and no `EXTENDED_DATA`, the default, the build writes a plain `.gba`.
-Unless `ADMG_SYMBOLS=0`, `admgsym` appends the symbol table to the `.admgrom`, after its last segment, without changing
-the extended ROM's own header or segments.
+`tools/admgext/admgext.c`. Unless `ADMG_SYMBOLS=0`, `admgsym` appends the symbol table to the
+`.admgrom`, after its last segment, without changing the extended ROM's own header or segments.
+
+### Building a `.gba`
+
+A build that doesn't move data has to fit in 32 MiB, and with uncompressed overworld graphics it doesn't. Set
+`OW_GFX_COMPRESS` to `OGC_SMALL` in `include/config/overworld.h`. Then:
+
+```bash
+make clean
+make -j$(nproc) ADMG_ROMX=
+```
+
+The build's tools read `OW_GFX_COMPRESS` too, and only `make clean` makes sure they're built again. `RELEASE=1` needs the
+same change: it turns on LTO, so it always builds a `.gba` unless `USE_LTO_ON_RELEASE` is 0 in `config.mk`.
 
 ## When you change code that reads a configuration option
 

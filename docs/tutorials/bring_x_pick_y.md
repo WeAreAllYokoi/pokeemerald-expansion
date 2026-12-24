@@ -305,7 +305,7 @@ You can manually implement the features using [the diff between this branch and 
 ## Saveblock space
 Bring X Pick Y requires 1 flag, and optionally consumes 1 variable. 
 
-* `B_FLAG_BXPY` is set directly before a battle from this feature starts. When this flag is not set, the game will:
+* `B_FLAG_BXPY` needs a flag. Give it one in `include/config/bxpy.h`, or let a mod give it one while the game runs. Without one, `bringxpicky` stops the game with an error screen. The game sets the flag directly before a battle from this feature starts. When the flag is not set, the game will:
     - not attempt to restore the experience / HP / PP changes that happened to pariticpating Pokémon.
     - not attempt to heal the party after the battle, even if `BXPY_HEAL` is configured to do so.
     - overwrite any changes made to the party by the bringXpickY feature before battle. Without this, the opponent will always battle with their full and original team.

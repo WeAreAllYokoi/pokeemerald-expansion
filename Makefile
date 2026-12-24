@@ -52,8 +52,9 @@ RELEASE      ?= 0
 ADMG_SYMBOLS ?= $(if $(filter 0,$(LTO)),1,0)
 # ADMG-101: move groups of data into the extended ROM at 0x40000000: graphics, maps, pokemon and sound, or extended
 # for only the data marked EXTENDED_DATA (see tools/admg101/romx-groups). The build then writes a .admgrom, which runs
-# only on ADMG-101, instead of a .gba. Not with LTO. Builds 41 to 47 are made with "sound pokemon graphics maps".
-ADMG_ROMX ?=
+# only on ADMG-101, instead of a .gba. All four groups move unless LTO is on, which can't be combined with them.
+# "make ADMG_ROMX=" builds a .gba, and needs OW_GFX_COMPRESS set to OGC_SMALL to fit in 32 MiB.
+ADMG_ROMX ?= $(if $(filter 0,$(LTO)),sound pokemon graphics maps)
 
 ifeq (compare,$(MAKECMDGOALS))
   COMPARE := 1
@@ -134,7 +135,6 @@ ifeq ($(RELEASE),1)
 endif
 ELF := $(ROM:.gba=.elf)
 ADMGROM := $(ROM:.gba=.admgrom)
-ADMG_ROMX := $(strip $(ADMG_ROMX))
 MAP := $(ROM:.gba=.map)
 SYM := $(ROM:.gba=.sym)
 
@@ -173,6 +173,8 @@ ifeq ($(RELEASE),1)
 		LTO := 1
 	endif
 endif
+# Settled here, because its default depends on LTO
+ADMG_ROMX := $(strip $(ADMG_ROMX))
 ARMCC := $(PREFIX)gcc
 PATH_ARMCC := PATH="$(PATH)" $(ARMCC)
 CC1 := $(shell $(PATH_ARMCC) --print-prog-name=cc1) -quiet

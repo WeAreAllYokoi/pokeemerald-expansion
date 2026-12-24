@@ -28,12 +28,19 @@ struct SpriteFrameImage
     const void *data;
     u16 size;
     bool8 relativeFrames;
+#if TESTING
+    u8 frameCount; // how many frames uncompressed art has, for test/species.c
+#endif
 };
 
 #define obj_frame_tiles(ptr) {.data = (u8 *)ptr, .size = sizeof ptr}
 
 #define overworld_frame(ptr, width, height, frame) {.data = (u8 *)ptr + (width * height * frame * 64)/2, .size = (width * height * 64)/2}
+#if TESTING
+#define overworld_ascending_frames(ptr, width, height) {.data = (u8 *)ptr, .size = (width * height * 64)/2, .relativeFrames=TRUE, .frameCount = sizeof(ptr) / ((width * height * 64)/2)}
+#else
 #define overworld_ascending_frames(ptr, width, height) {.data = (u8 *)ptr, .size = (width * height * 64)/2, .relativeFrames=TRUE}
+#endif
 
 struct SpritePalette
 {

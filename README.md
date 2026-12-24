@@ -45,7 +45,7 @@ You need WSL or Linux with the tools in [INSTALL.md](INSTALL.md).
 ```console
 git clone https://github.com/WeAreAllYokoi/pokeemerald-expansion
 cd pokeemerald-expansion
-make -j$(nproc) ADMG_ROMX="sound pokemon graphics maps"
+make -j$(nproc)
 ```
 
 This writes `pokeemerald.admgrom`, the file ADMG-101 runs. Share a patch, never that file, because it holds Nintendo's

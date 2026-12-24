@@ -3,7 +3,7 @@
 #
 #   bash tools/admg101/make_bps.sh <retail Emerald ROM> <the build's ROM> <out.bps>
 #
-# The build's ROM is pokeemerald.gba, or pokeemerald.admgrom when the build sets ADMG_ROMX; rom-sha1.txt is its SHA-1.
+# The build's ROM is pokeemerald.admgrom, or pokeemerald.gba when the build moves no data; rom-sha1.txt is its SHA-1.
 #
 # Run it in WSL or Linux after building (make). It refuses a retail ROM or a build whose SHA-1 is not the expected one
 # (tools/admg101/rom-sha1.txt for the build), builds Floating IPS from its source at a pinned commit (no published

@@ -305,16 +305,6 @@ struct SaveBlock3
 #if APRICORN_TREE_COUNT > 0
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif
-#if OW_ALLOW_SAFARI_SAVING
-    enum SafariEvents activeSafari:8;
-    u8 numSafariBalls;
-    u8 safariZoneCaughtMons;
-    u8 safariZonePkblkUses;
-    u16 safariZoneStepCounter;
-#if !OW_DISABLE_POKEFEEDERS
-    struct PokeblockFeeder pokeblockFeeders[NUM_POKEBLOCK_FEEDERS];
-#endif // !OW_DISABLE_POKEFEEDERS
-#endif // OW_ALLOW_SAFARI_SAVING
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

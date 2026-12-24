@@ -1363,7 +1363,7 @@ static void Task_MiningMainInput(u8 taskId)
     if (IsStressLevelMax())
     {
         EndMining(taskId);
-        PlaySE(SE_M_EARTHQUAKE);
+        PlaySE(MINING_SE_WALL_COLLAPSE);
     }
 }
 
@@ -1786,7 +1786,7 @@ static void HandleItemState(u32 buriedItemIndex)
         BeginNormalPaletteFade(1 << (16 + gSprites[item->spriteId].oam.paletteNum), 2, 16, 0, RGB_WHITE);
         item->buriedItemTileCount = tileCount + 1;
         SetBuriedItemStatus(buriedItemIndex, TRUE);
-        PlaySE(SE_RG_CARD_OPEN);
+        PlaySE(MINING_SE_ITEM_SPARKLE);
     }
 }
 

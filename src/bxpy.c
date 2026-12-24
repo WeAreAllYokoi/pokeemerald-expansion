@@ -97,7 +97,7 @@ static bool8 BXPY_ShouldHealAfterBattle(void)
 
 void BXPY_TryHealAfterBattle(void)
 {
-    if (!FlagGet(B_FLAG_BXPY))
+    if (!FlagGet(ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_BXPY)))
         return;
 
     if (!BXPY_ShouldHealAfterBattle())

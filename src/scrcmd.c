@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_feature_bindings.h"
 #include "admg_state.h"
 #include "admg_trainer.h"
 #include "frontier_util.h"
@@ -3584,6 +3585,8 @@ bool8 ScrCmd_bringxpicky(struct ScriptContext *ctx)
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
 
+    // The flag tells the end of the battle to give the player their whole party back
+    fatal_assertf(ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_BXPY) != 0, "bringxpicky needs B_FLAG_BXPY to be set to a flag");
     BXPY_Init(battleType, bringSize, pickSize, trainerA, loseTextA, trainerB, loseTextB, partner);
     return FALSE;
 }

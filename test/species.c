@@ -163,8 +163,6 @@ TEST("Form change targets have the appropriate species flags")
 
 TEST("Species' overworld sprites have correct number of frames for animTable")
 {
-    ASSUME(OW_GFX_COMPRESS == OGC_FAST || OW_GFX_COMPRESS == OGC_SMALL);
-
     enum Species species = 0;
 
     for (enum Species j = SPECIES_NONE; j < NUM_SPECIES; j++)
@@ -191,6 +189,10 @@ TEST("Species' overworld sprites have correct number of frames for animTable")
                 u32 headerWord = ((u32*) overworldData->images->data)[0];
                 u32 imageSize = ((headerWord >> 4) & 0x3FFF) * 4;
                 frameCount = imageSize / overworldData->images->size;
+            }
+            else
+            {
+                frameCount = overworldData->images->frameCount;
             }
 
             if (speciesAnimTable == sAnimTable_Following)
@@ -221,6 +223,10 @@ TEST("Species' overworld sprites have correct number of frames for animTable")
                 u32 headerWord = ((u32*) overworldData->images->data)[0];
                 u32 imageSize = ((headerWord >> 4) & 0x3FFF) * 4;
                 frameCount = imageSize / overworldData->images->size;
+            }
+            else
+            {
+                frameCount = overworldData->images->frameCount;
             }
 
             if (speciesAnimTable == sAnimTable_Following)

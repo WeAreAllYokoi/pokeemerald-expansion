@@ -5,6 +5,7 @@
 #include "agb_flash.h"
 #include "gba/flash_internal.h"
 #include "fieldmap.h"
+#include "safari_zone.h"
 #include "save.h"
 #include "task.h"
 #include "decompress.h"
@@ -117,6 +118,7 @@ static u8 WriteNativeSave(bool32 withPokemonStorage, bool32 withHallOfFame, u32 
     count = GetSaveSlotRegions(regions, withPokemonStorage);
     if (ADMG_GetBelongingsSaveRegion(&regions[count]))
         count++;
+    ADMG_GetSafariSaveRegion(&regions[count++]);
     if (withHallOfFame && gHoFSaveBuffer != NULL)
         regions[count++] = (struct ADMG_SaveRegion){ADMG_SAVE_SECTION_HALL_OF_FAME, gHoFSaveBuffer, gHoFSaveBufferSize};
     if (ADMG_NativeSaveWrite(regions, count, mode) != SAVE_STATUS_OK)
@@ -833,6 +835,7 @@ u8 LoadGameSave(u8 saveType)
     default:
         status = ADMG_NativeSaveRead(regions, GetSaveSlotRegions(regions, TRUE));
         status = ADMG_LoadBelongings(status);
+        status = ADMG_LoadSafari(status);
         CopyPartyAndObjectsFromSave();
         gSaveFileStatus = status;
         gGameContinueCallback = NULL;

@@ -227,6 +227,19 @@ OPTIONS = [
     ('OW_ROCK_SMASH_ITEMS', GENERATION), ('OW_ROCK_SMASH_ITEMS_USE_DEFAULT_CHANCE', '255'), ('OW_POKEFEEDER_FORCE_NATURE_CHANCE', '100'),
     ('OW_ALLOW_CRITICAL_CAPTURE_SAFARI', '1'),
     ('OW_CHARACTER_CREATION', '1'),
+    # DexNav held items: a percentage, or DEXNAV_ITEM_CHANCE_ORIGINAL for the game's own formula
+    *[(f'SEARCHLEVEL{level}_ITEM', 'DEXNAV_ITEM_CHANCE_ORIGINAL') for level in (0, 5, 10, 25, 50, 100)],
+    # Music and sound effects, up to the last song in constants/songs.h
+    ('MUS_BXPY_BACKGROUND', 'PH_NURSE_SOLO'), ('SE_BXPY_GENERIC', 'PH_NURSE_SOLO'), ('SE_BXPY_ERROR', 'PH_NURSE_SOLO'),
+    ('SE_BXPY_SWITCH_PAGE', 'PH_NURSE_SOLO'), ('SE_BXPY_REMOVE', 'PH_NURSE_SOLO'), ('MINING_SE_HIT_HAMMER', 'PH_NURSE_SOLO'),
+    ('MINING_SE_HIT_PICKAXE', 'PH_NURSE_SOLO'), ('MINING_SE_HIT_DUG_UP', 'PH_NURSE_SOLO'),
+    ('MINING_SE_WALL_COLLAPSE', 'PH_NURSE_SOLO'), ('MINING_SE_TOOL_SWITCH', 'PH_NURSE_SOLO'),
+    ('MINING_SE_ITEM_SPARKLE', 'PH_NURSE_SOLO'),
+    # The Expansion intro and Quickstart (the HUD's position is on the 240x160 screen)
+    ('EXPANSION_INTRO', '1'), ('ENABLE_QUICKSTART', '1'), ('QUICKSTART_HUD', '1'), ('QUICKSTART_GENDER', 'GENDER_RANDOM'),
+    ('QUICKSTART_HUD_X', '239'), ('QUICKSTART_HUD_Y', '159'),
+    # The Safari Zone: saving there (its state has a save section of its own) and the Pokéblock feeders
+    ('OW_ALLOW_SAFARI_SAVING', '1'), ('OW_DISABLE_POKEFEEDERS', '1'),
 ]
 HEADER = 'include/constants/admg_config_extra.h'
 FIRST_TAG = 0x1000

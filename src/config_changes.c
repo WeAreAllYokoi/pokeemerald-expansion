@@ -24,9 +24,11 @@
 #include "config/follower_npc.h"
 #include "config/map_preview_screen.h"
 #include "config/save.h"
+#include "config/quickstart.h"
 #include "config/text.h"
 #include "constants/characters.h"
 #include "constants/rgb.h"
+#include "constants/songs.h"
 #include "constants/species.h"
 #include "admg_retention.h"
 

@@ -2411,7 +2411,8 @@ static void SaveChangesToPlayerParty(void)
     u32 skyBattleFlag = ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_SKY_BATTLE);
     bool32 isSkyBattle = skyBattleFlag != 0 && FlagGet(skyBattleFlag);
     // B_VAR_BXPY is the Sky Battle variable, so retaining changes needs that binding
-    bool32 isBXPY = B_FLAG_BXPY != 0 && FlagGet(B_FLAG_BXPY) && BXPY_RETAIN_CHANGES
+    u32 bxpyFlag = ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_BXPY);
+    bool32 isBXPY = bxpyFlag != 0 && FlagGet(bxpyFlag) && BXPY_RETAIN_CHANGES
                  && ADMG_GetFeatureBinding(ADMG_BINDING_B_VAR_SKY_BATTLE) != 0;
 
     if (!isSkyBattle && !isBXPY)
@@ -2433,7 +2434,8 @@ static void HandleBattleVariantEndParty(void)
 {
     u32 skyBattleFlag = ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_SKY_BATTLE);
     bool32 isNotSkyBattle = skyBattleFlag == 0 || !FlagGet(skyBattleFlag);
-    bool32 isNotBXPYBattle = B_FLAG_BXPY == 0 || !FlagGet(B_FLAG_BXPY);
+    u32 bxpyFlag = ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_BXPY);
+    bool32 isNotBXPYBattle = bxpyFlag == 0 || !FlagGet(bxpyFlag);
 
     if (isNotSkyBattle && isNotBXPYBattle)
         return;
@@ -2441,7 +2443,7 @@ static void HandleBattleVariantEndParty(void)
     SaveChangesToPlayerParty();
     LoadPlayerParty();
     BXPY_TryHealAfterBattle();
-    FlagClear(B_FLAG_BXPY);
+    FlagClear(bxpyFlag);
     FlagClear(ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_SKY_BATTLE));
 }
 
@@ -3258,7 +3260,7 @@ void SetMultiTrainerBattle(struct ScriptContext *ctx)
 
 void BattleSetup_StartBXPYBattle(u32 battleFlags)
 {
-    FlagSet(B_FLAG_BXPY);
+    FlagSet(ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_BXPY));
     gBattleTypeFlags = battleFlags;
     gMain.savedCallback = CB2_EndTrainerBattle;
 

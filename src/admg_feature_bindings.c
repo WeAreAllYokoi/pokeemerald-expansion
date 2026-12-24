@@ -9,6 +9,7 @@
 #include "config/pokerus.h"
 #include "config/caps.h"
 #include "config/overworld.h"
+#include "config/bxpy.h"
 #include "constants/flags.h"
 
 /* Each binding ID also identifies its reserved flag or variable slot.
@@ -29,6 +30,7 @@ ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetFeatureBindingDefault(ADMG_Word binding)
     case ADMG_BINDING_B_FLAG_BADGE_BOOST_SPATK: return B_FLAG_BADGE_BOOST_SPATK;
     case ADMG_BINDING_B_FLAG_BADGE_BOOST_SPDEF: return B_FLAG_BADGE_BOOST_SPDEF;
     case ADMG_BINDING_B_FLAG_BADGE_BOOST_SPEED: return B_FLAG_BADGE_BOOST_SPEED;
+    case ADMG_BINDING_B_FLAG_BXPY: return B_FLAG_BXPY;
     case ADMG_BINDING_B_FLAG_DYNAMAX_BATTLE: return B_FLAG_DYNAMAX_BATTLE;
     case ADMG_BINDING_B_FLAG_FOLLOWERS_DISABLED: return B_FLAG_FOLLOWERS_DISABLED;
     case ADMG_BINDING_B_FLAG_INVERSE_BATTLE: return B_FLAG_INVERSE_BATTLE;

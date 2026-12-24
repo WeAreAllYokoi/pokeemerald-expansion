@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_native_save.h"
 #include "constants/admg_state_ids.h"
 #include "event_data.h"
 #include "field_player_avatar.h"
@@ -8,6 +9,7 @@
 #include "pokeblock.h"
 #include "random.h"
 #include "safari_zone.h"
+#include "save.h"
 #include "script.h"
 #include "strings.h"
 #include "string_util.h"
@@ -32,27 +34,13 @@ struct SafariData
 
 #define POKEFEEDER_STEP_DURATION 100 // How many steps do pokefeeder stay active
 
-#if OW_ALLOW_SAFARI_SAVING
-
-#define sActiveSafari           gSaveBlock3Ptr->activeSafari
-#define sNumSafariBalls         gSaveBlock3Ptr->numSafariBalls
-#define sSafariZoneCaughtMons   gSaveBlock3Ptr->safariZoneCaughtMons
-#define sSafariZonePkblkUses    gSaveBlock3Ptr->safariZonePkblkUses
-#define sSafariZoneStepCounter  gSaveBlock3Ptr->safariZoneStepCounter
-#define sPokeblockFeeders       gSaveBlock3Ptr->pokeblockFeeders
-
-#else
-
 EWRAM_DATA static enum SafariEvents sActiveSafari = 0;
 EWRAM_DATA static u8 sNumSafariBalls = 0;
 EWRAM_DATA static u8 sSafariZoneCaughtMons = 0;
 EWRAM_DATA static u8 sSafariZonePkblkUses = 0;
 EWRAM_DATA static u16 sSafariZoneStepCounter = 0;
-#if !OW_DISABLE_POKEFEEDERS
 EWRAM_DATA static struct PokeblockFeeder sPokeblockFeeders[NUM_POKEBLOCK_FEEDERS] = {0};
-#endif // !OW_DISABLE_POKEFEEDERS
-
-#endif // OW_ALLOW_SAFARI_SAVING
+EWRAM_DATA struct ADMG_SafariState gADMG_SafariState = {0}; // the section as saved or loaded
 
 static void DecrementFeederStepCounters(void);
 
@@ -64,6 +52,56 @@ bool32 GetSafariZoneFlag(void)
 void ResetSafariZoneFlag(void)
 {
     sActiveSafari = SAFARI_EVENT_NONE;
+}
+
+void ADMG_ResetSafari(void)
+{
+    sActiveSafari = SAFARI_EVENT_NONE;
+    sNumSafariBalls = 0;
+    sSafariZoneCaughtMons = 0;
+    sSafariZonePkblkUses = 0;
+    sSafariZoneStepCounter = 0;
+    memset(sPokeblockFeeders, 0, sizeof(sPokeblockFeeders));
+}
+
+void ADMG_GetSafariSaveRegion(struct ADMG_SaveRegion *region)
+{
+    memset(&gADMG_SafariState, 0, sizeof(gADMG_SafariState));
+    if (OW_ALLOW_SAFARI_SAVING && GetSafariZoneFlag())
+    {
+        gADMG_SafariState.activeSafari = sActiveSafari;
+        gADMG_SafariState.numSafariBalls = sNumSafariBalls;
+        gADMG_SafariState.safariZoneCaughtMons = sSafariZoneCaughtMons;
+        gADMG_SafariState.safariZonePkblkUses = sSafariZonePkblkUses;
+        gADMG_SafariState.safariZoneStepCounter = sSafariZoneStepCounter;
+        memcpy(gADMG_SafariState.pokeblockFeeders, sPokeblockFeeders, sizeof(sPokeblockFeeders));
+    }
+    *region = (struct ADMG_SaveRegion){ADMG_SAVE_SECTION_SAFARI, &gADMG_SafariState, sizeof(gADMG_SafariState)};
+}
+
+u8 ADMG_LoadSafari(u8 slotStatus)
+{
+    struct ADMG_SaveRegion region = {ADMG_SAVE_SECTION_SAFARI, &gADMG_SafariState, sizeof(gADMG_SafariState)};
+    u8 status = slotStatus;
+
+    memset(&gADMG_SafariState, 0, sizeof(gADMG_SafariState));
+    if (slotStatus == SAVE_STATUS_OK)
+    {
+        status = ADMG_NativeSaveRead(&region, 1);
+        if (status == SAVE_STATUS_EMPTY) // a save from before the section
+            status = SAVE_STATUS_OK;
+        if (status != SAVE_STATUS_OK || gADMG_SafariState.activeSafari >= SAFARI_EVENT_COUNT)
+            memset(&gADMG_SafariState, 0, sizeof(gADMG_SafariState));
+    }
+
+    // The option isn't read here: a player who saved in a Safari is still in it if the option has been turned off since
+    sActiveSafari = gADMG_SafariState.activeSafari;
+    sNumSafariBalls = gADMG_SafariState.numSafariBalls;
+    sSafariZoneCaughtMons = gADMG_SafariState.safariZoneCaughtMons;
+    sSafariZonePkblkUses = gADMG_SafariState.safariZonePkblkUses;
+    sSafariZoneStepCounter = gADMG_SafariState.safariZoneStepCounter;
+    memcpy(sPokeblockFeeders, gADMG_SafariState.pokeblockFeeders, sizeof(sPokeblockFeeders));
+    return status;
 }
 
 // Upstream keeps the Safari warp state in VAR_SAFARI_WARP_STATE. Kanto's maps keep their variables in the Kanto bank,
@@ -145,14 +183,6 @@ void SafariZoneRetirePrompt(void)
     ScriptContext_SetupScript(SafariZone_EventScript_RetirePrompt);
 }
 
-#if OW_DISABLE_POKEFEEDERS
-void GetPokeblockFeederInFront(void) {gSpecialVar_Result = -1;}
-void GetPokeblockFeederWithinRange(void) {gSpecialVar_Result = -1;}
-void SafariZoneActivatePokeblockFeeder(u8 pkblId) {}
-static void DecrementFeederStepCounters(void) {}
-static struct Pokeblock *SafariZoneGetActivePokeblock(void) {return NULL;}
-#else
-
 static void ClearPokeblockFeeder(u8 index)
 {
     memset(&sPokeblockFeeders[index], 0, sizeof(struct PokeblockFeeder));
@@ -162,6 +192,12 @@ void GetPokeblockFeederInFront(void)
 {
     s16 x, y;
     u16 i;
+
+    if (OW_DISABLE_POKEFEEDERS)
+    {
+        gSpecialVar_Result = -1;
+        return;
+    }
 
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
 
@@ -184,6 +220,12 @@ void GetPokeblockFeederWithinRange(void)
 {
     s16 x, y;
     u16 i;
+
+    if (OW_DISABLE_POKEFEEDERS)
+    {
+        gSpecialVar_Result = -1;
+        return;
+    }
 
     PlayerGetDestCoords(&x, &y);
 
@@ -224,6 +266,9 @@ void SafariZoneActivatePokeblockFeeder(u8 pkblId)
     s16 x, y;
     u8 i;
 
+    if (OW_DISABLE_POKEFEEDERS)
+        return;
+
     for (i = 0; i < NUM_POKEBLOCK_FEEDERS; i++)
     {
         // Find free entry in sPokeblockFeeders
@@ -258,7 +303,6 @@ static void DecrementFeederStepCounters(void)
         }
     }
 }
-#endif
 
 u32 GetPokeblockFeederNature(void)
 {

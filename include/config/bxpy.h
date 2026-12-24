@@ -68,7 +68,7 @@
 #define ADMG_DEFAULT_BXPY_RETAIN_CHANGES                             FALSE             // When TRUE, after battle, any changes that occured to the participating Pokemon is retained. This includes changes in HP, PP, Experience, Level, or even Evolution.
 #define BXPY_RETAIN_CHANGES ADMG_CONFIG_EXTRA(BXPY_RETAIN_CHANGES)
 
-#define B_VAR_BXPY                                      B_VAR_SKY_BATTLE  // This var is used to maintain BXPY_RETAIN_CHANGES.
+#define B_VAR_BXPY                                      B_VAR_SKY_BATTLE  // This var is used to maintain BXPY_RETAIN_CHANGES. At run time, set B_VAR_SKY_BATTLE.
 #define B_FLAG_BXPY                                     0                 // This flag is used to manage BXPY mode's interaction with other features.
 
 
@@ -77,10 +77,15 @@
 #define BXPY_SKIN ADMG_CONFIG_EXTRA(BXPY_SKIN)
 #define ADMG_DEFAULT_BXPY_SCROLLING_BACKGROUND                       TRUE              // When TRUE, the background on the BXPY menu will scroll. This config only has an effect when BXPY_SKIN == GEN_CHAMPIONS.
 #define BXPY_SCROLLING_BACKGROUND ADMG_CONFIG_EXTRA(BXPY_SCROLLING_BACKGROUND)
-#define MUS_BXPY_BACKGROUND                             MUS_B_DOME_LOBBY
-#define SE_BXPY_GENERIC                                 SE_SELECT
-#define SE_BXPY_ERROR                                   SE_BOO
-#define SE_BXPY_SWITCH_PAGE                             SE_ROTATING_GATE
-#define SE_BXPY_REMOVE                                  SE_BALL_OPEN
+#define ADMG_DEFAULT_MUS_BXPY_BACKGROUND                             MUS_B_DOME_LOBBY
+#define MUS_BXPY_BACKGROUND ADMG_CONFIG_EXTRA(MUS_BXPY_BACKGROUND)
+#define ADMG_DEFAULT_SE_BXPY_GENERIC                                 SE_SELECT
+#define SE_BXPY_GENERIC ADMG_CONFIG_EXTRA(SE_BXPY_GENERIC)
+#define ADMG_DEFAULT_SE_BXPY_ERROR                                   SE_BOO
+#define SE_BXPY_ERROR ADMG_CONFIG_EXTRA(SE_BXPY_ERROR)
+#define ADMG_DEFAULT_SE_BXPY_SWITCH_PAGE                             SE_ROTATING_GATE
+#define SE_BXPY_SWITCH_PAGE ADMG_CONFIG_EXTRA(SE_BXPY_SWITCH_PAGE)
+#define ADMG_DEFAULT_SE_BXPY_REMOVE                                  SE_BALL_OPEN
+#define SE_BXPY_REMOVE ADMG_CONFIG_EXTRA(SE_BXPY_REMOVE)
 
 #endif // GUARD_CONFIG_BXPY_H

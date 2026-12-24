@@ -8,7 +8,7 @@ SRC="$(cd "$1" && pwd)"; WORK="$(mkdir -p "$2" && cd "$2" && pwd)"
 JOBS="${AUDIT_JOBS:-8}"
 rm -rf "$WORK/tree"; cp -a "$SRC" "$WORK/tree"; cd "$WORK/tree"
 # DINFO only adds -g to CFLAGS: rebuild the C objects, keep the generated assets
-rm -rf build/*/src build/*/data pokeemerald.elf pokeemerald.gba
+rm -rf build/*/src build/*/data pokeemerald.elf pokeemerald.gba pokeemerald.admgrom
 make -j"$JOBS" DINFO=1 > "$WORK/dinfo.log" 2>&1 || { tail -20 "$WORK/dinfo.log" >&2; exit 1; }
 arm-none-eabi-objcopy --remove-section='.rel.debug*' pokeemerald.elf "$WORK/pokeemerald.dinfo.elf"
-sha1sum pokeemerald.gba | tee "$WORK/rom.sha1"
+sha1sum pokeemerald.admgrom | tee "$WORK/rom.sha1"

@@ -36,6 +36,12 @@
       "id": 4746,
       "route": "feature_binding"
     },
+    "B_FLAG_BXPY": {
+      "canonical_target": null,
+      "generated": "ADMG_BINDING_B_FLAG_BXPY",
+      "id": 4748,
+      "route": "feature_binding"
+    },
     "B_FLAG_DYNAMAX_BATTLE": {
       "canonical_target": null,
       "generated": "ADMG_BINDING_B_FLAG_DYNAMAX_BATTLE",
@@ -11861,7 +11867,7 @@
     "VAR_WONDER_NEWS_STEP_COUNTER": 16430,
     "VAR_WONDER_NEWS_STEP_COUNTER_FRLG": 16424
   },
-  "lock_sha256": "d44b3979fb04182015e510570a4915321226a3c64b8e1d98437f0d8ddad50f0c",
+  "lock_sha256": "d1d67cd7d050c78b4d607481f9e18723e05b663dc8d90bf4af58610174650306",
   "map_fields": {
     "bg_events.hidden_item.flag": "flag",
     "coord_events.var": "var",

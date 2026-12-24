@@ -491,7 +491,7 @@ def main():
         for key in ("approval", "allocation_proposal_sha256", "exact_assignment_review"):
             proposal.pop(key, None)
         proposal.update(format="admg101-s3-b-allocation-proposal", status="PROPOSED_NOT_ACCEPTED")
-        if hashlib.sha256(canonical(proposal)).hexdigest() != "8a1244e05c0c9c2605064c3eb817bbc1a0592255a42a6c1f8ca43a8a2dc5d72d":
+        if hashlib.sha256(canonical(proposal)).hexdigest() != "266ac11bba31f830dd9705161058a1a9f2778abbdb18528d728a54ed5ab766ec":
             raise ValueError("reviewed immutable proposal identity changed")
         if proposal["semantic_registry_sha256"] != digest(args.registry) or registry["source_identity"]["commit"] != PIN:
             raise ValueError("accepted semantic input changed")

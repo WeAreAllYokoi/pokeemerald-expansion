@@ -39,6 +39,7 @@
 #include "apprentice.h"
 #include "frontier_util.h"
 #include "pokedex.h"
+#include "safari_zone.h"
 #include "save.h"
 #include "link_rfu.h"
 #include "main.h"
@@ -185,6 +186,7 @@ void NewGameInitData(void)
     ClearFrontierRecord();
     ClearSav1();
     ClearSav3();
+    ADMG_ResetSafari();
     ClearAllMail();
     gSaveBlock2Ptr->specialSaveWarpFlags = 0;
     gSaveBlock2Ptr->gcnLinkFlags = 0;

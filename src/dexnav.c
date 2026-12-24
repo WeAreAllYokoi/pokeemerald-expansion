@@ -1307,12 +1307,38 @@ static void DexNavGenerateMoveset(enum Species species, u8 searchLevel, u8 encou
         moveDst[0] = GetRandomEggMove(GetEggSpecies(species));
 }
 
+static u32 GetHeldItemChance(u8 searchLevel)
+{
+    if (searchLevel < 5)
+        return SEARCHLEVEL0_ITEM;
+    if (searchLevel < 10)
+        return SEARCHLEVEL5_ITEM;
+    if (searchLevel < 25)
+        return SEARCHLEVEL10_ITEM;
+    if (searchLevel < 50)
+        return SEARCHLEVEL25_ITEM;
+    if (searchLevel < 100)
+        return SEARCHLEVEL50_ITEM;
+    return SEARCHLEVEL100_ITEM;
+}
+
 static enum Item DexNavGenerateHeldItem(enum Species species, u8 searchLevel)
 {
+    u32 chance = GetHeldItemChance(searchLevel);
     u16 randVal = Random() % 100;
     u8 searchLevelInfluence = searchLevel >> 1;
     enum Item item1 = gSpeciesInfo[species].itemCommon;
     enum Item item2 = gSpeciesInfo[species].itemRare;
+
+    if (chance != DEXNAV_ITEM_CHANCE_ORIGINAL)
+    {
+        if (randVal >= chance)
+            return ITEM_NONE;
+        if (item1 == ITEM_NONE || item2 == ITEM_NONE)
+            return item1 != ITEM_NONE ? item1 : item2;
+        // With two items, the rare one is the same share of the items held as in the rule below
+        return (Random() % min(100, 50 + searchLevelInfluence + 5 + searchLevel) > 5 + searchLevelInfluence) ? item1 : item2;
+    }
 
     // if both are the same, 100% to hold
     if (item1 == item2)

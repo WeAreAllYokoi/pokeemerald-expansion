@@ -61,7 +61,7 @@ if [ "$DWARF" = 1 ]; then
     # The DWARF types come from the same source; the ROM itself differs (with this toolchain -g changes code placement),
     # so its SHA-1 is recorded to show the DINFO build is reproducible between runs, not compared with the source ROM.
     echo "DINFO build ROM SHA-1: $DSHA (built from a copy of the source tree with DINFO=1)" >> "$F/meta.txt"
-    echo "$DSHA  dinfo/pokeemerald.gba" > "$OUT/dinfo.sha1"
+    echo "$DSHA  dinfo/pokeemerald.admgrom" > "$OUT/dinfo.sha1"
   fi
   "$PYTHON" -c 'import elftools' || { echo "pyelftools is missing for $PYTHON" >&2; exit 2; }
   "$PYTHON" "$HERE/dwarf_audit.py" "$ELF" "$OUT/dwarf.json" "$F/dwarf.txt"
