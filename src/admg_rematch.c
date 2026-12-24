@@ -112,7 +112,7 @@ bool8 ADMG_TryGetNativeRematchTrainer(u32 baseTrainerId, u16 *trainerId)
         ADMG_KANTO_FLAG_SYS_GAME_CLEAR,
         /* Original FLAG_SYS_CAN_LINK_WITH_RS: the retained target uses the
          * historical spelling FLAG_IS_CHAMPION for its network-unlocked state.
-         * This is the existing Kanto authority at 0x11A4, not Hoenn completion
+         * This is the existing Kanto authority, not Hoenn completion
          * and not the distinct Kanto FLAG_SYS_GAME_CLEAR authority. */
         ADMG_KANTO_FLAG_IS_CHAMPION,
     };

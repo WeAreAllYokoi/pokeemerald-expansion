@@ -4,7 +4,6 @@
   "entries": [
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3680,
       "name": "TRAINER_NONE",
       "native_table_index": 0,
       "ordinary_opponent": false,
@@ -12,7 +11,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3681,
       "name": "TRAINER_YOUNGSTER_BEN",
       "native_table_index": 1,
       "ordinary_opponent": true,
@@ -20,7 +18,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3682,
       "name": "TRAINER_YOUNGSTER_CALVIN",
       "native_table_index": 2,
       "ordinary_opponent": true,
@@ -28,7 +25,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3683,
       "name": "TRAINER_YOUNGSTER_JOSH",
       "native_table_index": 3,
       "ordinary_opponent": true,
@@ -36,7 +32,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3684,
       "name": "TRAINER_YOUNGSTER_TIMMY",
       "native_table_index": 4,
       "ordinary_opponent": true,
@@ -44,7 +39,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3685,
       "name": "TRAINER_YOUNGSTER_JOEY",
       "native_table_index": 5,
       "ordinary_opponent": true,
@@ -52,7 +46,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3686,
       "name": "TRAINER_YOUNGSTER_DAN",
       "native_table_index": 6,
       "ordinary_opponent": true,
@@ -60,7 +53,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3687,
       "name": "TRAINER_YOUNGSTER_CHAD",
       "native_table_index": 7,
       "ordinary_opponent": true,
@@ -68,7 +60,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3688,
       "name": "TRAINER_YOUNGSTER_TYLER",
       "native_table_index": 8,
       "ordinary_opponent": true,
@@ -76,7 +67,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3689,
       "name": "TRAINER_YOUNGSTER_EDDIE",
       "native_table_index": 9,
       "ordinary_opponent": true,
@@ -84,7 +74,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3690,
       "name": "TRAINER_YOUNGSTER_DILLON",
       "native_table_index": 10,
       "ordinary_opponent": true,
@@ -92,7 +81,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3691,
       "name": "TRAINER_YOUNGSTER_YASU",
       "native_table_index": 11,
       "ordinary_opponent": true,
@@ -100,7 +88,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3692,
       "name": "TRAINER_YOUNGSTER_DAVE",
       "native_table_index": 12,
       "ordinary_opponent": true,
@@ -108,7 +95,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3693,
       "name": "TRAINER_YOUNGSTER_BEN_2",
       "native_table_index": 13,
       "ordinary_opponent": true,
@@ -116,7 +102,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3694,
       "name": "TRAINER_BUG_CATCHER_RICK",
       "native_table_index": 14,
       "ordinary_opponent": true,
@@ -124,7 +109,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3695,
       "name": "TRAINER_BUG_CATCHER_DOUG",
       "native_table_index": 15,
       "ordinary_opponent": true,
@@ -132,7 +116,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3696,
       "name": "TRAINER_BUG_CATCHER_SAMMY",
       "native_table_index": 16,
       "ordinary_opponent": true,
@@ -140,7 +123,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3697,
       "name": "TRAINER_BUG_CATCHER_COLTON",
       "native_table_index": 17,
       "ordinary_opponent": true,
@@ -148,7 +130,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3698,
       "name": "TRAINER_BUG_CATCHER_GREG",
       "native_table_index": 18,
       "ordinary_opponent": true,
@@ -156,7 +137,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3699,
       "name": "TRAINER_BUG_CATCHER_JAMES",
       "native_table_index": 19,
       "ordinary_opponent": true,
@@ -164,7 +144,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3700,
       "name": "TRAINER_BUG_CATCHER_KENT",
       "native_table_index": 20,
       "ordinary_opponent": true,
@@ -172,7 +151,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3701,
       "name": "TRAINER_BUG_CATCHER_ROBBY",
       "native_table_index": 21,
       "ordinary_opponent": true,
@@ -180,7 +158,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3702,
       "name": "TRAINER_BUG_CATCHER_CALE",
       "native_table_index": 22,
       "ordinary_opponent": true,
@@ -188,7 +165,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3703,
       "name": "TRAINER_BUG_CATCHER_KEIGO",
       "native_table_index": 23,
       "ordinary_opponent": true,
@@ -196,7 +172,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3704,
       "name": "TRAINER_BUG_CATCHER_ELIJAH",
       "native_table_index": 24,
       "ordinary_opponent": true,
@@ -204,7 +179,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3705,
       "name": "TRAINER_BUG_CATCHER_BRENT",
       "native_table_index": 25,
       "ordinary_opponent": true,
@@ -212,7 +186,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3706,
       "name": "TRAINER_BUG_CATCHER_CONNER",
       "native_table_index": 26,
       "ordinary_opponent": true,
@@ -220,7 +193,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3707,
       "name": "TRAINER_LASS_JANICE",
       "native_table_index": 27,
       "ordinary_opponent": true,
@@ -228,7 +200,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3708,
       "name": "TRAINER_LASS_SALLY",
       "native_table_index": 28,
       "ordinary_opponent": true,
@@ -236,7 +207,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3709,
       "name": "TRAINER_LASS_ROBIN",
       "native_table_index": 29,
       "ordinary_opponent": true,
@@ -244,7 +214,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3710,
       "name": "TRAINER_LASS_CRISSY",
       "native_table_index": 30,
       "ordinary_opponent": true,
@@ -252,7 +221,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3711,
       "name": "TRAINER_LASS_MIRIAM",
       "native_table_index": 31,
       "ordinary_opponent": true,
@@ -260,7 +228,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3712,
       "name": "TRAINER_LASS_IRIS",
       "native_table_index": 32,
       "ordinary_opponent": true,
@@ -268,7 +235,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3713,
       "name": "TRAINER_LASS_RELI",
       "native_table_index": 33,
       "ordinary_opponent": true,
@@ -276,7 +242,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3714,
       "name": "TRAINER_LASS_ALI",
       "native_table_index": 34,
       "ordinary_opponent": true,
@@ -284,7 +249,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3715,
       "name": "TRAINER_LASS_HALEY",
       "native_table_index": 35,
       "ordinary_opponent": true,
@@ -292,7 +256,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3716,
       "name": "TRAINER_LASS_ANN",
       "native_table_index": 36,
       "ordinary_opponent": true,
@@ -300,7 +263,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3717,
       "name": "TRAINER_LASS_DAWN",
       "native_table_index": 37,
       "ordinary_opponent": true,
@@ -308,7 +270,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3718,
       "name": "TRAINER_LASS_PAIGE",
       "native_table_index": 38,
       "ordinary_opponent": true,
@@ -316,7 +277,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3719,
       "name": "TRAINER_LASS_ANDREA",
       "native_table_index": 39,
       "ordinary_opponent": true,
@@ -324,7 +284,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3720,
       "name": "TRAINER_LASS_MEGAN",
       "native_table_index": 40,
       "ordinary_opponent": true,
@@ -332,7 +291,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3721,
       "name": "TRAINER_LASS_JULIA",
       "native_table_index": 41,
       "ordinary_opponent": true,
@@ -340,7 +298,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3722,
       "name": "TRAINER_LASS_KAY",
       "native_table_index": 42,
       "ordinary_opponent": true,
@@ -348,7 +305,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3723,
       "name": "TRAINER_LASS_LISA",
       "native_table_index": 43,
       "ordinary_opponent": true,
@@ -356,7 +312,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3724,
       "name": "TRAINER_SAILOR_EDMOND",
       "native_table_index": 44,
       "ordinary_opponent": true,
@@ -364,7 +319,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3725,
       "name": "TRAINER_SAILOR_TREVOR",
       "native_table_index": 45,
       "ordinary_opponent": true,
@@ -372,7 +326,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3726,
       "name": "TRAINER_SAILOR_LEONARD",
       "native_table_index": 46,
       "ordinary_opponent": true,
@@ -380,7 +333,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3727,
       "name": "TRAINER_SAILOR_DUNCAN",
       "native_table_index": 47,
       "ordinary_opponent": true,
@@ -388,7 +340,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3728,
       "name": "TRAINER_SAILOR_HUEY",
       "native_table_index": 48,
       "ordinary_opponent": true,
@@ -396,7 +347,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3729,
       "name": "TRAINER_SAILOR_DYLAN",
       "native_table_index": 49,
       "ordinary_opponent": true,
@@ -404,7 +354,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3730,
       "name": "TRAINER_SAILOR_PHILLIP",
       "native_table_index": 50,
       "ordinary_opponent": true,
@@ -412,7 +361,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3731,
       "name": "TRAINER_SAILOR_DWAYNE",
       "native_table_index": 51,
       "ordinary_opponent": true,
@@ -420,7 +368,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3732,
       "name": "TRAINER_CAMPER_LIAM",
       "native_table_index": 52,
       "ordinary_opponent": true,
@@ -428,7 +375,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3733,
       "name": "TRAINER_CAMPER_SHANE",
       "native_table_index": 53,
       "ordinary_opponent": true,
@@ -436,7 +382,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3734,
       "name": "TRAINER_CAMPER_ETHAN",
       "native_table_index": 54,
       "ordinary_opponent": true,
@@ -444,7 +389,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3735,
       "name": "TRAINER_CAMPER_RICKY",
       "native_table_index": 55,
       "ordinary_opponent": true,
@@ -452,7 +396,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3736,
       "name": "TRAINER_CAMPER_JEFF",
       "native_table_index": 56,
       "ordinary_opponent": true,
@@ -460,7 +403,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3737,
       "name": "TRAINER_CAMPER_CHRIS",
       "native_table_index": 57,
       "ordinary_opponent": true,
@@ -468,7 +410,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3738,
       "name": "TRAINER_CAMPER_DREW",
       "native_table_index": 58,
       "ordinary_opponent": true,
@@ -476,7 +417,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3739,
       "name": "TRAINER_PICNICKER_DIANA",
       "native_table_index": 59,
       "ordinary_opponent": true,
@@ -484,7 +424,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3740,
       "name": "TRAINER_PICNICKER_NANCY",
       "native_table_index": 60,
       "ordinary_opponent": true,
@@ -492,7 +431,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3741,
       "name": "TRAINER_PICNICKER_ISABELLE",
       "native_table_index": 61,
       "ordinary_opponent": true,
@@ -500,7 +438,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3742,
       "name": "TRAINER_PICNICKER_KELSEY",
       "native_table_index": 62,
       "ordinary_opponent": true,
@@ -508,7 +445,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3743,
       "name": "TRAINER_PICNICKER_ALICIA",
       "native_table_index": 63,
       "ordinary_opponent": true,
@@ -516,7 +452,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3744,
       "name": "TRAINER_PICNICKER_CAITLIN",
       "native_table_index": 64,
       "ordinary_opponent": true,
@@ -524,7 +459,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3745,
       "name": "TRAINER_PICNICKER_HEIDI",
       "native_table_index": 65,
       "ordinary_opponent": true,
@@ -532,7 +466,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3746,
       "name": "TRAINER_PICNICKER_CAROL",
       "native_table_index": 66,
       "ordinary_opponent": true,
@@ -540,7 +473,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3747,
       "name": "TRAINER_PICNICKER_SOFIA",
       "native_table_index": 67,
       "ordinary_opponent": true,
@@ -548,7 +480,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3748,
       "name": "TRAINER_PICNICKER_MARTHA",
       "native_table_index": 68,
       "ordinary_opponent": true,
@@ -556,7 +487,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3749,
       "name": "TRAINER_PICNICKER_TINA",
       "native_table_index": 69,
       "ordinary_opponent": true,
@@ -564,7 +494,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3750,
       "name": "TRAINER_PICNICKER_HANNAH",
       "native_table_index": 70,
       "ordinary_opponent": true,
@@ -572,7 +501,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3751,
       "name": "TRAINER_POKEMANIAC_MARK",
       "native_table_index": 71,
       "ordinary_opponent": true,
@@ -580,7 +508,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3752,
       "name": "TRAINER_POKEMANIAC_HERMAN",
       "native_table_index": 72,
       "ordinary_opponent": true,
@@ -588,7 +515,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3753,
       "name": "TRAINER_POKEMANIAC_COOPER",
       "native_table_index": 73,
       "ordinary_opponent": true,
@@ -596,7 +522,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3754,
       "name": "TRAINER_POKEMANIAC_STEVE",
       "native_table_index": 74,
       "ordinary_opponent": true,
@@ -604,7 +529,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3755,
       "name": "TRAINER_POKEMANIAC_WINSTON",
       "native_table_index": 75,
       "ordinary_opponent": true,
@@ -612,7 +536,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3756,
       "name": "TRAINER_POKEMANIAC_DAWSON",
       "native_table_index": 76,
       "ordinary_opponent": true,
@@ -620,7 +543,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3757,
       "name": "TRAINER_POKEMANIAC_ASHTON",
       "native_table_index": 77,
       "ordinary_opponent": true,
@@ -628,7 +550,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3758,
       "name": "TRAINER_SUPER_NERD_JOVAN",
       "native_table_index": 78,
       "ordinary_opponent": true,
@@ -636,7 +557,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3759,
       "name": "TRAINER_SUPER_NERD_MIGUEL",
       "native_table_index": 79,
       "ordinary_opponent": true,
@@ -644,7 +564,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3760,
       "name": "TRAINER_SUPER_NERD_AIDAN",
       "native_table_index": 80,
       "ordinary_opponent": true,
@@ -652,7 +571,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3761,
       "name": "TRAINER_SUPER_NERD_GLENN",
       "native_table_index": 81,
       "ordinary_opponent": true,
@@ -660,7 +578,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3762,
       "name": "TRAINER_SUPER_NERD_LESLIE",
       "native_table_index": 82,
       "ordinary_opponent": true,
@@ -668,7 +585,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3763,
       "name": "TRAINER_SUPER_NERD_ERIK",
       "native_table_index": 83,
       "ordinary_opponent": true,
@@ -676,7 +592,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3764,
       "name": "TRAINER_SUPER_NERD_AVERY",
       "native_table_index": 84,
       "ordinary_opponent": true,
@@ -684,7 +599,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3765,
       "name": "TRAINER_SUPER_NERD_DEREK",
       "native_table_index": 85,
       "ordinary_opponent": true,
@@ -692,7 +606,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3766,
       "name": "TRAINER_SUPER_NERD_ZAC",
       "native_table_index": 86,
       "ordinary_opponent": true,
@@ -700,7 +613,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3767,
       "name": "TRAINER_HIKER_MARCOS",
       "native_table_index": 87,
       "ordinary_opponent": true,
@@ -708,7 +620,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3768,
       "name": "TRAINER_HIKER_FRANKLIN",
       "native_table_index": 88,
       "ordinary_opponent": true,
@@ -716,7 +627,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3769,
       "name": "TRAINER_HIKER_NOB",
       "native_table_index": 89,
       "ordinary_opponent": true,
@@ -724,7 +634,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3770,
       "name": "TRAINER_HIKER_WAYNE",
       "native_table_index": 90,
       "ordinary_opponent": true,
@@ -732,7 +641,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3771,
       "name": "TRAINER_HIKER_ALAN",
       "native_table_index": 91,
       "ordinary_opponent": true,
@@ -740,7 +648,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3772,
       "name": "TRAINER_HIKER_BRICE",
       "native_table_index": 92,
       "ordinary_opponent": true,
@@ -748,7 +655,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3773,
       "name": "TRAINER_HIKER_CLARK",
       "native_table_index": 93,
       "ordinary_opponent": true,
@@ -756,7 +662,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3774,
       "name": "TRAINER_HIKER_TRENT",
       "native_table_index": 94,
       "ordinary_opponent": true,
@@ -764,7 +669,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3775,
       "name": "TRAINER_HIKER_DUDLEY",
       "native_table_index": 95,
       "ordinary_opponent": true,
@@ -772,7 +676,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3776,
       "name": "TRAINER_HIKER_ALLEN",
       "native_table_index": 96,
       "ordinary_opponent": true,
@@ -780,7 +683,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3777,
       "name": "TRAINER_HIKER_ERIC",
       "native_table_index": 97,
       "ordinary_opponent": true,
@@ -788,7 +690,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3778,
       "name": "TRAINER_HIKER_LENNY",
       "native_table_index": 98,
       "ordinary_opponent": true,
@@ -796,7 +697,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3779,
       "name": "TRAINER_HIKER_OLIVER",
       "native_table_index": 99,
       "ordinary_opponent": true,
@@ -804,7 +704,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3780,
       "name": "TRAINER_HIKER_LUCAS",
       "native_table_index": 100,
       "ordinary_opponent": true,
@@ -812,7 +711,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3781,
       "name": "TRAINER_BIKER_JARED",
       "native_table_index": 101,
       "ordinary_opponent": true,
@@ -820,7 +718,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3782,
       "name": "TRAINER_BIKER_MALIK",
       "native_table_index": 102,
       "ordinary_opponent": true,
@@ -828,7 +725,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3783,
       "name": "TRAINER_BIKER_ERNEST",
       "native_table_index": 103,
       "ordinary_opponent": true,
@@ -836,7 +732,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3784,
       "name": "TRAINER_BIKER_ALEX",
       "native_table_index": 104,
       "ordinary_opponent": true,
@@ -844,7 +739,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3785,
       "name": "TRAINER_BIKER_LAO",
       "native_table_index": 105,
       "ordinary_opponent": true,
@@ -852,7 +746,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3786,
       "name": "TRAINER_BIKER_HIDEO",
       "native_table_index": 106,
       "ordinary_opponent": true,
@@ -860,7 +753,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3787,
       "name": "TRAINER_BIKER_RUBEN",
       "native_table_index": 107,
       "ordinary_opponent": true,
@@ -868,7 +760,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3788,
       "name": "TRAINER_BIKER_BILLY",
       "native_table_index": 108,
       "ordinary_opponent": true,
@@ -876,7 +767,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3789,
       "name": "TRAINER_BIKER_NIKOLAS",
       "native_table_index": 109,
       "ordinary_opponent": true,
@@ -884,7 +774,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3790,
       "name": "TRAINER_BIKER_JAXON",
       "native_table_index": 110,
       "ordinary_opponent": true,
@@ -892,7 +781,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3791,
       "name": "TRAINER_BIKER_WILLIAM",
       "native_table_index": 111,
       "ordinary_opponent": true,
@@ -900,7 +788,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3792,
       "name": "TRAINER_BIKER_LUKAS",
       "native_table_index": 112,
       "ordinary_opponent": true,
@@ -908,7 +795,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3793,
       "name": "TRAINER_BIKER_ISAAC",
       "native_table_index": 113,
       "ordinary_opponent": true,
@@ -916,7 +802,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3794,
       "name": "TRAINER_BIKER_GERALD",
       "native_table_index": 114,
       "ordinary_opponent": true,
@@ -924,7 +809,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3795,
       "name": "TRAINER_BURGLAR_QUINN",
       "native_table_index": 115,
       "ordinary_opponent": true,
@@ -932,7 +816,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3796,
       "name": "TRAINER_BURGLAR_RAMON",
       "native_table_index": 116,
       "ordinary_opponent": true,
@@ -940,7 +823,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3797,
       "name": "TRAINER_BURGLAR_DUSTY",
       "native_table_index": 117,
       "ordinary_opponent": true,
@@ -948,7 +830,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3798,
       "name": "TRAINER_BURGLAR_ARNIE",
       "native_table_index": 118,
       "ordinary_opponent": true,
@@ -956,7 +837,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3799,
       "name": "TRAINER_BURGLAR_SIMON",
       "native_table_index": 119,
       "ordinary_opponent": true,
@@ -964,7 +844,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3800,
       "name": "TRAINER_BURGLAR_LEWIS",
       "native_table_index": 120,
       "ordinary_opponent": true,
@@ -972,7 +851,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3801,
       "name": "TRAINER_ENGINEER_BAILY",
       "native_table_index": 121,
       "ordinary_opponent": true,
@@ -980,7 +858,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3802,
       "name": "TRAINER_ENGINEER_BRAXTON",
       "native_table_index": 122,
       "ordinary_opponent": true,
@@ -988,7 +865,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3803,
       "name": "TRAINER_ENGINEER_BERNIE",
       "native_table_index": 123,
       "ordinary_opponent": true,
@@ -996,7 +872,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3804,
       "name": "TRAINER_FISHERMAN_DALE",
       "native_table_index": 124,
       "ordinary_opponent": true,
@@ -1004,7 +879,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3805,
       "name": "TRAINER_FISHERMAN_BARNY",
       "native_table_index": 125,
       "ordinary_opponent": true,
@@ -1012,7 +886,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3806,
       "name": "TRAINER_FISHERMAN_NED",
       "native_table_index": 126,
       "ordinary_opponent": true,
@@ -1020,7 +893,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3807,
       "name": "TRAINER_FISHERMAN_CHIP",
       "native_table_index": 127,
       "ordinary_opponent": true,
@@ -1028,7 +900,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3808,
       "name": "TRAINER_FISHERMAN_HANK",
       "native_table_index": 128,
       "ordinary_opponent": true,
@@ -1036,7 +907,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3809,
       "name": "TRAINER_FISHERMAN_ELLIOT",
       "native_table_index": 129,
       "ordinary_opponent": true,
@@ -1044,7 +914,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3810,
       "name": "TRAINER_FISHERMAN_RONALD",
       "native_table_index": 130,
       "ordinary_opponent": true,
@@ -1052,7 +921,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3811,
       "name": "TRAINER_FISHERMAN_CLAUDE",
       "native_table_index": 131,
       "ordinary_opponent": true,
@@ -1060,7 +928,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3812,
       "name": "TRAINER_FISHERMAN_WADE",
       "native_table_index": 132,
       "ordinary_opponent": true,
@@ -1068,7 +935,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3813,
       "name": "TRAINER_FISHERMAN_NOLAN",
       "native_table_index": 133,
       "ordinary_opponent": true,
@@ -1076,7 +942,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3814,
       "name": "TRAINER_FISHERMAN_ANDREW",
       "native_table_index": 134,
       "ordinary_opponent": true,
@@ -1084,7 +949,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3815,
       "name": "TRAINER_SWIMMER_MALE_LUIS",
       "native_table_index": 135,
       "ordinary_opponent": true,
@@ -1092,7 +956,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3816,
       "name": "TRAINER_SWIMMER_MALE_RICHARD",
       "native_table_index": 136,
       "ordinary_opponent": true,
@@ -1100,7 +963,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3817,
       "name": "TRAINER_SWIMMER_MALE_REECE",
       "native_table_index": 137,
       "ordinary_opponent": true,
@@ -1108,7 +970,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3818,
       "name": "TRAINER_SWIMMER_MALE_MATTHEW",
       "native_table_index": 138,
       "ordinary_opponent": true,
@@ -1116,7 +977,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3819,
       "name": "TRAINER_SWIMMER_MALE_DOUGLAS",
       "native_table_index": 139,
       "ordinary_opponent": true,
@@ -1124,7 +984,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3820,
       "name": "TRAINER_SWIMMER_MALE_DAVID",
       "native_table_index": 140,
       "ordinary_opponent": true,
@@ -1132,7 +991,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3821,
       "name": "TRAINER_SWIMMER_MALE_TONY",
       "native_table_index": 141,
       "ordinary_opponent": true,
@@ -1140,7 +998,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3822,
       "name": "TRAINER_SWIMMER_MALE_AXLE",
       "native_table_index": 142,
       "ordinary_opponent": true,
@@ -1148,7 +1005,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3823,
       "name": "TRAINER_SWIMMER_MALE_BARRY",
       "native_table_index": 143,
       "ordinary_opponent": true,
@@ -1156,7 +1012,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3824,
       "name": "TRAINER_SWIMMER_MALE_DEAN",
       "native_table_index": 144,
       "ordinary_opponent": true,
@@ -1164,7 +1019,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3825,
       "name": "TRAINER_SWIMMER_MALE_DARRIN",
       "native_table_index": 145,
       "ordinary_opponent": true,
@@ -1172,7 +1026,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3826,
       "name": "TRAINER_SWIMMER_MALE_SPENCER",
       "native_table_index": 146,
       "ordinary_opponent": true,
@@ -1180,7 +1033,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3827,
       "name": "TRAINER_SWIMMER_MALE_JACK",
       "native_table_index": 147,
       "ordinary_opponent": true,
@@ -1188,7 +1040,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3828,
       "name": "TRAINER_SWIMMER_MALE_JEROME",
       "native_table_index": 148,
       "ordinary_opponent": true,
@@ -1196,7 +1047,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3829,
       "name": "TRAINER_SWIMMER_MALE_ROLAND",
       "native_table_index": 149,
       "ordinary_opponent": true,
@@ -1204,7 +1054,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3830,
       "name": "TRAINER_CUE_BALL_KOJI",
       "native_table_index": 150,
       "ordinary_opponent": true,
@@ -1212,7 +1061,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3831,
       "name": "TRAINER_CUE_BALL_LUKE",
       "native_table_index": 151,
       "ordinary_opponent": true,
@@ -1220,7 +1068,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3832,
       "name": "TRAINER_CUE_BALL_CAMRON",
       "native_table_index": 152,
       "ordinary_opponent": true,
@@ -1228,7 +1075,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3833,
       "name": "TRAINER_CUE_BALL_RAUL",
       "native_table_index": 153,
       "ordinary_opponent": true,
@@ -1236,7 +1082,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3834,
       "name": "TRAINER_CUE_BALL_ISAIAH",
       "native_table_index": 154,
       "ordinary_opponent": true,
@@ -1244,7 +1089,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3835,
       "name": "TRAINER_CUE_BALL_ZEEK",
       "native_table_index": 155,
       "ordinary_opponent": true,
@@ -1252,7 +1096,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3836,
       "name": "TRAINER_CUE_BALL_JAMAL",
       "native_table_index": 156,
       "ordinary_opponent": true,
@@ -1260,7 +1103,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3837,
       "name": "TRAINER_CUE_BALL_COREY",
       "native_table_index": 157,
       "ordinary_opponent": true,
@@ -1268,7 +1110,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3838,
       "name": "TRAINER_CUE_BALL_CHASE",
       "native_table_index": 158,
       "ordinary_opponent": true,
@@ -1276,7 +1117,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3839,
       "name": "TRAINER_GAMER_HUGO",
       "native_table_index": 159,
       "ordinary_opponent": true,
@@ -1284,7 +1124,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3840,
       "name": "TRAINER_GAMER_JASPER",
       "native_table_index": 160,
       "ordinary_opponent": true,
@@ -1292,7 +1131,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3841,
       "name": "TRAINER_GAMER_DIRK",
       "native_table_index": 161,
       "ordinary_opponent": true,
@@ -1300,7 +1138,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3842,
       "name": "TRAINER_GAMER_DARIAN",
       "native_table_index": 162,
       "ordinary_opponent": true,
@@ -1308,7 +1145,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3843,
       "name": "TRAINER_GAMER_STAN",
       "native_table_index": 163,
       "ordinary_opponent": true,
@@ -1316,7 +1152,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3844,
       "name": "TRAINER_GAMER_RICH",
       "native_table_index": 164,
       "ordinary_opponent": true,
@@ -1324,7 +1159,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3845,
       "name": "TRAINER_BEAUTY_BRIDGET",
       "native_table_index": 165,
       "ordinary_opponent": true,
@@ -1332,7 +1166,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3846,
       "name": "TRAINER_BEAUTY_TAMIA",
       "native_table_index": 166,
       "ordinary_opponent": true,
@@ -1340,7 +1173,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3847,
       "name": "TRAINER_BEAUTY_LORI",
       "native_table_index": 167,
       "ordinary_opponent": true,
@@ -1348,7 +1180,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3848,
       "name": "TRAINER_BEAUTY_LOLA",
       "native_table_index": 168,
       "ordinary_opponent": true,
@@ -1356,7 +1187,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3849,
       "name": "TRAINER_BEAUTY_SHEILA",
       "native_table_index": 169,
       "ordinary_opponent": true,
@@ -1364,7 +1194,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3850,
       "name": "TRAINER_SWIMMER_FEMALE_TIFFANY",
       "native_table_index": 170,
       "ordinary_opponent": true,
@@ -1372,7 +1201,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3851,
       "name": "TRAINER_SWIMMER_FEMALE_NORA",
       "native_table_index": 171,
       "ordinary_opponent": true,
@@ -1380,7 +1208,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3852,
       "name": "TRAINER_SWIMMER_FEMALE_MELISSA",
       "native_table_index": 172,
       "ordinary_opponent": true,
@@ -1388,7 +1215,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3853,
       "name": "TRAINER_BEAUTY_GRACE",
       "native_table_index": 173,
       "ordinary_opponent": true,
@@ -1396,7 +1222,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3854,
       "name": "TRAINER_BEAUTY_OLIVIA",
       "native_table_index": 174,
       "ordinary_opponent": true,
@@ -1404,7 +1229,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3855,
       "name": "TRAINER_BEAUTY_LAUREN",
       "native_table_index": 175,
       "ordinary_opponent": true,
@@ -1412,7 +1236,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3856,
       "name": "TRAINER_SWIMMER_FEMALE_ANYA",
       "native_table_index": 176,
       "ordinary_opponent": true,
@@ -1420,7 +1243,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3857,
       "name": "TRAINER_SWIMMER_FEMALE_ALICE",
       "native_table_index": 177,
       "ordinary_opponent": true,
@@ -1428,7 +1250,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3858,
       "name": "TRAINER_SWIMMER_FEMALE_CONNIE",
       "native_table_index": 178,
       "ordinary_opponent": true,
@@ -1436,7 +1257,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3859,
       "name": "TRAINER_SWIMMER_FEMALE_SHIRLEY",
       "native_table_index": 179,
       "ordinary_opponent": true,
@@ -1444,7 +1264,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3860,
       "name": "TRAINER_PSYCHIC_JOHAN",
       "native_table_index": 180,
       "ordinary_opponent": true,
@@ -1452,7 +1271,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3861,
       "name": "TRAINER_PSYCHIC_TYRON",
       "native_table_index": 181,
       "ordinary_opponent": true,
@@ -1460,7 +1278,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3862,
       "name": "TRAINER_PSYCHIC_CAMERON",
       "native_table_index": 182,
       "ordinary_opponent": true,
@@ -1468,7 +1285,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3863,
       "name": "TRAINER_PSYCHIC_PRESTON",
       "native_table_index": 183,
       "ordinary_opponent": true,
@@ -1476,7 +1292,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3864,
       "name": "TRAINER_ROCKER_RANDALL",
       "native_table_index": 184,
       "ordinary_opponent": true,
@@ -1484,7 +1299,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3865,
       "name": "TRAINER_ROCKER_LUCA",
       "native_table_index": 185,
       "ordinary_opponent": true,
@@ -1492,7 +1306,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3866,
       "name": "TRAINER_JUGGLER_DALTON",
       "native_table_index": 186,
       "ordinary_opponent": true,
@@ -1500,7 +1313,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3867,
       "name": "TRAINER_JUGGLER_NELSON",
       "native_table_index": 187,
       "ordinary_opponent": true,
@@ -1508,7 +1320,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3868,
       "name": "TRAINER_JUGGLER_KIRK",
       "native_table_index": 188,
       "ordinary_opponent": true,
@@ -1516,7 +1327,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3869,
       "name": "TRAINER_JUGGLER_SHAWN",
       "native_table_index": 189,
       "ordinary_opponent": true,
@@ -1524,7 +1334,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3870,
       "name": "TRAINER_JUGGLER_GREGORY",
       "native_table_index": 190,
       "ordinary_opponent": true,
@@ -1532,7 +1341,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3871,
       "name": "TRAINER_JUGGLER_EDWARD",
       "native_table_index": 191,
       "ordinary_opponent": true,
@@ -1540,7 +1348,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3872,
       "name": "TRAINER_JUGGLER_KAYDEN",
       "native_table_index": 192,
       "ordinary_opponent": true,
@@ -1548,7 +1355,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3873,
       "name": "TRAINER_JUGGLER_NATE",
       "native_table_index": 193,
       "ordinary_opponent": true,
@@ -1556,7 +1362,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3874,
       "name": "TRAINER_TAMER_PHIL",
       "native_table_index": 194,
       "ordinary_opponent": true,
@@ -1564,7 +1369,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3875,
       "name": "TRAINER_TAMER_EDGAR",
       "native_table_index": 195,
       "ordinary_opponent": true,
@@ -1572,7 +1376,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3876,
       "name": "TRAINER_TAMER_JASON",
       "native_table_index": 196,
       "ordinary_opponent": true,
@@ -1580,7 +1383,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3877,
       "name": "TRAINER_TAMER_COLE",
       "native_table_index": 197,
       "ordinary_opponent": true,
@@ -1588,7 +1390,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3878,
       "name": "TRAINER_TAMER_VINCENT",
       "native_table_index": 198,
       "ordinary_opponent": true,
@@ -1596,7 +1397,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3879,
       "name": "TRAINER_TAMER_JOHN",
       "native_table_index": 199,
       "ordinary_opponent": true,
@@ -1604,7 +1404,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3880,
       "name": "TRAINER_BIRD_KEEPER_SEBASTIAN",
       "native_table_index": 200,
       "ordinary_opponent": true,
@@ -1612,7 +1411,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3881,
       "name": "TRAINER_BIRD_KEEPER_PERRY",
       "native_table_index": 201,
       "ordinary_opponent": true,
@@ -1620,7 +1418,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3882,
       "name": "TRAINER_BIRD_KEEPER_ROBERT",
       "native_table_index": 202,
       "ordinary_opponent": true,
@@ -1628,7 +1425,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3883,
       "name": "TRAINER_BIRD_KEEPER_DONALD",
       "native_table_index": 203,
       "ordinary_opponent": true,
@@ -1636,7 +1432,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3884,
       "name": "TRAINER_BIRD_KEEPER_BENNY",
       "native_table_index": 204,
       "ordinary_opponent": true,
@@ -1644,7 +1439,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3885,
       "name": "TRAINER_BIRD_KEEPER_EDWIN",
       "native_table_index": 205,
       "ordinary_opponent": true,
@@ -1652,7 +1446,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3886,
       "name": "TRAINER_BIRD_KEEPER_CHESTER",
       "native_table_index": 206,
       "ordinary_opponent": true,
@@ -1660,7 +1453,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3887,
       "name": "TRAINER_BIRD_KEEPER_WILTON",
       "native_table_index": 207,
       "ordinary_opponent": true,
@@ -1668,7 +1460,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3888,
       "name": "TRAINER_BIRD_KEEPER_RAMIRO",
       "native_table_index": 208,
       "ordinary_opponent": true,
@@ -1676,7 +1467,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3889,
       "name": "TRAINER_BIRD_KEEPER_JACOB",
       "native_table_index": 209,
       "ordinary_opponent": true,
@@ -1684,7 +1474,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3890,
       "name": "TRAINER_BIRD_KEEPER_ROGER",
       "native_table_index": 210,
       "ordinary_opponent": true,
@@ -1692,7 +1481,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3891,
       "name": "TRAINER_BIRD_KEEPER_REED",
       "native_table_index": 211,
       "ordinary_opponent": true,
@@ -1700,7 +1488,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3892,
       "name": "TRAINER_BIRD_KEEPER_KEITH",
       "native_table_index": 212,
       "ordinary_opponent": true,
@@ -1708,7 +1495,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3893,
       "name": "TRAINER_BIRD_KEEPER_CARTER",
       "native_table_index": 213,
       "ordinary_opponent": true,
@@ -1716,7 +1502,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3894,
       "name": "TRAINER_BIRD_KEEPER_MITCH",
       "native_table_index": 214,
       "ordinary_opponent": true,
@@ -1724,7 +1509,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3895,
       "name": "TRAINER_BIRD_KEEPER_BECK",
       "native_table_index": 215,
       "ordinary_opponent": true,
@@ -1732,7 +1516,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3896,
       "name": "TRAINER_BIRD_KEEPER_MARLON",
       "native_table_index": 216,
       "ordinary_opponent": true,
@@ -1740,7 +1523,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3897,
       "name": "TRAINER_BLACK_BELT_KOICHI",
       "native_table_index": 217,
       "ordinary_opponent": true,
@@ -1748,7 +1530,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3898,
       "name": "TRAINER_BLACK_BELT_MIKE",
       "native_table_index": 218,
       "ordinary_opponent": true,
@@ -1756,7 +1537,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3899,
       "name": "TRAINER_BLACK_BELT_HIDEKI",
       "native_table_index": 219,
       "ordinary_opponent": true,
@@ -1764,7 +1544,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3900,
       "name": "TRAINER_BLACK_BELT_AARON",
       "native_table_index": 220,
       "ordinary_opponent": true,
@@ -1772,7 +1551,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3901,
       "name": "TRAINER_BLACK_BELT_HITOSHI",
       "native_table_index": 221,
       "ordinary_opponent": true,
@@ -1780,7 +1558,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3902,
       "name": "TRAINER_BLACK_BELT_ATSUSHI",
       "native_table_index": 222,
       "ordinary_opponent": true,
@@ -1788,7 +1565,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3903,
       "name": "TRAINER_BLACK_BELT_KIYO",
       "native_table_index": 223,
       "ordinary_opponent": true,
@@ -1796,7 +1572,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3904,
       "name": "TRAINER_BLACK_BELT_TAKASHI",
       "native_table_index": 224,
       "ordinary_opponent": true,
@@ -1804,7 +1579,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3905,
       "name": "TRAINER_BLACK_BELT_DAISUKE",
       "native_table_index": 225,
       "ordinary_opponent": true,
@@ -1812,7 +1586,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3906,
       "name": "TRAINER_RIVAL_OAKS_LAB_SQUIRTLE",
       "native_table_index": 226,
       "ordinary_opponent": true,
@@ -1820,7 +1593,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3907,
       "name": "TRAINER_RIVAL_OAKS_LAB_BULBASAUR",
       "native_table_index": 227,
       "ordinary_opponent": true,
@@ -1828,7 +1600,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3908,
       "name": "TRAINER_RIVAL_OAKS_LAB_CHARMANDER",
       "native_table_index": 228,
       "ordinary_opponent": true,
@@ -1836,7 +1607,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3909,
       "name": "TRAINER_RIVAL_ROUTE22_EARLY_SQUIRTLE",
       "native_table_index": 229,
       "ordinary_opponent": true,
@@ -1844,7 +1614,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3910,
       "name": "TRAINER_RIVAL_ROUTE22_EARLY_BULBASAUR",
       "native_table_index": 230,
       "ordinary_opponent": true,
@@ -1852,7 +1621,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3911,
       "name": "TRAINER_RIVAL_ROUTE22_EARLY_CHARMANDER",
       "native_table_index": 231,
       "ordinary_opponent": true,
@@ -1860,7 +1628,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3912,
       "name": "TRAINER_RIVAL_CERULEAN_SQUIRTLE",
       "native_table_index": 232,
       "ordinary_opponent": true,
@@ -1868,7 +1635,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3913,
       "name": "TRAINER_RIVAL_CERULEAN_BULBASAUR",
       "native_table_index": 233,
       "ordinary_opponent": true,
@@ -1876,7 +1642,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3914,
       "name": "TRAINER_RIVAL_CERULEAN_CHARMANDER",
       "native_table_index": 234,
       "ordinary_opponent": true,
@@ -1884,7 +1649,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3915,
       "name": "TRAINER_SCIENTIST_TED",
       "native_table_index": 235,
       "ordinary_opponent": true,
@@ -1892,7 +1656,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3916,
       "name": "TRAINER_SCIENTIST_CONNOR",
       "native_table_index": 236,
       "ordinary_opponent": true,
@@ -1900,7 +1663,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3917,
       "name": "TRAINER_SCIENTIST_JERRY",
       "native_table_index": 237,
       "ordinary_opponent": true,
@@ -1908,7 +1670,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3918,
       "name": "TRAINER_SCIENTIST_JOSE",
       "native_table_index": 238,
       "ordinary_opponent": true,
@@ -1916,7 +1677,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3919,
       "name": "TRAINER_SCIENTIST_RODNEY",
       "native_table_index": 239,
       "ordinary_opponent": true,
@@ -1924,7 +1684,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3920,
       "name": "TRAINER_SCIENTIST_BEAU",
       "native_table_index": 240,
       "ordinary_opponent": true,
@@ -1932,7 +1691,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3921,
       "name": "TRAINER_SCIENTIST_TAYLOR",
       "native_table_index": 241,
       "ordinary_opponent": true,
@@ -1940,7 +1698,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3922,
       "name": "TRAINER_SCIENTIST_JOSHUA",
       "native_table_index": 242,
       "ordinary_opponent": true,
@@ -1948,7 +1705,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3923,
       "name": "TRAINER_SCIENTIST_PARKER",
       "native_table_index": 243,
       "ordinary_opponent": true,
@@ -1956,7 +1712,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3924,
       "name": "TRAINER_SCIENTIST_ED",
       "native_table_index": 244,
       "ordinary_opponent": true,
@@ -1964,7 +1719,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3925,
       "name": "TRAINER_SCIENTIST_TRAVIS",
       "native_table_index": 245,
       "ordinary_opponent": true,
@@ -1972,7 +1726,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3926,
       "name": "TRAINER_SCIENTIST_BRAYDON",
       "native_table_index": 246,
       "ordinary_opponent": true,
@@ -1980,7 +1733,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3927,
       "name": "TRAINER_SCIENTIST_IVAN",
       "native_table_index": 247,
       "ordinary_opponent": true,
@@ -1988,7 +1740,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3928,
       "name": "TRAINER_BOSS_GIOVANNI",
       "native_table_index": 248,
       "ordinary_opponent": true,
@@ -1996,7 +1747,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3929,
       "name": "TRAINER_BOSS_GIOVANNI_2",
       "native_table_index": 249,
       "ordinary_opponent": true,
@@ -2004,7 +1754,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3930,
       "name": "TRAINER_LEADER_GIOVANNI",
       "native_table_index": 250,
       "ordinary_opponent": true,
@@ -2012,7 +1761,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3931,
       "name": "TRAINER_TEAM_ROCKET_GRUNT",
       "native_table_index": 251,
       "ordinary_opponent": true,
@@ -2020,7 +1768,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3932,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_2",
       "native_table_index": 252,
       "ordinary_opponent": true,
@@ -2028,7 +1775,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3933,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_3",
       "native_table_index": 253,
       "ordinary_opponent": true,
@@ -2036,7 +1782,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3934,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_4",
       "native_table_index": 254,
       "ordinary_opponent": true,
@@ -2044,7 +1789,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3935,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_5",
       "native_table_index": 255,
       "ordinary_opponent": true,
@@ -2052,7 +1796,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3936,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_6",
       "native_table_index": 256,
       "ordinary_opponent": true,
@@ -2060,7 +1803,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3937,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_7",
       "native_table_index": 257,
       "ordinary_opponent": true,
@@ -2068,7 +1810,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3938,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_8",
       "native_table_index": 258,
       "ordinary_opponent": true,
@@ -2076,7 +1817,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3939,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_9",
       "native_table_index": 259,
       "ordinary_opponent": true,
@@ -2084,7 +1824,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3940,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_10",
       "native_table_index": 260,
       "ordinary_opponent": true,
@@ -2092,7 +1831,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3941,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_11",
       "native_table_index": 261,
       "ordinary_opponent": true,
@@ -2100,7 +1838,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3942,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_12",
       "native_table_index": 262,
       "ordinary_opponent": true,
@@ -2108,7 +1845,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3943,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_13",
       "native_table_index": 263,
       "ordinary_opponent": true,
@@ -2116,7 +1852,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3944,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_14",
       "native_table_index": 264,
       "ordinary_opponent": true,
@@ -2124,7 +1859,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3945,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_15",
       "native_table_index": 265,
       "ordinary_opponent": true,
@@ -2132,7 +1866,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3946,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_16",
       "native_table_index": 266,
       "ordinary_opponent": true,
@@ -2140,7 +1873,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3947,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_17",
       "native_table_index": 267,
       "ordinary_opponent": true,
@@ -2148,7 +1880,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3948,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_18",
       "native_table_index": 268,
       "ordinary_opponent": true,
@@ -2156,7 +1887,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3949,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_19",
       "native_table_index": 269,
       "ordinary_opponent": true,
@@ -2164,7 +1894,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3950,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_20",
       "native_table_index": 270,
       "ordinary_opponent": true,
@@ -2172,7 +1901,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3951,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_21",
       "native_table_index": 271,
       "ordinary_opponent": true,
@@ -2180,7 +1908,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3952,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_22",
       "native_table_index": 272,
       "ordinary_opponent": true,
@@ -2188,7 +1915,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3953,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_23",
       "native_table_index": 273,
       "ordinary_opponent": true,
@@ -2196,7 +1922,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3954,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_24",
       "native_table_index": 274,
       "ordinary_opponent": true,
@@ -2204,7 +1929,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3955,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_25",
       "native_table_index": 275,
       "ordinary_opponent": true,
@@ -2212,7 +1936,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3956,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_26",
       "native_table_index": 276,
       "ordinary_opponent": true,
@@ -2220,7 +1943,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3957,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_27",
       "native_table_index": 277,
       "ordinary_opponent": true,
@@ -2228,7 +1950,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3958,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_28",
       "native_table_index": 278,
       "ordinary_opponent": true,
@@ -2236,7 +1957,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3959,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_29",
       "native_table_index": 279,
       "ordinary_opponent": true,
@@ -2244,7 +1964,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3960,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_30",
       "native_table_index": 280,
       "ordinary_opponent": true,
@@ -2252,7 +1971,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3961,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_31",
       "native_table_index": 281,
       "ordinary_opponent": true,
@@ -2260,7 +1978,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3962,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_32",
       "native_table_index": 282,
       "ordinary_opponent": true,
@@ -2268,7 +1985,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3963,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_33",
       "native_table_index": 283,
       "ordinary_opponent": true,
@@ -2276,7 +1992,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3964,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_34",
       "native_table_index": 284,
       "ordinary_opponent": true,
@@ -2284,7 +1999,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3965,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_35",
       "native_table_index": 285,
       "ordinary_opponent": true,
@@ -2292,7 +2006,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3966,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_36",
       "native_table_index": 286,
       "ordinary_opponent": true,
@@ -2300,7 +2013,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3967,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_37",
       "native_table_index": 287,
       "ordinary_opponent": true,
@@ -2308,7 +2020,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3968,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_38",
       "native_table_index": 288,
       "ordinary_opponent": true,
@@ -2316,7 +2027,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3969,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_39",
       "native_table_index": 289,
       "ordinary_opponent": true,
@@ -2324,7 +2034,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3970,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_40",
       "native_table_index": 290,
       "ordinary_opponent": true,
@@ -2332,7 +2041,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3971,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_41",
       "native_table_index": 291,
       "ordinary_opponent": true,
@@ -2340,7 +2048,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3972,
       "name": "TRAINER_COOLTRAINER_SAMUEL",
       "native_table_index": 292,
       "ordinary_opponent": true,
@@ -2348,7 +2055,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3973,
       "name": "TRAINER_COOLTRAINER_GEORGE",
       "native_table_index": 293,
       "ordinary_opponent": true,
@@ -2356,7 +2062,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3974,
       "name": "TRAINER_COOLTRAINER_COLBY",
       "native_table_index": 294,
       "ordinary_opponent": true,
@@ -2364,7 +2069,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3975,
       "name": "TRAINER_COOLTRAINER_PAUL",
       "native_table_index": 295,
       "ordinary_opponent": true,
@@ -2372,7 +2076,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3976,
       "name": "TRAINER_COOLTRAINER_ROLANDO",
       "native_table_index": 296,
       "ordinary_opponent": true,
@@ -2380,7 +2083,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3977,
       "name": "TRAINER_COOLTRAINER_GILBERT",
       "native_table_index": 297,
       "ordinary_opponent": true,
@@ -2388,7 +2090,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3978,
       "name": "TRAINER_COOLTRAINER_OWEN",
       "native_table_index": 298,
       "ordinary_opponent": true,
@@ -2396,7 +2097,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3979,
       "name": "TRAINER_COOLTRAINER_BERKE",
       "native_table_index": 299,
       "ordinary_opponent": true,
@@ -2404,7 +2104,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3980,
       "name": "TRAINER_COOLTRAINER_YUJI",
       "native_table_index": 300,
       "ordinary_opponent": true,
@@ -2412,7 +2111,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3981,
       "name": "TRAINER_COOLTRAINER_WARREN",
       "native_table_index": 301,
       "ordinary_opponent": true,
@@ -2420,7 +2118,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3982,
       "name": "TRAINER_COOLTRAINER_MARY",
       "native_table_index": 302,
       "ordinary_opponent": true,
@@ -2428,7 +2125,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3983,
       "name": "TRAINER_COOLTRAINER_CAROLINE",
       "native_table_index": 303,
       "ordinary_opponent": true,
@@ -2436,7 +2132,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3984,
       "name": "TRAINER_COOLTRAINER_ALEXA",
       "native_table_index": 304,
       "ordinary_opponent": true,
@@ -2444,7 +2139,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3985,
       "name": "TRAINER_COOLTRAINER_SHANNON",
       "native_table_index": 305,
       "ordinary_opponent": true,
@@ -2452,7 +2146,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3986,
       "name": "TRAINER_COOLTRAINER_NAOMI",
       "native_table_index": 306,
       "ordinary_opponent": true,
@@ -2460,7 +2153,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3987,
       "name": "TRAINER_COOLTRAINER_BROOKE",
       "native_table_index": 307,
       "ordinary_opponent": true,
@@ -2468,7 +2160,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3988,
       "name": "TRAINER_COOLTRAINER_AUSTINA",
       "native_table_index": 308,
       "ordinary_opponent": true,
@@ -2476,7 +2167,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3989,
       "name": "TRAINER_COOLTRAINER_JULIE",
       "native_table_index": 309,
       "ordinary_opponent": true,
@@ -2484,7 +2174,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3990,
       "name": "TRAINER_ELITE_FOUR_LORELEI",
       "native_table_index": 310,
       "ordinary_opponent": true,
@@ -2492,7 +2181,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3991,
       "name": "TRAINER_ELITE_FOUR_BRUNO",
       "native_table_index": 311,
       "ordinary_opponent": true,
@@ -2500,7 +2188,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3992,
       "name": "TRAINER_ELITE_FOUR_AGATHA",
       "native_table_index": 312,
       "ordinary_opponent": true,
@@ -2508,7 +2195,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3993,
       "name": "TRAINER_ELITE_FOUR_LANCE",
       "native_table_index": 313,
       "ordinary_opponent": true,
@@ -2516,7 +2202,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3994,
       "name": "TRAINER_LEADER_BROCK",
       "native_table_index": 314,
       "ordinary_opponent": true,
@@ -2524,7 +2209,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3995,
       "name": "TRAINER_LEADER_MISTY",
       "native_table_index": 315,
       "ordinary_opponent": true,
@@ -2532,7 +2216,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3996,
       "name": "TRAINER_LEADER_LT_SURGE",
       "native_table_index": 316,
       "ordinary_opponent": true,
@@ -2540,7 +2223,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3997,
       "name": "TRAINER_LEADER_ERIKA",
       "native_table_index": 317,
       "ordinary_opponent": true,
@@ -2548,7 +2230,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3998,
       "name": "TRAINER_LEADER_KOGA",
       "native_table_index": 318,
       "ordinary_opponent": true,
@@ -2556,7 +2237,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 3999,
       "name": "TRAINER_LEADER_BLAINE",
       "native_table_index": 319,
       "ordinary_opponent": true,
@@ -2564,7 +2244,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4000,
       "name": "TRAINER_LEADER_SABRINA",
       "native_table_index": 320,
       "ordinary_opponent": true,
@@ -2572,7 +2251,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4001,
       "name": "TRAINER_GENTLEMAN_THOMAS",
       "native_table_index": 321,
       "ordinary_opponent": true,
@@ -2580,7 +2258,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4002,
       "name": "TRAINER_GENTLEMAN_ARTHUR",
       "native_table_index": 322,
       "ordinary_opponent": true,
@@ -2588,7 +2265,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4003,
       "name": "TRAINER_GENTLEMAN_TUCKER",
       "native_table_index": 323,
       "ordinary_opponent": true,
@@ -2596,7 +2272,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4004,
       "name": "TRAINER_GENTLEMAN_NORTON",
       "native_table_index": 324,
       "ordinary_opponent": true,
@@ -2604,7 +2279,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4005,
       "name": "TRAINER_GENTLEMAN_WALTER",
       "native_table_index": 325,
       "ordinary_opponent": true,
@@ -2612,7 +2286,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4006,
       "name": "TRAINER_RIVAL_SS_ANNE_SQUIRTLE",
       "native_table_index": 326,
       "ordinary_opponent": true,
@@ -2620,7 +2293,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4007,
       "name": "TRAINER_RIVAL_SS_ANNE_BULBASAUR",
       "native_table_index": 327,
       "ordinary_opponent": true,
@@ -2628,7 +2300,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4008,
       "name": "TRAINER_RIVAL_SS_ANNE_CHARMANDER",
       "native_table_index": 328,
       "ordinary_opponent": true,
@@ -2636,7 +2307,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4009,
       "name": "TRAINER_RIVAL_POKEMON_TOWER_SQUIRTLE",
       "native_table_index": 329,
       "ordinary_opponent": true,
@@ -2644,7 +2314,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4010,
       "name": "TRAINER_RIVAL_POKEMON_TOWER_BULBASAUR",
       "native_table_index": 330,
       "ordinary_opponent": true,
@@ -2652,7 +2321,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4011,
       "name": "TRAINER_RIVAL_POKEMON_TOWER_CHARMANDER",
       "native_table_index": 331,
       "ordinary_opponent": true,
@@ -2660,7 +2328,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4012,
       "name": "TRAINER_RIVAL_SILPH_SQUIRTLE",
       "native_table_index": 332,
       "ordinary_opponent": true,
@@ -2668,7 +2335,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4013,
       "name": "TRAINER_RIVAL_SILPH_BULBASAUR",
       "native_table_index": 333,
       "ordinary_opponent": true,
@@ -2676,7 +2342,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4014,
       "name": "TRAINER_RIVAL_SILPH_CHARMANDER",
       "native_table_index": 334,
       "ordinary_opponent": true,
@@ -2684,7 +2349,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4015,
       "name": "TRAINER_RIVAL_ROUTE22_LATE_SQUIRTLE",
       "native_table_index": 335,
       "ordinary_opponent": true,
@@ -2692,7 +2356,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4016,
       "name": "TRAINER_RIVAL_ROUTE22_LATE_BULBASAUR",
       "native_table_index": 336,
       "ordinary_opponent": true,
@@ -2700,7 +2363,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4017,
       "name": "TRAINER_RIVAL_ROUTE22_LATE_CHARMANDER",
       "native_table_index": 337,
       "ordinary_opponent": true,
@@ -2708,7 +2370,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4018,
       "name": "TRAINER_CHAMPION_FIRST_SQUIRTLE",
       "native_table_index": 338,
       "ordinary_opponent": true,
@@ -2716,7 +2377,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4019,
       "name": "TRAINER_CHAMPION_FIRST_BULBASAUR",
       "native_table_index": 339,
       "ordinary_opponent": true,
@@ -2724,7 +2384,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4020,
       "name": "TRAINER_CHAMPION_FIRST_CHARMANDER",
       "native_table_index": 340,
       "ordinary_opponent": true,
@@ -2732,7 +2391,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4021,
       "name": "TRAINER_CHANNELER_PATRICIA",
       "native_table_index": 341,
       "ordinary_opponent": true,
@@ -2740,7 +2398,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4022,
       "name": "TRAINER_CHANNELER_CARLY",
       "native_table_index": 342,
       "ordinary_opponent": true,
@@ -2748,7 +2405,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4023,
       "name": "TRAINER_CHANNELER_HOPE",
       "native_table_index": 343,
       "ordinary_opponent": true,
@@ -2756,7 +2412,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4024,
       "name": "TRAINER_CHANNELER_PAULA",
       "native_table_index": 344,
       "ordinary_opponent": true,
@@ -2764,7 +2419,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4025,
       "name": "TRAINER_CHANNELER_LAUREL",
       "native_table_index": 345,
       "ordinary_opponent": true,
@@ -2772,7 +2426,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4026,
       "name": "TRAINER_CHANNELER_JODY",
       "native_table_index": 346,
       "ordinary_opponent": true,
@@ -2780,7 +2433,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4027,
       "name": "TRAINER_CHANNELER_TAMMY",
       "native_table_index": 347,
       "ordinary_opponent": true,
@@ -2788,7 +2440,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4028,
       "name": "TRAINER_CHANNELER_RUTH",
       "native_table_index": 348,
       "ordinary_opponent": true,
@@ -2796,7 +2447,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4029,
       "name": "TRAINER_CHANNELER_KARINA",
       "native_table_index": 349,
       "ordinary_opponent": true,
@@ -2804,7 +2454,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4030,
       "name": "TRAINER_CHANNELER_JANAE",
       "native_table_index": 350,
       "ordinary_opponent": true,
@@ -2812,7 +2461,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4031,
       "name": "TRAINER_CHANNELER_ANGELICA",
       "native_table_index": 351,
       "ordinary_opponent": true,
@@ -2820,7 +2468,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4032,
       "name": "TRAINER_CHANNELER_EMILIA",
       "native_table_index": 352,
       "ordinary_opponent": true,
@@ -2828,7 +2475,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4033,
       "name": "TRAINER_CHANNELER_JENNIFER",
       "native_table_index": 353,
       "ordinary_opponent": true,
@@ -2836,7 +2482,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4034,
       "name": "TRAINER_CHANNELER_AMANDA",
       "native_table_index": 354,
       "ordinary_opponent": true,
@@ -2844,7 +2489,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4035,
       "name": "TRAINER_CHANNELER_STACY",
       "native_table_index": 355,
       "ordinary_opponent": true,
@@ -2852,7 +2496,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4036,
       "name": "TRAINER_CHANNELER_TASHA",
       "native_table_index": 356,
       "ordinary_opponent": true,
@@ -2860,7 +2503,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4037,
       "name": "TRAINER_HIKER_JEREMY",
       "native_table_index": 357,
       "ordinary_opponent": true,
@@ -2868,7 +2510,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4038,
       "name": "TRAINER_PICNICKER_ALMA",
       "native_table_index": 358,
       "ordinary_opponent": true,
@@ -2876,7 +2517,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4039,
       "name": "TRAINER_PICNICKER_SUSIE",
       "native_table_index": 359,
       "ordinary_opponent": true,
@@ -2884,7 +2524,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4040,
       "name": "TRAINER_PICNICKER_VALERIE",
       "native_table_index": 360,
       "ordinary_opponent": true,
@@ -2892,7 +2531,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4041,
       "name": "TRAINER_PICNICKER_GWEN",
       "native_table_index": 361,
       "ordinary_opponent": true,
@@ -2900,7 +2538,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4042,
       "name": "TRAINER_BIKER_VIRGIL",
       "native_table_index": 362,
       "ordinary_opponent": true,
@@ -2908,7 +2545,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4043,
       "name": "TRAINER_CAMPER_FLINT",
       "native_table_index": 363,
       "ordinary_opponent": true,
@@ -2916,7 +2552,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4044,
       "name": "TRAINER_PICNICKER_MISSY",
       "native_table_index": 364,
       "ordinary_opponent": true,
@@ -2924,7 +2559,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4045,
       "name": "TRAINER_PICNICKER_IRENE",
       "native_table_index": 365,
       "ordinary_opponent": true,
@@ -2932,7 +2566,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4046,
       "name": "TRAINER_PICNICKER_DANA",
       "native_table_index": 366,
       "ordinary_opponent": true,
@@ -2940,7 +2573,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4047,
       "name": "TRAINER_PICNICKER_ARIANA",
       "native_table_index": 367,
       "ordinary_opponent": true,
@@ -2948,7 +2580,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4048,
       "name": "TRAINER_PICNICKER_LEAH",
       "native_table_index": 368,
       "ordinary_opponent": true,
@@ -2956,7 +2587,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4049,
       "name": "TRAINER_CAMPER_JUSTIN",
       "native_table_index": 369,
       "ordinary_opponent": true,
@@ -2964,7 +2594,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4050,
       "name": "TRAINER_PICNICKER_YAZMIN",
       "native_table_index": 370,
       "ordinary_opponent": true,
@@ -2972,7 +2601,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4051,
       "name": "TRAINER_PICNICKER_KINDRA",
       "native_table_index": 371,
       "ordinary_opponent": true,
@@ -2980,7 +2608,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4052,
       "name": "TRAINER_PICNICKER_BECKY",
       "native_table_index": 372,
       "ordinary_opponent": true,
@@ -2988,7 +2615,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4053,
       "name": "TRAINER_PICNICKER_CELIA",
       "native_table_index": 373,
       "ordinary_opponent": true,
@@ -2996,7 +2622,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4054,
       "name": "TRAINER_GENTLEMAN_BROOKS",
       "native_table_index": 374,
       "ordinary_opponent": true,
@@ -3004,7 +2629,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4055,
       "name": "TRAINER_GENTLEMAN_LAMAR",
       "native_table_index": 375,
       "ordinary_opponent": true,
@@ -3012,7 +2636,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4056,
       "name": "TRAINER_TWINS_ELI_ANNE",
       "native_table_index": 376,
       "ordinary_opponent": true,
@@ -3020,7 +2643,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4057,
       "name": "TRAINER_COOL_COUPLE_RAY_TYRA",
       "native_table_index": 377,
       "ordinary_opponent": true,
@@ -3028,7 +2650,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4058,
       "name": "TRAINER_YOUNG_COUPLE_GIA_JES",
       "native_table_index": 378,
       "ordinary_opponent": true,
@@ -3036,7 +2657,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4059,
       "name": "TRAINER_TWINS_KIRI_JAN",
       "native_table_index": 379,
       "ordinary_opponent": true,
@@ -3044,7 +2664,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4060,
       "name": "TRAINER_CRUSH_KIN_RON_MYA",
       "native_table_index": 380,
       "ordinary_opponent": true,
@@ -3052,7 +2671,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4061,
       "name": "TRAINER_YOUNG_COUPLE_LEA_JED",
       "native_table_index": 381,
       "ordinary_opponent": true,
@@ -3060,7 +2678,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4062,
       "name": "TRAINER_SIS_AND_BRO_LIA_LUC",
       "native_table_index": 382,
       "ordinary_opponent": true,
@@ -3068,7 +2685,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4063,
       "name": "TRAINER_SIS_AND_BRO_LIL_IAN",
       "native_table_index": 383,
       "ordinary_opponent": true,
@@ -3076,7 +2692,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4064,
       "name": "TRAINER_YOUNGSTER_BEN_3",
       "native_table_index": 384,
       "ordinary_opponent": true,
@@ -3084,7 +2699,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4065,
       "name": "TRAINER_YOUNGSTER_BEN_4",
       "native_table_index": 385,
       "ordinary_opponent": true,
@@ -3092,7 +2706,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4066,
       "name": "TRAINER_YOUNGSTER_CHAD_2",
       "native_table_index": 386,
       "ordinary_opponent": true,
@@ -3100,7 +2713,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4067,
       "name": "TRAINER_LASS_RELI_2",
       "native_table_index": 387,
       "ordinary_opponent": true,
@@ -3108,7 +2720,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4068,
       "name": "TRAINER_LASS_RELI_3",
       "native_table_index": 388,
       "ordinary_opponent": true,
@@ -3116,7 +2727,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4069,
       "name": "TRAINER_YOUNGSTER_TIMMY_2",
       "native_table_index": 389,
       "ordinary_opponent": true,
@@ -3124,7 +2734,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4070,
       "name": "TRAINER_YOUNGSTER_TIMMY_3",
       "native_table_index": 390,
       "ordinary_opponent": true,
@@ -3132,7 +2741,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4071,
       "name": "TRAINER_YOUNGSTER_TIMMY_4",
       "native_table_index": 391,
       "ordinary_opponent": true,
@@ -3140,7 +2748,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4072,
       "name": "TRAINER_YOUNGSTER_CHAD_3",
       "native_table_index": 392,
       "ordinary_opponent": true,
@@ -3148,7 +2755,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4073,
       "name": "TRAINER_LASS_JANICE_2",
       "native_table_index": 393,
       "ordinary_opponent": true,
@@ -3156,7 +2762,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4074,
       "name": "TRAINER_LASS_JANICE_3",
       "native_table_index": 394,
       "ordinary_opponent": true,
@@ -3164,7 +2769,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4075,
       "name": "TRAINER_YOUNGSTER_CHAD_4",
       "native_table_index": 395,
       "ordinary_opponent": true,
@@ -3172,7 +2776,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4076,
       "name": "TRAINER_HIKER_FRANKLIN_2",
       "native_table_index": 396,
       "ordinary_opponent": true,
@@ -3180,7 +2783,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4077,
       "name": "TRAINER_PKMN_PROF_PROF_OAK",
       "native_table_index": 397,
       "ordinary_opponent": true,
@@ -3188,7 +2790,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4078,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_42",
       "native_table_index": 398,
       "ordinary_opponent": true,
@@ -3196,7 +2797,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4079,
       "name": "TRAINER_PSYCHIC_JACLYN",
       "native_table_index": 399,
       "ordinary_opponent": true,
@@ -3204,7 +2804,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4080,
       "name": "TRAINER_CRUSH_GIRL_SHARON",
       "native_table_index": 400,
       "ordinary_opponent": true,
@@ -3212,7 +2811,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4081,
       "name": "TRAINER_TUBER_AMIRA",
       "native_table_index": 401,
       "ordinary_opponent": true,
@@ -3220,7 +2818,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4082,
       "name": "TRAINER_PKMN_BREEDER_ALIZE",
       "native_table_index": 402,
       "ordinary_opponent": true,
@@ -3228,7 +2825,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4083,
       "name": "TRAINER_PKMN_RANGER_NICOLAS",
       "native_table_index": 403,
       "ordinary_opponent": true,
@@ -3236,7 +2832,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4084,
       "name": "TRAINER_PKMN_RANGER_MADELINE",
       "native_table_index": 404,
       "ordinary_opponent": true,
@@ -3244,7 +2839,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4085,
       "name": "TRAINER_AROMA_LADY_NIKKI",
       "native_table_index": 405,
       "ordinary_opponent": true,
@@ -3252,7 +2846,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4086,
       "name": "TRAINER_RUIN_MANIAC_STANLY",
       "native_table_index": 406,
       "ordinary_opponent": true,
@@ -3260,7 +2853,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4087,
       "name": "TRAINER_LADY_JACKI",
       "native_table_index": 407,
       "ordinary_opponent": true,
@@ -3268,7 +2860,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4088,
       "name": "TRAINER_PAINTER_DAISY",
       "native_table_index": 408,
       "ordinary_opponent": true,
@@ -3276,7 +2867,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4089,
       "name": "TRAINER_BIKER_GOON",
       "native_table_index": 409,
       "ordinary_opponent": true,
@@ -3284,7 +2874,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4090,
       "name": "TRAINER_BIKER_GOON_2",
       "native_table_index": 410,
       "ordinary_opponent": true,
@@ -3292,7 +2881,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4091,
       "name": "TRAINER_BIKER_GOON_3",
       "native_table_index": 411,
       "ordinary_opponent": true,
@@ -3300,7 +2888,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4092,
       "name": "TRAINER_BUG_CATCHER_ANTHONY",
       "native_table_index": 412,
       "ordinary_opponent": true,
@@ -3308,7 +2895,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4093,
       "name": "TRAINER_BUG_CATCHER_CHARLIE",
       "native_table_index": 413,
       "ordinary_opponent": true,
@@ -3316,7 +2902,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4094,
       "name": "TRAINER_TWINS_ELI_ANNE_2",
       "native_table_index": 414,
       "ordinary_opponent": true,
@@ -3324,7 +2909,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4095,
       "name": "TRAINER_YOUNGSTER_JOHNSON",
       "native_table_index": 415,
       "ordinary_opponent": true,
@@ -3332,7 +2916,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4096,
       "name": "TRAINER_BIKER_RICARDO",
       "native_table_index": 416,
       "ordinary_opponent": true,
@@ -3340,7 +2923,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4097,
       "name": "TRAINER_BIKER_JAREN",
       "native_table_index": 417,
       "ordinary_opponent": true,
@@ -3348,7 +2930,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4098,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_43",
       "native_table_index": 418,
       "ordinary_opponent": true,
@@ -3356,7 +2937,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4099,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_44",
       "native_table_index": 419,
       "ordinary_opponent": true,
@@ -3364,7 +2944,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4100,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_45",
       "native_table_index": 420,
       "ordinary_opponent": true,
@@ -3372,7 +2951,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4101,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_46",
       "native_table_index": 421,
       "ordinary_opponent": true,
@@ -3380,7 +2958,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4102,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_47",
       "native_table_index": 422,
       "ordinary_opponent": true,
@@ -3388,7 +2965,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4103,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_48",
       "native_table_index": 423,
       "ordinary_opponent": true,
@@ -3396,7 +2972,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4104,
       "name": "TRAINER_TEAM_ROCKET_ADMIN",
       "native_table_index": 424,
       "ordinary_opponent": true,
@@ -3404,7 +2979,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4105,
       "name": "TRAINER_TEAM_ROCKET_ADMIN_2",
       "native_table_index": 425,
       "ordinary_opponent": true,
@@ -3412,7 +2986,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4106,
       "name": "TRAINER_SCIENTIST_GIDEON",
       "native_table_index": 426,
       "ordinary_opponent": true,
@@ -3420,7 +2993,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4107,
       "name": "TRAINER_SWIMMER_FEMALE_AMARA",
       "native_table_index": 427,
       "ordinary_opponent": true,
@@ -3428,7 +3000,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4108,
       "name": "TRAINER_SWIMMER_FEMALE_MARIA",
       "native_table_index": 428,
       "ordinary_opponent": true,
@@ -3436,7 +3007,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4109,
       "name": "TRAINER_SWIMMER_FEMALE_ABIGAIL",
       "native_table_index": 429,
       "ordinary_opponent": true,
@@ -3444,7 +3014,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4110,
       "name": "TRAINER_SWIMMER_MALE_FINN",
       "native_table_index": 430,
       "ordinary_opponent": true,
@@ -3452,7 +3021,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4111,
       "name": "TRAINER_SWIMMER_MALE_GARRETT",
       "native_table_index": 431,
       "ordinary_opponent": true,
@@ -3460,7 +3028,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4112,
       "name": "TRAINER_FISHERMAN_TOMMY",
       "native_table_index": 432,
       "ordinary_opponent": true,
@@ -3468,7 +3035,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4113,
       "name": "TRAINER_CRUSH_GIRL_TANYA",
       "native_table_index": 433,
       "ordinary_opponent": true,
@@ -3476,7 +3042,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4114,
       "name": "TRAINER_BLACK_BELT_SHEA",
       "native_table_index": 434,
       "ordinary_opponent": true,
@@ -3484,7 +3049,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4115,
       "name": "TRAINER_BLACK_BELT_HUGH",
       "native_table_index": 435,
       "ordinary_opponent": true,
@@ -3492,7 +3056,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4116,
       "name": "TRAINER_CAMPER_BRYCE",
       "native_table_index": 436,
       "ordinary_opponent": true,
@@ -3500,7 +3063,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4117,
       "name": "TRAINER_PICNICKER_CLAIRE",
       "native_table_index": 437,
       "ordinary_opponent": true,
@@ -3508,7 +3070,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4118,
       "name": "TRAINER_CRUSH_KIN_MIK_KIA",
       "native_table_index": 438,
       "ordinary_opponent": true,
@@ -3516,7 +3077,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4119,
       "name": "TRAINER_AROMA_LADY_VIOLET",
       "native_table_index": 439,
       "ordinary_opponent": true,
@@ -3524,7 +3084,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4120,
       "name": "TRAINER_TUBER_ALEXIS",
       "native_table_index": 440,
       "ordinary_opponent": true,
@@ -3532,7 +3091,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4121,
       "name": "TRAINER_TWINS_JOY_MEG",
       "native_table_index": 441,
       "ordinary_opponent": true,
@@ -3540,7 +3098,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4122,
       "name": "TRAINER_SWIMMER_FEMALE_TISHA",
       "native_table_index": 442,
       "ordinary_opponent": true,
@@ -3548,7 +3105,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4123,
       "name": "TRAINER_PAINTER_CELINA",
       "native_table_index": 443,
       "ordinary_opponent": true,
@@ -3556,7 +3112,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4124,
       "name": "TRAINER_PAINTER_RAYNA",
       "native_table_index": 444,
       "ordinary_opponent": true,
@@ -3564,7 +3119,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4125,
       "name": "TRAINER_LADY_GILLIAN",
       "native_table_index": 445,
       "ordinary_opponent": true,
@@ -3572,7 +3126,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4126,
       "name": "TRAINER_YOUNGSTER_DESTIN",
       "native_table_index": 446,
       "ordinary_opponent": true,
@@ -3580,7 +3133,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4127,
       "name": "TRAINER_SWIMMER_MALE_TOBY",
       "native_table_index": 447,
       "ordinary_opponent": true,
@@ -3588,7 +3140,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4128,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_49",
       "native_table_index": 448,
       "ordinary_opponent": true,
@@ -3596,7 +3147,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4129,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_50",
       "native_table_index": 449,
       "ordinary_opponent": true,
@@ -3604,7 +3154,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4130,
       "name": "TRAINER_TEAM_ROCKET_GRUNT_51",
       "native_table_index": 450,
       "ordinary_opponent": true,
@@ -3612,7 +3161,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4131,
       "name": "TRAINER_BIRD_KEEPER_MILO",
       "native_table_index": 451,
       "ordinary_opponent": true,
@@ -3620,7 +3168,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4132,
       "name": "TRAINER_BIRD_KEEPER_CHAZ",
       "native_table_index": 452,
       "ordinary_opponent": true,
@@ -3628,7 +3175,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4133,
       "name": "TRAINER_BIRD_KEEPER_HAROLD",
       "native_table_index": 453,
       "ordinary_opponent": true,
@@ -3636,7 +3182,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4134,
       "name": "TRAINER_FISHERMAN_TYLOR",
       "native_table_index": 454,
       "ordinary_opponent": true,
@@ -3644,7 +3189,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4135,
       "name": "TRAINER_SWIMMER_MALE_MYMO",
       "native_table_index": 455,
       "ordinary_opponent": true,
@@ -3652,7 +3196,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4136,
       "name": "TRAINER_SWIMMER_FEMALE_NICOLE",
       "native_table_index": 456,
       "ordinary_opponent": true,
@@ -3660,7 +3203,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4137,
       "name": "TRAINER_SIS_AND_BRO_AVA_GEB",
       "native_table_index": 457,
       "ordinary_opponent": true,
@@ -3668,7 +3210,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4138,
       "name": "TRAINER_AROMA_LADY_ROSE",
       "native_table_index": 458,
       "ordinary_opponent": true,
@@ -3676,7 +3217,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4139,
       "name": "TRAINER_SWIMMER_MALE_SAMIR",
       "native_table_index": 459,
       "ordinary_opponent": true,
@@ -3684,7 +3224,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4140,
       "name": "TRAINER_SWIMMER_FEMALE_DENISE",
       "native_table_index": 460,
       "ordinary_opponent": true,
@@ -3692,7 +3231,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4141,
       "name": "TRAINER_TWINS_MIU_MIA",
       "native_table_index": 461,
       "ordinary_opponent": true,
@@ -3700,7 +3238,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4142,
       "name": "TRAINER_HIKER_EARL",
       "native_table_index": 462,
       "ordinary_opponent": true,
@@ -3708,7 +3245,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4143,
       "name": "TRAINER_RUIN_MANIAC_FOSTER",
       "native_table_index": 463,
       "ordinary_opponent": true,
@@ -3716,7 +3252,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4144,
       "name": "TRAINER_RUIN_MANIAC_LARRY",
       "native_table_index": 464,
       "ordinary_opponent": true,
@@ -3724,7 +3259,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4145,
       "name": "TRAINER_HIKER_DARYL",
       "native_table_index": 465,
       "ordinary_opponent": true,
@@ -3732,7 +3266,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4146,
       "name": "TRAINER_POKEMANIAC_HECTOR",
       "native_table_index": 466,
       "ordinary_opponent": true,
@@ -3740,7 +3273,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4147,
       "name": "TRAINER_PSYCHIC_DARIO",
       "native_table_index": 467,
       "ordinary_opponent": true,
@@ -3748,7 +3280,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4148,
       "name": "TRAINER_PSYCHIC_RODETTE",
       "native_table_index": 468,
       "ordinary_opponent": true,
@@ -3756,7 +3287,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4149,
       "name": "TRAINER_AROMA_LADY_MIAH",
       "native_table_index": 469,
       "ordinary_opponent": true,
@@ -3764,7 +3294,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4150,
       "name": "TRAINER_YOUNG_COUPLE_EVE_JON",
       "native_table_index": 470,
       "ordinary_opponent": true,
@@ -3772,7 +3301,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4151,
       "name": "TRAINER_JUGGLER_MASON",
       "native_table_index": 471,
       "ordinary_opponent": true,
@@ -3780,7 +3308,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4152,
       "name": "TRAINER_CRUSH_GIRL_CYNDY",
       "native_table_index": 472,
       "ordinary_opponent": true,
@@ -3788,7 +3315,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4153,
       "name": "TRAINER_CRUSH_GIRL_JOCELYN",
       "native_table_index": 473,
       "ordinary_opponent": true,
@@ -3796,7 +3322,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4154,
       "name": "TRAINER_TAMER_EVAN",
       "native_table_index": 474,
       "ordinary_opponent": true,
@@ -3804,7 +3329,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4155,
       "name": "TRAINER_POKEMANIAC_MARK_2",
       "native_table_index": 475,
       "ordinary_opponent": true,
@@ -3812,7 +3336,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4156,
       "name": "TRAINER_PKMN_RANGER_LOGAN",
       "native_table_index": 476,
       "ordinary_opponent": true,
@@ -3820,7 +3343,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4157,
       "name": "TRAINER_PKMN_RANGER_JACKSON",
       "native_table_index": 477,
       "ordinary_opponent": true,
@@ -3828,7 +3350,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4158,
       "name": "TRAINER_PKMN_RANGER_BETH",
       "native_table_index": 478,
       "ordinary_opponent": true,
@@ -3836,7 +3357,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4159,
       "name": "TRAINER_PKMN_RANGER_KATELYN",
       "native_table_index": 479,
       "ordinary_opponent": true,
@@ -3844,7 +3364,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4160,
       "name": "TRAINER_COOLTRAINER_LEROY",
       "native_table_index": 480,
       "ordinary_opponent": true,
@@ -3852,7 +3371,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4161,
       "name": "TRAINER_COOLTRAINER_MICHELLE",
       "native_table_index": 481,
       "ordinary_opponent": true,
@@ -3860,7 +3378,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4162,
       "name": "TRAINER_COOL_COUPLE_LEX_NYA",
       "native_table_index": 482,
       "ordinary_opponent": true,
@@ -3868,7 +3385,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4163,
       "name": "TRAINER_RUIN_MANIAC_BRANDON",
       "native_table_index": 483,
       "ordinary_opponent": true,
@@ -3876,7 +3392,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4164,
       "name": "TRAINER_RUIN_MANIAC_BENJAMIN",
       "native_table_index": 484,
       "ordinary_opponent": true,
@@ -3884,7 +3399,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4165,
       "name": "TRAINER_PAINTER_EDNA",
       "native_table_index": 485,
       "ordinary_opponent": true,
@@ -3892,7 +3406,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4166,
       "name": "TRAINER_GENTLEMAN_CLIFFORD",
       "native_table_index": 486,
       "ordinary_opponent": true,
@@ -3900,7 +3413,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4167,
       "name": "TRAINER_LADY_SELPHY",
       "native_table_index": 487,
       "ordinary_opponent": true,
@@ -3908,7 +3420,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4168,
       "name": "TRAINER_RUIN_MANIAC_LAWSON",
       "native_table_index": 488,
       "ordinary_opponent": true,
@@ -3916,7 +3427,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4169,
       "name": "TRAINER_PSYCHIC_LAURA",
       "native_table_index": 489,
       "ordinary_opponent": true,
@@ -3924,7 +3434,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4170,
       "name": "TRAINER_PKMN_BREEDER_BETHANY",
       "native_table_index": 490,
       "ordinary_opponent": true,
@@ -3932,7 +3441,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4171,
       "name": "TRAINER_PKMN_BREEDER_ALLISON",
       "native_table_index": 491,
       "ordinary_opponent": true,
@@ -3940,7 +3448,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4172,
       "name": "TRAINER_BUG_CATCHER_GARRET",
       "native_table_index": 492,
       "ordinary_opponent": true,
@@ -3948,7 +3455,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4173,
       "name": "TRAINER_BUG_CATCHER_JONAH",
       "native_table_index": 493,
       "ordinary_opponent": true,
@@ -3956,7 +3462,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4174,
       "name": "TRAINER_BUG_CATCHER_VANCE",
       "native_table_index": 494,
       "ordinary_opponent": true,
@@ -3964,7 +3469,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4175,
       "name": "TRAINER_YOUNGSTER_NASH",
       "native_table_index": 495,
       "ordinary_opponent": true,
@@ -3972,7 +3476,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4176,
       "name": "TRAINER_YOUNGSTER_CORDELL",
       "native_table_index": 496,
       "ordinary_opponent": true,
@@ -3980,7 +3483,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4177,
       "name": "TRAINER_LASS_DALIA",
       "native_table_index": 497,
       "ordinary_opponent": true,
@@ -3988,7 +3490,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4178,
       "name": "TRAINER_LASS_JOANA",
       "native_table_index": 498,
       "ordinary_opponent": true,
@@ -3996,7 +3497,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4179,
       "name": "TRAINER_CAMPER_RILEY",
       "native_table_index": 499,
       "ordinary_opponent": true,
@@ -4004,7 +3504,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4180,
       "name": "TRAINER_PICNICKER_MARCY",
       "native_table_index": 500,
       "ordinary_opponent": true,
@@ -4012,7 +3511,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4181,
       "name": "TRAINER_RUIN_MANIAC_LAYTON",
       "native_table_index": 501,
       "ordinary_opponent": true,
@@ -4020,7 +3518,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4182,
       "name": "TRAINER_PICNICKER_KELSEY_2",
       "native_table_index": 502,
       "ordinary_opponent": true,
@@ -4028,7 +3525,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4183,
       "name": "TRAINER_PICNICKER_KELSEY_3",
       "native_table_index": 503,
       "ordinary_opponent": true,
@@ -4036,7 +3532,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4184,
       "name": "TRAINER_PICNICKER_KELSEY_4",
       "native_table_index": 504,
       "ordinary_opponent": true,
@@ -4044,7 +3539,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4185,
       "name": "TRAINER_CAMPER_RICKY_2",
       "native_table_index": 505,
       "ordinary_opponent": true,
@@ -4052,7 +3546,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4186,
       "name": "TRAINER_CAMPER_RICKY_3",
       "native_table_index": 506,
       "ordinary_opponent": true,
@@ -4060,7 +3553,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4187,
       "name": "TRAINER_CAMPER_RICKY_4",
       "native_table_index": 507,
       "ordinary_opponent": true,
@@ -4068,7 +3560,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4188,
       "name": "TRAINER_CAMPER_JEFF_2",
       "native_table_index": 508,
       "ordinary_opponent": true,
@@ -4076,7 +3567,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4189,
       "name": "TRAINER_CAMPER_JEFF_3",
       "native_table_index": 509,
       "ordinary_opponent": true,
@@ -4084,7 +3574,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4190,
       "name": "TRAINER_CAMPER_JEFF_4",
       "native_table_index": 510,
       "ordinary_opponent": true,
@@ -4092,7 +3581,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4191,
       "name": "TRAINER_PICNICKER_ISABELLE_2",
       "native_table_index": 511,
       "ordinary_opponent": true,
@@ -4100,7 +3588,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4192,
       "name": "TRAINER_PICNICKER_ISABELLE_3",
       "native_table_index": 512,
       "ordinary_opponent": true,
@@ -4108,7 +3595,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4193,
       "name": "TRAINER_PICNICKER_ISABELLE_4",
       "native_table_index": 513,
       "ordinary_opponent": true,
@@ -4116,7 +3602,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4194,
       "name": "TRAINER_YOUNGSTER_YASU_2",
       "native_table_index": 514,
       "ordinary_opponent": true,
@@ -4124,7 +3609,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4195,
       "name": "TRAINER_YOUNGSTER_YASU_3",
       "native_table_index": 515,
       "ordinary_opponent": true,
@@ -4132,7 +3616,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4196,
       "name": "TRAINER_ENGINEER_BERNIE_2",
       "native_table_index": 516,
       "ordinary_opponent": true,
@@ -4140,7 +3623,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4197,
       "name": "TRAINER_GAMER_DARIAN_2",
       "native_table_index": 517,
       "ordinary_opponent": true,
@@ -4148,7 +3630,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4198,
       "name": "TRAINER_CAMPER_CHRIS_2",
       "native_table_index": 518,
       "ordinary_opponent": true,
@@ -4156,7 +3637,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4199,
       "name": "TRAINER_CAMPER_CHRIS_3",
       "native_table_index": 519,
       "ordinary_opponent": true,
@@ -4164,7 +3644,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4200,
       "name": "TRAINER_CAMPER_CHRIS_4",
       "native_table_index": 520,
       "ordinary_opponent": true,
@@ -4172,7 +3651,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4201,
       "name": "TRAINER_PICNICKER_ALICIA_2",
       "native_table_index": 521,
       "ordinary_opponent": true,
@@ -4180,7 +3658,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4202,
       "name": "TRAINER_PICNICKER_ALICIA_3",
       "native_table_index": 522,
       "ordinary_opponent": true,
@@ -4188,7 +3665,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4203,
       "name": "TRAINER_PICNICKER_ALICIA_4",
       "native_table_index": 523,
       "ordinary_opponent": true,
@@ -4196,7 +3672,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4204,
       "name": "TRAINER_HIKER_JEREMY_2",
       "native_table_index": 524,
       "ordinary_opponent": true,
@@ -4204,7 +3679,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4205,
       "name": "TRAINER_POKEMANIAC_MARK_3",
       "native_table_index": 525,
       "ordinary_opponent": true,
@@ -4212,7 +3686,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4206,
       "name": "TRAINER_POKEMANIAC_HERMAN_2",
       "native_table_index": 526,
       "ordinary_opponent": true,
@@ -4220,7 +3693,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4207,
       "name": "TRAINER_POKEMANIAC_HERMAN_3",
       "native_table_index": 527,
       "ordinary_opponent": true,
@@ -4228,7 +3700,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4208,
       "name": "TRAINER_HIKER_TRENT_2",
       "native_table_index": 528,
       "ordinary_opponent": true,
@@ -4236,7 +3707,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4209,
       "name": "TRAINER_LASS_MEGAN_2",
       "native_table_index": 529,
       "ordinary_opponent": true,
@@ -4244,7 +3714,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4210,
       "name": "TRAINER_LASS_MEGAN_3",
       "native_table_index": 530,
       "ordinary_opponent": true,
@@ -4252,7 +3721,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4211,
       "name": "TRAINER_SUPER_NERD_GLENN_2",
       "native_table_index": 531,
       "ordinary_opponent": true,
@@ -4260,7 +3728,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4212,
       "name": "TRAINER_GAMER_RICH_2",
       "native_table_index": 532,
       "ordinary_opponent": true,
@@ -4268,7 +3735,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4213,
       "name": "TRAINER_BIKER_JAREN_2",
       "native_table_index": 533,
       "ordinary_opponent": true,
@@ -4276,7 +3742,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4214,
       "name": "TRAINER_FISHERMAN_ELLIOT_2",
       "native_table_index": 534,
       "ordinary_opponent": true,
@@ -4284,7 +3749,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4215,
       "name": "TRAINER_ROCKER_LUCA_2",
       "native_table_index": 535,
       "ordinary_opponent": true,
@@ -4292,7 +3756,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4216,
       "name": "TRAINER_BEAUTY_SHEILA_2",
       "native_table_index": 536,
       "ordinary_opponent": true,
@@ -4300,7 +3763,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4217,
       "name": "TRAINER_BIRD_KEEPER_ROBERT_2",
       "native_table_index": 537,
       "ordinary_opponent": true,
@@ -4308,7 +3770,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4218,
       "name": "TRAINER_BIRD_KEEPER_ROBERT_3",
       "native_table_index": 538,
       "ordinary_opponent": true,
@@ -4316,7 +3777,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4219,
       "name": "TRAINER_PICNICKER_SUSIE_2",
       "native_table_index": 539,
       "ordinary_opponent": true,
@@ -4324,7 +3784,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4220,
       "name": "TRAINER_PICNICKER_SUSIE_3",
       "native_table_index": 540,
       "ordinary_opponent": true,
@@ -4332,7 +3791,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4221,
       "name": "TRAINER_PICNICKER_SUSIE_4",
       "native_table_index": 541,
       "ordinary_opponent": true,
@@ -4340,7 +3798,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4222,
       "name": "TRAINER_BIKER_LUKAS_2",
       "native_table_index": 542,
       "ordinary_opponent": true,
@@ -4348,7 +3805,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4223,
       "name": "TRAINER_BIRD_KEEPER_BENNY_2",
       "native_table_index": 543,
       "ordinary_opponent": true,
@@ -4356,7 +3812,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4224,
       "name": "TRAINER_BIRD_KEEPER_BENNY_3",
       "native_table_index": 544,
       "ordinary_opponent": true,
@@ -4364,7 +3819,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4225,
       "name": "TRAINER_BIRD_KEEPER_MARLON_2",
       "native_table_index": 545,
       "ordinary_opponent": true,
@@ -4372,7 +3826,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4226,
       "name": "TRAINER_BIRD_KEEPER_MARLON_3",
       "native_table_index": 546,
       "ordinary_opponent": true,
@@ -4380,7 +3833,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4227,
       "name": "TRAINER_BEAUTY_GRACE_2",
       "native_table_index": 547,
       "ordinary_opponent": true,
@@ -4388,7 +3840,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4228,
       "name": "TRAINER_BIRD_KEEPER_CHESTER_2",
       "native_table_index": 548,
       "ordinary_opponent": true,
@@ -4396,7 +3847,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4229,
       "name": "TRAINER_BIRD_KEEPER_CHESTER_3",
       "native_table_index": 549,
       "ordinary_opponent": true,
@@ -4404,7 +3854,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4230,
       "name": "TRAINER_PICNICKER_BECKY_2",
       "native_table_index": 550,
       "ordinary_opponent": true,
@@ -4412,7 +3861,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4231,
       "name": "TRAINER_PICNICKER_BECKY_3",
       "native_table_index": 551,
       "ordinary_opponent": true,
@@ -4420,7 +3868,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4232,
       "name": "TRAINER_PICNICKER_BECKY_4",
       "native_table_index": 552,
       "ordinary_opponent": true,
@@ -4428,7 +3875,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4233,
       "name": "TRAINER_CRUSH_KIN_RON_MYA_2",
       "native_table_index": 553,
       "ordinary_opponent": true,
@@ -4436,7 +3882,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4234,
       "name": "TRAINER_CRUSH_KIN_RON_MYA_3",
       "native_table_index": 554,
       "ordinary_opponent": true,
@@ -4444,7 +3889,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4235,
       "name": "TRAINER_CRUSH_KIN_RON_MYA_4",
       "native_table_index": 555,
       "ordinary_opponent": true,
@@ -4452,7 +3896,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4236,
       "name": "TRAINER_BIKER_RUBEN_2",
       "native_table_index": 556,
       "ordinary_opponent": true,
@@ -4460,7 +3903,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4237,
       "name": "TRAINER_CUE_BALL_CAMRON_2",
       "native_table_index": 557,
       "ordinary_opponent": true,
@@ -4468,7 +3910,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4238,
       "name": "TRAINER_BIKER_JAXON_2",
       "native_table_index": 558,
       "ordinary_opponent": true,
@@ -4476,7 +3917,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4239,
       "name": "TRAINER_CUE_BALL_ISAIAH_2",
       "native_table_index": 559,
       "ordinary_opponent": true,
@@ -4484,7 +3924,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4240,
       "name": "TRAINER_CUE_BALL_COREY_2",
       "native_table_index": 560,
       "ordinary_opponent": true,
@@ -4492,7 +3931,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4241,
       "name": "TRAINER_BIRD_KEEPER_JACOB_2",
       "native_table_index": 561,
       "ordinary_opponent": true,
@@ -4500,7 +3938,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4242,
       "name": "TRAINER_BIRD_KEEPER_JACOB_3",
       "native_table_index": 562,
       "ordinary_opponent": true,
@@ -4508,7 +3945,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4243,
       "name": "TRAINER_SWIMMER_FEMALE_ALICE_2",
       "native_table_index": 563,
       "ordinary_opponent": true,
@@ -4516,7 +3952,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4244,
       "name": "TRAINER_SWIMMER_MALE_DARRIN_2",
       "native_table_index": 564,
       "ordinary_opponent": true,
@@ -4524,7 +3959,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4245,
       "name": "TRAINER_PICNICKER_MISSY_2",
       "native_table_index": 565,
       "ordinary_opponent": true,
@@ -4532,7 +3966,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4246,
       "name": "TRAINER_PICNICKER_MISSY_3",
       "native_table_index": 566,
       "ordinary_opponent": true,
@@ -4540,7 +3973,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4247,
       "name": "TRAINER_FISHERMAN_WADE_2",
       "native_table_index": 567,
       "ordinary_opponent": true,
@@ -4548,7 +3980,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4248,
       "name": "TRAINER_SWIMMER_MALE_JACK_2",
       "native_table_index": 568,
       "ordinary_opponent": true,
@@ -4556,7 +3987,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4249,
       "name": "TRAINER_SIS_AND_BRO_LIL_IAN_2",
       "native_table_index": 569,
       "ordinary_opponent": true,
@@ -4564,7 +3994,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4250,
       "name": "TRAINER_SIS_AND_BRO_LIL_IAN_3",
       "native_table_index": 570,
       "ordinary_opponent": true,
@@ -4572,7 +4001,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4251,
       "name": "TRAINER_SWIMMER_MALE_FINN_2",
       "native_table_index": 571,
       "ordinary_opponent": true,
@@ -4580,7 +4008,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4252,
       "name": "TRAINER_CRUSH_GIRL_SHARON_2",
       "native_table_index": 572,
       "ordinary_opponent": true,
@@ -4588,7 +4015,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4253,
       "name": "TRAINER_CRUSH_GIRL_SHARON_3",
       "native_table_index": 573,
       "ordinary_opponent": true,
@@ -4596,7 +4022,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4254,
       "name": "TRAINER_CRUSH_GIRL_TANYA_2",
       "native_table_index": 574,
       "ordinary_opponent": true,
@@ -4604,7 +4029,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4255,
       "name": "TRAINER_CRUSH_GIRL_TANYA_3",
       "native_table_index": 575,
       "ordinary_opponent": true,
@@ -4612,7 +4036,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4256,
       "name": "TRAINER_BLACK_BELT_SHEA_2",
       "native_table_index": 576,
       "ordinary_opponent": true,
@@ -4620,7 +4043,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4257,
       "name": "TRAINER_BLACK_BELT_SHEA_3",
       "native_table_index": 577,
       "ordinary_opponent": true,
@@ -4628,7 +4050,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4258,
       "name": "TRAINER_BLACK_BELT_HUGH_2",
       "native_table_index": 578,
       "ordinary_opponent": true,
@@ -4636,7 +4057,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4259,
       "name": "TRAINER_BLACK_BELT_HUGH_3",
       "native_table_index": 579,
       "ordinary_opponent": true,
@@ -4644,7 +4064,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4260,
       "name": "TRAINER_CRUSH_KIN_MIK_KIA_2",
       "native_table_index": 580,
       "ordinary_opponent": true,
@@ -4652,7 +4071,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4261,
       "name": "TRAINER_CRUSH_KIN_MIK_KIA_3",
       "native_table_index": 581,
       "ordinary_opponent": true,
@@ -4660,7 +4078,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4262,
       "name": "TRAINER_TUBER_AMIRA_2",
       "native_table_index": 582,
       "ordinary_opponent": true,
@@ -4668,7 +4085,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4263,
       "name": "TRAINER_TWINS_JOY_MEG_2",
       "native_table_index": 583,
       "ordinary_opponent": true,
@@ -4676,7 +4092,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4264,
       "name": "TRAINER_PAINTER_RAYNA_2",
       "native_table_index": 584,
       "ordinary_opponent": true,
@@ -4684,7 +4099,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4265,
       "name": "TRAINER_YOUNGSTER_DESTIN_2",
       "native_table_index": 585,
       "ordinary_opponent": true,
@@ -4692,7 +4106,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4266,
       "name": "TRAINER_PKMN_BREEDER_ALIZE_2",
       "native_table_index": 586,
       "ordinary_opponent": true,
@@ -4700,7 +4113,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4267,
       "name": "TRAINER_YOUNG_COUPLE_GIA_JES_2",
       "native_table_index": 587,
       "ordinary_opponent": true,
@@ -4708,7 +4120,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4268,
       "name": "TRAINER_YOUNG_COUPLE_GIA_JES_3",
       "native_table_index": 588,
       "ordinary_opponent": true,
@@ -4716,7 +4127,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4269,
       "name": "TRAINER_BIRD_KEEPER_MILO_2",
       "native_table_index": 589,
       "ordinary_opponent": true,
@@ -4724,7 +4134,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4270,
       "name": "TRAINER_BIRD_KEEPER_CHAZ_2",
       "native_table_index": 590,
       "ordinary_opponent": true,
@@ -4732,7 +4141,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4271,
       "name": "TRAINER_BIRD_KEEPER_HAROLD_2",
       "native_table_index": 591,
       "ordinary_opponent": true,
@@ -4740,7 +4148,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4272,
       "name": "TRAINER_SWIMMER_FEMALE_NICOLE_2",
       "native_table_index": 592,
       "ordinary_opponent": true,
@@ -4748,7 +4155,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4273,
       "name": "TRAINER_PSYCHIC_JACLYN_2",
       "native_table_index": 593,
       "ordinary_opponent": true,
@@ -4756,7 +4162,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4274,
       "name": "TRAINER_SWIMMER_MALE_SAMIR_2",
       "native_table_index": 594,
       "ordinary_opponent": true,
@@ -4764,7 +4169,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4275,
       "name": "TRAINER_HIKER_EARL_2",
       "native_table_index": 595,
       "ordinary_opponent": true,
@@ -4772,7 +4176,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4276,
       "name": "TRAINER_RUIN_MANIAC_LARRY_2",
       "native_table_index": 596,
       "ordinary_opponent": true,
@@ -4780,7 +4183,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4277,
       "name": "TRAINER_POKEMANIAC_HECTOR_2",
       "native_table_index": 597,
       "ordinary_opponent": true,
@@ -4788,7 +4190,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4278,
       "name": "TRAINER_PSYCHIC_DARIO_2",
       "native_table_index": 598,
       "ordinary_opponent": true,
@@ -4796,7 +4197,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4279,
       "name": "TRAINER_PSYCHIC_RODETTE_2",
       "native_table_index": 599,
       "ordinary_opponent": true,
@@ -4804,7 +4204,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4280,
       "name": "TRAINER_JUGGLER_MASON_2",
       "native_table_index": 600,
       "ordinary_opponent": true,
@@ -4812,7 +4211,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4281,
       "name": "TRAINER_PKMN_RANGER_NICOLAS_2",
       "native_table_index": 601,
       "ordinary_opponent": true,
@@ -4820,7 +4218,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4282,
       "name": "TRAINER_PKMN_RANGER_MADELINE_2",
       "native_table_index": 602,
       "ordinary_opponent": true,
@@ -4828,7 +4225,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4283,
       "name": "TRAINER_CRUSH_GIRL_CYNDY_2",
       "native_table_index": 603,
       "ordinary_opponent": true,
@@ -4836,7 +4232,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4284,
       "name": "TRAINER_TAMER_EVAN_2",
       "native_table_index": 604,
       "ordinary_opponent": true,
@@ -4844,7 +4239,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4285,
       "name": "TRAINER_PKMN_RANGER_JACKSON_2",
       "native_table_index": 605,
       "ordinary_opponent": true,
@@ -4852,7 +4246,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4286,
       "name": "TRAINER_PKMN_RANGER_KATELYN_2",
       "native_table_index": 606,
       "ordinary_opponent": true,
@@ -4860,7 +4253,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4287,
       "name": "TRAINER_COOLTRAINER_LEROY_2",
       "native_table_index": 607,
       "ordinary_opponent": true,
@@ -4868,7 +4260,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4288,
       "name": "TRAINER_COOLTRAINER_MICHELLE_2",
       "native_table_index": 608,
       "ordinary_opponent": true,
@@ -4876,7 +4267,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4289,
       "name": "TRAINER_COOL_COUPLE_LEX_NYA_2",
       "native_table_index": 609,
       "ordinary_opponent": true,
@@ -4884,7 +4274,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4290,
       "name": "TRAINER_BUG_CATCHER_COLTON_2",
       "native_table_index": 610,
       "ordinary_opponent": true,
@@ -4892,7 +4281,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4291,
       "name": "TRAINER_BUG_CATCHER_COLTON_3",
       "native_table_index": 611,
       "ordinary_opponent": true,
@@ -4900,7 +4288,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4292,
       "name": "TRAINER_BUG_CATCHER_COLTON_4",
       "native_table_index": 612,
       "ordinary_opponent": true,
@@ -4908,7 +4295,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4293,
       "name": "TRAINER_SWIMMER_MALE_MATTHEW_2",
       "native_table_index": 613,
       "ordinary_opponent": true,
@@ -4916,7 +4302,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4294,
       "name": "TRAINER_SWIMMER_MALE_TONY_2",
       "native_table_index": 614,
       "ordinary_opponent": true,
@@ -4924,7 +4309,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4295,
       "name": "TRAINER_SWIMMER_FEMALE_MELISSA_2",
       "native_table_index": 615,
       "ordinary_opponent": true,
@@ -4932,7 +4316,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4296,
       "name": "TRAINER_ELITE_FOUR_LORELEI_2",
       "native_table_index": 616,
       "ordinary_opponent": true,
@@ -4940,7 +4323,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4297,
       "name": "TRAINER_ELITE_FOUR_BRUNO_2",
       "native_table_index": 617,
       "ordinary_opponent": true,
@@ -4948,7 +4330,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4298,
       "name": "TRAINER_ELITE_FOUR_AGATHA_2",
       "native_table_index": 618,
       "ordinary_opponent": true,
@@ -4956,7 +4337,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4299,
       "name": "TRAINER_ELITE_FOUR_LANCE_2",
       "native_table_index": 619,
       "ordinary_opponent": true,
@@ -4964,7 +4344,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4300,
       "name": "TRAINER_CHAMPION_REMATCH_SQUIRTLE",
       "native_table_index": 620,
       "ordinary_opponent": true,
@@ -4972,7 +4351,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4301,
       "name": "TRAINER_CHAMPION_REMATCH_BULBASAUR",
       "native_table_index": 621,
       "ordinary_opponent": true,
@@ -4980,7 +4358,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4302,
       "name": "TRAINER_CHAMPION_REMATCH_CHARMANDER",
       "native_table_index": 622,
       "ordinary_opponent": true,
@@ -4988,7 +4365,6 @@
     },
     {
       "content_namespace": "kanto",
-      "default_defeat_flag_id": 4303,
       "name": "TRAINER_CUE_BALL_PAXTON",
       "native_table_index": 623,
       "ordinary_opponent": true,

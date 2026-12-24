@@ -267,8 +267,27 @@ def generated_identifier(prefix, name):
     return result
 
 
+# Where the flag blocks go, in place of the lock's numbers, which leave no room after the flags in flags.h. A map
+# stores a hidden item's flag in 13 bits, counted from FLAG_HIDDEN_ITEMS_START, so Kanto's can't start much higher.
+FLAG_BLOCKS = {"kanto_native_flags": 0x1C00, "feature_binding_flags": 0x2500}
+
+
+def move_flag_blocks(lock):
+    moves = [(bank["first"], bank["last"], FLAG_BLOCKS[bank["name"]] - bank["first"])
+             for bank in lock["reservations"] if bank["name"] in FLAG_BLOCKS]
+    def moved(number):
+        return number + next((by for first, last, by in moves if first <= number <= last), 0)
+    reservations = [dict(bank, first=moved(bank["first"]), last=moved(bank["last"]))
+                    if bank["name"] in FLAG_BLOCKS else bank for bank in lock["reservations"]]
+    entries = [dict(entry, assigned_id=moved(entry["assigned_id"])) if entry["kind"] == "flag" else entry
+               for entry in lock["entries"]]
+    return dict(lock, reservations=reservations, entries=entries)
+
+
 def emit_locked(lock, registry, output, source):
     """Emit identifiers and routing facts only. No allocation or gameplay dispatch."""
+    lock_sha256 = hashlib.sha256(canonical(lock)).hexdigest()
+    lock = move_flag_blocks(lock)
     output.mkdir(parents=True, exist_ok=True)
     files = {"include/constants/admg_state_ids.h", "src/data/admg_state_routes.h",
              "tools/admg101/state-operands.json"}
@@ -333,8 +352,8 @@ def emit_locked(lock, registry, output, source):
             if name in definitions and definitions[name] != entry["id"]:
                 raise ValueError("conflicting generated state authority: " + name)
             definitions[name] = entry["id"]
-    # The flags Kanto shares with Hoenn go by name, because raising MAX_TRAINERS_COUNT_EMERALD moves them in flags.h
-    shared = {entry["generated"]: entry["canonical_target"] for entry in flags.values()
+    # What Kanto shares with Hoenn goes by name, because a hack can renumber it in flags.h or vars.h
+    shared = {entry["generated"]: entry["canonical_target"] for entry in [*flags.values(), *variables.values()]
               if entry["route"] == "canonical_alias"}
     for name, value in sorted(definitions.items()):
         header.append(f"#define {name} {shared.get(name) or f'0x{value:04X}'}")
@@ -342,7 +361,26 @@ def emit_locked(lock, registry, output, source):
     defined = {name: value for header_name in ("flags.h", "vars.h") for name, value in re.findall(
         r"^[ \t]*#[ \t]*define[ \t]+((?:FLAG|VAR)_\w+)[ \t]+(\S+)",
         (source / "include/constants" / header_name).read_text(encoding="utf-8"), re.M)}
-    frlg_flags = {name for name, value in defined.items() if name.startswith("FLAG_") and value == "0"}
+    macros = {}
+    for header_name in ("opponents.h", "flags.h", "vars.h"):
+        text = (source / "include/constants" / header_name).read_text(encoding="utf-8")
+        for name, value in re.findall(r"^[ \t]*#[ \t]*define[ \t]+(\w+)[ \t]+(.+)", text, re.M):
+            macros[name] = re.split(r"//|/\*", value)[0]
+    def number(name):
+        try:
+            return evaluate(name, macros)
+        except ValueError:  # a value that uses names from other headers, which these checks leave out
+            return None
+    flag_numbers = {name: number(name) for name in defined if name.startswith("FLAG_")}
+    # The game ignores a flag past the count, and one with a Kanto flag's number would be that flag
+    count = number("FLAGS_COUNT")
+    past = sorted(name for name, value in flag_numbers.items()
+                  if None not in (count, value) and count <= value < banks["flag_special"]["first"])
+    if past:
+        raise ValueError(f"flags.h has flags from FLAGS_COUNT (0x{count:X}) up: {', '.join(past)}. "
+                         "Raise FLAGS_COUNT past them. A flag has to be below "
+                         f"0x{FLAG_BLOCKS['kanto_native_flags']:X}, where Kanto's start")
+    frlg_flags = {name for name, value in flag_numbers.items() if value == 0}
     frlg_vars = set(re.findall(r"#define\s+(VAR_\w+)\s+0x",
                                (source / "include/constants/vars_frlg.h").read_text(encoding="utf-8")))
     emerald_vars = {name for name in defined if name.startswith("VAR_")}
@@ -357,11 +395,15 @@ def emit_locked(lock, registry, output, source):
         lines = []
         for name in sorted(names):
             entry = lock_names.get(name)
+            if entry is None and name in frlg_flags:
+                continue
             if entry is None:
                 raise ValueError("FireRed-only name without a lock identity: " + name)
             if entry["route"] == "service_transient":
                 continue
-            if entry["route"] == "kanto_bank":
+            if entry["route"] == "canonical_alias":
+                value = entry["canonical_target"]
+            elif entry["route"] == "kanto_bank":
                 generated = generated_identifier("ADMG_KANTO_", name)
                 if generated not in definitions:
                     raise ValueError("missing generated namespace identifier: " + generated)
@@ -392,8 +434,6 @@ def emit_locked(lock, registry, output, source):
         for kind, bank, first in (("flag", "flag_hoenn", 0x20), ("var", "var_hoenn", 0x4020)))
     # Hoenn's story sets none of these, so what is in one is a mod's. A hack that takes one gives it a name of its own.
     # The list has numbers because ADMG-101 offers mods the flags and vars whose names no source file has
-    macros = {name: value.split("//")[0].strip() for header_name in ("opponents.h", "flags.h", "vars.h")
-              for name, value in read_macros(source / "include/constants" / header_name).items()}
     unused_flags, unused_vars = (sorted(evaluate(macros[name], macros) for name in defined if name.startswith(prefix))
                                  for prefix in ("FLAG_UNUSED_", "VAR_UNUSED_"))
     # Compiler operand classification uses the same approved backing domains
@@ -440,18 +480,23 @@ def emit_locked(lock, registry, output, source):
               f"#define ADMG_UNION_NATIVE_FIRST {transient[0]}", f"#define ADMG_UNION_NATIVE_LAST {transient[-1]}",
               "#define ADMG_UNION_STORAGE_BYTES 2", "#define ADMG_KANTO_DAILY_FIRST 912", "#define ADMG_KANTO_DAILY_COUNT 64", ""]
     catalog = {"format": "admg101-state-operands", "source_commit": PIN,
-               "lock_sha256": hashlib.sha256(canonical(lock)).hexdigest(),
+               "lock_sha256": lock_sha256,
                "flags": flags, "vars": variables, "legacy_constants": lock["legacy_constants"],
                "source_spelling_aliases": source_spellings,
                "reserved_flag_mirrors": reserved_flags, "reserved_var_mirrors": reserved_vars,
                "map_fields": {"object_events.flag": "flag", "coord_events.var": "var", "bg_events.hidden_item.flag": "flag"},
                "runtime_map_inference": False, "gameplay_activation": "none"}
+    # A Kanto map that uses one of these would get flag 0, so the build refuses it there
+    catalog["flags_without_a_number"] = sorted(frlg_flags - lock_names.keys())
+    text = (source / "include/constants/regions.h").read_text(encoding="utf-8")
+    text = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.S)
+    regions = set(re.findall(r"^[ \t]*(REGION_\w+)[ \t]*(?:=[^,\n]*)?(?:,|$)", text, re.M)) - {"REGION_NONE"}
     catalog["map_owners"] = {}
     for path in sorted(source.glob("data/maps/*/map.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         region = data.get("region", "REGION_HOENN")
-        if region not in {"REGION_HOENN", "REGION_KANTO"}:
-            raise ValueError("unclassified map source owner: " + str(path))
+        if region not in regions:
+            raise ValueError(f"{path.as_posix()} has a region that include/constants/regions.h doesn't list: {region}")
         catalog["map_owners"][path.parent.name] = {"owner": "kanto" if region == "REGION_KANTO" else "hoenn"}
     for name, data in [("include/constants/admg_state_ids.h", "\n".join(header).encode()),
                        ("src/data/admg_state_routes.h", "\n".join(routes).encode()),

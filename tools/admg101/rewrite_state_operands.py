@@ -2,7 +2,7 @@
 
 Source-owner rules use the emitted map catalogue and reviewed mixed labels.
 The tool never rewrites weather, trainer IDs, text, comparison constants or C.
-Unknown named state operands in owned code fail, rather than silently staying zero.
+A name the catalogue doesn't list is the hack's own, or one of Hoenn's, and stays as it is.
 """
 import argparse
 import hashlib
@@ -115,10 +115,12 @@ def rewrite(text, catalog, rules, initial_source):
                         if kind != "state" and kind != actual:
                             raise ValueError(f"wrong state operand kind at {source}:{number}")
                         table = catalog["flags" if actual == "flag" else "vars"]
-                        if name not in table:
-                            raise ValueError(f"unresolved native state symbol {name} at {source}:{number}")
-                        row = table[name]
+                        if name in catalog["flags_without_a_number"]:
+                            raise ValueError(f"{source}:{number} uses {name}, which is 0 in flags.h; give it a number")
                         recognized.append(name)
+                        if name not in table:
+                            return name
+                        row = table[name]
                         records.append({"file": source, "line": number, "command": match[2], "operand": index,
                                         "owner": owner, "name": name, "generated": row["generated"], "id": row["id"]})
                         return row["generated"]
