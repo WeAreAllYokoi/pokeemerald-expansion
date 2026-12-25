@@ -23,22 +23,22 @@ You can edit, move and delete existing maps, layouts and tilesets too. See
 
 ## Put a map in another region
 
-A map's region comes from its place on the region map, called its map section. To add a town in Johto:
+A map's region comes from its place on the region map, called its map section. To add a town in Sinnoh:
 
 1. Add a section at the end of `src/data/region_map/region_map_sections.json`:
 
    ```json
    {
-     "id": "MAPSEC_NEW_BARK_TOWN",
-     "name": "NEW BARK TOWN",
-     "region": "REGION_JOHTO"
+     "id": "MAPSEC_TWINLEAF_TOWN",
+     "name": "TWINLEAF TOWN",
+     "region": "REGION_SINNOH"
    }
    ```
 
-2. In the map's `map.json`, set `"region_map_section": "MAPSEC_NEW_BARK_TOWN"` and `"region": "REGION_JOHTO"`. In
+2. In the map's `map.json`, set `"region_map_section": "MAPSEC_TWINLEAF_TOWN"` and `"region": "REGION_SINNOH"`. In
    Porymap, `region` is a custom field.
 
-`include/constants/regions.h` lists the regions. The game now knows the player is in Johto there, for example when a
+`include/constants/regions.h` lists the regions. The game now knows the player is in Sinnoh there, for example when a
 Pokémon evolves differently by region. The map's name shows as usual. The region map still shows Hoenn, because this
 fork has no art for other regions.
 
@@ -109,9 +109,14 @@ either for a region, delete `test/region.c` and both `#if TESTING` parts of `src
            .plotItems = sSinnohPlotItems,
            .plotItemsCount = ARRAY_COUNT(sSinnohPlotItems),
            ADMG_REGION_TRAINER_TABLE(sSinnohTrainers),
+           .rivalName = COMPOUND_STRING("BARRY"),
        },
    };
    ```
+
+   Leave out `.rivalName` if the player doesn't name a rival. With it, up to 7 letters, `special NameRegionRival` in a
+   script opens the naming screen, and `{RIVAL}` in the region's text is the name the player chose. The screen shows
+   Kanto's rival unless `.rivalIcon` and `.rivalIconPalette` give another, as Johto's do.
 
 6. Add two functions that scripts can call. Put them in a `.c` file that includes `global.h` and `admg_region.h`:
 

@@ -86,6 +86,17 @@ ADMG_Word ADMG_GetRegionSlot(ADMG_Word region)
     return slot;
 }
 
+bool32 ADMG_IsInAddedRegion(void)
+{
+    return ADMG_GetRegionSlot(GetCurrentRegion()) < ADMG_REGION_SLOTS;
+}
+
+u8 *ADMG_GetRegionRivalName(void)
+{
+    u32 slot = ADMG_GetRegionSlot(GetCurrentRegion());
+    return slot < ADMG_REGION_SLOTS ? gADMG_RegionStates[slot].rivalName : NULL;
+}
+
 // Hoenn's reset is a new game's own, and so is Kanto's in an FRLG build
 static bool32 CanInitRegionalContent(ADMG_Word region)
 {
@@ -127,13 +138,28 @@ static void TakePlotItems(const enum Item *items, u32 itemsCount)
     CompactPCItems();
 }
 
+static bool32 IsAnyAddedRegionInitialized(void)
+{
+    for (u32 slot = 0; slot < ADMG_REGION_SLOTS; slot++)
+    {
+        if (gADMG_Regions[slot].region != REGION_NONE && ADMG_IsRegionInitialized(gADMG_Regions[slot].region))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static ADMG_Word RestartHoenn(void)
 {
+    // An added region's story may have given the PokéNav, and wouldn't give it again
+    bool32 keepsPokenav = FlagGet(FLAG_SYS_POKENAV_GET) && IsAnyAddedRegionInitialized();
+
     // 1 is a contest going on. It stays at 2 after one, until the player goes outside
     if (!ADMG_CanChangeBelongings() || VarGet(VAR_CONTEST_HALL_STATE) == 1)
         return ADMG_REGION_INIT_REFUSED;
 
     ADMG_ClearHoennProgress();
+    if (keepsPokenav)
+        FlagSet(FLAG_SYS_POKENAV_GET);
     InitSeedotSizeRecord();
     TakePlotItems(sHoennPlotItems, ARRAY_COUNT(sHoennPlotItems));
 #if FREE_MATCH_CALL == FALSE

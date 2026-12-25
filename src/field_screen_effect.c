@@ -1,4 +1,5 @@
 #include "global.h"
+#include "regions.h"
 #include "admg_region.h"
 #include "cable_club.h"
 #include "event_data.h"
@@ -1479,7 +1480,9 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
             }
             if (gTasks[taskId].tIsPlayerHouse)
             {
-                if (ADMG_IsFrlgContext())
+                if (GetCurrentRegion() == REGION_JOHTO)
+                    StringCopy(gStringVar1, COMPOUND_STRING("PROF.ELM"));
+                else if (ADMG_IsFrlgContext())
                     StringCopy(gStringVar1, COMPOUND_STRING("PROF. OAK"));
                 else
                     StringCopy(gStringVar1, COMPOUND_STRING("PROF. BIRCH"));

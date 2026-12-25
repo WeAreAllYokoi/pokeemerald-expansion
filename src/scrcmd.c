@@ -2198,6 +2198,15 @@ bool8 ScrCmd_bufferspeciesname(struct ScriptContext *ctx)
     return FALSE;
 }
 
+// Called with callnative by the script macro buffermoncategory
+void BufferMonCategory(struct ScriptContext *ctx)
+{
+    u8 stringVarIndex = ScriptReadByte(ctx);
+    enum Species species = VarGet(ScriptReadHalfword(ctx));
+
+    StringCopy(GetStringVar(stringVarIndex), GetSpeciesCategory(species));
+}
+
 bool8 ScrCmd_bufferleadmonspeciesname(struct ScriptContext *ctx)
 {
     u8 stringVarIndex = ScriptReadByte(ctx);

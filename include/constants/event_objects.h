@@ -413,6 +413,18 @@ enum
     OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG,
     OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG,
     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
+    OBJ_EVENT_GFX_FAT_MAN_HNS,
+    OBJ_EVENT_GFX_LASS_HNS,
+    OBJ_EVENT_GFX_LITTLE_BOY_HNS,
+    OBJ_EVENT_GFX_MOM_HNS,
+    OBJ_EVENT_GFX_OFFICER_HNS,
+    OBJ_EVENT_GFX_SCIENTIST_F_HNS,
+    OBJ_EVENT_GFX_SCIENTIST_M_HNS,
+    OBJ_EVENT_GFX_WOMAN_1_HNS,
+    OBJ_EVENT_GFX_WOMAN_2_HNS,
+    OBJ_EVENT_GFX_WOMAN_3_HNS,
+    OBJ_EVENT_GFX_ELM_HNS,
+    OBJ_EVENT_GFX_SILVER_HNS,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -617,6 +629,12 @@ enum
 #define OBJ_EVENT_PAL_TAG_NEON_LIGHT              0x8004
 // Not a real OW palette tag; used for the white flash applied to followers
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
+#define OBJ_EVENT_PAL_TAG_NPC_1_HNS               0x1170
+#define OBJ_EVENT_PAL_TAG_NPC_3_HNS               0x1172
+#define OBJ_EVENT_PAL_TAG_SCIENTIST_F_HNS         0x118C
+#define OBJ_EVENT_PAL_TAG_NPC_4_HNS               0x1173
+#define OBJ_EVENT_PAL_TAG_ELM_HNS                 0x1178
+#define OBJ_EVENT_PAL_TAG_SILVER_HNS              0x118E
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 // This + localId is used as the tileTag

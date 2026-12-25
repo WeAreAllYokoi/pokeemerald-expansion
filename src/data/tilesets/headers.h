@@ -1538,3 +1538,57 @@ const struct Tileset gTileset_HallOfFame =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Johto_Building_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Johto_Building_Hns,
+    .palettes = gTilesetPalettes_Johto_Building_Hns,
+    .metatiles = gMetatiles_Johto_Building_Hns,
+    .metatileAttributes = gMetatileAttributes_Johto_Building_Hns,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Johto_General_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Johto_General_Hns,
+    .palettes = gTilesetPalettes_Johto_General_Hns,
+    .metatiles = gMetatiles_Johto_General_Hns,
+    .metatileAttributes = gMetatileAttributes_Johto_General_Hns,
+    .callback = InitTilesetAnim_JohtoGeneral,
+};
+
+const struct Tileset gTileset_House_Lab_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_House_Lab_Hns,
+    .palettes = gTilesetPalettes_House_Lab_Hns,
+    .metatiles = gMetatiles_House_Lab_Hns,
+    .metatileAttributes = gMetatileAttributes_House_Lab_Hns,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_NewBarkTown_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_NewBarkTown_Hns,
+    .palettes = gTilesetPalettes_NewBarkTown_Hns,
+    .metatiles = gMetatiles_NewBarkTown_Hns,
+    .metatileAttributes = gMetatileAttributes_NewBarkTown_Hns,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PlayersHouse_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PlayersHouse_Hns,
+    .palettes = gTilesetPalettes_PlayersHouse_Hns,
+    .metatiles = gMetatiles_PlayersHouse_Hns,
+    .metatileAttributes = gMetatileAttributes_PlayersHouse_Hns,
+    .callback = NULL,
+};

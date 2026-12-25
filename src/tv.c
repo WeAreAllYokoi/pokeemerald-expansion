@@ -4,6 +4,7 @@
 #include "overworld.h"
 #include "random.h"
 #include "event_data.h"
+#include "admg_region.h"
 #include "admg_state.h"
 #include "fieldmap.h"
 #include "field_camera.h"
@@ -77,6 +78,7 @@ static EWRAM_DATA ALIGNED(4) u8 sTVShowState = 0;
 
 static void ClearPokeNews(void);
 static u8 GetTVGroupByShowId(u8);
+static u32 GetTVMetatileId(bool32 isOn);
 static void SetTVMetatilesOnMap(int, int, u16);
 static u8 FindAnyPokeNewsOnTheAir(void);
 static void TakeGabbyAndTyOffTheAir(void);
@@ -756,11 +758,14 @@ u8 FindAnyTVShowOnTheAir(void)
 
 void UpdateTVScreensOnMap(int width, int height)
 {
+    // Hoenn's programs are what a lit screen shows
+    if (ADMG_IsInAddedRegion())
+        return;
     FlagSet(FLAG_SYS_TV_WATCH);
     switch (CheckForPlayersHouseNews())
     {
     case PLAYERS_HOUSE_TV_LATI:
-        SetTVMetatilesOnMap(width, height, METATILE_Building_TV_On);
+        SetTVMetatilesOnMap(width, height, GetTVMetatileId(TRUE));
         break;
     case PLAYERS_HOUSE_TV_MOVIE:
         // Don't flash TV for movie text in player's house
@@ -770,15 +775,22 @@ void UpdateTVScreensOnMap(int width, int height)
         if (gSaveBlock1Ptr->location.mapId == MAP_LILYCOVE_CITY_COVE_LILY_MOTEL_1F)
         {
             // NPC in Lilycove Hotel is always watching TV
-            SetTVMetatilesOnMap(width, height, METATILE_Building_TV_On);
+            SetTVMetatilesOnMap(width, height, GetTVMetatileId(TRUE));
         }
         else if (FlagGet(FLAG_SYS_TV_START) && (FindAnyTVShowOnTheAir() != 0xFF || FindAnyPokeNewsOnTheAir() != 0xFF || IsGabbyAndTyShowOnTheAir()))
         {
             FlagClear(FLAG_SYS_TV_WATCH);
-            SetTVMetatilesOnMap(width, height, METATILE_Building_TV_On);
+            SetTVMetatilesOnMap(width, height, GetTVMetatileId(TRUE));
         }
         break;
     }
+}
+
+static u32 GetTVMetatileId(bool32 isOn)
+{
+    if (gMapHeader.mapLayout->layoutVersion == LAYOUT_VERSION_HNS)
+        return isOn ? METATILE_JohtoBuildingHns_TV_On : METATILE_JohtoBuildingHns_TV_Off;
+    return isOn ? METATILE_Building_TV_On : METATILE_Building_TV_Off;
 }
 
 static void SetTVMetatilesOnMap(int width, int height, u16 metatileId)
@@ -798,13 +810,13 @@ static void SetTVMetatilesOnMap(int width, int height, u16 metatileId)
 
 void TurnOffTVScreen(void)
 {
-    SetTVMetatilesOnMap(gBackupMapLayout.width, gBackupMapLayout.height, METATILE_Building_TV_Off);
+    SetTVMetatilesOnMap(gBackupMapLayout.width, gBackupMapLayout.height, GetTVMetatileId(FALSE));
     DrawWholeMapView();
 }
 
 void TurnOnTVScreen(void)
 {
-    SetTVMetatilesOnMap(gBackupMapLayout.width, gBackupMapLayout.height, METATILE_Building_TV_On);
+    SetTVMetatilesOnMap(gBackupMapLayout.width, gBackupMapLayout.height, GetTVMetatileId(TRUE));
     DrawWholeMapView();
 }
 

@@ -1034,6 +1034,8 @@ extern const u32 gItemIcon_Tatsugirinite[];
 extern const u16 gItemIconPalette_Tatsugirinite[];
 extern const u32 gItemIcon_Glimmoranite[];
 extern const u16 gItemIconPalette_Glimmoranite[];
+extern const u32 gItemIcon_MysteryEgg[];
+extern const u16 gItemIconPalette_MysteryEgg[];
 
 // Gems
 extern const u32 gItemIcon_TypeGem[];

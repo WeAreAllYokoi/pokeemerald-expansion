@@ -210,9 +210,10 @@ class HackEdits(unittest.TestCase):
         names = [f"{folder}/region_map_sections.json", f"{folder}/region_map_sections.json.txt", "entries.h"]
         subprocess.run([str(JSONPROC), *names], cwd=self.tree, check=True)
         regions = self.text("entries.h").split("gMapSectionRegions[MAPSEC_COUNT]")[1].split("};")[0]
-        self.assertEqual(
-            [line.strip() for line in regions.splitlines() if "[" in line], ["[MAPSEC_NEW] = REGION_JOHTO,"]
-        )
+        listed = [line.strip() for line in regions.splitlines() if "[" in line]
+        self.assertEqual(listed.count("[MAPSEC_NEW] = REGION_JOHTO,"), 1)
+        # Hoenn's and Kanto's sections have no region of their own in the file, so they aren't listed
+        self.assertFalse([line for line in listed if "MAPSEC_LITTLEROOT_TOWN" in line or "MAPSEC_PALLET_TOWN" in line])
 
     @unittest.skipUnless(JSONPROC.exists(), "jsonproc isn't built")
     def test_map_sections_past_the_first_256(self):

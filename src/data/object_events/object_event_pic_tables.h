@@ -2492,3 +2492,50 @@ static const struct SpriteFrameImage sPicTable_MomFrlg[] = {
     overworld_frame(gObjectEventPic_MomFrlg, 2, 4, 2),
 };
 
+static const struct SpriteFrameImage sPicTable_FatMan_hns[] = {
+    overworld_ascending_frames(gObjectEventPic_FatMan_hns, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Lass_hns[] = {
+    overworld_ascending_frames(gObjectEventPic_Lass_hns, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_LittleBoy_hns[] = {
+    overworld_ascending_frames(gObjectEventPic_LittleBoy_hns, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Mom_hns[] = {
+    overworld_ascending_frames(gObjectEventPic_Mom_hns, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Officer_hns[] = {
+    overworld_ascending_frames(gObjectEventPic_Officer_hns, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_ScientistF_hns[] = {
+    overworld_ascending_frames(gObjectEventPic_ScientistF_hns, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_ScientistM_hns[] = {
+    overworld_ascending_frames(gObjectEventPic_ScientistM_hns, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Woman1_hns[] = {
+    overworld_ascending_frames(gObjectEventPic_Woman1_hns, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Woman2_hns[] = {
+    overworld_ascending_frames(gObjectEventPic_Woman2_hns, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Woman3_hns[] = {
+    overworld_ascending_frames(gObjectEventPic_Woman3_hns, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Elm_hns[] = {
+    overworld_ascending_frames(gObjectEventPic_Elm_hns, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Silver_hns[] = {
+    overworld_ascending_frames(gObjectEventPic_Silver_hns, 2, 4),
+};

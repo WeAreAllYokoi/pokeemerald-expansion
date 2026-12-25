@@ -133,6 +133,10 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 ### Character Creation Sprite Credits:
 - [flinkerflitzer](https://flinkerflitzer.itch.io/pokemon-gen-3-trainer)
 
+### Johto Credits:
+Johto's maps, story, art and music come from [Pokémon Heart & Soul](https://github.com/PokemonHnS-Development/pokehns-expansion),
+which lists the people who made it in [its credits](https://pokemonhns-development.github.io/pokehns-expansion-documentation/credits.html).
+
 ## Resources
 - [Sugimori Palettes and Sprites](https://www.pokecommunity.com/showthread.php?t=336945)
 - [DS Style Gen VI Sprites](https://www.pokecommunity.com/showthread.php?t=314422)

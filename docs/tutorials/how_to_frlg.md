@@ -67,6 +67,8 @@ Additionally, maps must have a `layout_version` that you manually include in `la
 
 Similarly to the `region` attribute, if a map in `layouts.json` does not have a `layout_version`, it will default to the game being compiled.
 
+Maps from Heart & Soul use `"layout_version": "hns"`. Their tilesets have FRLG's size, 640 blocks and 7 palettes in the primary one, but store each block's behavior as Emerald does. Their borders are always 2x2, so leave out `border_width` and `border_height`.
+
 Lastly, you cannot properly access map inside a vanilla map group from a different game. If you create a new map in a Fire Red map group (such as `gMapGroup_TownsAndRoutes_Frlg`), you cannot warp or connect to it from an Emerald map in game, and vice versa. It is recommended to either put them in existing, fitting map groups, or create a new map group. 
 
 ## Migrating FRLG tilesets

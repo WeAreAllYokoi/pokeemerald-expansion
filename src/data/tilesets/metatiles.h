@@ -405,3 +405,17 @@ const u16 gMetatileAttributes_PokemonLeague[] = INCBIN_U16("data/tilesets/second
 const u16 gMetatiles_HallOfFame[] = INCBIN_U16("data/tilesets/secondary/hall_of_fame_frlg/metatiles.bin");
 const u16 gMetatileAttributes_HallOfFame[] = INCBIN_U16("data/tilesets/secondary/hall_of_fame_frlg/metatile_attributes.bin");
 
+const u16 gMetatiles_Johto_Building_Hns[] = INCBIN_U16("data/tilesets/primary/johto_building_hns/metatiles.bin");
+const u16 gMetatileAttributes_Johto_Building_Hns[] = INCBIN_U16("data/tilesets/primary/johto_building_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_Johto_General_Hns[] = INCBIN_U16("data/tilesets/primary/johto_general_hns/metatiles.bin");
+const u16 gMetatileAttributes_Johto_General_Hns[] = INCBIN_U16("data/tilesets/primary/johto_general_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_House_Lab_Hns[] = INCBIN_U16("data/tilesets/secondary/house_lab_hns/metatiles.bin");
+const u16 gMetatileAttributes_House_Lab_Hns[] = INCBIN_U16("data/tilesets/secondary/house_lab_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_NewBarkTown_Hns[] = INCBIN_U16("data/tilesets/secondary/new_bark_town_hns/metatiles.bin");
+const u16 gMetatileAttributes_NewBarkTown_Hns[] = INCBIN_U16("data/tilesets/secondary/new_bark_town_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_PlayersHouse_Hns[] = INCBIN_U16("data/tilesets/secondary/players_house_hns/metatiles.bin");
+const u16 gMetatileAttributes_PlayersHouse_Hns[] = INCBIN_U16("data/tilesets/secondary/players_house_hns/metatile_attributes.bin");

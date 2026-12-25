@@ -1432,3 +1432,94 @@ void InitTilesetAnim_CeladonGym(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_CeladonGym;
 }
 
+// Johto's general tileset, from Heart & Soul
+static const u16 sJohtoGeneral_Flower_Frame0[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/flower/0.png", ".4bpp");
+static const u16 sJohtoGeneral_Flower_Frame1[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/flower/1.png", ".4bpp");
+static const u16 sJohtoGeneral_Flower_Frame2[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/flower/2.png", ".4bpp");
+static const u16 sJohtoGeneral_Flower_Frame3[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/flower/3.png", ".4bpp");
+static const u16 sJohtoGeneral_Flower_Frame4[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/flower/4.png", ".4bpp");
+static const u16 *const sJohtoGeneral_Flower[] = {
+    sJohtoGeneral_Flower_Frame0,
+    sJohtoGeneral_Flower_Frame1,
+    sJohtoGeneral_Flower_Frame2,
+    sJohtoGeneral_Flower_Frame3,
+    sJohtoGeneral_Flower_Frame4
+};
+static const u16 sJohtoGeneral_WaterCurrentLandWatersEdge_Frame0[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/water_current_landwatersedge/0.png", ".4bpp");
+static const u16 sJohtoGeneral_WaterCurrentLandWatersEdge_Frame1[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/water_current_landwatersedge/1.png", ".4bpp");
+static const u16 sJohtoGeneral_WaterCurrentLandWatersEdge_Frame2[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/water_current_landwatersedge/2.png", ".4bpp");
+static const u16 sJohtoGeneral_WaterCurrentLandWatersEdge_Frame3[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/water_current_landwatersedge/3.png", ".4bpp");
+static const u16 sJohtoGeneral_WaterCurrentLandWatersEdge_Frame4[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/water_current_landwatersedge/4.png", ".4bpp");
+static const u16 sJohtoGeneral_WaterCurrentLandWatersEdge_Frame5[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/water_current_landwatersedge/5.png", ".4bpp");
+static const u16 sJohtoGeneral_WaterCurrentLandWatersEdge_Frame6[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/water_current_landwatersedge/6.png", ".4bpp");
+static const u16 sJohtoGeneral_WaterCurrentLandWatersEdge_Frame7[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/water_current_landwatersedge/7.png", ".4bpp");
+static const u16 *const sJohtoGeneral_WaterCurrentLandWatersEdge[] = {
+    sJohtoGeneral_WaterCurrentLandWatersEdge_Frame0,
+    sJohtoGeneral_WaterCurrentLandWatersEdge_Frame1,
+    sJohtoGeneral_WaterCurrentLandWatersEdge_Frame2,
+    sJohtoGeneral_WaterCurrentLandWatersEdge_Frame3,
+    sJohtoGeneral_WaterCurrentLandWatersEdge_Frame4,
+    sJohtoGeneral_WaterCurrentLandWatersEdge_Frame5,
+    sJohtoGeneral_WaterCurrentLandWatersEdge_Frame6,
+    sJohtoGeneral_WaterCurrentLandWatersEdge_Frame7
+};
+static const u16 sJohtoGeneral_SandWatersEdge_Frame0[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/sandwatersedge/0.png", ".4bpp");
+static const u16 sJohtoGeneral_SandWatersEdge_Frame1[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/sandwatersedge/1.png", ".4bpp");
+static const u16 sJohtoGeneral_SandWatersEdge_Frame2[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/sandwatersedge/2.png", ".4bpp");
+static const u16 sJohtoGeneral_SandWatersEdge_Frame3[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/sandwatersedge/3.png", ".4bpp");
+static const u16 sJohtoGeneral_SandWatersEdge_Frame4[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/sandwatersedge/4.png", ".4bpp");
+static const u16 sJohtoGeneral_SandWatersEdge_Frame5[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/sandwatersedge/5.png", ".4bpp");
+static const u16 sJohtoGeneral_SandWatersEdge_Frame6[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/sandwatersedge/6.png", ".4bpp");
+static const u16 sJohtoGeneral_SandWatersEdge_Frame7[] = INCGFX_U16("data/tilesets/primary/johto_general_hns/anim/sandwatersedge/7.png", ".4bpp");
+static const u16 *const sJohtoGeneral_SandWatersEdge[] = {
+    sJohtoGeneral_SandWatersEdge_Frame0,
+    sJohtoGeneral_SandWatersEdge_Frame1,
+    sJohtoGeneral_SandWatersEdge_Frame2,
+    sJohtoGeneral_SandWatersEdge_Frame3,
+    sJohtoGeneral_SandWatersEdge_Frame4,
+    sJohtoGeneral_SandWatersEdge_Frame5,
+    sJohtoGeneral_SandWatersEdge_Frame6,
+    sJohtoGeneral_SandWatersEdge_Frame7
+};
+
+static void TilesetAnim_JohtoGeneral(u16 timer);
+static void QueueAnimTiles_JohtoGeneral_Flower(u16 timer);
+static void QueueAnimTiles_JohtoGeneral_SandWaterEdge(u16 timer);
+static void QueueAnimTiles_JohtoGeneral_Waterfall(u16 timer);
+
+void InitTilesetAnim_JohtoGeneral(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 256;
+    sPrimaryTilesetAnimCallback = TilesetAnim_JohtoGeneral;
+}
+
+static void TilesetAnim_JohtoGeneral(u16 timer)
+{
+    if (timer % 8 == 0)
+        QueueAnimTiles_JohtoGeneral_SandWaterEdge(timer >> 3);
+    if (timer % 16 == 2)
+        QueueAnimTiles_JohtoGeneral_Flower(timer >> 4);
+    if (timer % 16 == 3)
+        QueueAnimTiles_JohtoGeneral_Waterfall(timer / 16);
+}
+
+static void QueueAnimTiles_JohtoGeneral_Flower(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(sJohtoGeneral_Flower);
+    AppendTilesetAnimToBuffer(sJohtoGeneral_Flower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(508)), 4 * TILE_SIZE_4BPP);
+}
+
+static void QueueAnimTiles_JohtoGeneral_SandWaterEdge(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(sJohtoGeneral_SandWatersEdge);
+    AppendTilesetAnimToBuffer(sJohtoGeneral_SandWatersEdge[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(416)), 18 * TILE_SIZE_4BPP);
+}
+
+static void QueueAnimTiles_JohtoGeneral_Waterfall(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(sJohtoGeneral_WaterCurrentLandWatersEdge);
+    const u16 *frame = sJohtoGeneral_WaterCurrentLandWatersEdge[i];
+    const u16 *src = frame + (34 * (TILE_SIZE_4BPP / 2));
+    AppendTilesetAnimToBuffer(src, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(450)), 12 * TILE_SIZE_4BPP);
+}

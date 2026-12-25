@@ -1251,6 +1251,13 @@
 	.2byte \species
 	.endm
 
+	@ Writes the category of the given Pokemon species, such as SEED, to the specified buffer.
+	.macro buffermoncategory stringVarId:req, species:req
+	callnative BufferMonCategory
+	stringvar \stringVarId
+	.2byte \species
+	.endm
+
 	@ Writes the name of the species of the first Pokemon in the player's party to the specified buffer.
 	.macro bufferleadmonspeciesname stringVarId:req
 	.byte SCR_OP_BUFFERLEADMONSPECIESNAME

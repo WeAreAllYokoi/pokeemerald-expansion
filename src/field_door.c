@@ -258,6 +258,19 @@ static const struct DoorSizeInfo sDoorSizeInfo[DOOR_SIZE_COUNT] =
     },
 };
 
+static const u8 sDoorAnimTiles_JohtoGeneral[] = INCGFX_U8("graphics/door_anims/johtogeneral_hns.png", ".4bpp");
+static const u8 sDoorAnimTiles_JohtoPokeCenter[] = INCGFX_U8("graphics/door_anims/johtopokecenter_hns.png", ".4bpp");
+static const u8 sDoorAnimTiles_JohtoGym[] = INCGFX_U8("graphics/door_anims/johtogym_hns.png", ".4bpp");
+static const u8 sDoorAnimTiles_NewBarkTownYellow[] = INCGFX_U8("graphics/door_anims/NewBarkTown_Door_Yellow_hns.png", ".4bpp");
+static const u8 sDoorAnimTiles_NewBarkTownRed[] = INCGFX_U8("graphics/door_anims/NewBarkTown_Door_Red_hns.png", ".4bpp");
+static const u8 sDoorAnimTiles_HnsCerulean[] = INCGFX_U8("graphics/door_anims/cerulean_hns.png", ".4bpp");
+
+static const u8 sDoorAnimPalettes_JohtoGeneral[] = {2, 2, 2, 2, 2, 2, 2, 2};
+static const u8 sDoorAnimPalettes_JohtoPokeCenter[] = {3, 3, 3, 3, 3, 3, 3, 3};
+static const u8 sDoorAnimPalettes_JohtoGym[] = {3, 3, 3, 3, 3, 3, 3, 3};
+static const u8 sDoorAnimPalettes_NewBarkTownYellow[] = {5, 5, 5, 5, 5, 5, 5, 5};
+static const u8 sDoorAnimPalettes_NewBarkTownRed[] = {8, 8, 8, 8, 8, 8, 8, 8};
+static const u8 sDoorAnimPalettes_NewBarkTownBlue[] = {7, 7, 7, 7, 7, 7, 7, 7};
 static const u8 sDoorAnimPalettes_General[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PokeCenter[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_Gym[] = {5, 5, 5, 5, 5, 5, 5, 5};
@@ -1034,6 +1047,54 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_TrainerTowerRoofElevator,
         .palettes = sDoorAnimPalettes_TrainerTowerRoofElevator
     },
+    {
+        .metatileNum = METATILE_Johto_General_Door_Hns,
+        .tileset = &gTileset_Johto_General_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_JohtoGeneral,
+        .palettes = sDoorAnimPalettes_JohtoGeneral
+    },
+    {
+        .metatileNum = METATILE_Johto_General_Door_Sliding_Hns,
+        .tileset = &gTileset_Johto_General_Hns,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_JohtoPokeCenter,
+        .palettes = sDoorAnimPalettes_JohtoPokeCenter
+    },
+    {
+        .metatileNum = METATILE_Johto_General_Door_Gym_Hns,
+        .tileset = &gTileset_Johto_General_Hns,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_JohtoGym,
+        .palettes = sDoorAnimPalettes_JohtoGym
+    },
+    {
+        .metatileNum = METATILE_NewBarkTown_Door_Yellow_Hns,
+        .tileset = &gTileset_NewBarkTown_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_NewBarkTownYellow,
+        .palettes = sDoorAnimPalettes_NewBarkTownYellow
+    },
+    {
+        .metatileNum = METATILE_NewBarkTown_Door_Red_Hns,
+        .tileset = &gTileset_NewBarkTown_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_NewBarkTownRed,
+        .palettes = sDoorAnimPalettes_NewBarkTownRed
+    },
+    {
+        .metatileNum = METATILE_NewBarkTown_Door_Blue_Hns,
+        .tileset = &gTileset_NewBarkTown_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_HnsCerulean,
+        .palettes = sDoorAnimPalettes_NewBarkTownBlue
+    },
     {},
 };
 
@@ -1042,13 +1103,19 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
 //       animation is played they will be overwritten.
 #define DOOR_TILE_START_SIZE1 (NUM_TILES_TOTAL - 8)
 #define DOOR_TILE_START_SIZE2 (NUM_TILES_TOTAL - 16)
+#define DOOR_TILE_START_HNS 434 // Heart & Soul's outdoor tilesets keep these tiles free for doors. Its indoor ones use some of them
+
+static u32 GetSmallDoorTileStart(void)
+{
+    return gMapHeader.mapLayout->layoutVersion == LAYOUT_VERSION_HNS ? DOOR_TILE_START_HNS : DOOR_TILE_START_SIZE1;
+}
 
 static void CopyDoorTilesToVram(const struct DoorGraphics *gfx, const struct DoorAnimFrame *frame)
 {
     if (gfx->size == DOOR_SIZE_2x2_LEFT || gfx->size == DOOR_SIZE_2x2_RIGHT)
         CpuFastCopy(gfx->tiles + frame->offset, (void *)(VRAM + TILE_OFFSET_4BPP(DOOR_TILE_START_SIZE2)), 16 * TILE_SIZE_4BPP);
     else
-        CpuFastCopy(gfx->tiles + frame->offset, (void *)(VRAM + TILE_OFFSET_4BPP(DOOR_TILE_START_SIZE1)), 8 * TILE_SIZE_4BPP);
+        CpuFastCopy(gfx->tiles + frame->offset, (void *)(VRAM + TILE_OFFSET_4BPP(GetSmallDoorTileStart())), 8 * TILE_SIZE_4BPP);
 }
 
 static void BuildDoorTiles(u16 *tiles, u16 tileNum, const u8 *paletteNums)
@@ -1113,16 +1180,16 @@ static void DrawCurrentDoorAnimFrame(const struct DoorGraphics *gfx, u32 x, u32 
         break;
     case DOOR_SIZE_1x2:
         // Top metatile
-        BuildDoorTiles(&tiles[0], DOOR_TILE_START_SIZE1 + 0, &paletteNums[0]);
+        BuildDoorTiles(&tiles[0], GetSmallDoorTileStart() + 0, &paletteNums[0]);
         DrawDoorMetatileAt(x, y - 1, &tiles[0]);
 
         // Bottom metatile
-        BuildDoorTiles(&tiles[0], DOOR_TILE_START_SIZE1 + 4, &paletteNums[4]);
+        BuildDoorTiles(&tiles[0], GetSmallDoorTileStart() + 4, &paletteNums[4]);
         DrawDoorMetatileAt(x, y, &tiles[0]);
         break;
     default:
     case DOOR_SIZE_1x1:
-        BuildDoorTiles(&tiles[0], DOOR_TILE_START_SIZE1 + 0, &paletteNums[0]);
+        BuildDoorTiles(&tiles[0], GetSmallDoorTileStart() + 0, &paletteNums[0]);
         DrawDoorMetatileAt(x, y, &tiles[0]);
         break;
     }

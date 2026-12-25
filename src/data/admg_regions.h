@@ -1,3 +1,9 @@
+extern const u8 Johto_EventScript_ResetFlags[];
+
+static const u16 sJohtoRivalIcon[] = INCGFX_U16("graphics/naming_screen/silver.png", ".4bpp");
+static const u16 sJohtoRivalIconPalette[] = INCGFX_U16("graphics/naming_screen/silver.png", ".gbapal");
+static const enum Item sJohtoPlotItems[] = {ITEM_MYSTERY_EGG};
+
 #if TESTING
 #include "test/region.h"
 
@@ -12,6 +18,16 @@ static const struct Trainer sTestRegionTrainers[DIFFICULTY_COUNT][3] =
 // The regions a hack adds, by slot (constants/admg_regions.h). A slot without a row is free
 const struct ADMG_RegionContent gADMG_Regions[ADMG_REGION_SLOTS] =
 {
+    [ADMG_REGION_SLOT_JOHTO] =
+    {
+        .region = REGION_JOHTO,
+        .resetScript = Johto_EventScript_ResetFlags,
+        .plotItems = sJohtoPlotItems,
+        .plotItemsCount = ARRAY_COUNT(sJohtoPlotItems),
+        .rivalName = COMPOUND_STRING("SILVER"),
+        .rivalIcon = sJohtoRivalIcon,
+        .rivalIconPalette = sJohtoRivalIconPalette,
+    },
 #if TESTING
     [ADMG_TEST_REGION_SLOT] =
     {

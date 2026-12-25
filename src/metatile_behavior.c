@@ -8,6 +8,10 @@
 
 static const u8 sTileBitAttributes[NUM_METATILE_BEHAVIORS] =
 {
+    [MB_TALL_GRASS_IMPASSABLE_NORTH]        = TILE_FLAG_UNUSED | TILE_FLAG_HAS_ENCOUNTERS,
+    [MB_CAVE_IMPASSABLE_NORTH]              = TILE_FLAG_UNUSED | TILE_FLAG_HAS_ENCOUNTERS,
+    [MB_WATER_NORTH_ARROW_WARP]             = TILE_FLAG_UNUSED | TILE_FLAG_SURFABLE,
+    [MB_BRIDGE_OVER_ICE]                    = TILE_FLAG_UNUSED,
     [MB_NORMAL]                             = TILE_FLAG_UNUSED,
     [MB_TALL_GRASS]                         = TILE_FLAG_UNUSED | TILE_FLAG_HAS_ENCOUNTERS,
     [MB_LONG_GRASS]                         = TILE_FLAG_UNUSED | TILE_FLAG_HAS_ENCOUNTERS,
@@ -186,7 +190,7 @@ bool8 MetatileBehavior_IsJumpSouth(u8 metatileBehavior)
 
 bool8 MetatileBehavior_IsPokeGrass(u8 metatileBehavior)
 {
-    if (metatileBehavior == MB_TALL_GRASS || metatileBehavior == MB_LONG_GRASS || metatileBehavior == MB_CYCLING_ROAD_PULL_DOWN_GRASS)
+    if (metatileBehavior == MB_TALL_GRASS || metatileBehavior == MB_LONG_GRASS || metatileBehavior == MB_CYCLING_ROAD_PULL_DOWN_GRASS || metatileBehavior == MB_TALL_GRASS_IMPASSABLE_NORTH)
         return TRUE;
     else
         return FALSE;
@@ -225,8 +229,9 @@ bool8 MetatileBehavior_IsIce(u8 metatileBehavior)
 {
     if (metatileBehavior == MB_ICE)
         return TRUE;
-    else
-        return FALSE;
+    if (metatileBehavior == MB_BRIDGE_OVER_ICE && gObjectEvents[gPlayerAvatar.objectEventId].currentElevation <= 3)
+        return TRUE;
+    return FALSE;
 }
 
 bool8 MetatileBehavior_IsWarpDoor(u8 metatileBehavior)
@@ -308,6 +313,7 @@ bool8 MetatileBehavior_IsWestArrowWarp(u8 metatileBehavior)
 bool8 MetatileBehavior_IsNorthArrowWarp(u8 metatileBehavior)
 {
     if (metatileBehavior == MB_NORTH_ARROW_WARP
+     || metatileBehavior == MB_WATER_NORTH_ARROW_WARP
      || metatileBehavior == MB_STAIRS_OUTSIDE_ABANDONED_SHIP)
         return TRUE;
     else
@@ -363,8 +369,9 @@ bool8 MetatileBehavior_IsIce_2(u8 metatileBehavior)
 {
     if (metatileBehavior == MB_ICE)
         return TRUE;
-    else
-        return FALSE;
+    if (metatileBehavior == MB_BRIDGE_OVER_ICE && gObjectEvents[gPlayerAvatar.objectEventId].currentElevation <= 3)
+        return TRUE;
+    return FALSE;
 }
 
 bool8 MetatileBehavior_IsTrickHouseSlipperyFloor(u8 metatileBehavior)
@@ -712,7 +719,7 @@ bool8 MetatileBehavior_IsPuddle(u8 metatileBehavior)
 
 bool8 MetatileBehavior_IsTallGrass(u8 metatileBehavior)
 {
-    if (metatileBehavior == MB_TALL_GRASS || metatileBehavior == MB_CYCLING_ROAD_PULL_DOWN_GRASS)
+    if (metatileBehavior == MB_TALL_GRASS || metatileBehavior == MB_CYCLING_ROAD_PULL_DOWN_GRASS || metatileBehavior == MB_TALL_GRASS_IMPASSABLE_NORTH)
         return TRUE;
     else
         return FALSE;
@@ -926,7 +933,9 @@ bool8 MetatileBehavior_IsNorthBlocked(u8 metatileBehavior)
     if (metatileBehavior == MB_IMPASSABLE_NORTH
      || metatileBehavior == MB_IMPASSABLE_NORTHEAST
      || metatileBehavior == MB_IMPASSABLE_NORTHWEST
-     || metatileBehavior == MB_IMPASSABLE_SOUTH_AND_NORTH)
+     || metatileBehavior == MB_IMPASSABLE_SOUTH_AND_NORTH
+     || metatileBehavior == MB_TALL_GRASS_IMPASSABLE_NORTH
+     || metatileBehavior == MB_CAVE_IMPASSABLE_NORTH)
         return TRUE;
     else
         return FALSE;
@@ -1271,7 +1280,7 @@ bool8 MetatileBehavior_IsPictureBookShelf(u8 metatileBehavior)
 
 bool8 MetatileBehavior_IsBookShelf(u8 metatileBehavior)
 {
-    if (metatileBehavior == MB_BOOKSHELF)
+    if (metatileBehavior == MB_BOOKSHELF || metatileBehavior == MB_BOOKSHELF_GREEN)
         return TRUE;
     else
         return FALSE;
@@ -1303,7 +1312,7 @@ bool8 MetatileBehavior_IsTrashCan(u8 metatileBehavior)
 
 bool8 MetatileBehavior_IsShopShelf(u8 metatileBehavior)
 {
-    if (metatileBehavior == MB_SHOP_SHELF)
+    if (metatileBehavior == MB_SHOP_SHELF || metatileBehavior == MB_SHOP_SHELF_DEPARTMENT || metatileBehavior == MB_SHOP_SHELF_DEPARTMENT_FORWARD)
         return TRUE;
     else
         return FALSE;

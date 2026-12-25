@@ -74,7 +74,9 @@
     "gMapGroup_IndoorFiveIslandRoute_Frlg",
     "gMapGroup_IndoorTwoIslandRoute_Frlg",
     "gMapGroup_IndoorSixIslandRoute_Frlg",
-    "gMapGroup_IndoorSevenIslandRoute_Frlg"
+    "gMapGroup_IndoorSevenIslandRoute_Frlg",
+    "gMapGroup_TownsAndRoutes_Hns",
+    "gMapGroup_IndoorNewBark_Hns"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1160,5 +1162,15 @@
   ],
   "gMapGroup_IndoorSevenIslandRoute_Frlg": [
     "SevenIsland_SevaultCanyon_House_Frlg"
+  ],
+  "gMapGroup_TownsAndRoutes_Hns": [
+    "NewBarkTown_hns"
+  ],
+  "gMapGroup_IndoorNewBark_Hns": [
+    "NewBarkTown_PlayersHouse_1F_hns",
+    "NewBarkTown_PlayersHouse_2F_hns",
+    "NewBarkTown_Lab_hns",
+    "NewBarkTown_House1_hns",
+    "NewBarkTown_House2_hns"
   ]
 }

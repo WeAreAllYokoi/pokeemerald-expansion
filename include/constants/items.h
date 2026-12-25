@@ -1052,6 +1052,9 @@ enum Item
     ITEM_TATSUGIRINITE = 872,
     ITEM_GLIMMORANITE = 873,
 
+    // Johto
+    ITEM_MYSTERY_EGG = 874,
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
     // Keep the enum 32-bit even while the built-in IDs fit in fewer bits

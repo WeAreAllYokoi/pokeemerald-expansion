@@ -400,6 +400,18 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Giddy;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvilleOldMan1;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvilleOldMan2;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FatMan_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lass_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LittleBoy_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Mom_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Officer_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ScientistF_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ScientistM_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Woman1_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Woman2_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Woman3_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Elm_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Silver_hns;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
@@ -736,6 +748,18 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_TOWN_MAP]                 = &gObjectEventGraphicsInfo_TownMap,
     [OBJ_EVENT_GFX_POKEDEX]                  = &gObjectEventGraphicsInfo_Pokedex,
     [OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG]       = &gObjectEventGraphicsInfo_CuttableTreeFrlg,
+    [OBJ_EVENT_GFX_FAT_MAN_HNS] = &gObjectEventGraphicsInfo_FatMan_hns,
+    [OBJ_EVENT_GFX_LASS_HNS] = &gObjectEventGraphicsInfo_Lass_hns,
+    [OBJ_EVENT_GFX_LITTLE_BOY_HNS] = &gObjectEventGraphicsInfo_LittleBoy_hns,
+    [OBJ_EVENT_GFX_MOM_HNS] = &gObjectEventGraphicsInfo_Mom_hns,
+    [OBJ_EVENT_GFX_OFFICER_HNS] = &gObjectEventGraphicsInfo_Officer_hns,
+    [OBJ_EVENT_GFX_SCIENTIST_F_HNS] = &gObjectEventGraphicsInfo_ScientistF_hns,
+    [OBJ_EVENT_GFX_SCIENTIST_M_HNS] = &gObjectEventGraphicsInfo_ScientistM_hns,
+    [OBJ_EVENT_GFX_WOMAN_1_HNS] = &gObjectEventGraphicsInfo_Woman1_hns,
+    [OBJ_EVENT_GFX_WOMAN_2_HNS] = &gObjectEventGraphicsInfo_Woman2_hns,
+    [OBJ_EVENT_GFX_WOMAN_3_HNS] = &gObjectEventGraphicsInfo_Woman3_hns,
+    [OBJ_EVENT_GFX_ELM_HNS] = &gObjectEventGraphicsInfo_Elm_hns,
+    [OBJ_EVENT_GFX_SILVER_HNS] = &gObjectEventGraphicsInfo_Silver_hns,
     [OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG]      = &gObjectEventGraphicsInfo_BreakableRockFrlg,
     [OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG]    = &gObjectEventGraphicsInfo_PushableBoulderFrlg,
     [OBJ_EVENT_GFX_FOSSIL_FRLG]              = &gObjectEventGraphicsInfo_FossilFrlg,

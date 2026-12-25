@@ -109,6 +109,22 @@ TEST("Starting Hoenn or Kanto over leaves an added region alone")
     EXPECT(HasTrainerBeenFought(TRAINER_TEST_REGION_LEADER));
 }
 
+TEST("Starting Hoenn over takes the PokéNav only if no added region is set up")
+{
+    bool32 setUp;
+    PARAMETRIZE { setUp = FALSE; }
+    PARAMETRIZE { setUp = TRUE; }
+
+    TEST_INIT_KANTO();
+    if (setUp)
+        EXPECT_EQ(ADMG_InitRegionalContent(REGION_PALDEA), ADMG_REGION_INITIALIZED);
+    FlagSet(FLAG_SYS_POKENAV_GET);
+
+    EXPECT_EQ(ADMG_RestartRegionalContent(REGION_HOENN), ADMG_REGION_INITIALIZED);
+
+    EXPECT_EQ(FlagGet(FLAG_SYS_POKENAV_GET), setUp);
+}
+
 TEST("A new day clears only an added region's daily flags")
 {
     ADMG_InitRegionalEventData();

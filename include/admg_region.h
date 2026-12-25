@@ -20,6 +20,9 @@ struct ADMG_RegionContent
     u32 plotItemsCount;
     const struct Trainer *trainers; // trainersCount rows for each difficulty. The first of each is no trainer
     u32 trainersCount;
+    const u8 *rivalName; // The name the script special NameRegionRival offers, up to 7 letters
+    const u16 *rivalIcon; // The rival on that naming screen, like graphics/naming_screen/rival.png. NULL shows Kanto's
+    const u16 *rivalIconPalette;
 };
 
 // Fills trainers and trainersCount from a table like Trainer sJohtoTrainers[DIFFICULTY_COUNT][JOHTO_TRAINERS_COUNT]
@@ -31,6 +34,12 @@ extern const struct ADMG_RegionContent gADMG_Regions[ADMG_REGION_SLOTS];
 
 // The slot of a region a hack adds, or ADMG_REGION_SLOTS for any other
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetRegionSlot(ADMG_Word region);
+
+// TRUE while the player is in a region a hack adds, where Hoenn's and Kanto's progress mustn't change
+bool32 ADMG_IsInAddedRegion(void);
+
+// The rival's name in the region the player is in, or NULL if it isn't one a hack adds
+u8 *ADMG_GetRegionRivalName(void);
 
 // TRUE in an FRLG build, or when the loaded map has an FRLG layout
 ADMG_NATIVE_ENTRY bool32 ADMG_IsFrlgContext(void);
@@ -75,6 +84,7 @@ ADMG_NATIVE_ENTRY ADMG_Word ADMG_InitRegionalContent(ADMG_Word region);
 // - the player's career: Hall of Fame, Battle Frontier, museum paintings, game statistics, the Cycling Road record, and the
 //   ferries tickets have opened
 // - owned decorations, and secret bases from record mixing
+// - the PokéNav, once a region a hack adds is set up, because its story may have given it
 // - flags and vars named UNUSED, where mods keep their own. One a hack has given a name is cleared with the story
 // It refuses when ADMG_CanChangeBelongings is FALSE and during a contest
 //

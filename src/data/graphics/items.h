@@ -1011,6 +1011,9 @@ const u16 gItemIconPalette_Tatsugirinite[] = INCGFX_U16("graphics/items/icon_pal
 const u32 gItemIcon_Glimmoranite[] = INCGFX_U32("graphics/items/icons/glimmoranite.png", ".4bpp.smol");
 const u16 gItemIconPalette_Glimmoranite[] = INCGFX_U16("graphics/items/icon_palettes/glimmoranite.pal", ".gbapal");
 
+const u32 gItemIcon_MysteryEgg[] = INCGFX_U32("graphics/items/icons/mysteryegg.png", ".4bpp.smol");
+const u16 gItemIconPalette_MysteryEgg[] = INCGFX_U16("graphics/items/icon_palettes/mysteryegg.pal", ".gbapal");
+
 // Gems
 
 const u32 gItemIcon_TypeGem[] = INCGFX_U32("graphics/items/icons/type_gem.png", ".4bpp.smol");

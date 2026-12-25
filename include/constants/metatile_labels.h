@@ -1082,4 +1082,19 @@
 #define METATILE_RSMossdeepGym_Switch_Down           0x239
 #define METATILE_RSMossdeepGym_Switch_Up             0x238
 
+// Heart & Soul's Johto tilesets
+#define METATILE_JohtoBuildingHns_PC_Off             0x062
+#define METATILE_JohtoBuildingHns_PC_On              0x063
+#define METATILE_JohtoBuildingHns_TV_Off             0x035
+#define METATILE_JohtoBuildingHns_TV_On              0x061
+#define METATILE_Johto_General_Door_Gym_Hns          0x15B
+#define METATILE_Johto_General_Door_Hns              0x03D
+#define METATILE_Johto_General_Door_Sliding_Hns      0x062
+#define METATILE_NewBarkTown_Door_Blue_Hns           0x2CB
+#define METATILE_NewBarkTown_Door_Red_Hns            0x2BD
+#define METATILE_NewBarkTown_Door_Yellow_Hns         0x309
+#define METATILE_PlayersHouseHns_PC_Off              0x288
+#define METATILE_PlayersHouseHns_PC_On               0x28A
+#define METATILE_House_Lab_Hns_BrokenWindow               0x32B
+
 #endif // GUARD_METATILE_LABELS_H

@@ -471,6 +471,11 @@ static const u8 *ExpandPlaceholder_KunChan(void)
 
 static const u8 *ExpandPlaceholder_RivalName(void)
 {
+    const u8 *regionRival = ADMG_GetRegionRivalName();
+
+    if (regionRival != NULL && regionRival[0] != EOS)
+        return regionRival;
+
     if (ADMG_IsFrlgContext() && ADMG_RIVAL_NAME[0] != EOS)
         return ADMG_RIVAL_NAME;
 

@@ -406,7 +406,7 @@ void DoWhiteOut(void)
 {
     if (ADMG_IsFrlgContext())
         RunScriptImmediately(EventScript_ResetEliteFourEnd);
-    else
+    else if (!ADMG_IsInAddedRegion())
         RunScriptImmediately(EventScript_WhiteOut);
     HealPlayerParty();
     Overworld_ResetStateAfterWhiteOut();

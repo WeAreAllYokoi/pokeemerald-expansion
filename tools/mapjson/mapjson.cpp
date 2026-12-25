@@ -845,6 +845,9 @@ string generate_layout_headers_text(Json layouts_data) {
             else if (version == "firered")
                 layout_version = "frlg";
         }
+        else if (layout_version != "emerald" && layout_version != "frlg" && layout_version != "hns")
+            FATAL_ERROR("%s has the layout_version \"%s\"; expected emerald, frlg or hns.\n",
+                        json_to_string(layout, "name").c_str(), layout_version.c_str());
         if (!retain_all_regions && ((version == "emerald" && layout_version != "emerald")
          || (version == "firered" && layout_version != "frlg")))
             continue;
@@ -872,12 +875,13 @@ string generate_layout_headers_text(Json layouts_data) {
         {
             text << "\t.byte " << json_to_string(layout, "border_width") << "\n"
                  << "\t.byte " << json_to_string(layout, "border_height") << "\n"
-                 << "\t.byte 0\n";
+                 << "\t.byte 1\n"; // LAYOUT_VERSION_FRLG
         }
         else
         {
+            // LAYOUT_VERSION_HNS or LAYOUT_VERSION_EMERALD
             text << "\t.2byte 0\n"
-                 << "\t.byte 0\n";
+                 << "\t.byte " << (layout_version == "hns" ? 2 : 0) << "\n";
         }
         text << "\n";
     }

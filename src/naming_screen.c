@@ -1,4 +1,6 @@
 #include "global.h"
+#include "admg_region.h"
+#include "regions.h"
 #include "admg_character.h"
 #include "naming_screen.h"
 #include "malloc.h"
@@ -1432,11 +1434,13 @@ static const union AnimCmd *const sAnims_Rival[] =
 
 static void NamingScreen_CreateRivalIcon(void)
 {
+    u32 slot = ADMG_GetRegionSlot(GetCurrentRegion());
+    const struct ADMG_RegionContent *region = slot < ADMG_REGION_SLOTS && gADMG_Regions[slot].rivalIcon != NULL ? &gADMG_Regions[slot] : NULL;
     const struct SpriteSheet sheet = {
-        sRival_Gfx, 0x900, GFXTAG_RIVAL
+        region != NULL ? region->rivalIcon : sRival_Gfx, 0x900, GFXTAG_RIVAL
     };
     const struct SpritePalette palette = {
-        sRival_Pal, PALTAG_RIVAL
+        region != NULL ? region->rivalIconPalette : sRival_Pal, PALTAG_RIVAL
     };
     struct SpriteTemplate template = {0};
     const struct SubspriteTable * tables_p;
@@ -2084,6 +2088,28 @@ static bool8 IsWideLetter(u8 character)
             return FALSE;
     }
     return FALSE;
+}
+
+static void Task_ContinueScript(u8 taskId)
+{
+    ScriptContext_Enable();
+    DestroyTask(taskId);
+}
+
+// Lets the player name the rival of the region they're in, if it's one a hack adds. Anywhere else, the script goes on
+void NameRegionRival(void)
+{
+    u8 *rivalName = ADMG_GetRegionRivalName();
+
+    if (rivalName == NULL)
+    {
+        // Next frame, because the script only starts waiting after this returns
+        CreateTask(Task_ContinueScript, 0);
+        return;
+    }
+    if (rivalName[0] == EOS && gADMG_Regions[ADMG_GetRegionSlot(GetCurrentRegion())].rivalName != NULL)
+        StringCopy_PlayerName(rivalName, gADMG_Regions[ADMG_GetRegionSlot(GetCurrentRegion())].rivalName);
+    DoNamingScreen(NAMING_SCREEN_RIVAL, rivalName, 0, 0, 0, CB2_ReturnToFieldContinueScript);
 }
 
 //--------------------------------------------------

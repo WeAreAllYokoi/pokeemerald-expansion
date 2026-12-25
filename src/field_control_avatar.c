@@ -487,7 +487,8 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
 
     if (MetatileBehavior_IsPlayerFacingTVScreen(metatileBehavior, direction) == TRUE)
     {
-        if (ADMG_IsFrlgContext())
+        // Hoenn's programs change Hoenn's progress
+        if (ADMG_IsFrlgContext() || ADMG_IsInAddedRegion())
             return EventScript_PlayerFacingTVScreen;
         else
             return EventScript_TV;

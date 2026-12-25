@@ -58,6 +58,14 @@ enum {
     METATILE_LAYER_TYPE_SPLIT,   // Metatile uses bottom and top bg layers
 };
 
+// How a layout's blocks are stored, from "layout_version" in layouts.json.
+enum LayoutVersion
+{
+    LAYOUT_VERSION_EMERALD,
+    LAYOUT_VERSION_FRLG,
+    LAYOUT_VERSION_HNS, // Heart & Soul: FRLG's 640 primary blocks and 7 palettes, with Emerald's attributes and border
+};
+
 #define METATILE_ID(tileset, name) (METATILE_##tileset##_##name)
 
 enum
@@ -121,7 +129,7 @@ struct MapLayout
     bool8 isFrlg;
     u8 borderWidth;
     u8 borderHeight;
-    u8 padding;
+    u8 layoutVersion; // enum LayoutVersion
 };
 
 struct BackupMapLayout

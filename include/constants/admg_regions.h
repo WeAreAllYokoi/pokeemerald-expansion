@@ -40,5 +40,6 @@
 #define ADMG_REGION_TRAINER_INDEX(trainer)    (((trainer) - ADMG_REGION_TRAINERS_FIRST) % ADMG_REGION_TRAINERS)
 
 // Include each region's own header, from constants/regions/, here
+#include "constants/regions/johto.h"
 
 #endif // GUARD_CONSTANTS_ADMG_REGIONS_H

@@ -9323,6 +9323,72 @@
       "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_NEW_BARK_TOWN_HNS",
+      "name": "NewBarkTown_hns_Layout",
+      "width": 30,
+      "height": 39,
+      "primary_tileset": "gTileset_Johto_General_Hns",
+      "secondary_tileset": "gTileset_NewBarkTown_Hns",
+      "border_filepath": "data/layouts/NewBarkTown_hns/border.bin",
+      "blockdata_filepath": "data/layouts/NewBarkTown_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_NEW_BARK_TOWN_PLAYERS_HOUSE_1F_HNS",
+      "name": "NewBarkTown_PlayersHouse_1F_hns_Layout",
+      "width": 17,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_PlayersHouse_Hns",
+      "border_filepath": "data/layouts/NewBarkTown_PlayersHouse_1F_hns/border.bin",
+      "blockdata_filepath": "data/layouts/NewBarkTown_PlayersHouse_1F_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_NEW_BARK_TOWN_PLAYERS_HOUSE_2F_HNS",
+      "name": "NewBarkTown_PlayersHouse_2F_hns_Layout",
+      "width": 11,
+      "height": 9,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_PlayersHouse_Hns",
+      "border_filepath": "data/layouts/NewBarkTown_PlayersHouse_2F_hns/border.bin",
+      "blockdata_filepath": "data/layouts/NewBarkTown_PlayersHouse_2F_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_NEW_BARK_TOWN_LAB_HNS",
+      "name": "NewBarkTown_Lab_hns_Layout",
+      "width": 40,
+      "height": 14,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_House_Lab_Hns",
+      "border_filepath": "data/layouts/NewBarkTown_Lab_hns/border.bin",
+      "blockdata_filepath": "data/layouts/NewBarkTown_Lab_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_NEW_BARK_TOWN_HOUSE1_HNS",
+      "name": "NewBarkTown_House1_hns_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_House_Lab_Hns",
+      "border_filepath": "data/layouts/NewBarkTown_House1_hns/border.bin",
+      "blockdata_filepath": "data/layouts/NewBarkTown_House1_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_NEW_BARK_TOWN_HOUSE2_HNS",
+      "name": "NewBarkTown_House2_hns_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_House_Lab_Hns",
+      "border_filepath": "data/layouts/NewBarkTown_House2_hns/border.bin",
+      "blockdata_filepath": "data/layouts/NewBarkTown_House2_hns/map.bin",
+      "layout_version": "hns"
     }
   ]
 }
