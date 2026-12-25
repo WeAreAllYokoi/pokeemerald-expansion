@@ -15,6 +15,7 @@ enum ADMG_TrainerActorKind
     ADMG_ACTOR_EREADER, ADMG_ACTOR_BRAIN, ADMG_ACTOR_SECRET_BASE,
     ADMG_ACTOR_LINK, ADMG_ACTOR_UNION_ROOM, ADMG_ACTOR_NETWORK_PLAYER,
     ADMG_ACTOR_ADDED, // A mod's trainer used as an ordinary opponent, with no compiled resource rows
+    ADMG_ACTOR_REGION, // A trainer of a region a hack adds
 };
 // Keep the identifier 32-bit: added trainers start at FIRST_ADDED_TRAINER (0x10000)
 // Actor references aren't stored in saves

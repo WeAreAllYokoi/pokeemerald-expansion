@@ -3173,8 +3173,8 @@ bool8 IsTrainerReadyForRematch(void)
         return ADMG_TryIsNativeNpcReady(&context,
             trainerId, gSpecialVar_LastTalked, &result) && result;
     }
-    // Added trainers have no rematch table entry, so return FALSE without reporting a rejection
-    if (ref.owner == ADMG_TRAINER_ADDED)
+    // Trainers added by mods or with a region have no rematch table entry: return FALSE without reporting a rejection
+    if (ref.owner == ADMG_TRAINER_ADDED || ref.owner == ADMG_TRAINER_REGION)
         return FALSE;
     if (ref.owner != ADMG_TRAINER_HOENN)
     {

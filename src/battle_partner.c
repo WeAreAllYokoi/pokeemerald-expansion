@@ -55,7 +55,7 @@ static bool8 ADMG_RunPartnerParty(u32 trainerId, bool8 admissionOnly)
         ADMG_StateAccessRejected(trainerId, __func__);
         return FALSE;
     }
-    if (kind == ADMG_ACTOR_NAMED_PARTNER || kind == ADMG_ACTOR_KANTO)
+    if (kind == ADMG_ACTOR_NAMED_PARTNER || kind == ADMG_ACTOR_KANTO || kind == ADMG_ACTOR_REGION)
     {
         if (!ADMG_TryGetTrainerStruct(trainerId, &checkedPartner))
             return FALSE;
@@ -139,7 +139,7 @@ static bool8 ADMG_RunPartnerParty(u32 trainerId, bool8 admissionOnly)
     if (gSaveBlock2Ptr != save) { ADMG_StateAccessRejected(trainerId, __func__); return FALSE; }
     ZeroPartyMons(gParties[B_TRAINER_PARTNER]);
 
-    if (kind == ADMG_ACTOR_NAMED_PARTNER || kind == ADMG_ACTOR_KANTO)
+    if (kind == ADMG_ACTOR_NAMED_PARTNER || kind == ADMG_ACTOR_KANTO || kind == ADMG_ACTOR_REGION)
     {
         s32 lastIndex = admittedLastIndex;
 

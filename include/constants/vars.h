@@ -2,6 +2,7 @@
 #define GUARD_CONSTANTS_VARS_H
 
 #include "constants/admg_state_ids.h"
+#include "constants/admg_regions.h"
 
 #include "constants/vars_frlg.h"
 

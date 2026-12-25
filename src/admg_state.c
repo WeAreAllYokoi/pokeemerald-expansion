@@ -21,8 +21,14 @@ EWRAM_DATA u8 gADMG_NativeSpecialScratch[1] = {0};
 EWRAM_DATA u32 gADMG_TextColorScratch[2] = {0};
 EWRAM_DATA u8 gADMG_FeatureBindingFlags[(ADMG_STATE_FEATURE_BINDING_FLAGS_COUNT + 7) / 8] = {0};
 EWRAM_DATA u32 gADMG_FeatureBindingVars[ADMG_STATE_FEATURE_BINDING_VARS_COUNT] = {0};
+EWRAM_DATA struct ADMG_RegionState gADMG_RegionStates[ADMG_REGION_SLOTS] = {0};
 // Saved bits reserved for regional content initialization
 EWRAM_DATA u32 gADMG_RegionalContext[1] = {0};
+_Static_assert(ADMG_REGION_STORY_FLAGS + ADMG_REGION_TRAINERS == ADMG_REGION_FLAGS, "a region's flags are its story flags and its trainers' defeat flags");
+_Static_assert(ADMG_REGION_HIDDEN_ITEM_FLAGS_LAST < ADMG_STATE_KANTO_NATIVE_FLAGS_FIRST, "the added regions' hidden item flags run into Kanto's flags");
+_Static_assert(ADMG_REGION_FLAGS_FIRST > ADMG_STATE_FEATURE_BINDING_FLAGS_LAST && ADMG_REGION_FLAGS_LAST < SPECIAL_FLAGS_START, "the added regions' flags run into other flags");
+_Static_assert(ADMG_REGION_VARS_FIRST > ADMG_STATE_FEATURE_BINDING_VARS_LAST && ADMG_REGION_VARS_LAST < SPECIAL_VARS_START, "the added regions' variables run into other variables");
+
 static EWRAM_DATA u64 sADMG_StateRejectionGeneration = 0;
 static EWRAM_DATA bool8 sADMG_StateRejectionExhausted = FALSE;
 
@@ -55,6 +61,16 @@ static bool8 IsListed(u16 id, const u16 *list, u32 count)
 
 u8 *ADMG_GetRegionalFlagPointer(u16 id)
 {
+    if (id >= ADMG_REGION_FLAGS_FIRST && id <= ADMG_REGION_FLAGS_LAST)
+    {
+        u32 ordinal = id - ADMG_REGION_FLAGS_FIRST;
+        return &gADMG_RegionStates[ordinal / ADMG_REGION_FLAGS].flags[ordinal % ADMG_REGION_FLAGS / 8];
+    }
+    if (id >= ADMG_REGION_HIDDEN_ITEM_FLAGS_FIRST && id <= ADMG_REGION_HIDDEN_ITEM_FLAGS_LAST)
+    {
+        u32 ordinal = id - ADMG_REGION_HIDDEN_ITEM_FLAGS_FIRST;
+        return &gADMG_RegionStates[ordinal / ADMG_REGION_HIDDEN_ITEM_FLAGS].hiddenItemFlags[ordinal % ADMG_REGION_HIDDEN_ITEM_FLAGS / 8];
+    }
     if (id >= ADMG_STATE_KANTO_NATIVE_FLAGS_FIRST && id <= ADMG_STATE_KANTO_NATIVE_FLAGS_LAST)
     {
         u16 ordinal = id - ADMG_STATE_KANTO_NATIVE_FLAGS_FIRST;
@@ -73,6 +89,11 @@ u8 *ADMG_GetRegionalFlagPointer(u16 id)
 
 u32 *ADMG_GetRegionalVarPointer(u16 id)
 {
+    if (id >= ADMG_REGION_VARS_FIRST && id <= ADMG_REGION_VARS_LAST)
+    {
+        u32 ordinal = id - ADMG_REGION_VARS_FIRST;
+        return &gADMG_RegionStates[ordinal / ADMG_REGION_VARS].vars[ordinal % ADMG_REGION_VARS];
+    }
     if (id >= ADMG_STATE_KANTO_NATIVE_VARS_FIRST && id <= ADMG_STATE_KANTO_NATIVE_VARS_LAST)
     {
         u16 ordinal = id - ADMG_STATE_KANTO_NATIVE_VARS_FIRST;
@@ -293,6 +314,13 @@ static bool8 SpanFitsBank(u32 id, u32 words, u32 first, u32 last)
     return id >= first && id <= last && words - 1 <= last - id;
 }
 
+static bool8 SpanFitsRegion(u32 id, u32 words)
+{
+    if (id < ADMG_REGION_VARS_FIRST || id > ADMG_REGION_VARS_LAST)
+        return FALSE;
+    return words <= ADMG_REGION_VARS - (id - ADMG_REGION_VARS_FIRST) % ADMG_REGION_VARS;
+}
+
 u32 *ADMG_GetVarSpan(u32 id, u32 words)
 {
     u32 *first;
@@ -303,6 +331,7 @@ u32 *ADMG_GetVarSpan(u32 id, u32 words)
      * scalars one C array. Keep the entire record within one backing object. */
     if (!(SpanFitsBank(id, words, VARS_START, VARS_END)
        || SpanFitsBank(id, words, ADMG_STATE_KANTO_NATIVE_VARS_FIRST, ADMG_STATE_KANTO_NATIVE_VARS_LAST)
+       || SpanFitsRegion(id, words)
        || SpanFitsBank(id, words, ADMG_STATE_TEXT_COLOR_SCRATCH_FIRST, ADMG_STATE_TEXT_COLOR_SCRATCH_LAST)
        || SpanFitsBank(id, words, ADMG_STATE_FEATURE_BINDING_VARS_FIRST, ADMG_STATE_FEATURE_BINDING_VARS_LAST)
        || SpanFitsBank(id, words, ADMG_STATE_VAR_TESTING_FIRST, ADMG_STATE_VAR_TESTING_LAST)
@@ -337,6 +366,14 @@ void ADMG_ClearKantoProgress(void)
         gADMG_KantoServices.trainerTower[i].bestTime = TRAINER_TOWER_MAX_TIME;
     // An empty name, which a zeroed one isn't, so text uses GREEN or RED
     gADMG_KantoServices.rivalName[0] = EOS;
+}
+
+void ADMG_ClearRegionProgress(u32 slot)
+{
+    if (slot >= ADMG_REGION_SLOTS)
+        return;
+    memset(&gADMG_RegionStates[slot], 0, sizeof(gADMG_RegionStates[slot]));
+    gADMG_RegionStates[slot].rivalName[0] = EOS;
 }
 
 #if !IS_FRLG
@@ -424,6 +461,8 @@ void ADMG_ClearHoennProgress(void)
 void ADMG_InitRegionalEventData(void)
 {
     ADMG_ClearKantoProgress();
+    for (u32 slot = 0; slot < ADMG_REGION_SLOTS; slot++)
+        ADMG_ClearRegionProgress(slot);
     memset(gADMG_UnionVisibility, 0, sizeof(gADMG_UnionVisibility));
     memset(gADMG_NativeSpecialScratch, 0, sizeof(gADMG_NativeSpecialScratch));
     memset(gADMG_TextColorScratch, 0, sizeof(gADMG_TextColorScratch));
@@ -433,7 +472,7 @@ void ADMG_InitRegionalEventData(void)
 }
 
 // Include Kanto flags and vars, Union Room visibility, rematch readiness,
-// the VS Seeker counter, regional context and Kanto services in native save/load
+// the VS Seeker counter, regional context, Kanto services and the added regions in native save/load
 // These banks live outside the save blocks, so they need their own section descriptors
 u32 ADMG_GetRegionalSaveRegions(struct ADMG_SaveRegion *regions)
 {
@@ -444,10 +483,13 @@ u32 ADMG_GetRegionalSaveRegions(struct ADMG_SaveRegion *regions)
     regions[4] = (struct ADMG_SaveRegion){ADMG_SAVE_SECTION_REGIONAL_VS_SEEKER, &gADMG_KantoVsSeekerCounter, sizeof(gADMG_KantoVsSeekerCounter)};
     regions[5] = (struct ADMG_SaveRegion){ADMG_SAVE_SECTION_REGIONAL_CONTEXT, gADMG_RegionalContext, sizeof(gADMG_RegionalContext)};
     regions[6] = (struct ADMG_SaveRegion){ADMG_SAVE_SECTION_REGIONAL_KANTO_SERVICES, &gADMG_KantoServices, sizeof(gADMG_KantoServices)};
+    regions[7] = (struct ADMG_SaveRegion){ADMG_SAVE_SECTION_ADDED_REGIONS, gADMG_RegionStates, sizeof(gADMG_RegionStates)};
     return ADMG_SAVE_REGIONAL_REGIONS;
 }
 
 void ADMG_ClearRegionalDailyFlags(void)
 {
     memset(&gADMG_KantoFlags[ADMG_KANTO_DAILY_FIRST / 8], 0, ADMG_KANTO_DAILY_COUNT / 8);
+    for (u32 slot = 0; slot < ADMG_REGION_SLOTS; slot++)
+        memset(gADMG_RegionStates[slot].flags, 0, ADMG_REGION_DAILY_FLAGS / 8);
 }

@@ -44,6 +44,112 @@ fork has no art for other regions.
 
 There's room for about 800 more sections. The build stops if you add too many.
 
+## Give a region a story of its own
+
+A region can have flags, variables and trainers of its own, as Kanto has. The player can then start that region over
+without losing anything in the others. There's room for four regions beside Hoenn and Kanto. Johto and Alola have the
+first two slots, 0 and 1. This example gives Sinnoh slot 2. The tests use slot 3 for a sample Paldea: before you use
+either for a region, delete `test/region.c` and both `#if TESTING` parts of `src/data/admg_regions.h`.
+
+1. Create the folder `include/constants/regions`, if it isn't there, and name the region's flags, variables and
+   trainers in `sinnoh.h` inside it. Each kind counts from 0:
+
+   ```c
+   #ifndef GUARD_CONSTANTS_REGIONS_SINNOH_H
+   #define GUARD_CONSTANTS_REGIONS_SINNOH_H
+
+   #define FLAG_SINNOH_HIDE_RIVAL       ADMG_REGION_FLAG(2, 0)
+   #define FLAG_SINNOH_BERRY_TODAY      ADMG_REGION_DAILY_FLAG(2, 0)
+   #define FLAG_SINNOH_HIDDEN_POTION    ADMG_REGION_HIDDEN_ITEM_FLAG(2, 0)
+   #define VAR_SINNOH_STORY             ADMG_REGION_VAR(2, 0)
+   #define TRAINER_SINNOH_RIVAL         ADMG_REGION_TRAINER(2, 0)
+
+   #define SINNOH_TRAINERS_COUNT        2 // One more than the region has
+
+   #endif
+   ```
+
+2. Include that file at the end of `include/constants/admg_regions.h`:
+
+   ```c
+   #include "constants/regions/sinnoh.h"
+   ```
+
+3. Create the folder `src/data/region_trainers`, if it isn't there, and write the trainers' parties in `sinnoh.party`
+   inside it, the same way as in `src/data/trainers.party`.
+4. Write a script that sets the flags the story starts with, such as those that hide characters until later. Put it in a
+   file that `data/event_scripts.s` includes:
+
+   ```
+   Sinnoh_EventScript_ResetFlags::
+   	setflag FLAG_SINNOH_HIDE_RIVAL
+   	end
+   ```
+
+5. Add the region to `src/data/admg_regions.h`, and leave what's there for the tests. `.plotItems` lists the items the
+   story gives again, so that starting over takes the old ones away. List only items no other region's story gives,
+   because the regions share the bag, and leave it out if there are none:
+
+   ```c
+   extern const u8 Sinnoh_EventScript_ResetFlags[];
+
+   static const struct Trainer sSinnohTrainers[DIFFICULTY_COUNT][SINNOH_TRAINERS_COUNT] =
+   {
+   #include "region_trainers/sinnoh.h"
+   };
+
+   static const enum Item sSinnohPlotItems[] = {ITEM_SINNOH_PARCEL}; // An item you added
+
+   const struct ADMG_RegionContent gADMG_Regions[ADMG_REGION_SLOTS] =
+   {
+       [2] =
+       {
+           .region = REGION_SINNOH,
+           .resetScript = Sinnoh_EventScript_ResetFlags,
+           .plotItems = sSinnohPlotItems,
+           .plotItemsCount = ARRAY_COUNT(sSinnohPlotItems),
+           ADMG_REGION_TRAINER_TABLE(sSinnohTrainers),
+       },
+   };
+   ```
+
+6. Add two functions that scripts can call. Put them in a `.c` file that includes `global.h` and `admg_region.h`:
+
+   ```c
+   void InitSinnoh(void)
+   {
+       ADMG_InitRegionalContent(REGION_SINNOH);
+   }
+
+   void RestartSinnoh(void)
+   {
+       ADMG_RestartRegionalContent(REGION_SINNOH);
+   }
+   ```
+
+7. Call the first one in the script that sends the player to the region, before the warp:
+
+   ```
+   	callnative InitSinnoh
+   ```
+
+`InitSinnoh` runs your reset script the first time in each save and does nothing after that. `RestartSinnoh` starts the
+region over: it clears everything in its slot and runs the reset script again. If the player is in the region, warp them
+afterwards, because the map keeps the people and items it had. Call both from a script the player starts, such as a
+sign's or a character's. A map script, such as `ON_TRANSITION`, would end early.
+
+| Each region has | Room for |
+|---|---|
+| Flags (`ADMG_REGION_FLAG`) | 960 |
+| Flags the game clears every day (`ADMG_REGION_DAILY_FLAG`) | 64 |
+| Flags for hidden items (`ADMG_REGION_HIDDEN_ITEM_FLAG`) | 128 |
+| Variables (`ADMG_REGION_VAR`) | 128 |
+| Trainers (`ADMG_REGION_TRAINER`) | 511 |
+
+The build stops and names a flag, variable or trainer that goes past the room, repeats a number, or has a name Hoenn or
+Kanto uses. The regions share the party, bag, money, Day Care, clock and National Pokédex. A region's trainers don't ask
+for rematches.
+
 ## Add a trainer
 
 1. In `include/constants/opponents.h`, define the trainer with the next number and raise the count:
@@ -74,7 +180,7 @@ If you need more, add them after the daily flags and raise the count to match:
 #define FLAGS_COUNT (DAILY_FLAGS_END + 2)
 ```
 
-Flags can go up to `0x1BFF`. Kanto's own start at `0x1C00`.
+Flags can go up to `0x19FF`. The hidden items of added regions start at `0x1A00`.
 
 Give your flag a name that isn't in `flags.h` or `include/constants/flags_frlg.h` yet. If only Kanto has the name, the
 build stops and tells you which flag it is.
@@ -108,6 +214,12 @@ only at the end of a list, and don't remove or reorder the others.
 | `the names of Kanto trainers` | Rename your trainer |
 | `gives a value to a name that belongs to Kanto` | Give your flag or variable another name |
 | `which is 0 in flags.h` | Give the flag a number |
-| `flags from FLAGS_COUNT` | Raise `FLAGS_COUNT` past the flag it names, which has to be below `0x1C00` |
+| `flags from FLAGS_COUNT` | Raise `FLAGS_COUNT` past the flag it names, which has to be below `0x1A00` |
+| `the last ADMG_REGION_` or `the last slot is` | Use a number the region has room for |
+| `with the number of` | Two names of a region have the same number. Change one |
+| `move it to its region's header` | Define the name in the region's file in `include/constants/regions` |
+| `which this check can't read` | Write the define the way it shows |
+| `array index in initializer exceeds array bounds`, in a `.party` file | Raise the region's trainers count |
+| `a name Hoenn or Kanto has` | Give the region's flag, variable or trainer another name |
 | `the flags in flags.h run into` | You have more flags than fit. Remove some |
 | `Hidden Item flag` ... `is too small` | Use a flag from `0x1F4` up |

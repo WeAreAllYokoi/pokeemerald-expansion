@@ -271,6 +271,42 @@ class HackEdits(unittest.TestCase):
         self.add_flags("#define FLAG_NEW 0x961")
         self.assert_refused(STATE, "FLAG_NEW", "Raise FLAGS_COUNT")
 
+    def test_an_added_regions_names(self):
+        header = self.tree / "include/constants/regions/sinnoh.h"
+        # Start without the regions the tree has, whose numbers would repeat these
+        shutil.rmtree(header.parent, ignore_errors=True)
+        header.parent.mkdir()
+        names = (
+            "#define FLAG_SINNOH_MET_RIVAL ADMG_REGION_FLAG(2, 959)\n"
+            "#define VAR_SINNOH_STORY ADMG_REGION_VAR(2, 127)\n"
+            "#define TRAINER_SINNOH_RIVAL ADMG_REGION_TRAINER(2, 0)\n"
+        )
+        header.write_text(names, encoding="utf-8")
+        self.generate_all()
+        for line, words in (
+            ("FLAG_NEW ADMG_REGION_FLAG(2, 960)", ("FLAG_NEW with number 960", "is 959")),
+            ("FLAG_NEW ADMG_REGION_DAILY_FLAG(2, 64)", ("FLAG_NEW with number 64", "is 63")),
+            ("TRAINER_NEW ADMG_REGION_TRAINER(2, 511)", ("TRAINER_NEW with number 511", "is 510")),
+            ("VAR_NEW ADMG_REGION_VAR(4, 0)", ("VAR_NEW in slot 4", "last slot is 3")),
+            ("VAR_NEW ADMG_REGION_VAR(2, 127)", ("VAR_NEW with the number of VAR_SINNOH_STORY",)),
+            ("VAR_NEW ADMG_REGION_VAR(2, 126 + 1)", ("VAR_NEW with the number of VAR_SINNOH_STORY",)),
+            ("FLAG_NEW (ADMG_REGION_FLAG( 2 , 959 + 1))", ("FLAG_NEW with number 960",)),
+            ("FLAG_NEW ADMG_REGION_FLAG(2, (959 + 1))", ("FLAG_NEW with number 960",)),
+            ("FLAG_NEW ADMG_REGION_FLAG(2, 0) + 1", ("FLAG_NEW as", "can't read")),
+            ("FLAG_NEW ADMG_REGION_FLAG(2, 0) + (1)", ("FLAG_NEW as", "can't read")),
+            ("SINNOH_FLAG(n) ADMG_REGION_FLAG(2, n)", ("SINNOH_FLAG(n)", "can't read")),
+            ("FLAG_BADGE01_GET ADMG_REGION_FLAG(2, 0)", ("FLAG_BADGE01_GET, a name Hoenn or Kanto has",)),
+            ("TRAINER_ROXANNE_1 ADMG_REGION_TRAINER(2, 1)", ("TRAINER_ROXANNE_1, a name Hoenn or Kanto has",)),
+            ("TRAINER_YOUNGSTER_BEN ADMG_REGION_TRAINER(2, 1)", ("TRAINER_YOUNGSTER_BEN, a name Hoenn or Kanto has",)),
+        ):
+            header.write_text(names + f"#define {line}\n", encoding="utf-8")
+            self.assert_refused(STATE, *words)
+        own_macro = "#define SLOT 2 // Sinnoh\n#define FLAG_NEW ADMG_REGION_FLAG(SLOT, 0)\n"
+        header.write_text(names + own_macro, encoding="utf-8")
+        self.generate_all()
+        self.add_flags("#define FLAG_NEWER ADMG_REGION_FLAG(2, 1)")
+        self.assert_refused(STATE, "flags.h defines FLAG_NEWER", "include/constants/regions")
+
     def test_giving_a_kanto_flag_or_variable_a_value_is_refused(self):
         flags = self.tree / "include/constants/flags.h"
         original = flags.read_text(encoding="utf-8")

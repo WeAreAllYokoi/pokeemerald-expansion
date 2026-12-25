@@ -284,6 +284,69 @@ def move_flag_blocks(lock):
     return dict(lock, reservations=reservations, entries=entries)
 
 
+MACRO = re.compile(r"^[ \t]*#[ \t]*define[ \t]+(\w+)[ \t]+(.*\S)", re.M)
+
+
+def without_comments(text):
+    return re.sub(r"//.*|/\*[\s\S]*?\*/", "", text.replace("\r\n", "\n")).replace("\\\n", " ")
+
+
+def macro_values(text):
+    """The macros of a header that take no arguments, without their comments."""
+    return MACRO.findall(without_comments(text))
+
+
+def check_region_names(source, taken):
+    """Refuse an added region's name that is past the region's room, has another's number, or belongs to Hoenn or Kanto.
+
+    Returns the numbers of admg_regions.h."""
+    constants = source / "include/constants"
+    kinds = r"ADMG_REGION_(DAILY_FLAG|FLAG|HIDDEN_ITEM_FLAG|VAR|TRAINER)"
+    for path in (constants / name for name in ("admg_regions.h", "flags.h", "vars.h", "opponents.h")):
+        for name, value in macro_values(path.read_text(encoding="utf-8")):
+            if re.search(r"\b" + kinds + r"\s*\(", value):
+                raise ValueError(f"{path.name} defines {name}; move it to its region's header in include/constants/regions")
+    macros = dict(macro_values((constants / "admg_regions.h").read_text(encoding="utf-8")))
+    numbers = {name: evaluate(name, macros) for name in macros}
+    room = {"DAILY_FLAG": numbers["ADMG_REGION_DAILY_FLAGS"],
+            "FLAG": numbers["ADMG_REGION_STORY_FLAGS"] - numbers["ADMG_REGION_DAILY_FLAGS"],
+            "HIDDEN_ITEM_FLAG": numbers["ADMG_REGION_HIDDEN_ITEM_FLAGS"],
+            "VAR": numbers["ADMG_REGION_VARS"],
+            "TRAINER": numbers["ADMG_REGION_TRAINERS"] - 1}
+    used = {}
+    for path in sorted(constants.glob("regions/*.h")):
+        text = path.read_text(encoding="utf-8")
+        defines = macro_values(text)
+        unread = re.search(r".*\b" + kinds + r"\b.*", MACRO.sub("", without_comments(text)))
+        if unread:
+            raise ValueError(f"{path.name} has {unread[0].strip()}, which this check can't read; give each name a define "
+                             "like ADMG_REGION_FLAG(2, 0)")
+        known = {**macros, **dict(defines)}
+        for name, value in defines:
+            if not re.search(r"\b" + kinds + r"\b", value):
+                continue
+            where = f"{path.name} defines {name}"
+            inner = value
+            while inner.startswith("(") and inner.endswith(")"):
+                inner = inner[1:-1].strip()
+            call = re.fullmatch(kinds + r"\s*\(([^,]+),([^,]+)\)", inner)
+            try:
+                kind, slot, number = call[1], evaluate(call[2], known), evaluate(call[3], known)
+            except (TypeError, ValueError):
+                raise ValueError(f"{where} as {value}, which this check can't read; write it like "
+                                 "ADMG_REGION_FLAG(2, 0)") from None
+            if not 0 <= slot < numbers["ADMG_REGION_SLOTS"]:
+                raise ValueError(f"{where} in slot {slot}; the last slot is {numbers['ADMG_REGION_SLOTS'] - 1}")
+            if not 0 <= number < room[kind]:
+                raise ValueError(f"{where} with number {number}; the last ADMG_REGION_{kind} is {room[kind] - 1}")
+            if name in taken:
+                raise ValueError(f"{where}, a name Hoenn or Kanto has; use another name")
+            other = used.setdefault((kind, slot, number), name)
+            if other != name:
+                raise ValueError(f"{where} with the number of {other}")
+    return numbers
+
+
 def emit_locked(lock, registry, output, source):
     """Emit identifiers and routing facts only. No allocation or gameplay dispatch."""
     lock_sha256 = hashlib.sha256(canonical(lock)).hexdigest()
@@ -374,6 +437,10 @@ def emit_locked(lock, registry, output, source):
             return evaluate(name, macros)
         except ValueError:  # a value that uses names from other headers, which these checks leave out
             return None
+    trainer_lock = json.loads((source / "tools/admg101/trainer-lock.json").read_text(encoding="utf-8"))
+    trainers = {entry["name"] for entry in trainer_lock["entries"] if entry["content_namespace"] != "hoenn"}
+    trainers |= {name for name in macros if name.startswith("TRAINER_")}
+    regions_at = check_region_names(source, defined.keys() | lock_names.keys() | trainers)
     flag_numbers = {name: number(name) for name in defined if name.startswith("FLAG_")}
     # The game ignores a flag past the count, and one with a Kanto flag's number would be that flag
     count = number("FLAGS_COUNT")
@@ -382,7 +449,7 @@ def emit_locked(lock, registry, output, source):
     if past:
         raise ValueError(f"flags.h has flags from FLAGS_COUNT (0x{count:X}) up: {', '.join(past)}. "
                          "Raise FLAGS_COUNT past them. A flag has to be below "
-                         f"0x{FLAG_BLOCKS['kanto_native_flags']:X}, where Kanto's start")
+                         f"0x{regions_at['ADMG_REGION_HIDDEN_ITEM_FLAGS_FIRST']:X}, where the added regions' start")
     frlg_flags = {name for name, value in flag_numbers.items() if value == 0}
     frlg_vars = set(re.findall(r"#define\s+(VAR_\w+)\s+0x",
                                (source / "include/constants/vars_frlg.h").read_text(encoding="utf-8")))
@@ -448,6 +515,7 @@ def emit_locked(lock, registry, output, source):
                  "text_color_scratch", "feature_binding_vars"):
         bank = banks[name]
         valid_variables.update(range(bank["first"], bank["last"] + 1))
+    valid_variables.update(range(regions_at["ADMG_REGION_VARS_FIRST"], regions_at["ADMG_REGION_VARS_LAST"] + 1))
     kanto_first = banks["kanto_native_vars"]["first"]
     valid_variables.difference_update(kanto_first + ordinal for ordinal in reserved_vars)
     def interval_expression(values):

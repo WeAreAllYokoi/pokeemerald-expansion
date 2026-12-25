@@ -2,6 +2,7 @@
 #define GUARD_CONSTANTS_FLAGS_H
 
 #include "constants/admg_state_ids.h"
+#include "constants/admg_regions.h"
 
 #include "constants/trainers.h"
 #include "constants/opponents.h"

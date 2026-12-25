@@ -875,6 +875,7 @@
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_EMERALD
 #endif
 #include "constants/admg_trainer_ids.h"
+#include "constants/admg_regions.h"
 
 #define TRAINER_PARTNER(partner)           (MAX_TRAINERS_COUNT + partner)
 

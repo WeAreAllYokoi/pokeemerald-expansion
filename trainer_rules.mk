@@ -14,3 +14,9 @@ AUTO_GEN_TARGETS += src/data/debug_trainers.h
 # Only native array designators use native indices. Copy Pool remains a reference.
 src/data/trainers_frlg.h: src/data/trainers_frlg.party $(TRAINERPROC) include/constants/admg_trainer_ids.h
 	$(CPP) $(CPPFLAGS) -traditional-cpp - < $< | $(TRAINERPROC) -p ADMG_KANTO_INDEX_ -o $@ -i $< -
+
+# The regions a hack adds have a party file each, whose rows are counted from the region's first trainer
+REGION_TRAINERS := $(patsubst %.party,%.h,$(wildcard src/data/region_trainers/*.party))
+AUTO_GEN_TARGETS += $(REGION_TRAINERS)
+$(REGION_TRAINERS): %.h: %.party $(TRAINERPROC)
+	$(CPP) $(CPPFLAGS) -traditional-cpp - < $< | $(TRAINERPROC) -m ADMG_REGION_TRAINER_INDEX -o $@ -i $< -

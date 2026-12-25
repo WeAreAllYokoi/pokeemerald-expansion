@@ -485,10 +485,10 @@ $(DATA_ASM_BUILDDIR)/event_scripts.o: data/maps/admg_aux_scripts.inc
 
 # Reviewed state namespace inputs; no source-local allocation or game selector.
 ADMG_STATE_TOOL := tools/admg101/generate_state_namespace.py
-ADMG_STATE_INPUTS := tools/admg101/namespace-lock.json tools/admg101/state-semantics.json tools/admg101/source-ownership.json
+ADMG_STATE_INPUTS := tools/admg101/trainer-lock.json tools/admg101/namespace-lock.json tools/admg101/state-semantics.json tools/admg101/source-ownership.json
 ADMG_STATE_OUTPUTS := include/constants/admg_state_ids.h src/data/admg_state_routes.h tools/admg101/state-operands.json include/constants/admg_frlg_flag_aliases.h include/constants/admg_frlg_var_aliases.h
 AUTO_GEN_TARGETS += $(ADMG_STATE_OUTPUTS)
-$(ADMG_STATE_OUTPUTS) &: $(ADMG_STATE_TOOL) $(ADMG_STATE_INPUTS) $(MAP_JSONS) .map_list include/constants/flags.h include/constants/opponents.h include/constants/vars.h include/constants/vars_frlg.h
+$(ADMG_STATE_OUTPUTS) &: $(ADMG_STATE_TOOL) $(ADMG_STATE_INPUTS) $(MAP_JSONS) .map_list include/constants/flags.h include/constants/opponents.h include/constants/vars.h include/constants/vars_frlg.h include/constants/admg_regions.h $(wildcard include/constants/regions/*.h)
 	$(PYTHON) $(ADMG_STATE_TOOL) --registry tools/admg101/state-semantics.json --lock tools/admg101/namespace-lock.json --source . --emit-directory .
 $(C_OBJS) $(DATA_ASM_OBJS): include/constants/admg_state_ids.h include/constants/admg_frlg_flag_aliases.h include/constants/admg_frlg_var_aliases.h
 $(C_BUILDDIR)/admg_state.o: src/data/admg_state_routes.h
@@ -510,7 +510,7 @@ ADMG_TRAINER_OUTPUTS := include/constants/admg_trainer_ids.h tools/admg101/train
 AUTO_GEN_TARGETS += $(ADMG_TRAINER_OUTPUTS)
 $(ADMG_TRAINER_OUTPUTS) &: $(ADMG_TRAINER_TOOL) $(ADMG_TRAINER_INPUT) include/constants/opponents.h
 	$(PYTHON) $(ADMG_TRAINER_TOOL) --lock $(ADMG_TRAINER_INPUT) --source . --emit-directory .
-$(C_BUILDDIR)/data.o: src/data/trainers.h src/data/trainers_frlg.h include/constants/admg_trainer_ids.h
+$(C_BUILDDIR)/data.o: src/data/trainers.h src/data/trainers_frlg.h $(REGION_TRAINERS) include/constants/admg_trainer_ids.h
 $(C_OBJS) $(DATA_ASM_OBJS): include/constants/admg_trainer_ids.h
 $(C_BUILDDIR)/admg_trainer.o: include/admg_trainer.h include/admg_state.h
 

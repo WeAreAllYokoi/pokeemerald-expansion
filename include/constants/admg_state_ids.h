@@ -1774,5 +1774,5 @@
 #else
 #define ADMG_STATE_IS_TEST_VAR_OPERAND(value) 0
 #endif
-#define ADMG_STATE_IS_VAR_OPERAND(value) (((value) >= 0x4000 && (value) <= 0x40FF) || ((value) >= 0x4102 && (value) <= 0x4107) || ((value) >= 0x4109 && (value) <= 0x410B) || ((value) >= 0x410D && (value) <= 0x4111) || ((value) >= 0x4114 && (value) <= 0x4116) || ((value) >= 0x4118 && (value) <= 0x412B) || ((value) == 0x412D) || ((value) >= 0x4130 && (value) <= 0x41AE) || ((value) >= 0x41B0 && (value) <= 0x41C5) || ((value) >= 0x41CC && (value) <= 0x41D0) || ((value) >= 0x41D2 && (value) <= 0x41EB) || ((value) >= 0x8000 && (value) <= 0x8017) || ADMG_STATE_IS_TEST_VAR_OPERAND(value))
+#define ADMG_STATE_IS_VAR_OPERAND(value) (((value) >= 0x4000 && (value) <= 0x40FF) || ((value) >= 0x4102 && (value) <= 0x4107) || ((value) >= 0x4109 && (value) <= 0x410B) || ((value) >= 0x410D && (value) <= 0x4111) || ((value) >= 0x4114 && (value) <= 0x4116) || ((value) >= 0x4118 && (value) <= 0x412B) || ((value) == 0x412D) || ((value) >= 0x4130 && (value) <= 0x41AE) || ((value) >= 0x41B0 && (value) <= 0x41C5) || ((value) >= 0x41CC && (value) <= 0x41D0) || ((value) >= 0x41D2 && (value) <= 0x41EB) || ((value) >= 0x4200 && (value) <= 0x43FF) || ((value) >= 0x8000 && (value) <= 0x8017) || ADMG_STATE_IS_TEST_VAR_OPERAND(value))
 #endif

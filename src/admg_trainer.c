@@ -1,5 +1,6 @@
 #include "global.h"
 #include "data.h"
+#include "admg_region.h"
 #include "admg_state.h"
 #include "admg_trainer.h"
 #include "constants/battle.h"
@@ -7,9 +8,10 @@
 #include "admg_extended.h"
 
 _Static_assert(TRAINERS_COUNT_EMERALD <= MAX_TRAINERS_COUNT_EMERALD, "more trainers than MAX_TRAINERS_COUNT_EMERALD has defeat flags for");
-_Static_assert(FLAGS_COUNT <= ADMG_STATE_KANTO_NATIVE_FLAGS_FIRST, "the flags in flags.h run into Kanto's flags");
+_Static_assert(FLAGS_COUNT <= ADMG_REGION_HIDDEN_ITEM_FLAGS_FIRST, "the flags in flags.h run into the added regions' hidden item flags");
 _Static_assert(VARS_END < ADMG_STATE_KANTO_NATIVE_VARS_FIRST, "the variables in vars.h run into Kanto's variables");
 _Static_assert(TRAINER_PARTNER(PARTNER_COUNT) <= ADMG_KANTO_TRAINER_FIRST, "the trainers and partners run into Kanto's trainers");
+_Static_assert(ADMG_KANTO_TRAINER_LAST < ADMG_REGION_TRAINERS_FIRST && ADMG_REGION_TRAINERS_LAST < TRAINER_SECRET_BASE, "the added regions' trainers run into other trainers");
 
 const struct Trainer gADMG_AddedTrainers[DIFFICULTY_COUNT] = {0};
 
@@ -17,6 +19,21 @@ static bool8 ADMG_RejectTrainer(u32 identifier, const char *operation)
 {
     ADMG_StateAccessRejected(identifier, operation);
     return FALSE;
+}
+
+static bool32 IsAddedRegionTrainerId(u32 trainerId)
+{
+    u32 index = trainerId - ADMG_REGION_TRAINERS_FIRST;
+    if (trainerId < ADMG_REGION_TRAINERS_FIRST || trainerId > ADMG_REGION_TRAINERS_LAST)
+        return FALSE;
+    return index % ADMG_REGION_TRAINERS != 0
+        && index % ADMG_REGION_TRAINERS < gADMG_Regions[index / ADMG_REGION_TRAINERS].trainersCount;
+}
+
+bool32 ADMG_IsRegionTrainerId(u32 trainerId)
+{
+    return (trainerId > ADMG_KANTO_TRAINER_FIRST && trainerId < ADMG_KANTO_TRAINER_FIRST + ADMG_KANTO_TRAINERS_COUNT)
+        || IsAddedRegionTrainerId(trainerId);
 }
 
 ADMG_NATIVE_ENTRY bool8 ADMG_TryResolveTrainer(u32 trainerId, struct ADMG_TrainerRef *ref)
@@ -40,6 +57,11 @@ ADMG_NATIVE_ENTRY bool8 ADMG_TryResolveTrainer(u32 trainerId, struct ADMG_Traine
     {
         resolved.owner = ADMG_TRAINER_KANTO;
         resolved.nativeIndex = trainerId - ADMG_KANTO_TRAINER_FIRST;
+    }
+    else if (IsAddedRegionTrainerId(trainerId))
+    {
+        resolved.owner = ADMG_TRAINER_REGION;
+        resolved.nativeIndex = trainerId - ADMG_REGION_TRAINERS_FIRST;
     }
     else if (trainerId > MAX_TRAINERS_COUNT_EMERALD + PARTNER_NONE
           && trainerId < MAX_TRAINERS_COUNT_EMERALD + PARTNER_COUNT)
@@ -80,6 +102,15 @@ ADMG_NATIVE_ENTRY bool8 ADMG_TryGetOwnedTrainer(u32 owner, u32 index, u32 diffic
             return ADMG_RejectTrainer(index, __func__);
         selected = &gADMG_AddedTrainers[difficulty * RUNTIME_ADDED_TRAINERS_COUNT + index];
         break;
+    case ADMG_TRAINER_REGION:
+    {
+        const struct ADMG_RegionContent *content;
+        if (!IsAddedRegionTrainerId(ADMG_REGION_TRAINERS_FIRST + index))
+            return ADMG_RejectTrainer(index, __func__);
+        content = &gADMG_Regions[index / ADMG_REGION_TRAINERS];
+        selected = &content->trainers[difficulty * content->trainersCount + index % ADMG_REGION_TRAINERS];
+        break;
+    }
     default:
         return ADMG_RejectTrainer(owner, __func__);
     }
@@ -159,6 +190,13 @@ ADMG_NATIVE_ENTRY bool8 ADMG_TryGetTrainerDefeatFlagId(u32 trainerId, u32 *flagI
         first = ADMG_KANTO_DEFEAT_FLAG_FIRST;
         index = trainerId - ADMG_KANTO_TRAINER_FIRST;
         count = ADMG_KANTO_DEFEAT_FLAG_COUNT;
+    }
+    else if (IsAddedRegionTrainerId(trainerId))
+    {
+        u32 slot = (trainerId - ADMG_REGION_TRAINERS_FIRST) / ADMG_REGION_TRAINERS;
+        first = ADMG_REGION_FLAGS_FIRST + slot * ADMG_REGION_FLAGS + ADMG_REGION_STORY_FLAGS;
+        index = (trainerId - ADMG_REGION_TRAINERS_FIRST) % ADMG_REGION_TRAINERS;
+        count = ADMG_REGION_TRAINERS;
     }
     else
         return ADMG_RejectTrainer(trainerId, __func__);

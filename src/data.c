@@ -2,6 +2,7 @@
 #include "malloc.h"
 #include "battle.h"
 #include "data.h"
+#include "admg_region.h"
 #include "graphics.h"
 #include "trainer_pools.h"
 #include "battle_transition.h"
@@ -241,6 +242,8 @@ const struct Trainer gADMG_KantoTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT_FRLG] 
 {
 #include "data/trainers_frlg.h"
 };
+
+#include "data/admg_regions.h"
 
 #include "data/trainer_approach_music.h"
 

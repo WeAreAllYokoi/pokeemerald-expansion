@@ -30,10 +30,11 @@ enum ADMG_SaveSection
     ADMG_SAVE_SECTION_REGIONAL_KANTO_SERVICES = 17, // gADMG_KantoServices
     ADMG_SAVE_SECTION_REGIONAL_BELONGINGS = 18,     // gADMG_Belongings, once a set has been used
     ADMG_SAVE_SECTION_SAFARI = 19,                  // gADMG_SafariState, with no Safari in it unless saving there is on
+    ADMG_SAVE_SECTION_ADDED_REGIONS = 20,           // gADMG_RegionStates: the regions a hack adds
 };
 
 // Regional sections included in each native save slot
-#define ADMG_SAVE_REGIONAL_REGIONS 7
+#define ADMG_SAVE_REGIONAL_REGIONS 8
 
 // Room for the save blocks, Pokémon storage, Hall of Fame, extended stores, regional belongings, the Safari and regional
 // banks

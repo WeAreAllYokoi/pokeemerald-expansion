@@ -3,6 +3,7 @@
 
 #include "global.h"
 #include "admg_native.h"
+#include "constants/admg_regions.h"
 #include "constants/admg_state_ids.h"
 #include "constants/trainer_tower.h"
 
@@ -36,6 +37,8 @@ ADMG_NATIVE_ENTRY void ADMG_InitRegionalEventData(void);
 void ADMG_ClearKantoProgress(void);
 // Clear Hoenn's flags and vars, but for temporary ones, what Kanto shares, unused ones, and the record of the player's career
 void ADMG_ClearHoennProgress(void);
+// Clear what a save keeps for the region in a slot
+void ADMG_ClearRegionProgress(u32 slot);
 ADMG_NATIVE_ENTRY void ADMG_ClearRegionalDailyFlags(void);
 ADMG_NATIVE_ENTRY void ADMG_StateAccessRejected(u32 id, const char *operation);
 /* Native-special status remains independent of data. A generation snapshot
@@ -83,7 +86,7 @@ ADMG_NATIVE_ENTRY bool8 ADMG_EndStateAccessCheck(u64 generation);
 
 // Keep these banks outside the legacy save roots
 // Of the banks declared here, native save slots include Kanto flags and vars,
-// Union Room visibility, regional context and Kanto services
+// Union Room visibility, regional context, Kanto services and the added regions' state
 // Scratch and feature-binding banks are not included; mod persistence is separate
 extern u8 gADMG_KantoFlags[288];
 extern u32 gADMG_KantoVars[224];
@@ -106,6 +109,18 @@ struct ADMG_KantoServices
 };
 
 extern struct ADMG_KantoServices gADMG_KantoServices;
+
+// What a save keeps for a region a hack adds. Every slot is saved, used or not, so adding a region moves nothing
+struct ADMG_RegionState
+{
+    u8 flags[ADMG_REGION_FLAGS / 8]; // Daily flags, the other story flags, then trainers' defeat flags
+    u8 hiddenItemFlags[ADMG_REGION_HIDDEN_ITEM_FLAGS / 8];
+    u32 vars[ADMG_REGION_VARS];
+    // For the region's own scripts to set and print: {RIVAL} shows Hoenn's or Kanto's
+    u8 rivalName[PLAYER_NAME_LENGTH + 1];
+};
+
+extern struct ADMG_RegionState gADMG_RegionStates[ADMG_REGION_SLOTS];
 
 // FireRed builds keep this state inside SaveBlock1; every other build uses the saved section
 #if IS_FRLG && FREE_TRAINER_TOWER == FALSE

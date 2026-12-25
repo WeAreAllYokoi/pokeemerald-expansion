@@ -1886,12 +1886,10 @@ ADMG_NATIVE_ENTRY void SetTowerInterviewData(void)
     { ADMG_StateAccessRejected(mode, __func__); return; }
     enum TrainerId identity = TRAINER_BATTLE_PARAM.opponentA;
     struct ADMG_TrainerActorRef actor;
-    // The existing name/language interfaces also support disjoint native Kanto
+    // The existing name/language interfaces also support Kanto's and added regions'
     // content. Preserve that caller surface without interpreting facility
     // ordinals as Hoenn content or a named partner as an opponent.
-    u32 domain = identity > ADMG_KANTO_TRAINER_FIRST
-        && identity < ADMG_KANTO_TRAINER_FIRST + ADMG_KANTO_TRAINERS_COUNT
-        ? ADMG_ACTOR_CONTENT : ADMG_ACTOR_FACILITY;
+    u32 domain = ADMG_IsRegionTrainerId(identity) ? ADMG_ACTOR_CONTENT : ADMG_ACTOR_FACILITY;
     if (!ADMG_TryClassifyTrainerActor(identity, domain, ADMG_ACTOR_OPPONENT, &actor)) return;
     u8 text[32] = {EOS};
     GetFrontierTrainerName(text, identity);
@@ -2217,7 +2215,7 @@ ADMG_NATIVE_ENTRY void GetBattleTowerTrainerLanguage(u8 *dst, enum TrainerId tra
     struct ADMG_TrainerActorRef actor;
     u8 language;
     if (IsPartnerTrainerId(trainerId)
-     || (trainerId > ADMG_KANTO_TRAINER_FIRST && trainerId < ADMG_KANTO_TRAINER_FIRST + ADMG_KANTO_TRAINERS_COUNT))
+     || ADMG_IsRegionTrainerId(trainerId))
     {
         struct ADMG_TrainerRef content;
         if (!ADMG_TryResolveTrainer(trainerId, &content)) return;

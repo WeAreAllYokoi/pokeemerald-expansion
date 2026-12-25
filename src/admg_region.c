@@ -72,10 +72,25 @@ bool32 ADMG_IsRegionInitialized(ADMG_Word region)
     return region < REGIONS_COUNT && (gADMG_RegionalContext[0] & (1u << region)) != 0;
 }
 
-// Only Kanto needs this extra reset; an FRLG new game already runs its own
+ADMG_Word ADMG_GetRegionSlot(ADMG_Word region)
+{
+    u32 slot;
+    // Hoenn and Kanto keep their progress elsewhere, so a row for either is ignored
+    if (region == REGION_NONE || region == REGION_HOENN || region == REGION_KANTO)
+        return ADMG_REGION_SLOTS;
+    for (slot = 0; slot < ADMG_REGION_SLOTS; slot++)
+    {
+        if (gADMG_Regions[slot].region == region)
+            break;
+    }
+    return slot;
+}
+
+// Hoenn's reset is a new game's own, and so is Kanto's in an FRLG build
 static bool32 CanInitRegionalContent(ADMG_Word region)
 {
-    return region == REGION_KANTO && !IS_FRLG && gSaveBlock1Ptr != NULL && gMain.callback2 != CB2_NewGame;
+    return (region == REGION_KANTO || ADMG_GetRegionSlot(region) < ADMG_REGION_SLOTS)
+        && !IS_FRLG && gSaveBlock1Ptr != NULL && gMain.callback2 != CB2_NewGame;
 }
 
 ADMG_Word ADMG_InitRegionalContent(ADMG_Word region)
@@ -84,17 +99,20 @@ ADMG_Word ADMG_InitRegionalContent(ADMG_Word region)
         return ADMG_REGION_INIT_REFUSED;
     if (ADMG_IsRegionInitialized(region))
         return ADMG_REGION_ALREADY_INITIALIZED;
-    RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
+    if (region == REGION_KANTO)
+        RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
+    else if (gADMG_Regions[ADMG_GetRegionSlot(region)].resetScript != NULL)
+        RunScriptImmediately(gADMG_Regions[ADMG_GetRegionSlot(region)].resetScript);
     gADMG_RegionalContext[0] |= 1u << region;
     return ADMG_REGION_INITIALIZED;
 }
 
 #if !IS_FRLG
-static void TakeHoennPlotItems(void)
+static void TakePlotItems(const enum Item *items, u32 itemsCount)
 {
-    for (u32 i = 0; i < ARRAY_COUNT(sHoennPlotItems); i++)
+    for (u32 i = 0; i < itemsCount; i++)
     {
-        enum Item item = sHoennPlotItems[i];
+        enum Item item = items[i];
 
         u32 count = CountTotalItemQuantityInBag(item);
 
@@ -117,7 +135,7 @@ static ADMG_Word RestartHoenn(void)
 
     ADMG_ClearHoennProgress();
     InitSeedotSizeRecord();
-    TakeHoennPlotItems();
+    TakePlotItems(sHoennPlotItems, ARRAY_COUNT(sHoennPlotItems));
 #if FREE_MATCH_CALL == FALSE
     // The step counter stays, because it's also the VS Seeker's charge, which Kanto uses
     memset(gSaveBlock1Ptr->trainerRematches, 0, sizeof(gSaveBlock1Ptr->trainerRematches));
@@ -137,6 +155,18 @@ static ADMG_Word RestartHoenn(void)
     RunScriptImmediately(EventScript_ResetAllMapFlags);
     return ADMG_REGION_INITIALIZED;
 }
+
+static ADMG_Word RestartAddedRegion(ADMG_Word region)
+{
+    u32 slot = ADMG_GetRegionSlot(region);
+
+    if (!ADMG_CanChangeBelongings())
+        return ADMG_REGION_INIT_REFUSED;
+    ADMG_ClearRegionProgress(slot);
+    TakePlotItems(gADMG_Regions[slot].plotItems, gADMG_Regions[slot].plotItemsCount);
+    gADMG_RegionalContext[0] &= ~(1u << region);
+    return ADMG_InitRegionalContent(region);
+}
 #endif
 
 ADMG_Word ADMG_RestartRegionalContent(ADMG_Word region)
@@ -147,6 +177,10 @@ ADMG_Word ADMG_RestartRegionalContent(ADMG_Word region)
 #endif
     if (!CanInitRegionalContent(region))
         return ADMG_REGION_INIT_REFUSED;
+#if !IS_FRLG
+    if (region != REGION_KANTO)
+        return RestartAddedRegion(region);
+#endif
     // First: it cancels a VS Seeker scan and forgets a rematch battle's trainer, which would write to the new Kanto
     ADMG_InitializeNativeRematchGameState();
     ADMG_ClearKantoProgress();

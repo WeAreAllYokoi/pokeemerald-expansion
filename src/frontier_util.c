@@ -3424,12 +3424,12 @@ ADMG_NATIVE_ENTRY enum TrainerClassID GetFrontierOpponentClass(enum TrainerId tr
     struct ADMG_FrontierMetadata metadata = {0};
     if (IsPartnerTrainerId(trainerId)
      && !ADMG_CaptureFrontierMetadataContext(&metadata, trainerId, TRUE)) return 0;
-    if (!IsPartnerTrainerId(trainerId) && !(trainerId > ADMG_KANTO_TRAINER_FIRST && trainerId < ADMG_KANTO_TRAINER_FIRST + ADMG_KANTO_TRAINERS_COUNT))
+    if (!IsPartnerTrainerId(trainerId) && !ADMG_IsRegionTrainerId(trainerId))
     {
     if (!ADMG_FrontierMetadataValid(trainerId, TRUE, TRUE, &metadata)) return 0;
     }
 
-    if (trainerId > ADMG_KANTO_TRAINER_FIRST && trainerId < ADMG_KANTO_TRAINER_FIRST + ADMG_KANTO_TRAINERS_COUNT)
+    if (ADMG_IsRegionTrainerId(trainerId))
     {
         const struct Trainer *native;
         if (!ADMG_TryGetTrainerStruct(trainerId, &native)) return 0;
@@ -3567,12 +3567,12 @@ ADMG_NATIVE_ENTRY void GetFrontierTrainerName(u8 *dst, enum TrainerId trainerId)
     u8 *destination = dst;
     dst = staged;
     u64 outputGeneration = ADMG_BeginStateAccessCheck();
-    if (!IsPartnerTrainerId(trainerId) && !(trainerId > ADMG_KANTO_TRAINER_FIRST && trainerId < ADMG_KANTO_TRAINER_FIRST + ADMG_KANTO_TRAINERS_COUNT))
+    if (!IsPartnerTrainerId(trainerId) && !ADMG_IsRegionTrainerId(trainerId))
     {
     if (!ADMG_FrontierMetadataValid(trainerId, TRUE, FALSE, &metadata)) return ;
     }
 
-    if (trainerId > ADMG_KANTO_TRAINER_FIRST && trainerId < ADMG_KANTO_TRAINER_FIRST + ADMG_KANTO_TRAINERS_COUNT)
+    if (ADMG_IsRegionTrainerId(trainerId))
     {
         const struct Trainer *native;
         if (!ADMG_TryGetTrainerStruct(trainerId, &native)) return ;

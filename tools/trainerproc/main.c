@@ -1797,7 +1797,7 @@ static void fprint_species(FILE *f, const char *prefix, struct String s)
     }
 }
 
-static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *parsed, const char *index_prefix)
+static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *parsed, const char *index_prefix, const char *index_macro)
 {
     fprintf(f, "//\n");
     fprintf(f, "// DO NOT MODIFY THIS FILE! It is auto-generated from %s\n", parsed->source->path);
@@ -1821,9 +1821,11 @@ static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *par
         fprintf(f, "]");
 
         fprintf(f, "[");
+        if (*index_macro)
+            fprintf(f, "%s(", index_macro);
         fprintf(f, "%s", index_prefix);
         fprint_string(f, trainer->id);
-        fprintf(f, "] =\n");
+        fprintf(f, *index_macro ? ")] =\n" : "] =\n");
         fprintf(f, "    {\n");
 
         if (!is_empty_string(trainer->name))
@@ -2189,9 +2191,10 @@ int main(int argc, char *argv[])
     const char *output_path = NULL;
     const char *real_source_path = NULL;
     const char *index_prefix = "";
+    const char *index_macro = "";
 
     int opt;
-    while ((opt = getopt(argc, argv, "i:o:p:")) != -1)
+    while ((opt = getopt(argc, argv, "i:o:p:m:")) != -1)
     {
         switch (opt)
         {
@@ -2201,6 +2204,14 @@ int main(int argc, char *argv[])
              || (*index_prefix >= '0' && *index_prefix <= '9'))
             {
                 fprintf(stderr, "invalid array index prefix\n");
+                goto exit;
+            }
+            break;
+        case 'm':
+            index_macro = optarg;
+            if (strspn(index_macro, "ABCDEFGHIJKLMNOPQRSTUVWXYZ_") != strlen(index_macro))
+            {
+                fprintf(stderr, "invalid array index macro\n");
                 goto exit;
             }
             break;
@@ -2315,7 +2326,7 @@ int main(int argc, char *argv[])
             goto exit;
         }
     }
-    fprint_trainers(output_path, output_file, &parsed, index_prefix);
+    fprint_trainers(output_path, output_file, &parsed, index_prefix, index_macro);
 
     status = 0;
 

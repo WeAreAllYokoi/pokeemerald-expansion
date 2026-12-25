@@ -4,6 +4,7 @@
 #include "battle_transition.h"
 #include "admg_retention.h"
 #include "admg_belongings.h"
+#include "admg_region.h"
 #include "admg_state.h"
 #include "admg_script.h"
 #include "admg_trainer.h"
@@ -64,6 +65,8 @@ ADMG_RETAIN_DATA(gADMG_Belongings);
 ADMG_RETAIN_DATA(gADMG_KantoFlags);
 ADMG_RETAIN_DATA(gADMG_KantoServices);
 ADMG_RETAIN_DATA(gADMG_KantoVars);
+ADMG_RETAIN_DATA(gADMG_RegionStates);
+ADMG_RETAIN_DATA(gADMG_Regions);
 ADMG_RETAIN_DATA(gADMG_UnionVisibility);
 ADMG_RETAIN_DATA(gADMG_NativeSpecialScratch);
 ADMG_RETAIN_DATA(gADMG_TextColorScratch);

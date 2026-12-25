@@ -235,8 +235,7 @@ static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u3
     u64 generation = ADMG_BeginStateAccessCheck();
     u32 flags = gBattleTypeFlags;
     bool8 facility = (flags & BATTLE_TYPE_FRONTIER) != 0;
-    bool8 kanto = trainerId >= ADMG_KANTO_TRAINER_FIRST
-        && trainerId < ADMG_KANTO_TRAINER_FIRST + ADMG_KANTO_TRAINERS_COUNT;
+    bool8 kanto = trainerId == ADMG_KANTO_TRAINER_FIRST || ADMG_IsRegionTrainerId(trainerId);
     bool8 named = IsPartnerTrainerId(trainerId);
     if (facility && !kanto && !named)
     {
@@ -252,8 +251,8 @@ static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u3
     {
         struct ADMG_TrainerRef ref;
         if (!ADMG_TryResolveTrainer(trainerId, &ref)) return NULL;
-        // Added trainers have no compiled slide row; return NULL without reporting a rejection
-        if (ref.owner == ADMG_TRAINER_ADDED) return NULL;
+        // Trainers added by mods or with a region have no slide row; return NULL without reporting a rejection
+        if (ref.owner == ADMG_TRAINER_ADDED || ref.owner == ADMG_TRAINER_REGION) return NULL;
         if (ref.owner == ADMG_TRAINER_KANTO)
         {
             if (ref.nativeIndex >= ARRAY_COUNT(sADMG_KantoTrainerSlides[0]))

@@ -44,14 +44,13 @@ bool8 ADMG_TryClassifyTrainerActor(u32 identifier, u32 domain, u32 role, struct 
         selected.kind = ADMG_ACTOR_NAMED_PARTNER;
         selected.index = content.nativeIndex;
     }
-    else if (role == ADMG_ACTOR_PARTNER && identifier > ADMG_KANTO_TRAINER_FIRST
-          && identifier < ADMG_KANTO_TRAINER_FIRST + ADMG_KANTO_TRAINERS_COUNT)
+    else if (role == ADMG_ACTOR_PARTNER && ADMG_IsRegionTrainerId(identifier))
     {
         /* Retain the C3 checked native-row partner generator. This is ordinary
          * content used in a partner role, not a named-partner alias. */
-        if (!ADMG_TryResolveTrainer(identifier, &content) || content.owner != ADMG_TRAINER_KANTO)
+        if (!ADMG_TryResolveTrainer(identifier, &content))
             return RejectActor(identifier, __func__);
-        selected.kind = ADMG_ACTOR_KANTO;
+        selected.kind = content.owner == ADMG_TRAINER_KANTO ? ADMG_ACTOR_KANTO : ADMG_ACTOR_REGION;
         selected.index = content.nativeIndex;
     }
     else if (domain == ADMG_ACTOR_FACILITY)
@@ -81,7 +80,8 @@ bool8 ADMG_TryClassifyTrainerActor(u32 identifier, u32 domain, u32 role, struct 
          || !ADMG_TryResolveTrainer(identifier, &content) || content.owner == ADMG_TRAINER_PARTNER)
             return RejectActor(identifier, __func__);
         selected.kind = content.owner == ADMG_TRAINER_KANTO ? ADMG_ACTOR_KANTO
-                      : content.owner == ADMG_TRAINER_ADDED ? ADMG_ACTOR_ADDED : ADMG_ACTOR_HOENN;
+                      : content.owner == ADMG_TRAINER_ADDED ? ADMG_ACTOR_ADDED
+                      : content.owner == ADMG_TRAINER_REGION ? ADMG_ACTOR_REGION : ADMG_ACTOR_HOENN;
         selected.index = content.nativeIndex;
     }
     *actor = selected;
@@ -192,15 +192,13 @@ bool8 ADMG_IsBattleFacilityActor(u32 flags, u32 role, u32 identifier, u32 kind)
     return actor.kind == kind;
 }
 
+// Added regions' trainers fight as partners the way Kanto's do
 bool8 ADMG_IsKantoPartnerActor(u32 flags, u32 identifier)
 {
-    struct ADMG_TrainerRef ref;
     if (!(flags & BATTLE_TYPE_INGAME_PARTNER)
-     || flags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK)
-     || identifier <= ADMG_KANTO_TRAINER_FIRST
-     || identifier >= ADMG_KANTO_TRAINER_FIRST + ADMG_KANTO_TRAINERS_COUNT)
+     || flags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
         return FALSE;
-    return ADMG_TryResolveTrainer(identifier, &ref) && ref.owner == ADMG_TRAINER_KANTO;
+    return ADMG_IsRegionTrainerId(identifier);
 }
 
 bool8 ADMG_IsPartnerPictureIdentity(u32 identifier, bool32 contentAI)
@@ -214,8 +212,7 @@ bool8 ADMG_IsPartnerPictureIdentity(u32 identifier, bool32 contentAI)
         return FALSE;
     if ((identifier > MAX_TRAINERS_COUNT_EMERALD + PARTNER_NONE
       && identifier < MAX_TRAINERS_COUNT_EMERALD + PARTNER_COUNT)
-     || (identifier > ADMG_KANTO_TRAINER_FIRST
-      && identifier < ADMG_KANTO_TRAINER_FIRST + ADMG_KANTO_TRAINERS_COUNT)
+     || ADMG_IsRegionTrainerId(identifier)
      || (contentAI && identifier < TRAINERS_COUNT_EMERALD))
         return ADMG_TryResolveTrainer(identifier, &ref);
     return FALSE;

@@ -203,7 +203,7 @@ TEST("ADMG_RestartRegionalContent refuses a region the game doesn't have")
     TEST_INIT_KANTO();
     FlagSet(FLAG_BADGE01_GET);
     FlagSet(ADMG_KANTO_FLAG_BADGE01_GET);
-    EXPECT_EQ(ADMG_RestartRegionalContent(REGION_JOHTO), ADMG_REGION_INIT_REFUSED);
+    EXPECT_EQ(ADMG_RestartRegionalContent(REGION_GALAR), ADMG_REGION_INIT_REFUSED);
     EXPECT(FlagGet(FLAG_BADGE01_GET));
     EXPECT(FlagGet(ADMG_KANTO_FLAG_BADGE01_GET));
 }
