@@ -1,4 +1,5 @@
-The files in this folder (tools/admg101) are licensed under the PolyForm Noncommercial License 1.0.0 below.
+The files in this folder (tools/admg101) are licensed under the PolyForm Noncommercial License 1.0.0 below, except
+make_bps.sh, which is under the BSD Zero Clause License at the end of this file.
 The rest of this repository is not covered by this license.
 
 Required Notice: Copyright WeAreAllYokoi (https://github.com/WeAreAllYokoi)
@@ -76,3 +77,11 @@ The **licensor** is the individual or entity offering these terms, and the **sof
 **Your licenses** are all the licenses granted to you for the software under these terms.
 
 **Use** means anything you do with the software requiring one of your licenses.
+
+# BSD Zero Clause License, for make_bps.sh
+
+Copyright (C) 2026 by WeAreAllYokoi
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.

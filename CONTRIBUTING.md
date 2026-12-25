@@ -152,7 +152,8 @@ not this one.
 
 If you'd like to be listed in [CREDITS.md](CREDITS.md), add yourself in your pull request.
 
-Files in `tools/admg101` are under the license in that folder, and so is anything you add there.
+Files in `tools/admg101`, `tools/admgsym` and `tools/admgext` are under the licenses in those folders, and so is anything
+you add there.
 
 Submit only work you have the right to share. For anyone else's work, name the author, link the source and give its license.
 Don't submit work whose license or author doesn't allow it.
