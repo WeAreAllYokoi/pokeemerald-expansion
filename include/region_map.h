@@ -12,8 +12,13 @@ enum RegionMapType
     REGION_MAP_KANTO,
     REGION_MAP_SEVII123,
     REGION_MAP_SEVII45,
-    REGION_MAP_SEVII67
+    REGION_MAP_SEVII67,
+    REGION_MAP_ADDED, // The map of the first region a hack adds (gADMG_Regions). The others' follow
 };
+
+// The squares of a region map that places can be on
+#define REGION_MAP_WIDTH 28
+#define REGION_MAP_HEIGHT 15
 
 enum
 {
@@ -44,6 +49,7 @@ struct RegionMapInfo
     const u32 *regionMapGfx;
     const u16 *regionMapPalette;
     u16 dexMapPaletteSize;
+    u16 regionMapPaletteSize; // 0 is 3 palettes
 };
 
 struct RegionMap {
@@ -165,5 +171,7 @@ const struct ADMG_AddedMapSection *GetAddedMapSection(mapsec_u16_t mapSecId);
 // A section with a name: below MAPSEC_NONE, or a registered added section.
 bool32 IsMapSecNamed(mapsec_u16_t mapSecId);
 extern const struct RegionMapInfo gRegionMapInfos[];
+// Any region map's art, an added region's too
+const struct RegionMapInfo *GetRegionMapInfo(enum RegionMapType regionMapType);
 
 #endif //GUARD_REGION_MAP_H

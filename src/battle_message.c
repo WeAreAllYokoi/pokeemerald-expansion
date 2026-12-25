@@ -912,10 +912,10 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_BELCHCANTUSE]                         = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} hasn't eaten any held Berries, so it can't possibly belch!\p"),
 };
 
-// The PC transfer strings name the PC's creator: Bill in an FRLG context, Lanette otherwise.
+// The PC transfer strings name the PC's creator: Bill in Kanto or an added region that says so, Lanette otherwise.
 static const u8 *GetPcTransferString(u32 stringId)
 {
-    if (ADMG_IsFrlgContext())
+    if (ADMG_GetPcOwner() == ADMG_PC_OWNER_BILL)
     {
         if (stringId == STRINGID_PKMNTRANSFERREDLANETTESPC)
             return gText_PkmnTransferredBillsPC;
@@ -3591,10 +3591,12 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 toCpy = text;
                 break;
             case B_TXT_PC_CREATOR_NAME: // lanette pc
-                if (FlagGet(ADMG_IsFrlgContext() ? ADMG_KANTO_FLAG_SYS_PC_LANETTE : FLAG_SYS_PC_LANETTE))
-                    toCpy = ADMG_IsFrlgContext() ? sText_Bills : sText_Lanettes;
-                else
-                    toCpy = sText_Someones;
+                switch (ADMG_GetPcOwner())
+                {
+                case ADMG_PC_OWNER_BILL:    toCpy = sText_Bills; break;
+                case ADMG_PC_OWNER_LANETTE: toCpy = sText_Lanettes; break;
+                default:                    toCpy = sText_Someones; break;
+                }
                 break;
             case B_TXT_ATK_PREFIX2:
                 if (!ADMG_BattleTextBattler((u32)gBattlerAttacker)) goto ADMG_reject;

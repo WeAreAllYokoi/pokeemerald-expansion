@@ -312,7 +312,9 @@ static void FindMapsWithMon(enum Species species)
     // in the regular wild encounter table) to the area map.
     // This only applies to Feebas on Route 119, but it was clearly set
     // up to allow handling others.
-    for (i = 0; sFeebasData[i].species != NUM_SPECIES; i++)
+    // Route 119 isn't on an added region's map, so skip them there
+    currentRegionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
+    for (i = 0; currentRegionMapType < REGION_MAP_ADDED && sFeebasData[i].species != NUM_SPECIES; i++)
     {
         if (species == sFeebasData[i].species)
         {
@@ -332,7 +334,6 @@ static void FindMapsWithMon(enum Species species)
         }
     }
 
-    currentRegionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
     // Add regular species to the area map
     for (i = 0; gWildMonHeaders[i].mapId != MAP_UNDEFINED; i++)
     {
@@ -361,6 +362,15 @@ static void FindMapsWithMon(enum Species species)
             case MAP_GROUP_SPECIAL_AREA:
             case MAP_GROUP_SPECIAL_AREA_FRLG:
                 SetSpecialMapHasMon(gWildMonHeaders[i].mapId);
+                break;
+            default:
+                // An added region's map in a group of its own: its type decides
+                if (currentRegionMapType < REGION_MAP_ADDED)
+                    break;
+                if (IsMapTypeOutdoors(GetMapHeader(gWildMonHeaders[i].mapId)->mapType))
+                    SetAreaHasMon(gWildMonHeaders[i].mapId);
+                else
+                    SetSpecialMapHasMon(gWildMonHeaders[i].mapId);
                 break;
             }
         }

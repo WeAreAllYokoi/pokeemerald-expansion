@@ -240,6 +240,7 @@ extern const struct BgTemplate sNewEntryInfoScreen_BgTemplate[NUM_NEW_ENTRY_INFO
 void Task_HandlePokedexInput(u8);
 void LoadPokedexBgPalette(bool8);
 void CreatePokedexList(u8, u8);
+void LoadPokedexRegionLabel(bool32 isHgss);
 void CreateMonDexNum(u16, u8, u8, u16);
 void CreateCaughtBall(u16, u8, u8, u16);
 u8 CreateMonName(u32, u8, u8);

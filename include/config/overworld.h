@@ -62,9 +62,9 @@
 #define KANTO_ROAMER_EMERALD 1   // Latias or Latios roams Hoenn.
 #define OW_KANTO_ROAMER KANTO_ROAMER_KANTO
 
-// Whose Pokédex and badges the START menu, the save window, the title menu and the Trainer Card's POKéDEX line go by, and
-// whether the Pokédex lists Kanto's Pokémon before the National Pokédex.
-#define MENU_REGIONS_BOTH  0   // Hoenn's and Kanto's.
+// Whose Pokédex and badges the START menu, the save window, the title menu and the Trainer Card go by, and whether the
+// Pokédex can list Kanto's or an added region's Pokémon before the National Pokédex.
+#define MENU_REGIONS_BOTH  0   // Hoenn's, Kanto's and those of the regions a hack adds.
 #define MENU_REGIONS_HOENN 1   // Hoenn's only.
 #define OW_MENU_REGIONS MENU_REGIONS_BOTH
 

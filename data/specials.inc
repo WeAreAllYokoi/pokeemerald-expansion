@@ -641,6 +641,7 @@ gSpecials::
 	def_special ADMG_TrainerCardChooseLook, waitstate=1
 	def_special ADMG_ScriptGetKantoVersion
 	def_special ADMG_ScriptIsFrlgContext
+	def_special ADMG_ScriptGetPcOwner
 	def_special NameRegionRival, waitstate=1
 
 .if ALLOCATE_SPECIAL_TABLE

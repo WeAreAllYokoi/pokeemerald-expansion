@@ -233,8 +233,11 @@ static void PrintRegionMapSecName(void)
 static void PrintTitleWindowText(void)
 {
     static const u8 FlyPromptText[] = _("{R_BUTTON} FLY");
+    const struct ADMG_RegionContent *addedRegion = ADMG_GetCurrentAddedRegion();
     const u8 *region;
-    if (ADMG_IsFrlgContext())
+    if (addedRegion != NULL && addedRegion->regionMap != NULL && addedRegion->name != NULL)
+        region = addedRegion->name;
+    else if (ADMG_IsFrlgContext())
         region = gText_Kanto;
     else
         region = gText_Hoenn;

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "admg_region.h"
+#include "admg_region_menus.h"
 #include "admg_feature_bindings.h"
 #include "admg_trainer_actor.h"
 #include "battle.h"
@@ -3778,7 +3779,7 @@ static void Cmd_getmoneyreward(void)
             }
             for (count = 0, i = 0; i < ARRAY_COUNT(gBadgeFlags); i++)
             {
-                if (FlagGet(gBadgeFlags[i]) == TRUE)
+                if (FlagGet(ADMG_GetLocalBadgeFlag(gBadgeFlags[i])) == TRUE)
                     ++count;
             }
             money = sWhiteOutBadgeMoney[count] * sPartyLevel;
@@ -5922,7 +5923,7 @@ static u32 ComputeCaptureOdds(u32 wildMonBattler, u32 playerBattler)
     u8 badgeCount = 0;
     for (u32 i = FLAG_BADGE01_GET; i < FLAG_BADGE01_GET + NUM_BADGES; i++)
     {
-        if (FlagGet(i))
+        if (FlagGet(ADMG_GetLocalBadgeFlag(i)))
             badgeCount++;
     }
     if (GetConfig(B_MISSING_BADGE_CATCH_MALUS) == GEN_8 && badgeCount < NUM_BADGES && gBattleMons[playerBattler].level < battleMon->level)
@@ -5964,7 +5965,7 @@ static bool32 CriticalCapture(u32 odds)
         return FALSE;
 
     if (B_CRITICAL_CAPTURE_LOCAL_DEX == TRUE)
-        totalDexCount = REGIONAL_DEX_COUNT;
+        totalDexCount = ADMG_GetShownPokedexRegion() != NULL ? ADMG_GetShownPokedexRegion()->pokedexCount : REGIONAL_DEX_COUNT;
     else
         totalDexCount = NATIONAL_DEX_COUNT;
 
@@ -6241,7 +6242,7 @@ static void Cmd_givecaughtmon(void)
             }
 
             // Change to B_MSG_SENT_LANETTES_PC or B_MSG_LANETTES_BOX_FULL
-            if (FlagGet(ADMG_IsFrlgContext() ? ADMG_KANTO_FLAG_SYS_PC_LANETTE : FLAG_SYS_PC_LANETTE))
+            if (ADMG_GetPcOwner() != ADMG_PC_OWNER_SOMEONE)
                 gBattleCommunication[MULTISTRING_CHOOSER]++;
         }
 

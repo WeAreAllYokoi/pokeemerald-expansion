@@ -39,6 +39,11 @@
 // A trainer's row in its region's table
 #define ADMG_REGION_TRAINER_INDEX(trainer)    (((trainer) - ADMG_REGION_TRAINERS_FIRST) % ADMG_REGION_TRAINERS)
 
+// Whose storage system the PCs name
+#define ADMG_PC_OWNER_SOMEONE   0
+#define ADMG_PC_OWNER_LANETTE   1
+#define ADMG_PC_OWNER_BILL      2
+
 // Include each region's own header, from constants/regions/, here
 #include "constants/regions/johto.h"
 

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_region.h"
 #include "item.h"
 #include "script.h"
 #include "event_data.h"
@@ -62,7 +63,7 @@ static UNUSED bool32 ShopCriteriaByBadgeCount(u32 count)
 
     for (u32 badgeFlag = FLAG_BADGE01_GET; badgeFlag < FLAG_BADGE01_GET + NUM_BADGES; badgeFlag++)
     {
-        if (FlagGet(badgeFlag))
+        if (FlagGet(ADMG_GetLocalBadgeFlag(badgeFlag)))
             badgeCount++;
     }
 

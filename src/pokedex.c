@@ -1,6 +1,7 @@
 #include "global.h"
 #include "admg_character.h"
 #include "admg_feature_policies.h"
+#include "admg_region.h"
 #include "admg_region_menus.h"
 #include "battle_main.h"
 #include "battle_script_commands.h"
@@ -40,7 +41,9 @@
 EWRAM_DATA struct PokedexView *sPokedexView = NULL;
 static EWRAM_DATA u16 sLastSelectedPokemon = 0;
 static EWRAM_DATA u8 sPokeBallRotation = 0;
-static EWRAM_DATA bool8 sLastListWasKantos = FALSE;
+static EWRAM_DATA u8 sLastRegionalList = 0;
+
+static u32 GetShownRegionalList(void);
 EWRAM_DATA struct PokedexListItem *sPokedexListItem = NULL;
 
 COMMON_DATA void (*gPokedexVBlankCB)(void) = NULL;
@@ -1257,6 +1260,32 @@ static const struct SearchOptionText sDexSearchTypeOptions[] =
 };
 
 static const u8 sPokedexModes[] = {DEX_MODE_HOENN, DEX_MODE_NATIONAL};
+
+// The added region's name in place of HOENN
+static const u8 *GetRegionalDexText(const u8 *text, const u8 *regionText)
+{
+    const struct ADMG_RegionContent *region = ADMG_GetShownPokedexRegion();
+
+    if (region == NULL || region->name == NULL)
+        return text;
+    StringCopy(gStringVar1, region->name);
+    StringExpandPlaceholders(gStringVar4, regionText);
+    return gStringVar4;
+}
+
+static const u8 *GetSearchOptionTitle(const struct SearchOptionText *option)
+{
+    if (option != &sDexModeOptions[DEX_MODE_HOENN])
+        return option->title;
+    return GetRegionalDexText(option->title, COMPOUND_STRING("{STR_VAR_1} DEX"));
+}
+
+static const u8 *GetSearchOptionDescription(const struct SearchOptionText *option)
+{
+    if (option != &sDexModeOptions[DEX_MODE_HOENN])
+        return option->description;
+    return GetRegionalDexText(option->description, COMPOUND_STRING("{STR_VAR_1} region's POKéDEX"));
+}
 static const u8 sOrderOptions[] =
 {
     ORDER_NUMERICAL,
@@ -1476,9 +1505,9 @@ void CB2_OpenPokedex(void)
             sPokedexView->dexMode = DEX_MODE_HOENN;
         sPokedexView->dexOrder = gSaveBlock2Ptr->pokedex.order;
         // The place in one region's list means nothing in the other's, which can end before it
-        if (sLastListWasKantos != ADMG_ShowsKantoPokedex())
+        if (sLastRegionalList != GetShownRegionalList())
         {
-            sLastListWasKantos = !sLastListWasKantos;
+            sLastRegionalList = GetShownRegionalList();
             ResetPokedexScrollPositions();
         }
         sPokedexView->selectedPokemon = sLastSelectedPokemon;
@@ -1982,6 +2011,7 @@ static bool8 LoadPokedexListPage(u8 page)
         FreeAllSpritePalettes();
         gReservedSpritePaletteCount = 8;
         LoadCompressedSpriteSheet(&sInterfaceSpriteSheet[0]);
+        LoadPokedexRegionLabel(FALSE);
         LoadSpritePalettes(sInterfaceSpritePalette);
         CreateInterfaceSprites(page);
         gMain.state++;
@@ -2087,6 +2117,51 @@ bool32 ShouldSkipPokedexListEntry(enum NationalDexOrder dexNum)
     return TRUE;
 }
 
+// Which list it is: 0 is Hoenn's, 1 is Kanto's, and then each added region's
+static u32 GetShownRegionalList(void)
+{
+    const struct ADMG_RegionContent *region = ADMG_GetShownPokedexRegion();
+    return region != NULL ? region - gADMG_Regions + 2 : ADMG_ShowsKantoPokedex();
+}
+
+#define REGION_LABEL_TILE 160 // sSpriteAnim_HoennText
+
+// Put an added region's name over HOENN in the interface's tiles
+// The HGSS Pokédex has other colours and a line under the name
+void LoadPokedexRegionLabel(bool32 isHgss)
+{
+    const struct ADMG_RegionContent *region = ADMG_GetShownPokedexRegion();
+    u32 *tiles = (u32 *)(OBJ_VRAM0 + (GetSpriteTileStartByTag(TAG_DEX_INTERFACE) + REGION_LABEL_TILE) * TILE_SIZE_4BPP);
+
+    if (region == NULL || region->pokedexLabel == NULL)
+        return;
+
+    // Each word is a row of 8 pixels, and the label is 2 rows of 4 tiles
+    for (u32 i = 0; i < 8 * 8; i++)
+    {
+        u32 pixels = region->pokedexLabel[i];
+
+        if (isHgss)
+        {
+            u32 hgssPixels = 0;
+
+            if (i >= 4 * 8 && i % 8 >= 4)
+                continue;
+            for (u32 shift = 0; shift < 32; shift += 4)
+            {
+                u32 colour = (pixels >> shift) & 0xF;
+
+                if (colour == 1)
+                    hgssPixels |= 15 << shift;
+                else if (colour == 15)
+                    hgssPixels |= 4 << shift;
+            }
+            pixels = hgssPixels;
+        }
+        tiles[i] = pixels;
+    }
+}
+
 void CreatePokedexList(u8 dexMode, u8 order)
 {
     u32 vars[3]; //I have no idea why three regular variables are stored in an array, but whatever.
@@ -2101,7 +2176,7 @@ void CreatePokedexList(u8 dexMode, u8 order)
     {
     default:
     case DEX_MODE_HOENN:
-        temp_dexCount = ADMG_ShowsKantoPokedex() ? KANTO_DEX_COUNT : HOENN_DEX_COUNT;
+        temp_dexCount = ADMG_GetShownPokedexSize();
         temp_isHoennDex = TRUE;
         break;
     case DEX_MODE_NATIONAL:
@@ -2112,7 +2187,7 @@ void CreatePokedexList(u8 dexMode, u8 order)
         }
         else
         {
-            temp_dexCount = ADMG_ShowsKantoPokedex() ? KANTO_DEX_COUNT : HOENN_DEX_COUNT;
+            temp_dexCount = ADMG_GetShownPokedexSize();
             temp_isHoennDex = TRUE;
         }
         break;
@@ -2858,7 +2933,7 @@ static void CreateInterfaceSprites(u8 page)
             StartSpriteAnim(&gSprites[spriteId], 1);
 
             // Hoenn seen value - 100s
-            seenOwnedCount = GetRegionalPokedexCount(FLAG_GET_SEEN);
+            seenOwnedCount = ADMG_CountInShownPokedex(FLAG_GET_SEEN);
             drawNextDigit = FALSE;
             spriteId = CreateSprite(&sNationalDexSeenOwnNumberSpriteTemplate, counterX100s, 45, 1);
             digitNum = seenOwnedCount / 100;
@@ -2915,7 +2990,7 @@ static void CreateInterfaceSprites(u8 page)
             digitNum = ((sPokedexView->seenCount % 1000) % 100) % 10;
             StartSpriteAnim(&gSprites[spriteId], digitNum);
 
-            seenOwnedCount = GetRegionalPokedexCount(FLAG_GET_CAUGHT);
+            seenOwnedCount = ADMG_CountInShownPokedex(FLAG_GET_CAUGHT);
 
             // Hoenn owned value - 100s
             drawNextDigit = FALSE;
@@ -5481,7 +5556,7 @@ static void Task_HandleSearchParameterInput(u8 taskId)
         if (moved)
         {
             PlaySE(SE_SELECT);
-            EraseAndPrintSearchTextBox(texts[*cursorPos + *scrollOffset].description);
+            EraseAndPrintSearchTextBox(GetSearchOptionDescription(&texts[*cursorPos + *scrollOffset]));
             CopyWindowToVram(0, COPYWIN_GFX);
         }
         return;
@@ -5507,7 +5582,7 @@ static void Task_HandleSearchParameterInput(u8 taskId)
         if (moved)
         {
             PlaySE(SE_SELECT);
-            EraseAndPrintSearchTextBox(texts[*cursorPos + *scrollOffset].description);
+            EraseAndPrintSearchTextBox(GetSearchOptionDescription(&texts[*cursorPos + *scrollOffset]));
             CopyWindowToVram(0, COPYWIN_GFX);
         }
         return;
@@ -5704,7 +5779,7 @@ void PrintSelectedSearchParameters(u8 taskId)
     if (IsNationalPokedexEnabled())
     {
         searchParamId = gTasks[taskId].tCursorPos_Mode + gTasks[taskId].tScrollOffset_Mode;
-        PrintSearchText(sDexModeOptions[searchParamId].title, 0x2D, 0x51);
+        PrintSearchText(GetSearchOptionTitle(&sDexModeOptions[searchParamId]), 0x2D, 0x51);
     }
 }
 
@@ -5754,9 +5829,9 @@ static void PrintSearchParameterText(u8 taskId)
     ClearSearchParameterBoxText();
 
     for (i = 0, j = *scrollOffset; i < MAX_SEARCH_PARAM_ON_SCREEN && texts[j].title != NULL; i++, j++)
-        PrintSearchParameterTitle(i, texts[j].title);
+        PrintSearchParameterTitle(i, GetSearchOptionTitle(&texts[j]));
 
-    EraseAndPrintSearchTextBox(texts[*cursorPos + *scrollOffset].description);
+    EraseAndPrintSearchTextBox(GetSearchOptionDescription(&texts[*cursorPos + *scrollOffset]));
 }
 
 static u8 GetSearchModeSelection(u8 taskId, u8 option)

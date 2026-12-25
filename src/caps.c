@@ -1,5 +1,6 @@
 #include "global.h"
 #include "admg_feature_bindings.h"
+#include "admg_region.h"
 #include "battle.h"
 #include "event_data.h"
 #include "caps.h"
@@ -27,7 +28,7 @@ u32 GetCurrentLevelCap(void)
     {
         for (i = 0; i < ARRAY_COUNT(sLevelCapFlagMap); i++)
         {
-            if (!FlagGet(sLevelCapFlagMap[i][0]))
+            if (!FlagGet(ADMG_GetLocalBadgeFlag(sLevelCapFlagMap[i][0])))
                 return sLevelCapFlagMap[i][1];
         }
     }
@@ -102,7 +103,7 @@ u32 GetCurrentEVCap(void)
     {
         for (u32 evCap = 0; evCap < ARRAY_COUNT(sEvCapFlagMap); evCap++)
         {
-            if (!FlagGet(sEvCapFlagMap[evCap][0]))
+            if (!FlagGet(ADMG_GetLocalBadgeFlag(sEvCapFlagMap[evCap][0])))
                 return sEvCapFlagMap[evCap][1];
         }
     }

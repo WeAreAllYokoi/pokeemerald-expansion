@@ -5,6 +5,7 @@
 #include "random.h"
 #include "event_data.h"
 #include "admg_region.h"
+#include "admg_region_menus.h"
 #include "admg_state.h"
 #include "fieldmap.h"
 #include "field_camera.h"
@@ -1710,12 +1711,14 @@ void TryPutTodaysRivalTrainerOnAir(void)
         show->rivalTrainer.active = FALSE; // NOTE: Show is not active until passed via Record Mix.
         for (i = FLAG_BADGE01_GET, nBadges = 0; i < FLAG_BADGE01_GET + NUM_BADGES; i++)
         {
-            if (FlagGet(i))
+            if (FlagGet(ADMG_GetLocalBadgeFlag(i)))
                 nBadges++;
         }
         show->rivalTrainer.badgeCount = nBadges;
         if (IsNationalPokedexEnabled())
             show->rivalTrainer.dexCount = GetNationalPokedexCount(FLAG_GET_CAUGHT);
+        else if (ADMG_GetShownPokedexRegion() != NULL)
+            show->rivalTrainer.dexCount = ADMG_CountInShownPokedex(FLAG_GET_CAUGHT);
         else
             show->rivalTrainer.dexCount = GetRegionalPokedexCount(FLAG_GET_CAUGHT);
         show->rivalTrainer.location = gMapHeader.regionMapSectionId;

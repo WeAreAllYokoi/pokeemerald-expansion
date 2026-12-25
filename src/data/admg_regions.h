@@ -1,8 +1,6 @@
 extern const u8 Johto_EventScript_ResetFlags[];
 
-static const u16 sJohtoRivalIcon[] = INCGFX_U16("graphics/naming_screen/silver.png", ".4bpp");
-static const u16 sJohtoRivalIconPalette[] = INCGFX_U16("graphics/naming_screen/silver.png", ".gbapal");
-static const enum Item sJohtoPlotItems[] = {ITEM_MYSTERY_EGG};
+#include "admg_region_johto.h"
 
 #if TESTING
 #include "test/region.h"
@@ -27,6 +25,22 @@ const struct ADMG_RegionContent gADMG_Regions[ADMG_REGION_SLOTS] =
         .rivalName = COMPOUND_STRING("SILVER"),
         .rivalIcon = sJohtoRivalIcon,
         .rivalIconPalette = sJohtoRivalIconPalette,
+        .name = COMPOUND_STRING("JOHTO"),
+        .pcOwner = ADMG_PC_OWNER_BILL,
+        .badgeFlag = FLAG_JOHTO_BADGE01_GET,
+        .fieldMoveBadges = sJohtoFieldMoveBadges,
+        .badgeGfx = sJohtoBadges_Gfx,
+        .badgePalette = sJohtoBadges_Pal,
+        .pokedexFlag = FLAG_JOHTO_POKEDEX_GET,
+        .pokedexOrder = sJohtoPokedexOrder,
+        .pokedexCount = ARRAY_COUNT(sJohtoPokedexOrder),
+        .pokedexLabel = sJohtoPokedexLabel_Gfx,
+        .regionMap = &sJohtoRegionMap,
+        .regionMapSections = &sJohtoRegionMapSections[0][0],
+        .regionMapHeader = sJohtoRegionMapHeader_Gfx,
+        .regionMapOption = sJohtoRegionMapOption_Gfx,
+        .flyPlaces = sJohtoFlyPlaces,
+        .flyPlacesCount = ARRAY_COUNT(sJohtoFlyPlaces),
     },
 #if TESTING
     [ADMG_TEST_REGION_SLOT] =

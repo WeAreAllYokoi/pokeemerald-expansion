@@ -18,16 +18,11 @@ Common_EventScript_NameReceivedBoxMon::
 Common_EventScript_TransferredToPC::
 	bufferboxname STR_VAR_1, VAR_PC_BOX_TO_SEND_MON
 	bufferspeciesname STR_VAR_2, VAR_TEMP_TRANSFERRED_SPECIES
-	specialvar VAR_RESULT, ADMG_ScriptIsFrlgContext
-	goto_if_eq VAR_RESULT, TRUE, EventScript_TransferredToPCFrlg
-	call_if_unset FLAG_SYS_PC_LANETTE, EventScript_TransferredSomeonesPC
-	call_if_set FLAG_SYS_PC_LANETTE, EventScript_TransferredLanettesPC
-	return
-
-EventScript_TransferredToPCFrlg:
-	call_if_unset ADMG_KANTO_FLAG_SYS_PC_LANETTE, EventScript_TransferredSomeonesPC
-	call_if_set ADMG_KANTO_FLAG_SYS_PC_LANETTE, EventScript_TransferredBillsPC
-	return
+	specialvar VAR_RESULT, ADMG_ScriptGetPcOwner
+	goto_if_eq VAR_RESULT, ADMG_PC_OWNER_LANETTE, EventScript_TransferredLanettesPC
+	goto_if_eq VAR_RESULT, ADMG_PC_OWNER_BILL, EventScript_TransferredBillsPC
+	goto EventScript_TransferredSomeonesPC
+	end
 
 EventScript_TransferredSomeonesPC::
 	specialvar VAR_RESULT, ShouldShowBoxWasFullMessage

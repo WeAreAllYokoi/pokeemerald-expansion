@@ -39,8 +39,8 @@ A map's region comes from its place on the region map, called its map section. T
    Porymap, `region` is a custom field.
 
 `include/constants/regions.h` lists the regions. The game now knows the player is in Sinnoh there, for example when a
-Pokémon evolves differently by region. The map's name shows as usual. The region map still shows Hoenn, because this
-fork has no art for other regions.
+Pokémon evolves differently by region. The map's name shows as usual. The region map shows Hoenn until you
+[give the region its own](#give-a-region-badges-a-pokédex-and-a-map).
 
 There's room for about 800 more sections. The build stops if you add too many.
 
@@ -154,6 +154,49 @@ sign's or a character's. A map script, such as `ON_TRANSITION`, would end early.
 The build stops and names a flag, variable or trainer that goes past the room, repeats a number, or has a name Hoenn or
 Kanto uses. The regions share the party, bag, money, Day Care, clock and National Pokédex. A region's trainers don't ask
 for rematches.
+
+## Give a region badges, a Pokédex and a map
+
+Add these to the region's row in `src/data/admg_regions.h`. Badges, Pokédex and map are each optional, and the region
+uses Hoenn's for any you leave out. `src/data/admg_region_johto.h` has all of Johto's to copy from.
+
+| Field | What it's for |
+|---|---|
+| `.name` | The region's name in capitals, for the PokéNav's menu, the Town Map, the Pokédex's search and `{REGION}` in text |
+| `.pcOwner` | Whose PC it is: `ADMG_PC_OWNER_SOMEONE`, `ADMG_PC_OWNER_LANETTE` or `ADMG_PC_OWNER_BILL`. Without it, it's SOMEONE'S PC |
+
+**Badges.** Give the eight badges flags that follow each other, and set each one when its Gym Leader loses. In the
+region, they decide which Pokémon obey, which moves work outside battle, how hard Pokémon are to catch and how much money
+the player loses with their last Pokémon. Level and EV caps, badge boosts and `ShopCriteriaByBadgeCount` follow them too,
+if your game uses those. Hoenn's badges do nothing there. The caps' last step still comes from Hoenn's
+`FLAG_IS_CHAMPION`.
+
+| Field | What it's for |
+|---|---|
+| `.badgeFlag` | The first badge's flag |
+| `.fieldMoveBadges` | The badge from 1 to 8 that each move needs, by `enum FieldMove` |
+| `.badgeGfx`, `.badgePalette` | The badges on the Trainer Card, laid out like `graphics/trainer_card/badges.png` |
+
+**Pokédex.** The player sees the region's list while they're there, once a script sets its flag.
+
+| Field | What it's for |
+|---|---|
+| `.pokedexFlag` | The flag that says the player has this Pokédex |
+| `.pokedexOrder`, `.pokedexCount` | The Pokémon in order, by National Pokédex number, and how many there are |
+| `.pokedexLabel` | The region's name as a 32x16 picture, shown beside the National Pokédex's in place of HOENN. Use colour 1 for the letters and 15 for their shadow, and leave the bottom 4 rows empty |
+
+**Map.** The PokéNav, the Town Map, Fly and the Pokédex's area page all show it. Fill in the first two fields and the Fly
+places together: without them the map has no places on it, or Fly has nowhere to go.
+
+| Field | What it's for |
+|---|---|
+| `.regionMap` | The map's pictures, tilemaps and palettes, one set for the PokéNav and one for the Pokédex |
+| `.regionMapSections` | The place on each square: 15 rows of 28 map sections, with `MAPSEC_NONE` where there's nothing |
+| `.regionMapHeader`, `.regionMapOption` | The map's title, with FULL VIEW and ZOOM VIEW under it, and its button in the PokéNav's menu. Copy the layout of `hoenn_map.png` in `graphics/pokenav/left_headers` and `graphics/pokenav/options` |
+| `.flyPlaces`, `.flyPlacesCount` | Each place Fly can reach: its map section, the flag set on a first visit and its heal location |
+
+Give each map section in `region_map_sections.json` its `x`, `y`, `width` and `height` in squares, counted from 0 at the
+map's top left, so they match `.regionMapSections`. The player's icon and the Pokédex's area marks use them.
 
 ## Add a trainer
 

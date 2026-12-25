@@ -522,6 +522,10 @@ static const u8 *ExpandPlaceholder_Groudon(void)
 
 static const u8 *ExpandPlaceholder_Region(void)
 {
+    const struct ADMG_RegionContent *region = ADMG_GetCurrentAddedRegion();
+
+    if (region != NULL && region->name != NULL)
+        return region->name;
     if (ADMG_IsFrlgContext())
         return gText_Kanto;
     else

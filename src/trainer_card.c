@@ -1,5 +1,6 @@
 #include "global.h"
 #include "admg_character.h"
+#include "admg_region.h"
 #include "admg_region_menus.h"
 #include "admg_retention.h"
 #include "admg_trainer_card.h"
@@ -109,6 +110,7 @@ struct TrainerCardData
     u16 swatchDesignIndex;
     u16 swatchDesignScroll;
     u8 kantoBadgeCount[NUM_BADGES];
+    const struct ADMG_RegionContent *addedRegion; // Whose badges the card shows, or NULL for Hoenn's and Kanto's
     u8 kantoBadgeTiles[0x80 * NUM_BADGES];
 };
 
@@ -674,7 +676,9 @@ static bool8 LoadCardGfx(void)
         }
         break;
     case 3:
-        if (sData->cardType != CARD_TYPE_FRLG && sData->badgeRegions != ADMG_TRAINER_CARD_BADGES_KANTO)
+        if (sData->addedRegion != NULL && sData->addedRegion->badgeGfx != NULL)
+            DecompressDataWithHeaderWram(sData->addedRegion->badgeGfx, sData->badgeTiles);
+        else if (sData->cardType != CARD_TYPE_FRLG && sData->badgeRegions != ADMG_TRAINER_CARD_BADGES_KANTO)
             DecompressDataWithHeaderWram(sHoennTrainerCardBadges_Gfx, sData->badgeTiles);
         else
             DecompressDataWithHeaderWram(sKantoTrainerCardBadges_Gfx, sData->badgeTiles);
@@ -981,6 +985,8 @@ static void SetDataFromTrainerCard(void)
         sData->hasBattleTowerWins++;
 
     badgeFlag = sData->badgeRegions == ADMG_TRAINER_CARD_BADGES_KANTO ? ADMG_KANTO_FLAG_BADGE01_GET : FLAG_BADGE01_GET;
+    if (sData->addedRegion != NULL)
+        badgeFlag = sData->addedRegion->badgeFlag;
     for (i = 0; i < NUM_BADGES; badgeFlag++, i++)
     {
         if (FlagGet(badgeFlag))
@@ -1613,6 +1619,8 @@ static void LoadCardBasePalettes(void)
         LoadPalette(cardPal, BG_PLTT_ID(0), basePalCount * PLTT_SIZE_4BPP);
         LoadPalette(sData->badgeRegions == ADMG_TRAINER_CARD_BADGES_KANTO ? sKantoTrainerCardBadges_Pal : sHoennTrainerCardBadges_Pal,
             BG_PLTT_ID(3), PLTT_SIZE_4BPP);
+        if (sData->addedRegion != NULL && sData->addedRegion->badgePalette != NULL)
+            LoadPalette(sData->addedRegion->badgePalette, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
         // A female character keeps Emerald's pink surround in both regions; the
         // Kanto start palette changes only the card body.
         if (sData->trainerCard.gender != MALE)
@@ -2092,7 +2100,11 @@ static void InitTrainerCardData(void)
         if (sData->badgeRegions == 0)
             sData->badgeRegions = ADMG_TRAINER_CARD_BADGES_BOTH;
     }
-    sData->isCluster = sData->badgeRegions == ADMG_TRAINER_CARD_BADGES_BOTH;
+    // In an added region with badges of its own, the player's card shows those
+    sData->addedRegion = sData->isLink || !ADMG_MenusShowOtherRegions() ? NULL : ADMG_GetCurrentAddedRegion();
+    if (sData->addedRegion != NULL && sData->addedRegion->badgeFlag == 0)
+        sData->addedRegion = NULL;
+    sData->isCluster = sData->badgeRegions == ADMG_TRAINER_CARD_BADGES_BOTH && sData->addedRegion == NULL;
     sData->isFlipping = FALSE;
     sData->swatchWindowId = WINDOW_NONE;
     sData->yesNoWindowId = WINDOW_NONE;

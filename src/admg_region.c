@@ -86,9 +86,40 @@ ADMG_Word ADMG_GetRegionSlot(ADMG_Word region)
     return slot;
 }
 
+const struct ADMG_RegionContent *ADMG_GetCurrentAddedRegion(void)
+{
+    u32 slot = ADMG_GetRegionSlot(GetCurrentRegion());
+    return slot < ADMG_REGION_SLOTS ? &gADMG_Regions[slot] : NULL;
+}
+
 bool32 ADMG_IsInAddedRegion(void)
 {
-    return ADMG_GetRegionSlot(GetCurrentRegion()) < ADMG_REGION_SLOTS;
+    return ADMG_GetCurrentAddedRegion() != NULL;
+}
+
+u32 ADMG_GetLocalBadgeFlag(u32 flag)
+{
+    const struct ADMG_RegionContent *region = ADMG_GetCurrentAddedRegion();
+
+    if (region == NULL || region->badgeFlag == 0 || flag < FLAG_BADGE01_GET || flag >= FLAG_BADGE01_GET + NUM_BADGES)
+        return flag;
+    return region->badgeFlag + flag - FLAG_BADGE01_GET;
+}
+
+u32 ADMG_GetPcOwner(void)
+{
+    const struct ADMG_RegionContent *region = ADMG_GetCurrentAddedRegion();
+
+    if (region != NULL)
+        return region->pcOwner;
+    if (ADMG_IsFrlgContext())
+        return FlagGet(ADMG_KANTO_FLAG_SYS_PC_LANETTE) ? ADMG_PC_OWNER_BILL : ADMG_PC_OWNER_SOMEONE;
+    return FlagGet(FLAG_SYS_PC_LANETTE) ? ADMG_PC_OWNER_LANETTE : ADMG_PC_OWNER_SOMEONE;
+}
+
+u16 ADMG_ScriptGetPcOwner(void)
+{
+    return ADMG_GetPcOwner();
 }
 
 u8 *ADMG_GetRegionRivalName(void)

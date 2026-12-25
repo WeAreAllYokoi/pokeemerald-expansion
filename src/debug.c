@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_region.h"
 #include "admg_developer_tools.h"
 #include "admg_feature_bindings.h"
 #include "admg_feature_policies.h"
@@ -1626,7 +1627,7 @@ static u32 Debug_CheckToggleFlags(u8 id)
         result = TRUE;
         for (u32 i = 0; i < ARRAY_COUNT(gBadgeFlags); i++)
         {
-            if (!FlagGet(gBadgeFlags[i]))
+            if (!FlagGet(ADMG_GetLocalBadgeFlag(gBadgeFlags[i])))
             {
                 result = FALSE;
                 break;
@@ -3170,19 +3171,19 @@ static void DebugAction_FlagsVars_ToggleBadgeFlags(u8 taskId)
 {
     bool8 enabled;
     if (!ADMG_DebugFlagTableValid(gBadgeFlags, ARRAY_COUNT(gBadgeFlags))
-        || !ADMG_TryReadFlag(gBadgeFlags[ARRAY_COUNT(gBadgeFlags) - 1], &enabled))
+        || !ADMG_TryReadFlag(ADMG_GetLocalBadgeFlag(gBadgeFlags[ARRAY_COUNT(gBadgeFlags) - 1]), &enabled))
         return;
     if (enabled)
     {
         PlaySE(SE_PC_OFF);
         for (u32 i = 0; i < ARRAY_COUNT(gBadgeFlags); i++)
-            FlagClear(gBadgeFlags[i]);
+            FlagClear(ADMG_GetLocalBadgeFlag(gBadgeFlags[i]));
     }
     else
     {
         PlaySE(SE_PC_LOGIN);
         for (u32 i = 0; i < ARRAY_COUNT(gBadgeFlags); i++)
-            FlagSet(gBadgeFlags[i]);
+            FlagSet(ADMG_GetLocalBadgeFlag(gBadgeFlags[i]));
     }
 }
 

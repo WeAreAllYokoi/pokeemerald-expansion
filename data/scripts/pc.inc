@@ -34,18 +34,10 @@ EventScript_AccessPlayersPC::
 
 EventScript_AccessPokemonStorage::
 	playse SE_PC_LOGIN
-	specialvar VAR_RESULT, ADMG_ScriptIsFrlgContext
-	goto_if_eq VAR_RESULT, TRUE, EventScript_AccessPokemonStorageFrlg
-	call_if_unset FLAG_SYS_PC_LANETTE, EventScript_AccessSomeonesPC
-	call_if_set FLAG_SYS_PC_LANETTE, EventScript_AccessLanettesPC
-	goto EventScript_AccessPokemonStorageOpen
-	end
-
-EventScript_AccessPokemonStorageFrlg:
-	call_if_unset ADMG_KANTO_FLAG_SYS_PC_LANETTE, EventScript_AccessSomeonesPC
-	call_if_set ADMG_KANTO_FLAG_SYS_PC_LANETTE, EventScript_AccessBillsPC
-
-EventScript_AccessPokemonStorageOpen:
+	specialvar VAR_RESULT, ADMG_ScriptGetPcOwner
+	call_if_eq VAR_RESULT, ADMG_PC_OWNER_SOMEONE, EventScript_AccessSomeonesPC
+	call_if_eq VAR_RESULT, ADMG_PC_OWNER_LANETTE, EventScript_AccessLanettesPC
+	call_if_eq VAR_RESULT, ADMG_PC_OWNER_BILL, EventScript_AccessBillsPC
 	msgbox gText_StorageSystemOpened, MSGBOX_DEFAULT
 	special ShowPokemonStorageSystemPC
 	goto EventScript_PCMainMenu

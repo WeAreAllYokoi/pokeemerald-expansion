@@ -1,15 +1,25 @@
 #include "global.h"
 #include "admg_region.h"
+#include "admg_region_menus.h"
 #include "admg_state.h"
 #include "admg_trainer.h"
 #include "battle_setup.h"
 #include "data.h"
 #include "event_data.h"
+#include "field_move.h"
 #include "item.h"
+#include "overworld.h"
+#include "pokemon.h"
+#include "region_map.h"
+#include "regions.h"
 #include "string_util.h"
 #include "constants/characters.h"
 #include "constants/flags.h"
+#include "constants/heal_locations.h"
 #include "constants/items.h"
+#include "constants/pokedex.h"
+#include "constants/region_map_sections.h"
+#include "constants/species.h"
 #include "constants/vars.h"
 #include "test/kanto.h"
 #include "test/overworld_script.h"
@@ -180,6 +190,106 @@ TEST("Scripts read and write an added region's flags and variables")
     );
     EXPECT(FlagGet(FLAG_TEST_REGION_MET_RIVAL));
     EXPECT_EQ(VarGet(VAR_RESULT), 6);
+}
+
+static void PutPlayerIn(enum Region region)
+{
+    static struct MapHeader sHeader;
+    sHeader = gMapHeader;
+    sHeader.regionMapSectionId = region == REGION_JOHTO ? MAPSEC_NEW_BARK_TOWN : region == REGION_KANTO ? MAPSEC_PALLET_TOWN : MAPSEC_LITTLEROOT_TOWN;
+    gMapHeader = sHeader;
+}
+
+TEST("Johto's badges stand for Hoenn's only in Johto")
+{
+    ADMG_InitRegionalEventData();
+    PutPlayerIn(REGION_JOHTO);
+    EXPECT_EQ(GetCurrentRegion(), REGION_JOHTO);
+    EXPECT_EQ(ADMG_GetLocalBadgeFlag(FLAG_BADGE01_GET), FLAG_JOHTO_BADGE01_GET);
+    EXPECT_EQ(ADMG_GetLocalBadgeFlag(FLAG_BADGE08_GET), FLAG_JOHTO_BADGE08_GET);
+    EXPECT_EQ(ADMG_GetLocalBadgeFlag(FLAG_IS_CHAMPION), FLAG_IS_CHAMPION);
+    PutPlayerIn(REGION_KANTO);
+    EXPECT_EQ(ADMG_GetLocalBadgeFlag(FLAG_BADGE01_GET), FLAG_BADGE01_GET);
+    PutPlayerIn(REGION_HOENN);
+    EXPECT_EQ(ADMG_GetLocalBadgeFlag(FLAG_BADGE01_GET), FLAG_BADGE01_GET);
+}
+
+TEST("Johto's Pokédex shows in Johto once the player has it")
+{
+    ADMG_InitRegionalEventData();
+    PutPlayerIn(REGION_JOHTO);
+    EXPECT(ADMG_GetShownPokedexRegion() == NULL);
+    FlagSet(FLAG_JOHTO_POKEDEX_GET);
+    EXPECT(ADMG_GetShownPokedexRegion() == &gADMG_Regions[ADMG_REGION_SLOT_JOHTO]);
+    EXPECT_EQ(SpeciesToRegionalPokedexNum(SPECIES_CHIKORITA), 1);
+    EXPECT_EQ(RegionalToNationalOrder(1), NATIONAL_DEX_CHIKORITA);
+    EXPECT_EQ(RegionalToNationalOrder(ADMG_GetShownPokedexSize() + 1), NATIONAL_DEX_NONE);
+    FlagSet(FLAG_SYS_POKEDEX_GET);
+    PutPlayerIn(REGION_HOENN);
+    EXPECT(ADMG_GetShownPokedexRegion() == NULL);
+    EXPECT_EQ(SpeciesToRegionalPokedexNum(SPECIES_TREECKO), 1);
+}
+
+TEST("An added region's Pokédex lists each Pokémon once")
+{
+    for (u32 slot = 0; slot < ADMG_REGION_SLOTS; slot++)
+    {
+        for (u32 i = 0; i < gADMG_Regions[slot].pokedexCount; i++)
+            EXPECT_EQ(ADMG_NationalToAddedRegionOrder(&gADMG_Regions[slot], gADMG_Regions[slot].pokedexOrder[i]), i + 1);
+    }
+}
+
+TEST("The PCs name Bill in Johto, and Lanette in Hoenn once the player has met her")
+{
+    TEST_INIT_KANTO();
+    PutPlayerIn(REGION_JOHTO);
+    EXPECT_EQ(ADMG_GetPcOwner(), ADMG_PC_OWNER_BILL);
+    PutPlayerIn(REGION_HOENN);
+    EXPECT_EQ(ADMG_GetPcOwner(), ADMG_PC_OWNER_SOMEONE);
+    FlagSet(FLAG_SYS_PC_LANETTE);
+    EXPECT_EQ(ADMG_GetPcOwner(), ADMG_PC_OWNER_LANETTE);
+}
+
+TEST("Moves need Johto's badges in Johto and Hoenn's in Hoenn")
+{
+    ADMG_InitRegionalEventData();
+    PutPlayerIn(REGION_JOHTO);
+    FlagSet(FLAG_BADGE02_GET); // Hoenn's for Flash
+    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_FLASH));
+    FlagSet(FLAG_JOHTO_BADGE01_GET);
+    EXPECT(IsFieldMoveUnlocked(FIELD_MOVE_FLASH));
+    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_FLY));
+    FlagSet(FLAG_JOHTO_BADGE05_GET);
+    EXPECT(IsFieldMoveUnlocked(FIELD_MOVE_FLY));
+    PutPlayerIn(REGION_HOENN);
+    EXPECT(IsFieldMoveUnlocked(FIELD_MOVE_FLASH));
+    EXPECT(!IsFieldMoveUnlocked(FIELD_MOVE_FLY));
+}
+
+TEST("A Pokémon that Johto's Pokédex leaves out has no number there")
+{
+    ADMG_InitRegionalEventData();
+    PutPlayerIn(REGION_JOHTO);
+    FlagSet(FLAG_JOHTO_POKEDEX_GET);
+    EXPECT_EQ(SpeciesToPokedexNum(SPECIES_CHIKORITA), 1);
+    EXPECT_EQ(SpeciesToPokedexNum(SPECIES_TORCHIC), 0xFFFF);
+}
+
+TEST("An added region's map has every place it can be flown to")
+{
+    for (u32 slot = 0; slot < ADMG_REGION_SLOTS; slot++)
+    {
+        const struct ADMG_RegionContent *region = &gADMG_Regions[slot];
+
+        for (u32 i = 0; i < region->flyPlacesCount; i++)
+        {
+            const struct RegionMapLocation *location = GetRegionMapLocation(region->flyPlaces[i].mapSection);
+
+            EXPECT(region->regionMapSections != NULL);
+            EXPECT_EQ(region->regionMapSections[location->y * REGION_MAP_WIDTH + location->x], region->flyPlaces[i].mapSection);
+            EXPECT(region->flyPlaces[i].healLocation != HEAL_LOCATION_NONE);
+        }
+    }
 }
 
 TEST("An added region's trainers have their own rows and defeat flags")

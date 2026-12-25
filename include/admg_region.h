@@ -4,12 +4,22 @@
 #include "admg_native.h"
 #include "constants/admg_regions.h"
 #include "constants/items.h"
+#include "constants/pokedex.h"
 #include "constants/regions.h"
 
 // Queries for a map's region and FRLG layout, plus setting a region up and starting it over
 // Kanto story flags and vars use the separate banks declared in admg_state.h
 
 struct Trainer;
+struct RegionMapInfo;
+
+// A place on a region's map that the player can fly to
+struct ADMG_RegionFlyPlace
+{
+    mapsec_u16_t mapSection;
+    u16 visitedFlag;
+    u32 healLocation; // Where the player lands
+};
 
 // A region a hack adds beside Hoenn and Kanto
 struct ADMG_RegionContent
@@ -23,6 +33,31 @@ struct ADMG_RegionContent
     const u8 *rivalName; // The name the script special NameRegionRival offers, up to 7 letters
     const u16 *rivalIcon; // The rival on that naming screen, like graphics/naming_screen/rival.png. NULL shows Kanto's
     const u16 *rivalIconPalette;
+    const u8 *name; // In capitals, for the PokéNav, the Town Map, the Pokédex and {REGION} in text. NULL shows HOENN
+    u8 pcOwner; // ADMG_PC_OWNER_*: whose storage system the PCs name. SOMEONE'S if left out
+
+    // Without badgeFlag, Hoenn's badges count in the region too
+    u16 badgeFlag; // The first of its eight badges' flags, which follow each other
+    const u8 *fieldMoveBadges; // By enum FieldMove, the badge from 1 to 8 that a move needs. 0, or NULL, is Hoenn's
+    const u32 *badgeGfx; // For the Trainer Card, like graphics/trainer_card/badges.png
+    const u16 *badgePalette;
+
+    // Without pokedexOrder, the region shows Hoenn's list
+    u16 pokedexFlag; // Set when the player gets the region's Pokédex
+    const enum NationalDexOrder *pokedexOrder;
+    u32 pokedexCount;
+    // The region's name beside the National Pokédex's, 32x16 pixels, or NULL to show HOENN. Colour 1 is the letters and
+    // 15 their shadow, and the bottom 4 rows are empty: the HGSS Pokédex recolours those two and draws a line there
+    const u32 *pokedexLabel;
+
+    // Without regionMap, the region shows Hoenn's map. With it, it needs regionMapSections and flyPlaces too, or its map
+    // has no places and Fly nowhere to go
+    const struct RegionMapInfo *regionMap;
+    const mapsec_u8_t *regionMapSections; // REGION_MAP_WIDTH x REGION_MAP_HEIGHT, by row
+    const u32 *regionMapHeader; // The map's title in the PokéNav, like graphics/pokenav/left_headers/hoenn_map.png
+    const u32 *regionMapOption; // The map's button in the PokéNav's menu, like graphics/pokenav/options/hoenn_map.png
+    const struct ADMG_RegionFlyPlace *flyPlaces;
+    u32 flyPlacesCount;
 };
 
 // Fills trainers and trainersCount from a table like Trainer sJohtoTrainers[DIFFICULTY_COUNT][JOHTO_TRAINERS_COUNT]
@@ -37,6 +72,17 @@ ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetRegionSlot(ADMG_Word region);
 
 // TRUE while the player is in a region a hack adds, where Hoenn's and Kanto's progress mustn't change
 bool32 ADMG_IsInAddedRegion(void);
+
+// The row of the region the player is in, or NULL if it isn't one a hack adds
+const struct ADMG_RegionContent *ADMG_GetCurrentAddedRegion(void);
+
+// The badge that stands for one of Hoenn's where the player is: the added region's own in the same place, or the same flag
+// in Hoenn, in Kanto and in a region without badges
+u32 ADMG_GetLocalBadgeFlag(u32 flag);
+
+// Whose storage system the PCs name where the player is (ADMG_PC_OWNER_*)
+u32 ADMG_GetPcOwner(void);
+u16 ADMG_ScriptGetPcOwner(void);
 
 // The rival's name in the region the player is in, or NULL if it isn't one a hack adds
 u8 *ADMG_GetRegionRivalName(void);

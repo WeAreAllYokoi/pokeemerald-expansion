@@ -1,6 +1,7 @@
 #include "global.h"
 #include "admg_feature_bindings.h"
 #include "admg_feature_policies.h"
+#include "admg_region.h"
 #include "admg_region_menus.h"
 #include "admg_trainer_actor.h"
 #include "admg_state.h"
@@ -4625,6 +4626,8 @@ enum Species NationalPokedexNumToSpecies(enum NationalDexOrder nationalNum)
 
 u32 NationalToRegionalOrder(enum NationalDexOrder nationalNum)
 {
+    if (ADMG_GetShownPokedexRegion() != NULL)
+        return ADMG_NationalToAddedRegionOrder(ADMG_GetShownPokedexRegion(), nationalNum);
     if (ADMG_ShowsKantoPokedex())
         return NationalToKantoOrder(nationalNum);
     return NationalToHoennOrder(nationalNum);
@@ -4677,6 +4680,8 @@ enum NationalDexOrder SpeciesToNationalPokedexNum(enum Species species)
 
 u32 SpeciesToRegionalPokedexNum(enum Species species)
 {
+    if (ADMG_GetShownPokedexRegion() != NULL)
+        return species != SPECIES_NONE ? ADMG_NationalToAddedRegionOrder(ADMG_GetShownPokedexRegion(), gSpeciesInfo[species].natDexNum) : 0;
     if (ADMG_ShowsKantoPokedex())
         return SpeciesToKantoPokedexNum(species);
     return SpeciesToHoennPokedexNum(species);
@@ -4698,6 +4703,10 @@ enum HoennDexOrder SpeciesToHoennPokedexNum(enum Species species)
 
 enum NationalDexOrder RegionalToNationalOrder(u32 regionalNum)
 {
+    const struct ADMG_RegionContent *region = ADMG_GetShownPokedexRegion();
+
+    if (region != NULL)
+        return regionalNum != 0 && regionalNum <= region->pokedexCount ? region->pokedexOrder[regionalNum - 1] : NATIONAL_DEX_NONE;
     if (ADMG_ShowsKantoPokedex())
         return KantoToNationalOrder(regionalNum);
     return HoennToNationalOrder(regionalNum);
@@ -5005,7 +5014,10 @@ u32 SpeciesToPokedexNum(enum Species species)
     else
     {
         species = SpeciesToRegionalPokedexNum(species);
-        if (species <= REGIONAL_DEX_COUNT)
+        // A Pokémon that an added region's list leaves out has no number
+        if (species == 0 && ADMG_GetShownPokedexRegion() != NULL)
+            return 0xFFFF;
+        if (species <= ADMG_GetShownPokedexSize())
             return species;
         return 0xFFFF;
     }

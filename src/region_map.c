@@ -1,5 +1,6 @@
 #include "global.h"
 #include "admg_character.h"
+#include "admg_region.h"
 #include "main.h"
 #include "text.h"
 #include "menu.h"
@@ -41,8 +42,8 @@
  *
  */
 
-#define MAP_WIDTH 28
-#define MAP_HEIGHT 15
+#define MAP_WIDTH REGION_MAP_WIDTH
+#define MAP_HEIGHT REGION_MAP_HEIGHT
 #define MAPCURSOR_X_MIN 1
 #define MAPCURSOR_Y_MIN 2
 #define MAPCURSOR_X_MAX (MAPCURSOR_X_MIN + MAP_WIDTH - 1)
@@ -380,6 +381,29 @@ const struct RegionMapInfo gRegionMapInfos[] =
         .regionMapTilemap = sRegionMapSevii67_Tilemap,
     },
 };
+
+const struct RegionMapInfo *GetRegionMapInfo(enum RegionMapType regionMapType)
+{
+    if (regionMapType >= REGION_MAP_ADDED && regionMapType < REGION_MAP_ADDED + ADMG_REGION_SLOTS
+     && gADMG_Regions[regionMapType - REGION_MAP_ADDED].regionMap != NULL)
+        return gADMG_Regions[regionMapType - REGION_MAP_ADDED].regionMap;
+    return &gRegionMapInfos[regionMapType < REGION_MAP_ADDED ? regionMapType : REGION_MAP_HOENN];
+}
+
+static const struct ADMG_RegionFlyPlace *GetAddedRegionFlyPlace(mapsec_u16_t mapSecId)
+{
+    u32 slot = ADMG_GetRegionSlot(GetRegionForSectionId(mapSecId));
+
+    if (slot < ADMG_REGION_SLOTS)
+    {
+        for (u32 i = 0; i < gADMG_Regions[slot].flyPlacesCount; i++)
+        {
+            if (gADMG_Regions[slot].flyPlaces[i].mapSection == mapSecId)
+                return &gADMG_Regions[slot].flyPlaces[i];
+        }
+    }
+    return NULL;
+}
 
 // Per base map section: the map Fly lands on and its heal location
 static const struct { MapId map; u16 healLocation; } sMapHealLocations[] =
@@ -746,26 +770,27 @@ bool8 LoadRegionMapGfx(void)
     case 0:
         regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
         if (sRegionMap->bgManaged)
-            DecompressAndCopyTileDataToVram(sRegionMap->bgNum, gRegionMapInfos[regionMapType].regionMapGfx, 0, 0, 0);
+            DecompressAndCopyTileDataToVram(sRegionMap->bgNum, GetRegionMapInfo(regionMapType)->regionMapGfx, 0, 0, 0);
         else
-            DecompressDataWithHeaderVram(gRegionMapInfos[regionMapType].regionMapGfx, (u16 *)BG_CHAR_ADDR(2));
+            DecompressDataWithHeaderVram(GetRegionMapInfo(regionMapType)->regionMapGfx, (u16 *)BG_CHAR_ADDR(2));
         break;
     case 1:
         regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
         if (sRegionMap->bgManaged)
         {
             if (!FreeTempTileDataBuffersIfPossible())
-                DecompressAndCopyTileDataToVram(sRegionMap->bgNum, gRegionMapInfos[regionMapType].regionMapTilemap, 0, 0, 1);
+                DecompressAndCopyTileDataToVram(sRegionMap->bgNum, GetRegionMapInfo(regionMapType)->regionMapTilemap, 0, 0, 1);
         }
         else
         {
-            DecompressDataWithHeaderVram(gRegionMapInfos[regionMapType].regionMapTilemap, (u16 *)BG_SCREEN_ADDR(28));
+            DecompressDataWithHeaderVram(GetRegionMapInfo(regionMapType)->regionMapTilemap, (u16 *)BG_SCREEN_ADDR(28));
         }
         break;
     case 2:
         regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
         if (!FreeTempTileDataBuffersIfPossible())
-            LoadPalette(gRegionMapInfos[regionMapType].regionMapPalette, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
+            LoadPalette(GetRegionMapInfo(regionMapType)->regionMapPalette, BG_PLTT_ID(7),
+                GetRegionMapInfo(regionMapType)->regionMapPaletteSize != 0 ? GetRegionMapInfo(regionMapType)->regionMapPaletteSize : 3 * PLTT_SIZE_4BPP);
         break;
     case 3:
         DecompressDataWithHeaderWram(sRegionMapCursorSmallGfxLZ, sRegionMap->cursorSmallImage);
@@ -1189,6 +1214,9 @@ enum RegionMapType GetRegionMapType(u32 mapSecId)
 {
     if (GetAddedMapSection(mapSecId) != NULL)
         return GetAddedMapSection(mapSecId)->regionMapType;
+    if (ADMG_GetRegionSlot(GetRegionForSectionId(mapSecId)) < ADMG_REGION_SLOTS
+     && gADMG_Regions[ADMG_GetRegionSlot(GetRegionForSectionId(mapSecId))].regionMap != NULL)
+        return REGION_MAP_ADDED + ADMG_GetRegionSlot(GetRegionForSectionId(mapSecId));
     switch (GetRegionForSectionId(mapSecId))
     {
     case REGION_KANTO:
@@ -1228,6 +1256,11 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
          && y >= added->location.y && y < added->location.y + added->location.height)
             return FIRST_ADDED_MAPSEC + i;
     }
+
+    // The same region's as the picture
+    u32 slot = GetRegionMapType(gMapHeader.regionMapSectionId) - REGION_MAP_ADDED;
+    if (slot < ADMG_REGION_SLOTS)
+        return gADMG_Regions[slot].regionMapSections != NULL ? gADMG_Regions[slot].regionMapSections[y * MAP_WIDTH + x] : MAPSEC_NONE;
 
     switch (GetCurrentRegion())
     {
@@ -1462,6 +1495,8 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
 
     if (added != NULL)
         return added->visitedFlag == 0 ? MAPSECTYPE_ROUTE : FlagGet(added->visitedFlag) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    if (GetAddedRegionFlyPlace(mapSecId) != NULL)
+        return FlagGet(GetAddedRegionFlyPlace(mapSecId)->visitedFlag) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     switch (mapSecId)
     {
     case MAPSEC_NONE:
@@ -2427,6 +2462,13 @@ static void CreateFlyDestIcons(void)
 
         CreateFlyDestIcon(sFlyLocations[i].mapsec, sFlyLocations[i].flag);
     }
+    if (regionMapType >= REGION_MAP_ADDED && regionMapType < REGION_MAP_ADDED + ADMG_REGION_SLOTS)
+    {
+        const struct ADMG_RegionContent *region = &gADMG_Regions[regionMapType - REGION_MAP_ADDED];
+
+        for (i = 0; i < region->flyPlacesCount; i++)
+            CreateFlyDestIcon(region->flyPlaces[i].mapSection, region->flyPlaces[i].visitedFlag);
+    }
     for (i = 0; i < RUNTIME_ADDED_MAPSECS_COUNT; i++)
     {
         const struct ADMG_AddedMapSection *added = &gADMG_AddedMapSections[i];
@@ -2452,6 +2494,10 @@ static void TryCreateRedOutlineFlyDestIcons(void)
     u16 height;
     mapsec_u16_t mapSecId;
     u8 spriteId;
+
+    // These are Hoenn's places, so they aren't on an added region's map
+    if (GetRegionMapType(gMapHeader.regionMapSectionId) >= REGION_MAP_ADDED)
+        return;
 
     for (i = 0; sRedOutlineFlyDestinations[i][1] != MAPSEC_NONE; ++i)
     {
@@ -2598,6 +2644,8 @@ u32 FilterFlyDestination(struct RegionMap* regionMap)
             const struct ADMG_AddedMapSection *added = GetAddedMapSection(regionMap->mapSecId);
             return added != NULL && added->healLocation != HEAL_LOCATION_NONE ? added->healLocation : WARP_ID_NONE;
         }
+        if (GetAddedRegionFlyPlace(regionMap->mapSecId) != NULL)
+            return GetAddedRegionFlyPlace(regionMap->mapSecId)->healLocation;
         if (sMapHealLocations[regionMap->mapSecId].healLocation != HEAL_LOCATION_NONE)
             return sMapHealLocations[regionMap->mapSecId].healLocation;
         else

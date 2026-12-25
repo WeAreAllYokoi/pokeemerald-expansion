@@ -552,6 +552,8 @@
 #define MUS_HG_ELM_LAB              611
 #define MUS_HG_FOLLOW_ME_1          612
 
+#define LAST_SONG                   MUS_HG_FOLLOW_ME_1  // Change with the last song above, so mods can pick it too
+
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 
 #define MUS_NONE                    0xFFFF

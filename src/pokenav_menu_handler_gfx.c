@@ -1,4 +1,6 @@
 #include "global.h"
+#include "admg_region.h"
+#include "string_util.h"
 #include "malloc.h"
 #include "decompress.h"
 #include "bg.h"
@@ -801,10 +803,14 @@ static u32 LoopedTask_OpenPokenavFeature(s32 state)
 
 static void LoadPokenavOptionPalettes(void)
 {
+    const struct ADMG_RegionContent *region = ADMG_GetCurrentAddedRegion();
     s32 i;
 
     for (i = 0; i < ARRAY_COUNT(sPokenavOptionsSpriteSheets); i++)
         LoadCompressedSpriteSheet(&sPokenavOptionsSpriteSheets[i]);
+    // An added region's map button goes over HOENN MAP, the first of the options
+    if (region != NULL && region->regionMapOption != NULL)
+        CpuCopy32(region->regionMapOption, (void *)OBJ_VRAM0 + GetSpriteTileStartByTag(GFXTAG_OPTIONS) * TILE_SIZE_4BPP, 0x20 * TILE_SIZE_4BPP);
     Pokenav_AllocAndLoadPalettes(sPokenavOptionsSpritePalettes);
 }
 
@@ -1232,7 +1238,15 @@ static void PrintCurrentOptionDescription(void)
 {
     struct Pokenav_MenuGfx *gfx = GetSubstructPtr(POKENAV_SUBSTRUCT_MENU_GFX);
     int menuItem = GetCurrentMenuItemId();
+    const struct ADMG_RegionContent *region = ADMG_GetCurrentAddedRegion();
     const u8 *desc = sPageDescriptions[menuItem];
+
+    if (menuItem == POKENAV_MENUITEM_MAP && region != NULL && region->name != NULL)
+    {
+        StringCopy(gStringVar1, region->name);
+        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Check the map of the {STR_VAR_1} region"));
+        desc = gStringVar4;
+    }
     u32 width = GetStringWidth(FONT_NORMAL, desc, -1);
     FillWindowPixelBuffer(gfx->optionDescWindowId, PIXEL_FILL(6));
     AddTextPrinterParameterized3(gfx->optionDescWindowId, FONT_NORMAL, (192 - width) / 2, 1, sOptionDescTextColors, 0, desc);

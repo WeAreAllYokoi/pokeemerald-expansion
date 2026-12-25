@@ -55,10 +55,20 @@ static u32 GetKantoBadgeIndex(enum FieldMove fieldMove)
 static bool32 HasBadgeForFieldMove(enum FieldMove fieldMove)
 {
     const struct FieldMoveInfo *info = FieldMove_GetInfo(fieldMove);
+    const struct ADMG_RegionContent *region;
     u16 flagId;
     bool8 unlocked;
     if (info == NULL)
         return FALSE;
+
+    region = ADMG_GetCurrentAddedRegion();
+    if (region != NULL && region->badgeFlag != 0)
+    {
+        u32 badge = region->fieldMoveBadges != NULL ? region->fieldMoveBadges[fieldMove] : 0;
+
+        return ADMG_TryGetIndexedFlagId(region->badgeFlag, badge != 0 ? badge - 1 : info->arg, NUM_BADGES, 1, &flagId)
+            && ADMG_TryReadFlag(flagId, &unlocked) && unlocked;
+    }
 
     if (ADMG_IsFrlgContext())
     {
