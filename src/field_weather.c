@@ -481,6 +481,20 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
         colorMapIndex--;
         palOffset = PLTT_ID(startPalIndex);
         UpdateAltBgPalettes(palettes & PALETTES_BG);
+        // Only lightning goes past the rain's color map, which is index 2 here. A soft flash keeps that map and blends it
+        // toward a pale color, less so and darker the closer it is to night.
+        u32 flashCoeff = 0; // out of 256
+        struct RGBColor flashColor = {0};
+        if (colorMapIndex > 2 && OW_LIGHTNING_SOFT)
+        {
+            u32 daylight = MapHasNaturalLight(gMapHeader.mapType) ? gTimeBlend.altWeight : 256; // 0 at night, 256 by day
+            u32 step = colorMapIndex - 2; // 1 to 16
+            flashCoeff = step * 4 + step * 2 * daylight / 256;
+            flashColor.r = 21 + 7 * daylight / 256;
+            flashColor.g = 24 + 5 * daylight / 256;
+            flashColor.b = 29 + 2 * daylight / 256;
+            colorMapIndex = 2;
+        }
         // Thunder gamma-shift looks bad on night-blended palettes, so ignore time blending in some situations
         if (colorMapIndex <= 3 && MapHasNaturalLight(gMapHeader.mapType))
             UpdatePalettesWithTime(palettes);
@@ -514,6 +528,13 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
                     r = colorMap[baseColor.r];
                     g = colorMap[baseColor.g];
                     b = colorMap[baseColor.b];
+                    // A flash only lightens
+                    if (r < flashColor.r)
+                        r += ((flashColor.r - r) * flashCoeff) >> 8;
+                    if (g < flashColor.g)
+                        g += ((flashColor.g - g) * flashCoeff) >> 8;
+                    if (b < flashColor.b)
+                        b += ((flashColor.b - b) * flashCoeff) >> 8;
                     gPlttBufferFaded[palOffset++] = RGB2(r, g, b);
                 }
             }
@@ -523,6 +544,12 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
     }
     else if (colorMapIndex < 0)
     {
+        // The time of day goes over drought's colors, because the palette tables are too coarse for dark ones.
+        bool32 blendTime = OW_DROUGHT_DARK_AT_NIGHT && MapHasNaturalLight(gMapHeader.mapType);
+        u32 palettes = (PALETTES_ALL >> (32 - numPalettes)) << startPalIndex;
+
+        if (blendTime)
+            UpdateAltBgPalettes(palettes & PALETTES_BG);
         // A negative gammIndex value means that the blending will come from the special Drought weather's palette tables.
         colorMapIndex = -colorMapIndex - 1;
         palOffset = PLTT_ID(startPalIndex);
@@ -541,11 +568,17 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
             {
                 for (i = 0; i < 16; i++)
                 {
-                    gPlttBufferFaded[palOffset] = sDroughtWeatherColors[colorMapIndex][DROUGHT_COLOR_INDEX(gPlttBufferUnfaded[palOffset])];
+                    u16 color = gPlttBufferUnfaded[palOffset];
+                    gPlttBufferFaded[palOffset] = sDroughtWeatherColors[colorMapIndex][DROUGHT_COLOR_INDEX(color)];
+                    if (blendTime)
+                        gPlttBufferFaded[palOffset] |= color & RGB_ALPHA; // marks the colors that light up at night
                     palOffset++;
                 }
             }
 
+            // One palette at a time, so a VBlank in between can't show the whole map without the time of day.
+            if (blendTime)
+                BlendFadedPalettesWithTime(1u << curPalIndex);
             curPalIndex++;
         }
     }
@@ -628,6 +661,17 @@ static void ApplyDroughtColorMapWithBlend(s8 colorMapIndex, u8 blendCoeff, u32 b
     u16 curPalIndex;
     u16 palOffset;
     u16 i;
+
+    if (OW_DROUGHT_DARK_AT_NIGHT && MapHasNaturalLight(gMapHeader.mapType))
+    {
+        for (curPalIndex = 0; curPalIndex < 32; curPalIndex++)
+        {
+            palOffset = PLTT_ID(curPalIndex);
+            ApplyColorMap(curPalIndex, 1, colorMapIndex);
+            BlendPalettesFine(1, gPlttBufferFaded + palOffset, gPlttBufferFaded + palOffset, blendCoeff, blendColor);
+        }
+        return;
+    }
 
     colorMapIndex = -colorMapIndex - 1;
     color = *(struct RGBColor *)&blendColor;
