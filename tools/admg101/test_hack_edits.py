@@ -3,6 +3,7 @@
 Run: python test_hack_edits.py (stdlib unittest; each case edits its own copy of the files the generators read)."""
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -18,6 +19,7 @@ INPUTS = (
     "include/constants",
     "src/data/region_map/region_map_sections.json",
     "src/data/region_map/region_map_sections.json.txt",
+    "src/data/region_map/region_map_sections.constants.json.txt",
     "src/data/tilesets/headers.h",
     "tools/admg101",
     "tools/mapjson/required_map_defines.json",
@@ -211,6 +213,20 @@ class HackEdits(unittest.TestCase):
         self.assertEqual(
             [line.strip() for line in regions.splitlines() if "[" in line], ["[MAPSEC_NEW] = REGION_JOHTO,"]
         )
+
+    @unittest.skipUnless(JSONPROC.exists(), "jsonproc isn't built")
+    def test_map_sections_past_the_first_256(self):
+        folder = "src/data/region_map"
+        added = [{"id": f"MAPSEC_NEW_{number}", "name": f"NEW {number}"} for number in range(300)]
+        self.edit_json(f"{folder}/region_map_sections.json", lambda data: data["map_sections"].extend(added))
+        template = f"{folder}/region_map_sections.constants.json.txt"
+        names = [f"{folder}/region_map_sections.json", template, "sections.h"]
+        subprocess.run([str(JSONPROC), *names], cwd=self.tree, check=True)
+        header = self.text("sections.h")
+        sections = re.findall(r"^    (MAPSEC_\w+)", header, re.MULTILINE)
+        special = [int(number, 16) for number in re.findall(r"#define METLOC_\w+\s+(0x\w+)", header)]
+        self.assertGreater(sections.index("MAPSEC_NEW_299"), 0xFF)
+        self.assertLess(sections.index("MAPSEC_NONE"), min(special), "a section shares a met location's number")
 
     def rewrite_pallet_town(self, line):
         script = "tools/admg101/rewrite_state_operands.py"

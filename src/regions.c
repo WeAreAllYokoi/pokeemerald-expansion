@@ -2,6 +2,8 @@
 #include "region_map.h"
 #include "regions.h"
 
+_Static_assert(MAPSEC_COUNT <= METLOC_SPECIAL_EGG, "region_map_sections.json has more map sections than fit below the met locations");
+_Static_assert(METLOC_FATEFUL_ENCOUNTER < FIRST_ADDED_MAPSEC, "the met locations run into the map sections added at run time");
 
 static const u16 sKantoSubregionMapsecs[KANTO_SUBREGION_COUNT][30] = {
     [KANTO_SUBREGION_KANTO] =

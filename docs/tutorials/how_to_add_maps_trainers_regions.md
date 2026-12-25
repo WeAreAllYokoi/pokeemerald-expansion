@@ -42,8 +42,7 @@ A map's region comes from its place on the region map, called its map section. T
 Pokémon evolves differently by region. The map's name shows as usual. The region map still shows Hoenn, because this
 fork has no art for other regions.
 
-There's room for 43 more sections, because a Pokémon keeps the place it was met in one byte. The build doesn't stop if
-you add more.
+There's room for about 800 more sections. The build stops if you add too many.
 
 ## Add a trainer
 
@@ -103,6 +102,7 @@ only at the end of a list, and don't remove or reorder the others.
 | `redeclaration of enumerator 'MAP_`, or `MAP_` ... `is already defined` | Give the copied map an `id` of its own |
 | Another `symbol` ... `is already defined` | Rename the labels in the copied `scripts.inc`, or remove its second include |
 | `has a region that include/constants/regions.h doesn't list` | Check the spelling of the region |
+| `has more map sections than fit` | Remove some map sections |
 | `trainers past TRAINERS_COUNT_EMERALD` | Raise the count to the number it gives |
 | `more trainers than MAX_TRAINERS_COUNT_EMERALD` | Raise that number |
 | `the names of Kanto trainers` | Rename your trainer |

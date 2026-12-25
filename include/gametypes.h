@@ -7,7 +7,7 @@
 // This header includes typedefs for fields that commonly appear throughout
 // the codebase, and which ROM hacks might benefit from being able to widen.
 //
-// These typedefs include the underlying type in their name for two reasons:
+// These typedefs were given the underlying type in their name for two reasons:
 //
 //  - Game Freak wasn't fully consistent about field widths throughout
 //    their codebase. For example, when Region Map Sections are persistently
@@ -28,40 +28,32 @@
 //    see these types' widths at a glance.
 //
 // Accordingly, this file generally doesn't contain just single types, but
-// rather families of types. For example, Region Map Sections are saved as
-// u8s within the player's save file, but are sometimes handled as u16s or
-// even s16s and ints; and so there are multiple typedefs for Map Sections
-// corresponding to each of these underlying types, and each typedef has a
-// name which indicates the underlying type.
+// rather families of types. For example, the original game saved Region
+// Map Sections as u8s, but sometimes handled them as u16s or even s16s and
+// ints; and so there are multiple typedefs for Map Sections corresponding
+// to each of these types, and each typedef has a name which indicates the
+// type the original game used.
 //
-// For a given family of typedefs, the smallest one should be considered
-// the "real" or "canonical" type. Continuing with Map Sections as our
-// example, the smallest type is an 8-bit integer, and so any values that
-// can't fit in an 8-bit integer will be truncated and lost at some point
-// within the codebase. Therefore mapsec_u8_t is the "canonical" type for
-// Map Sections, and the larger typedefs just exist to describe situations
-// where the game handles Map Sections inconsistently with that "canon."
+// A name keeps the width the original game used there. The Map Section
+// types below are all 32 bits wide now, whatever their names say.
 //
 
 // Map Sections are named areas that can appear in the region map. Each
 // individual map can be assigned to a Map Section as appropriate. The
 // possible values are in constants/region_map_sections.h.
 //
-// If you choose to widen Map Sections, be aware that Met Locations (below)
-// are based on Map Sections and will also be widened.
+// Met Locations (below) are based on Map Sections, so changing the width of
+// mapsec_u8_t changes theirs too.
 typedef u32 mapsec_u8_t;
 typedef u32 mapsec_u16_t;
 typedef s32 mapsec_s16_t;
 typedef s32 mapsec_s32_t;
 
 // Met Locations for caught Pokemon use the same values as Map Sections,
-// except that 0xFD, 0xFE, and 0xFF have special meanings.
+// except for the METLOC_ values in constants/region_map_sections.h, which
+// have special meanings.
 //
-// Because this value appears inside every Pokemon's data, widening it will
-// consume a lot more space within flash memory. The space usage will be
-// greater than you expect due to how Pokemon substructs are laid out; you
-// would have to rearrange the substructs' contents in order to minimize
-// how much more space a wider Met Location would consume.
+// This value appears inside every Pokemon's data, which keeps all 32 bits.
 typedef mapsec_u8_t metloc_u8_t;
 
 // Keep nature IDs 32-bit, like species and move IDs

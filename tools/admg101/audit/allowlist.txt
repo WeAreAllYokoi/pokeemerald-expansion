@@ -26,7 +26,7 @@ ui-state: Task and UI state: state machine values, timers, sprite and window IDs
 split-word: The low half of a function pointer kept across data[8] and data[9] (the high half is in data[8]), as the base game does.
 boolean: A boolean result.
 map-identity-widened: Recipe 37 makes the map one 32-bit MapId and the layout ID 32-bit in assembly-emitted structs on purpose (MapHeader, WarpEvent, MapConnection; the probe reads the former group and number members as the MapId): mapjson and the map.inc macros emit the new layouts and every generated header checks its size against MAP_HEADER_SIZE.
-fly-icon-mapsec: A Fly icon sprite keeps its map section in data[0] (s16): base sections are below MAPSEC_NONE and added sections start at FIRST_ADDED_MAPSEC (0x100); the SDK keeps added sections below 0x8000.
+fly-icon-mapsec: A Fly icon sprite keeps its map section in data[0] (s16): base sections are below MAPSEC_NONE and added sections start at FIRST_ADDED_MAPSEC (0x400), so mods would have to add more than 31,744 to pass 0x7FFF.
 
 [entries]
 decoration-id | cid | src/shop.c | u32 -> u8: if (DecorationAdd(contentIds[0]))

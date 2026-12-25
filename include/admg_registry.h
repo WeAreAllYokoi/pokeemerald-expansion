@@ -99,8 +99,8 @@ extern const struct ADMG_FirstAddedIds gADMG_FirstAddedIds;
 #define LAST_ADDED_MOVE_EFFECT     0xFFFF
 // Layout IDs are 1-based; a script's layout operand below 0x10000 may name a variable, so added layouts start above.
 #define FIRST_ADDED_LAYOUT         0x10000
-// Above MAPSEC_NONE and the met locations 0xFD-0xFF that share map sections' values.
-#define FIRST_ADDED_MAPSEC         0x100
+// Above MAPSEC_NONE and the met locations 0x3FD-0x3FF that share map sections' values.
+#define FIRST_ADDED_MAPSEC         0x400
 #define FIRST_ADDED_HEAL_LOCATION  0x100
 // Reserve u16 graphics IDs 0x800-0xFFF for added object graphics
 // These sit above the built-in graphics and graphics vars, below the Pokémon flag bits
