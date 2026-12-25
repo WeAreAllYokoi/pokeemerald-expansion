@@ -150,8 +150,8 @@ id=sam-example.cinder-hollow
   second. The version needs a number in it, and 1.10 is higher than 1.9.
 
 When a player adds 1.1, ADMG-101 copies their newest save from 1.0 or any other lower version to it. That happens once:
-from then on each version has its own save. Tell your players to add the new version before they remove the old one,
-because that's where the save comes from.
+from then on each version has its own save. They get the copy even if they've removed the older version from
+their library, as long as they have a save from it on the same PC.
 
 ## Change your save later
 
