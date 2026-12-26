@@ -34,4 +34,13 @@ const struct RegionMapLocation gRegionMapEntries[] = {
 ## endfor
 };
 
+// REGION_NONE for a section without a "region" in region_map_sections.json
+const u8 gMapSectionRegions[MAPSEC_COUNT] = {
+## for map_section in map_sections
+{% if existsIn(map_section, "region") %}
+    [{{ map_section.id }}] = {{ map_section.region }},
+{% endif %}
+## endfor
+};
+
 #endif // GUARD_DATA_REGION_MAP_REGION_MAP_ENTRIES_H

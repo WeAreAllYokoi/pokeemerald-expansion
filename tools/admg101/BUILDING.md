@@ -172,11 +172,12 @@ python3 -B tools/admg101/route_r38_config_extra.py .
 
 The checks' own tests: `test_config_read_detection.py` and `test_config_variants_cache.py`.
 
-## When you change a map, layout, tileset or trainer generator
+## When you change a map, layout, tileset, trainer or flag generator
 
-`python3 -B tools/admg101/test_hack_edits.py` edits, adds and removes maps, layouts, tilesets and trainers on copies of the
-source, and checks what `generate_regional_roots.py`, `generate_state_namespace.py` and `generate_trainer_namespace.py` do
-with each edit. The deleted layout also goes through `mapjson` when it's built. It doesn't build the game.
+`python3 -B tools/admg101/test_hack_edits.py` edits maps, layouts, tilesets, trainers, flags and regions on copies of
+the source, and checks what `generate_regional_roots.py`, `generate_state_namespace.py`,
+`generate_trainer_namespace.py` and `rewrite_state_operands.py` do with each edit. After a build, some cases also run
+`mapjson` and `jsonproc`. It doesn't build the game.
 
 ## When you change a script macro or a script command's arguments
 
