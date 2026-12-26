@@ -267,7 +267,7 @@
 #define B_WRAP_TURNS ADMG_CONFIG_EXTRA(B_WRAP_TURNS)
 #define ADMG_DEFAULT_B_SYRUP_BOMB_TIMER   3
 #define B_SYRUP_BOMB_TIMER ADMG_CONFIG_EXTRA(B_SYRUP_BOMB_TIMER)
-#define ADMG_DEFAULT_B_TORMENT_TIMER      3
+#define ADMG_DEFAULT_B_TORMENT_TIMER      3 // Turns for G-Max Meltdown's Torment. At 0, it doesn't wear off by itself.
 #define B_TORMENT_TIMER ADMG_CONFIG_EXTRA(B_TORMENT_TIMER)
 
 // Item settings
