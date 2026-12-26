@@ -191,6 +191,10 @@
 #define OW_OBJECT_SUBPRIORITY ADMG_CONFIG_EXTRA(OW_OBJECT_SUBPRIORITY)
 #define ADMG_DEFAULT_OW_ENABLE_DNS                   TRUE    // If set to TRUE, the overworld will be tinted depending on time of day.
 #define OW_ENABLE_DNS ADMG_CONFIG_EXTRA(OW_ENABLE_DNS)
+#define ADMG_DEFAULT_OW_DROUGHT_DARK_AT_NIGHT        TRUE    // If TRUE, drought keeps the tint of the time of day. If FALSE, a map with drought looks like day at any hour.
+#define OW_DROUGHT_DARK_AT_NIGHT ADMG_CONFIG_EXTRA(OW_DROUGHT_DARK_AT_NIGHT)
+#define ADMG_DEFAULT_OW_LIGHTNING_SOFT               TRUE    // If TRUE, lightning lightens the map and keeps its colors. If FALSE, it flashes in the original game's strong contrast.
+#define OW_LIGHTNING_SOFT ADMG_CONFIG_EXTRA(OW_LIGHTNING_SOFT)
 
 // Object Event Shadows
 #define ADMG_DEFAULT_OW_OBJECT_VANILLA_SHADOWS      FALSE    // When FALSE, every object in the overworld has a shadow. WARNING: This means every object will take up two sprites instead of one. When TRUE, an object's shadow is only shown when jumping.

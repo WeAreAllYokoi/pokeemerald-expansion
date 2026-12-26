@@ -240,6 +240,7 @@ OPTIONS = [
     ('QUICKSTART_HUD_X', '239'), ('QUICKSTART_HUD_Y', '159'),
     # The Safari Zone: saving there (its state has a save section of its own) and the Pokéblock feeders
     ('OW_ALLOW_SAFARI_SAVING', '1'), ('OW_DISABLE_POKEFEEDERS', '1'),
+    ('OW_DROUGHT_DARK_AT_NIGHT', '1'), ('OW_LIGHTNING_SOFT', '1'),
 ]
 HEADER = 'include/constants/admg_config_extra.h'
 FIRST_TAG = 0x1000

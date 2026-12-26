@@ -1878,7 +1878,7 @@ void UpdateAltBgPalettes(u16 palettes)
     }
 }
 
-void UpdatePalettesWithTime(u32 palettes)
+static void MixPalettesWithTime(u32 palettes, u16 *src)
 {
     if (!MapHasNaturalLight(gMapHeader.mapType))
         return;
@@ -1894,7 +1894,18 @@ void UpdatePalettesWithTime(u32 palettes)
     palettes &= PALETTES_MAP | PALETTES_OBJECTS; // Don't blend UI pals
     if (!palettes)
         return;
-    TimeMixPalettes(palettes, gPlttBufferUnfaded, gPlttBufferFaded, &gTimeBlend.startBlend, &gTimeBlend.endBlend, gTimeBlend.weight);
+    TimeMixPalettes(palettes, src, gPlttBufferFaded, &gTimeBlend.startBlend, &gTimeBlend.endBlend, gTimeBlend.weight);
+}
+
+void UpdatePalettesWithTime(u32 palettes)
+{
+    MixPalettesWithTime(palettes, gPlttBufferUnfaded);
+}
+
+// For palettes that already hold a weather's colors.
+void BlendFadedPalettesWithTime(u32 palettes)
+{
+    MixPalettesWithTime(palettes, gPlttBufferFaded);
 }
 
 u8 UpdateSpritePaletteWithTime(u8 paletteNum)
