@@ -177,6 +177,11 @@ enum TrainerPicID
     TRAINER_PIC_CRUSH_GIRL_FRLG,
     TRAINER_PIC_POKEMON_BREEDER_FRLG,
     TRAINER_PIC_PAINTER_FRLG,
+    TRAINER_PIC_LEADER_FALKNER_HNS,
+    TRAINER_PIC_SAGE_HNS,
+    TRAINER_PIC_SAGE_LEADER_HNS,
+    TRAINER_PIC_SILVER_HNS,
+    TRAINER_PIC_YOUNGSTER_HNS,
     TRAINER_PIC_COUNT,
     // Keep the enum 32-bit even while the built-in IDs fit in fewer bits
     TRAINER_PIC_ID_MAX = 0xFFFFFFFF,
@@ -523,6 +528,7 @@ enum TrainerClassID
     TRAINER_CLASS_RUIN_MANIAC_FRLG,
     TRAINER_CLASS_LADY_FRLG,
     TRAINER_CLASS_PAINTER_FRLG,
+    TRAINER_CLASS_SAGE,
 
     TRAINER_CLASS_COUNT,
 };
@@ -546,6 +552,9 @@ enum TrainerApproachMusic
     TRAINER_ENCOUNTER_MUSIC_CUTE,       // Used in FRLG for Beauties, Picknickers, Twins, Lasses, Ladies, Breeder, female Swimmers and Leaders
     TRAINER_ENCOUNTER_MUSIC_SERIOUS,    // Used in FRLG for most trainers
     TRAINER_ENCOUNTER_MUSIC_DANGEROUS,  // Used in FRLG for Burglars, Channelers, Poké Maniacs, Super Nerds and Rockets
+    TRAINER_ENCOUNTER_MUSIC_HG_BOY_1,   // Used in Johto for Youngsters, Bug Catchers, Bird Keepers and Falkner
+    TRAINER_ENCOUNTER_MUSIC_HG_SAGE,
+    TRAINER_ENCOUNTER_MUSIC_HG_RIVAL,
 
     TRAINER_ENCOUNTER_MUSIC_COUNT
 };

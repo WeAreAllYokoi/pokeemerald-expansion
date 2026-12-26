@@ -22,6 +22,7 @@ const struct ADMG_RegionContent gADMG_Regions[ADMG_REGION_SLOTS] =
         .resetScript = Johto_EventScript_ResetFlags,
         .plotItems = sJohtoPlotItems,
         .plotItemsCount = ARRAY_COUNT(sJohtoPlotItems),
+        ADMG_REGION_TRAINER_TABLE(sJohtoTrainers),
         .rivalName = COMPOUND_STRING("SILVER"),
         .rivalIcon = sJohtoRivalIcon,
         .rivalIconPalette = sJohtoRivalIconPalette,
@@ -41,6 +42,10 @@ const struct ADMG_RegionContent gADMG_Regions[ADMG_REGION_SLOTS] =
         .regionMapOption = sJohtoRegionMapOption_Gfx,
         .flyPlaces = sJohtoFlyPlaces,
         .flyPlacesCount = ARRAY_COUNT(sJohtoFlyPlaces),
+        .songs = sJohtoSongs,
+        .hasTimeEncounters = TRUE,
+        .firstBerryTree = BERRY_TREES_JOHTO_FIRST,
+        .berryTreesCount = BERRY_TREES_JOHTO_COUNT,
     },
 #if TESTING
     [ADMG_TEST_REGION_SLOT] =

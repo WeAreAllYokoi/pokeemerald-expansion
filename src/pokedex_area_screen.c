@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_region.h"
 #include "admg_feature_policies.h"
 #include "bg.h"
 #include "decompress.h"
@@ -124,6 +125,7 @@ static void SetSpecialMapHasMon(MapId);
 static mapsec_u16_t GetRegionMapSectionId(MapId);
 static bool8 MapHasSpecies(const struct WildEncounterTypes *, u32, enum Species);
 static bool8 MonListHasSpecies(const struct WildPokemonInfo *, enum Species, u16);
+static bool32 HeaderHasSpecies(u32 headerId, u16 headerSectionId, enum Species species);
 static void DoAreaGlow(void);
 static void Task_ShowPokedexAreaScreen(u8 taskId);
 static void Task_UpdatePokedexAreaScreen(u8 taskId);
@@ -349,7 +351,7 @@ static void FindMapsWithMon(enum Species species)
         if (GetRegionMapType(headerSectionId) != currentRegionMapType)
             continue;
 
-        if (MapHasSpecies(&gWildMonHeaders[i].encounterTypes[gAreaTimeOfDay], headerSectionId, species))
+        if (HeaderHasSpecies(i, headerSectionId, species))
         {
             switch (MAP_GROUP(gWildMonHeaders[i].mapId))
             {
@@ -490,6 +492,40 @@ static bool8 MapHasSpecies(const struct WildEncounterTypes *info, u32 headerSect
         return TRUE;
     if (MonListHasSpecies(info->rockSmashMonsInfo, species, NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS))
         return TRUE;
+    return FALSE;
+}
+
+// In a region whose wild Pokémon follow the time of day, the page shows every time's together. With
+// OW_TIME_OF_DAY_ENCOUNTERS on, it shows one time's, as it does everywhere else
+static bool32 HeaderHasSpecies(u32 headerId, u16 headerSectionId, enum Species species)
+{
+    const struct WildEncounterTypes *types = gWildMonHeaders[headerId].encounterTypes;
+
+    if (!ADMG_MapHasTimeEncounters(gWildMonHeaders[headerId].mapId))
+        return MapHasSpecies(&types[gAreaTimeOfDay], headerSectionId, species);
+
+    if (ADMG_GetFeaturePolicy(ADMG_POLICY_TIME_ENCOUNTERS))
+    {
+        // A kind of encounter with no list for this time has the default time's, as in GetTimeOfDayForEncounters
+        const struct WildEncounterTypes *byDefault = &types[TIME_OF_DAY_DEFAULT];
+        struct WildEncounterTypes shown = types[gAreaTimeOfDay];
+
+        if (shown.landMonsInfo == NULL)
+            shown.landMonsInfo = byDefault->landMonsInfo;
+        if (shown.waterMonsInfo == NULL)
+            shown.waterMonsInfo = byDefault->waterMonsInfo;
+        if (shown.fishingMonsInfo == NULL)
+            shown.fishingMonsInfo = byDefault->fishingMonsInfo;
+        if (shown.rockSmashMonsInfo == NULL)
+            shown.rockSmashMonsInfo = byDefault->rockSmashMonsInfo;
+        return MapHasSpecies(&shown, headerSectionId, species);
+    }
+
+    for (u32 time = 0; time < TIMES_OF_DAY_COUNT; time++)
+    {
+        if (MapHasSpecies(&types[time], headerSectionId, species))
+            return TRUE;
+    }
     return FALSE;
 }
 

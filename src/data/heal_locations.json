@@ -359,6 +359,22 @@
       "respawn_npc": "LOCALID_NEW_BARK_MOM",
       "respawn_x": 2,
       "respawn_y": 3
+    },
+    {
+      "id": "HEAL_LOCATION_CHERRYGROVE_CITY_HNS",
+      "map": "MAP_CHERRYGROVE_CITY_HNS",
+      "x": 47,
+      "y": 8,
+      "respawn_map": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_HNS",
+      "respawn_npc": "LOCALID_CHERRYGROVE_CITY_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_VIOLET_CITY_HNS",
+      "map": "MAP_VIOLET_CITY_HNS",
+      "x": 39,
+      "y": 46,
+      "respawn_map": "MAP_VIOLET_CITY_POKEMON_CENTER_HNS",
+      "respawn_npc": "LOCALID_VIOLET_CITY_NURSE"
     }
   ]
 }

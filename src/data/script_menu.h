@@ -1134,6 +1134,18 @@ struct MultichoiceListStruct
     u8 count;
 };
 
+static const struct MenuAction MultichoiceList_DaysOfWeek[] =
+{
+    {COMPOUND_STRING("SUNDAY")},
+    {COMPOUND_STRING("MONDAY")},
+    {COMPOUND_STRING("TUESDAY")},
+    {COMPOUND_STRING("WEDNESDAY")},
+    {COMPOUND_STRING("THURSDAY")},
+    {COMPOUND_STRING("FRIDAY")},
+    {COMPOUND_STRING("SATURDAY")},
+    {gText_Exit},
+};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
@@ -1295,6 +1307,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_HOF_VICTORIES_QUIT]                         = MULTICHOICE(sMultichoiceList_HOF_Victories_Quit),
     [MULTI_EGGS_VICTORIES_QUIT]                        = MULTICHOICE(sMultichoiceList_Eggs_Victories_Quit),
     [MULTI_HOF_EGGS_VICTORIES_QUIT]                    = MULTICHOICE(sMultichoiceList_HOF_Eggs_Victories_Quit),
+    [MULTI_DAYS_OF_WEEK]                 = MULTICHOICE(MultichoiceList_DaysOfWeek),
 };
 
 const u8 *const gStdStrings[] =

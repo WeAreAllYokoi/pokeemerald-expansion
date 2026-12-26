@@ -1097,4 +1097,8 @@
 #define METATILE_PlayersHouseHns_PC_On               0x28A
 #define METATILE_House_Lab_Hns_BrokenWindow               0x32B
 
+// Heart & Soul's Johto tilesets
+#define METATILE_CherrygroveCity_Door_Red_Hns        0x2EB
+#define METATILE_VioletCity_Dojo_Door_Hns            0x32B
+
 #endif // GUARD_METATILE_LABELS_H

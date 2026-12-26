@@ -1,5 +1,6 @@
 #include "global.h"
 #include "admg_developer_tools.h"
+#include "admg_region.h"
 #include "admg_battle_gimmicks.h"
 #include "admg_retention.h"
 #include "admg_feature_bindings.h"
@@ -424,6 +425,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_RUIN_MANIAC_FRLG] =     { _("RUIN MANIAC"), 12 },
     [TRAINER_CLASS_LADY_FRLG] =            { _("LADY"), 50 },
     [TRAINER_CLASS_PAINTER_FRLG] =         { _("PAINTER"), 4 },
+    [TRAINER_CLASS_SAGE] =                 { _("SAGE") },
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =
@@ -5221,10 +5223,10 @@ static void HandleEndTurn_BattleWon(void)
             PlayBGM(MUS_VICTORY_AQUA_MAGMA);
             break;
         case TRAINER_CLASS_LEADER:
-            PlayBGM(MUS_VICTORY_GYM_LEADER);
+            PlayBGM(ADMG_GetRegionSong(ADMG_REGION_SONG_VICTORY_LEADER, MUS_VICTORY_GYM_LEADER));
             break;
         default:
-            PlayBGM(MUS_VICTORY_TRAINER);
+            PlayBGM(ADMG_GetRegionSong(ADMG_REGION_SONG_VICTORY_TRAINER, MUS_VICTORY_TRAINER));
             break;
         }
     }

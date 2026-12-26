@@ -76,7 +76,11 @@
     "gMapGroup_IndoorSixIslandRoute_Frlg",
     "gMapGroup_IndoorSevenIslandRoute_Frlg",
     "gMapGroup_TownsAndRoutes_Hns",
-    "gMapGroup_IndoorNewBark_Hns"
+    "gMapGroup_IndoorNewBark_Hns",
+    "gMapGroup_IndoorCherrygrove_Hns",
+    "gMapGroup_IndoorViolet_Hns",
+    "gMapGroup_IndoorJohtoRoutes_Hns",
+    "gMapGroup_Dungeons_Hns"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1164,7 +1168,12 @@
     "SevenIsland_SevaultCanyon_House_Frlg"
   ],
   "gMapGroup_TownsAndRoutes_Hns": [
-    "NewBarkTown_hns"
+    "NewBarkTown_hns",
+    "CherrygroveCity_hns",
+    "VioletCity_hns",
+    "Route29_hns",
+    "Route30_hns",
+    "Route31_hns"
   ],
   "gMapGroup_IndoorNewBark_Hns": [
     "NewBarkTown_PlayersHouse_1F_hns",
@@ -1172,5 +1181,32 @@
     "NewBarkTown_Lab_hns",
     "NewBarkTown_House1_hns",
     "NewBarkTown_House2_hns"
+  ],
+  "gMapGroup_IndoorCherrygrove_Hns": [
+    "CherrygroveCity_PokemonCenter_hns",
+    "CherrygroveCity_Mart_hns",
+    "CherrygroveCity_House1_hns",
+    "CherrygroveCity_House2_hns",
+    "CherrygroveCity_House3_hns"
+  ],
+  "gMapGroup_IndoorViolet_Hns": [
+    "VioletCity_PokemonCenter_hns",
+    "VioletCity_Mart_hns",
+    "VioletCity_TrainerSchool_hns",
+    "VioletCity_House1_hns",
+    "VioletCity_House2_hns",
+    "VioletCity_Gym_hns"
+  ],
+  "gMapGroup_IndoorJohtoRoutes_Hns": [
+    "Gate_Route29_Route46_hns",
+    "Gate_Route31_VioletCity_hns",
+    "Route30_House_hns",
+    "Route30_MrPokemonsHouse_hns"
+  ],
+  "gMapGroup_Dungeons_Hns": [
+    "DarkCave_SouthSide_hns",
+    "SproutTower_1F_hns",
+    "SproutTower_2F_hns",
+    "SproutTower_3F_hns"
   ]
 }

@@ -122,6 +122,28 @@ u16 ADMG_ScriptGetPcOwner(void)
     return ADMG_GetPcOwner();
 }
 
+u32 ADMG_GetRegionSong(enum ADMG_RegionSong song, u32 hoennSong)
+{
+    const struct ADMG_RegionContent *region = ADMG_GetCurrentAddedRegion();
+
+    if (region == NULL || region->songs == NULL || region->songs[song] == 0)
+        return hoennSong;
+    return region->songs[song];
+}
+
+bool32 ADMG_MapHasTimeEncounters(u32 mapId)
+{
+    u32 slot = ADMG_GetRegionSlot(ADMG_GetMapRegion(mapId));
+    return slot < ADMG_REGION_SLOTS && gADMG_Regions[slot].hasTimeEncounters;
+}
+
+u16 ADMG_ScriptHasBeatenFirstLeader(void)
+{
+    const struct ADMG_RegionContent *region = ADMG_GetCurrentAddedRegion();
+
+    return FlagGet(region != NULL && region->badgeFlag != 0 ? region->badgeFlag : FLAG_DEFEATED_RUSTBORO_GYM);
+}
+
 u8 *ADMG_GetRegionRivalName(void)
 {
     u32 slot = ADMG_GetRegionSlot(GetCurrentRegion());
@@ -179,6 +201,16 @@ static bool32 IsAnyAddedRegionInitialized(void)
     return FALSE;
 }
 
+static bool32 IsAddedRegionBerryTree(u32 tree)
+{
+    for (u32 slot = 0; slot < ADMG_REGION_SLOTS; slot++)
+    {
+        if (tree - gADMG_Regions[slot].firstBerryTree < gADMG_Regions[slot].berryTreesCount)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static ADMG_Word RestartHoenn(void)
 {
     // An added region's story may have given the PokéNav, and wouldn't give it again
@@ -207,8 +239,12 @@ static ADMG_Word RestartHoenn(void)
     ResetGabbyAndTy();
     ZeroMassOutbreak();
     InitMatchCallCounters();
+    for (u32 i = 0; i < BERRY_TREES_COUNT; i++)
+    {
+        if (!IsAddedRegionBerryTree(i))
+            RemoveBerryTree(i);
+    }
     // This plants the new game's berries too
-    ClearBerryTrees();
     RunScriptImmediately(EventScript_ResetAllMapFlags);
     return ADMG_REGION_INITIALIZED;
 }

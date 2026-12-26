@@ -4,6 +4,7 @@
 #include "admg_state.h"
 #include "admg_trainer.h"
 #include "battle_setup.h"
+#include "berry.h"
 #include "data.h"
 #include "event_data.h"
 #include "field_move.h"
@@ -13,12 +14,14 @@
 #include "region_map.h"
 #include "regions.h"
 #include "string_util.h"
+#include "constants/berry.h"
 #include "constants/characters.h"
 #include "constants/flags.h"
 #include "constants/heal_locations.h"
 #include "constants/items.h"
 #include "constants/pokedex.h"
 #include "constants/region_map_sections.h"
+#include "constants/songs.h"
 #include "constants/species.h"
 #include "constants/vars.h"
 #include "test/kanto.h"
@@ -117,6 +120,24 @@ TEST("Starting Hoenn or Kanto over leaves an added region alone")
     EXPECT(FlagGet(FLAG_TEST_REGION_MET_RIVAL));
     EXPECT_EQ(VarGet(VAR_TEST_REGION_STORY), 3);
     EXPECT(HasTrainerBeenFought(TRAINER_TEST_REGION_LEADER));
+}
+
+TEST("Starting Hoenn over resets every berry tree but Johto's")
+{
+    u32 noRegionsTree = BERRY_TREES_JOHTO_FIRST + BERRY_TREES_JOHTO_COUNT;
+
+    ADMG_InitRegionalEventData();
+    PlantBerryTree(BERRY_TREE_ROUTE_123_RAWST, BERRY_ID_ORAN, BERRY_STAGE_BERRIES, FALSE);
+    PlantBerryTree(BERRY_TREES_JOHTO_FIRST, BERRY_ID_ORAN, BERRY_STAGE_BERRIES, FALSE);
+    PlantBerryTree(noRegionsTree - 1, BERRY_ID_ORAN, BERRY_STAGE_BERRIES, FALSE);
+    PlantBerryTree(noRegionsTree, BERRY_ID_ORAN, BERRY_STAGE_BERRIES, FALSE);
+
+    EXPECT_EQ(ADMG_RestartRegionalContent(REGION_HOENN), ADMG_REGION_INITIALIZED);
+
+    EXPECT_EQ(GetBerryTypeByBerryTreeId(BERRY_TREE_ROUTE_123_RAWST), BERRY_ID_RAWST); // Hoenn plants its own again
+    EXPECT_EQ(GetStageByBerryTreeId(BERRY_TREES_JOHTO_FIRST), BERRY_STAGE_BERRIES);
+    EXPECT_EQ(GetStageByBerryTreeId(noRegionsTree - 1), BERRY_STAGE_BERRIES);
+    EXPECT_EQ(GetStageByBerryTreeId(noRegionsTree), BERRY_STAGE_NO_BERRY);
 }
 
 TEST("Starting Hoenn over takes the PokéNav only if no added region is set up")
@@ -248,6 +269,17 @@ TEST("The PCs name Bill in Johto, and Lanette in Hoenn once the player has met h
     EXPECT_EQ(ADMG_GetPcOwner(), ADMG_PC_OWNER_SOMEONE);
     FlagSet(FLAG_SYS_PC_LANETTE);
     EXPECT_EQ(ADMG_GetPcOwner(), ADMG_PC_OWNER_LANETTE);
+}
+
+TEST("Johto has its own battle music and wild Pokémon by time of day, and Hoenn doesn't")
+{
+    ADMG_InitRegionalEventData();
+    PutPlayerIn(REGION_JOHTO);
+    EXPECT_EQ(ADMG_GetRegionSong(ADMG_REGION_SONG_VS_WILD, MUS_VS_WILD), MUS_HG_VS_WILD);
+    EXPECT(ADMG_MapHasTimeEncounters(MAP_ROUTE29_HNS));
+    PutPlayerIn(REGION_HOENN);
+    EXPECT_EQ(ADMG_GetRegionSong(ADMG_REGION_SONG_VS_WILD, MUS_VS_WILD), MUS_VS_WILD);
+    EXPECT(!ADMG_MapHasTimeEncounters(MAP_ROUTE101));
 }
 
 TEST("Moves need Johto's badges in Johto and Hoenn's in Hoenn")

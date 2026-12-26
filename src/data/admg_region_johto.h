@@ -1,8 +1,24 @@
-// What gADMG_Regions says about Johto. The badges, map, rival's icon and lists are Pokémon Heart & Soul's
+// What gADMG_Regions says about Johto. The badges, map, rival's icon, lists, trainers and songs are Pokémon Heart & Soul's
 
 static const u16 sJohtoRivalIcon[] = INCGFX_U16("graphics/naming_screen/silver.png", ".4bpp");
 static const u16 sJohtoRivalIconPalette[] = INCGFX_U16("graphics/naming_screen/silver.png", ".gbapal");
 static const enum Item sJohtoPlotItems[] = {ITEM_MYSTERY_EGG};
+
+static const struct Trainer sJohtoTrainers[DIFFICULTY_COUNT][JOHTO_TRAINERS_COUNT] =
+{
+#include "region_trainers/johto.h"
+};
+
+static const u16 sJohtoSongs[ADMG_REGION_SONGS_COUNT] =
+{
+    [ADMG_REGION_SONG_VS_WILD] = MUS_HG_VS_WILD,
+    [ADMG_REGION_SONG_VS_TRAINER] = MUS_HG_VS_TRAINER,
+    [ADMG_REGION_SONG_VS_LEADER] = MUS_HG_VS_GYM_LEADER,
+    [ADMG_REGION_SONG_VS_RIVAL] = MUS_HG_VS_RIVAL,
+    [ADMG_REGION_SONG_VICTORY_WILD] = MUS_HG_VICTORY_WILD,
+    [ADMG_REGION_SONG_VICTORY_TRAINER] = MUS_HG_VICTORY_TRAINER,
+    [ADMG_REGION_SONG_VICTORY_LEADER] = MUS_HG_VICTORY_GYM_LEADER,
+};
 
 static const u32 sJohtoBadges_Gfx[] = INCGFX_U32("graphics/regions/johto/badges.png", ".4bpp.smol");
 static const u16 sJohtoBadges_Pal[] = INCGFX_U16("graphics/regions/johto/badges.png", ".gbapal");
@@ -47,6 +63,8 @@ static const struct RegionMapInfo sJohtoRegionMap =
 static const struct ADMG_RegionFlyPlace sJohtoFlyPlaces[] =
 {
     {MAPSEC_NEW_BARK_TOWN, FLAG_VISITED_NEWBARK_TOWN, HEAL_LOCATION_NEW_BARK_TOWN_HNS},
+    {MAPSEC_CHERRYGROVE_CITY, FLAG_VISITED_CHERRYGROVE_CITY, HEAL_LOCATION_CHERRYGROVE_CITY_HNS},
+    {MAPSEC_VIOLET_CITY, FLAG_VISITED_VIOLET_CITY, HEAL_LOCATION_VIOLET_CITY_HNS},
 };
 
 // Evolutions a build leaves out aren't in the list. Those Johto's own games brought stay with

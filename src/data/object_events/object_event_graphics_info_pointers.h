@@ -412,6 +412,35 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Woman2_hns;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Woman3_hns;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Elm_hns;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Silver_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BaldingMan_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BattleGirl_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Beauty_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Boy2_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BreakableRock_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BugCatcher_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CuttableTree_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Falkner_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Fisherman_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GameboyKid_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Gentleman_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GymGuy_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hiker_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kimono_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MartEmployee_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NurseChansey_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nurse_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OldMan2_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OldMan_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OldWoman_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ProfOak_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Rocker_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SageElder_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sage_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SuperNerd_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TowerBeam_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Twin_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WorkerM_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Youngster_hns;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
@@ -760,6 +789,35 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_WOMAN_3_HNS] = &gObjectEventGraphicsInfo_Woman3_hns,
     [OBJ_EVENT_GFX_ELM_HNS] = &gObjectEventGraphicsInfo_Elm_hns,
     [OBJ_EVENT_GFX_SILVER_HNS] = &gObjectEventGraphicsInfo_Silver_hns,
+    [OBJ_EVENT_GFX_BALDING_MAN_HNS] = &gObjectEventGraphicsInfo_BaldingMan_hns,
+    [OBJ_EVENT_GFX_BATTLE_GIRL_HNS] = &gObjectEventGraphicsInfo_BattleGirl_hns,
+    [OBJ_EVENT_GFX_BEAUTY_HNS] = &gObjectEventGraphicsInfo_Beauty_hns,
+    [OBJ_EVENT_GFX_BOY_2_HNS] = &gObjectEventGraphicsInfo_Boy2_hns,
+    [OBJ_EVENT_GFX_BREAKABLE_ROCK_HNS] = &gObjectEventGraphicsInfo_BreakableRock_hns,
+    [OBJ_EVENT_GFX_BUG_CATCHER_HNS] = &gObjectEventGraphicsInfo_BugCatcher_hns,
+    [OBJ_EVENT_GFX_CUTTABLE_TREE_HNS] = &gObjectEventGraphicsInfo_CuttableTree_hns,
+    [OBJ_EVENT_GFX_FALKNER_HNS] = &gObjectEventGraphicsInfo_Falkner_hns,
+    [OBJ_EVENT_GFX_FISHERMAN_HNS] = &gObjectEventGraphicsInfo_Fisherman_hns,
+    [OBJ_EVENT_GFX_GAMEBOY_KID_HNS] = &gObjectEventGraphicsInfo_GameboyKid_hns,
+    [OBJ_EVENT_GFX_GENTLEMAN_HNS] = &gObjectEventGraphicsInfo_Gentleman_hns,
+    [OBJ_EVENT_GFX_GYM_GUY_HNS] = &gObjectEventGraphicsInfo_GymGuy_hns,
+    [OBJ_EVENT_GFX_HIKER_HNS] = &gObjectEventGraphicsInfo_Hiker_hns,
+    [OBJ_EVENT_GFX_KIMONO_HNS] = &gObjectEventGraphicsInfo_Kimono_hns,
+    [OBJ_EVENT_GFX_MART_EMPLOYEE_HNS] = &gObjectEventGraphicsInfo_MartEmployee_hns,
+    [OBJ_EVENT_GFX_NURSE_CHANSEY_HNS] = &gObjectEventGraphicsInfo_NurseChansey_hns,
+    [OBJ_EVENT_GFX_NURSE_HNS] = &gObjectEventGraphicsInfo_Nurse_hns,
+    [OBJ_EVENT_GFX_OLD_MAN_2_HNS] = &gObjectEventGraphicsInfo_OldMan2_hns,
+    [OBJ_EVENT_GFX_OLD_MAN_HNS] = &gObjectEventGraphicsInfo_OldMan_hns,
+    [OBJ_EVENT_GFX_OLD_WOMAN_HNS] = &gObjectEventGraphicsInfo_OldWoman_hns,
+    [OBJ_EVENT_GFX_PROF_OAK_HNS] = &gObjectEventGraphicsInfo_ProfOak_hns,
+    [OBJ_EVENT_GFX_ROCKER_HNS] = &gObjectEventGraphicsInfo_Rocker_hns,
+    [OBJ_EVENT_GFX_SAGE_ELDER_HNS] = &gObjectEventGraphicsInfo_SageElder_hns,
+    [OBJ_EVENT_GFX_SAGE_HNS] = &gObjectEventGraphicsInfo_Sage_hns,
+    [OBJ_EVENT_GFX_SUPER_NERD_HNS] = &gObjectEventGraphicsInfo_SuperNerd_hns,
+    [OBJ_EVENT_GFX_TOWER_BEAM_HNS] = &gObjectEventGraphicsInfo_TowerBeam_hns,
+    [OBJ_EVENT_GFX_TWIN_HNS] = &gObjectEventGraphicsInfo_Twin_hns,
+    [OBJ_EVENT_GFX_WORKER_M_HNS] = &gObjectEventGraphicsInfo_WorkerM_hns,
+    [OBJ_EVENT_GFX_YOUNGSTER_HNS] = &gObjectEventGraphicsInfo_Youngster_hns,
     [OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG]      = &gObjectEventGraphicsInfo_BreakableRockFrlg,
     [OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG]    = &gObjectEventGraphicsInfo_PushableBoulderFrlg,
     [OBJ_EVENT_GFX_FOSSIL_FRLG]              = &gObjectEventGraphicsInfo_FossilFrlg,

@@ -3384,6 +3384,11 @@ bool16 BufferUnionRoomPlayerName(void)
     if (!ShouldCheckForUnionRoom())
         return FALSE;
 
+    // A Pokémon Center whose map script never calls CableClub_OnResume hasn't looked for anyone. The name is then all
+    // zeros with no EOS, and copying it would run on over other memory
+    if (sUnionRoomPlayerName[0] == 0 && sUnionRoomPlayerName[1] == 0)
+        return FALSE;
+
     if (sUnionRoomPlayerName[0] != EOS)
     {
         StringCopy(gStringVar1, sUnionRoomPlayerName);

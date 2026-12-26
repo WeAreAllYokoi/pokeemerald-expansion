@@ -4393,7 +4393,30 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_RG_TEACHY_TV_MENU)        \
     X(MUS_HG_NEW_BARK)              \
     X(MUS_HG_ELM_LAB)               \
-    X(MUS_HG_FOLLOW_ME_1)
+    X(MUS_HG_FOLLOW_ME_1)           \
+    X(MUS_HG_CHERRYGROVE)           \
+    X(MUS_HG_ENCOUNTER_RIVAL)       \
+    X(MUS_HG_FOLLOW_ME_2)           \
+    X(MUS_HG_GYM)                   \
+    X(MUS_HG_ICE_PATH)              \
+    X(MUS_HG_KIMONO_GIRL)           \
+    X(MUS_HG_OAK)                   \
+    X(MUS_HG_POKE_CENTER)           \
+    X(MUS_HG_POKE_MART)             \
+    X(MUS_HG_RIVAL_EXIT)            \
+    X(MUS_HG_ROUTE29)               \
+    X(MUS_HG_ROUTE30)               \
+    X(MUS_HG_SPROUT_TOWER)          \
+    X(MUS_HG_VIOLET)                \
+    X(MUS_HG_VS_WILD)               \
+    X(MUS_HG_VS_TRAINER)            \
+    X(MUS_HG_VS_GYM_LEADER)         \
+    X(MUS_HG_VS_RIVAL)              \
+    X(MUS_HG_VICTORY_WILD)          \
+    X(MUS_HG_VICTORY_TRAINER)       \
+    X(MUS_HG_VICTORY_GYM_LEADER)    \
+    X(MUS_HG_ENCOUNTER_BOY_1)       \
+    X(MUS_HG_ENCOUNTER_SAGE)
 
 #define SOUND_LIST_SE               \
     X(SE_USE_ITEM)                  \

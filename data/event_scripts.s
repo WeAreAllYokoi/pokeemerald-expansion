@@ -1072,8 +1072,9 @@ EventScript_AfterWhiteOutHeal::
 	lockall
 	msgbox gText_FirstShouldRestoreMonsHealth
 	call EventScript_PkmnCenterNurse_TakeAndHealPkmn
-	call_if_unset FLAG_DEFEATED_RUSTBORO_GYM, EventScript_AfterWhiteOutHealMsgPreFirstBoss
-	call_if_set FLAG_DEFEATED_RUSTBORO_GYM, EventScript_AfterWhiteOutHealMsg
+	specialvar VAR_RESULT, ADMG_ScriptHasBeatenFirstLeader
+	call_if_eq VAR_RESULT, FALSE, EventScript_AfterWhiteOutHealMsgPreFirstBoss
+	call_if_eq VAR_RESULT, TRUE, EventScript_AfterWhiteOutHealMsg
 	applymovement VAR_LAST_TALKED, Movement_PkmnCenterNurse_Bow
 	waitmovement 0
 	fadedefaultbgm
@@ -1766,3 +1767,27 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/NewBarkTown_Lab_hns/scripts.inc"
 	.include "data/maps/NewBarkTown_House1_hns/scripts.inc"
 	.include "data/maps/NewBarkTown_House2_hns/scripts.inc"
+	.include "data/maps/CherrygroveCity_hns/scripts.inc"
+	.include "data/maps/VioletCity_hns/scripts.inc"
+	.include "data/maps/Route29_hns/scripts.inc"
+	.include "data/maps/Route30_hns/scripts.inc"
+	.include "data/maps/Route31_hns/scripts.inc"
+	.include "data/maps/CherrygroveCity_PokemonCenter_hns/scripts.inc"
+	.include "data/maps/CherrygroveCity_Mart_hns/scripts.inc"
+	.include "data/maps/CherrygroveCity_House1_hns/scripts.inc"
+	.include "data/maps/CherrygroveCity_House2_hns/scripts.inc"
+	.include "data/maps/CherrygroveCity_House3_hns/scripts.inc"
+	.include "data/maps/VioletCity_PokemonCenter_hns/scripts.inc"
+	.include "data/maps/VioletCity_Mart_hns/scripts.inc"
+	.include "data/maps/VioletCity_TrainerSchool_hns/scripts.inc"
+	.include "data/maps/VioletCity_House1_hns/scripts.inc"
+	.include "data/maps/VioletCity_House2_hns/scripts.inc"
+	.include "data/maps/VioletCity_Gym_hns/scripts.inc"
+	.include "data/maps/Gate_Route29_Route46_hns/scripts.inc"
+	.include "data/maps/Gate_Route31_VioletCity_hns/scripts.inc"
+	.include "data/maps/Route30_House_hns/scripts.inc"
+	.include "data/maps/Route30_MrPokemonsHouse_hns/scripts.inc"
+	.include "data/maps/DarkCave_SouthSide_hns/scripts.inc"
+	.include "data/maps/SproutTower_1F_hns/scripts.inc"
+	.include "data/maps/SproutTower_2F_hns/scripts.inc"
+	.include "data/maps/SproutTower_3F_hns/scripts.inc"

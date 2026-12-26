@@ -40,7 +40,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewBarkTown_PlayersHouse_2F_EventScript_WallClock"
+      "script": "Johto_EventScript_WallClock"
     },
     {
       "type": "sign",

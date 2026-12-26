@@ -193,7 +193,8 @@ class WildEncounterAssembler:
             self.WriteLine(".encounterTypes =", 2)
             self.WriteLine("{", 2)
             for time in self.config.times_of_day:
-                if not self.config.time_encounters and time != self.config.time_fallback:
+                # Without OW_TIME_OF_DAY_ENCOUNTERS, a region's own setting or a mod can still turn a map's lists on
+                if not self.config.time_encounters and time != self.config.time_fallback and time not in encounter_data:
                     continue
                 self.WriteLine(f"[{time}] =", 4)
                 self.WriteLine("{", 4)

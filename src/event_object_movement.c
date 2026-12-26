@@ -613,6 +613,12 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Npc4_hns,              OBJ_EVENT_PAL_TAG_NPC_4_HNS},
     {gObjectEventPal_Elm_hns,               OBJ_EVENT_PAL_TAG_ELM_HNS},
     {gObjectEventPal_Silver_hns,            OBJ_EVENT_PAL_TAG_SILVER_HNS},
+    {gObjectEventPal_Falkner_hns,           OBJ_EVENT_PAL_TAG_FALKNER_HNS},
+    {gObjectEventPal_Npc2_hns,              OBJ_EVENT_PAL_TAG_NPC_2_HNS},
+    {gObjectEventPal_Kimono_hns,            OBJ_EVENT_PAL_TAG_KIMONO_HNS},
+    {gObjectEventPal_Rocket1_hns,           OBJ_EVENT_PAL_TAG_ROCKET_1_HNS},
+    {gObjectEventPal_Sage_hns,              OBJ_EVENT_PAL_TAG_SAGE_HNS},
+    {gObjectEventPal_TowerBeam_hns,         OBJ_EVENT_PAL_TAG_TOWER_BEAM_HNS},
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else

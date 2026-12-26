@@ -271,6 +271,9 @@ static const u8 sDoorAnimPalettes_JohtoGym[] = {3, 3, 3, 3, 3, 3, 3, 3};
 static const u8 sDoorAnimPalettes_NewBarkTownYellow[] = {5, 5, 5, 5, 5, 5, 5, 5};
 static const u8 sDoorAnimPalettes_NewBarkTownRed[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_NewBarkTownBlue[] = {7, 7, 7, 7, 7, 7, 7, 7};
+static const u8 sDoorAnimTiles_DojoDoor[] = INCGFX_U8("graphics/door_anims/dojo_door_hns.png", ".4bpp");
+static const u8 sDoorAnimPalettes_CherrygroveRed[] = {8, 8, 8, 8, 8, 8, 8, 8};
+static const u8 sDoorAnimPalettes_VioletDojo[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_General[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PokeCenter[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_Gym[] = {5, 5, 5, 5, 5, 5, 5, 5};
@@ -1094,6 +1097,22 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_HnsCerulean,
         .palettes = sDoorAnimPalettes_NewBarkTownBlue
+    },
+    {
+        .metatileNum = METATILE_CherrygroveCity_Door_Red_Hns,
+        .tileset = &gTileset_CherrygroveCity_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_NewBarkTownRed,
+        .palettes = sDoorAnimPalettes_CherrygroveRed
+    },
+    {
+        .metatileNum = METATILE_VioletCity_Dojo_Door_Hns,
+        .tileset = &gTileset_VioletCity_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_DojoDoor,
+        .palettes = sDoorAnimPalettes_VioletDojo
     },
     {},
 };

@@ -1531,6 +1531,39 @@ static const union AnimCmd *const sAnimTable_Surfing[] = {
     [ANIM_GET_ON_OFF_POKEMON_EAST] = sAnim_GetOnOffSurfBlobEast,
 };
 
+// Sprout Tower's pillar sways with MOVEMENT_TYPE_WALK_IN_PLACE_DOWN. Each step shows the next frame
+static const union AnimCmd sAnim_TowerBeamSway[] =
+{
+    ANIMCMD_FRAME(1, 10),
+    ANIMCMD_FRAME(2, 10),
+    ANIMCMD_FRAME(3, 10),
+    ANIMCMD_FRAME(0, 10),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_TowerBeam_hns[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_StayStill,
+    [ANIM_STD_FACE_NORTH] = sAnim_StayStill,
+    [ANIM_STD_FACE_WEST] = sAnim_StayStill,
+    [ANIM_STD_FACE_EAST] = sAnim_StayStill,
+    [ANIM_STD_GO_SOUTH] = sAnim_TowerBeamSway,
+    [ANIM_STD_GO_NORTH] = sAnim_TowerBeamSway,
+    [ANIM_STD_GO_WEST] = sAnim_TowerBeamSway,
+    [ANIM_STD_GO_EAST] = sAnim_TowerBeamSway,
+    [ANIM_STD_GO_FAST_SOUTH] = sAnim_TowerBeamSway,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_TowerBeamSway,
+    [ANIM_STD_GO_FAST_WEST] = sAnim_TowerBeamSway,
+    [ANIM_STD_GO_FAST_EAST] = sAnim_TowerBeamSway,
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_TowerBeamSway,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_TowerBeamSway,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_TowerBeamSway,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_TowerBeamSway,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_TowerBeamSway,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_TowerBeamSway,
+    [ANIM_STD_GO_FASTEST_WEST] = sAnim_TowerBeamSway,
+    [ANIM_STD_GO_FASTEST_EAST] = sAnim_TowerBeamSway,
+};
+
 static const union AnimCmd *const sAnimTable_Nurse[] = {
     [ANIM_STD_FACE_SOUTH] = sAnim_FaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_FaceNorth,

@@ -1592,3 +1592,102 @@ const struct Tileset gTileset_PlayersHouse_Hns =
     .metatileAttributes = gMetatileAttributes_PlayersHouse_Hns,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_Cave_Default_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Cave_Default_Hns,
+    .palettes = gTilesetPalettes_Cave_Default_Hns,
+    .metatiles = gMetatiles_Cave_Default_Hns,
+    .metatileAttributes = gMetatileAttributes_Cave_Default_Hns,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CherrygroveCity_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CherrygroveCity_Hns,
+    .palettes = gTilesetPalettes_CherrygroveCity_Hns,
+    .metatiles = gMetatiles_CherrygroveCity_Hns,
+    .metatileAttributes = gMetatileAttributes_CherrygroveCity_Hns,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_EcruteakTheater_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EcruteakTheater_Hns,
+    .palettes = gTilesetPalettes_EcruteakTheater_Hns,
+    .metatiles = gMetatiles_EcruteakTheater_Hns,
+    .metatileAttributes = gMetatileAttributes_EcruteakTheater_Hns,
+    .callback = InitTilesetAnim_EcruteakTheater,
+};
+
+const struct Tileset gTileset_Gate_Standard_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gate_Standard_Hns,
+    .palettes = gTilesetPalettes_Gate_Standard_Hns,
+    .metatiles = gMetatiles_Gate_Standard_Hns,
+    .metatileAttributes = gMetatileAttributes_Gate_Standard_Hns,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoMart_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoMart_Hns,
+    .palettes = gTilesetPalettes_JohtoMart_Hns,
+    .metatiles = gMetatiles_JohtoMart_Hns,
+    .metatileAttributes = gMetatileAttributes_JohtoMart_Hns,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Kanto_PokemonCenter_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Kanto_PokemonCenter_Hns,
+    .palettes = gTilesetPalettes_Kanto_PokemonCenter_Hns,
+    .metatiles = gMetatiles_Kanto_PokemonCenter_Hns,
+    .metatileAttributes = gMetatileAttributes_Kanto_PokemonCenter_Hns,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PowerPlant_GeneratorRoom_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PowerPlant_GeneratorRoom_Hns,
+    .palettes = gTilesetPalettes_PowerPlant_GeneratorRoom_Hns,
+    .metatiles = gMetatiles_PowerPlant_GeneratorRoom_Hns,
+    .metatileAttributes = gMetatileAttributes_PowerPlant_GeneratorRoom_Hns,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TrainerSchool_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TrainerSchool_Hns,
+    .palettes = gTilesetPalettes_TrainerSchool_Hns,
+    .metatiles = gMetatiles_TrainerSchool_Hns,
+    .metatileAttributes = gMetatileAttributes_TrainerSchool_Hns,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VioletCity_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_VioletCity_Hns,
+    .palettes = gTilesetPalettes_VioletCity_Hns,
+    .metatiles = gMetatiles_VioletCity_Hns,
+    .metatileAttributes = gMetatileAttributes_VioletCity_Hns,
+    .callback = NULL,
+};

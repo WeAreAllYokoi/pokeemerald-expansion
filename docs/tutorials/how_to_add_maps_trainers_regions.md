@@ -198,6 +198,26 @@ places together: without them the map has no places on it, or Fly has nowhere to
 Give each map section in `region_map_sections.json` its `x`, `y`, `width` and `height` in squares, counted from 0 at the
 map's top left, so they match `.regionMapSections`. The player's icon and the Pokédex's area marks use them.
 
+## Give a region music, day and night Pokémon and berry trees
+
+These go in the region's row too, and each is optional.
+
+**Battle music.** `.songs` is a list by `enum ADMG_RegionSong`: the battles with wild Pokémon, trainers, Gym Leaders
+(`TRAINER_CLASS_LEADER`) and rivals (`TRAINER_CLASS_RIVAL`), and the fanfares after beating wild Pokémon, trainers and Gym
+Leaders. Rivals have the trainers' fanfare. A song you leave out is Hoenn's.
+
+**Wild Pokémon by time of day.** With `.hasTimeEncounters = TRUE`, the region's wild Pokémon change with the time even
+when `OW_TIME_OF_DAY_ENCOUNTERS` is off for the rest of the game. End the names of a map's lists in
+`wild_encounters.json` with `_Morning`, `_Day`, `_Evening` or `_Night`, as
+[Time-Based Encounters Tutorial](how_to_time_of_day_encounters.md) shows. `_Morning` is also the list for any time
+that has none of its own, so `_Morning` and `_Night` are enough for a map with a day and a night list. The Pokédex's
+area page then shows a Pokémon wherever it lives, whatever the time. With `OW_TIME_OF_DAY_ENCOUNTERS` on, it shows one
+time of day at a time.
+
+**Berry trees.** Give the region its own numbers, from 90 to 127 and clear of Johto's in
+`include/constants/regions/johto.h`, and put the first and how many in `.firstBerryTree` and `.berryTreesCount`. Plant
+them in the region's reset script with `setberrytree`. Starting Hoenn's story over then leaves them alone.
+
 ## Add a trainer
 
 1. In `include/constants/opponents.h`, define the trainer with the next number and raise the count:

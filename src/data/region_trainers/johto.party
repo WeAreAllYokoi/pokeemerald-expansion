@@ -1,0 +1,288 @@
+/* Johto's trainers, from Heart & Soul. src/data/region_trainers/johto.h is made from this file */
+
+=== TRAINER_JOHTO_JOEY ===
+Name: JOEY
+Class: Youngster
+Pic: Youngster Hns
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Check Bad Move
+
+Rattata
+Level: 4
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_MIKEY ===
+Name: MIKEY
+Class: Youngster
+Pic: Youngster Hns
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Check Bad Move
+
+Hoothoot
+Level: 2
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+Sentret
+Level: 4
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_DON ===
+Name: DON
+Class: Bug Catcher
+Pic: Bug Catcher
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Check Bad Move
+
+Ledyba
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+Spinarak
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_WADE ===
+Name: WADE
+Class: Bug Catcher
+Pic: Bug Catcher
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Check Bad Move
+
+Weedle
+Level: 4
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+Pineco
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_RIVAL_CYNDAQUIL ===
+Name: ???
+Class: Rival
+Pic: Silver Hns
+Gender: Male
+Music: Hg Rival
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Dark Red
+
+Cyndaquil
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_RIVAL_TOTODILE ===
+Name: ???
+Class: Rival
+Pic: Silver Hns
+Gender: Male
+Music: Hg Rival
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Dark Red
+
+Totodile
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_RIVAL_CHIKORITA ===
+Name: ???
+Class: Rival
+Pic: Silver Hns
+Gender: Male
+Music: Hg Rival
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Dark Red
+
+Chikorita
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_CHOW ===
+Name: CHOW
+Class: Sage
+Pic: Sage Hns
+Gender: Male
+Music: Hg Sage
+Double Battle: No
+AI: Check Bad Move
+
+Bellsprout
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+Sunkern
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+Bellsprout
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_NICO ===
+Name: NICO
+Class: Sage
+Pic: Sage Hns
+Gender: Male
+Music: Hg Sage
+Double Battle: No
+AI: Check Bad Move
+
+Bellsprout
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+Hoppip
+Level: 4
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+Bellsprout
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_EDMOND ===
+Name: EDMOND
+Class: Sage
+Pic: Sage Hns
+Gender: Male
+Music: Hg Sage
+Double Battle: No
+AI: Check Bad Move
+
+Bellsprout
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+Bellsprout
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+Bellsprout
+Level: 3
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_JIN ===
+Name: JIN
+Class: Sage
+Pic: Sage Hns
+Gender: Male
+Music: Hg Sage
+Double Battle: No
+AI: Check Bad Move
+
+Bellsprout
+Level: 6
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_TROY ===
+Name: TROY
+Class: Sage
+Pic: Sage Hns
+Gender: Male
+Music: Hg Sage
+Double Battle: No
+AI: Check Bad Move
+
+Hoppip
+Level: 7
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+Bellsprout
+Level: 7
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_NEAL ===
+Name: NEAL
+Class: Sage
+Pic: Sage Hns
+Gender: Male
+Music: Hg Sage
+Double Battle: No
+AI: Check Bad Move
+
+Bellsprout
+Level: 6
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_LI ===
+Name: LI
+Class: Sage
+Pic: Sage Leader Hns
+Gender: Male
+Music: Hg Sage
+Double Battle: No
+AI: Check Bad Move
+
+Oddish
+Level: 7
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+Sunkern
+Level: 8
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+Bellsprout
+Level: 9
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_ROD ===
+Name: ROD
+Class: Bird Keeper
+Pic: Bird Keeper
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Check Bad Move
+
+Pidgey
+Level: 7
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+Natu
+Level: 7
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_ABE ===
+Name: ABE
+Class: Bird Keeper
+Pic: Bird Keeper
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Check Bad Move
+
+Spearow
+Level: 9
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_JOHTO_FALKNER ===
+Name: FALKNER
+Class: Leader
+Pic: Leader Falkner Hns
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Light Blue
+
+Pidgey
+Level: 8
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Tackle
+- Sand Attack
+- Quick Attack
+
+Noctowl @ Sitrus Berry
+Level: 11
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Tackle
+- Mud Slap
+- Peck

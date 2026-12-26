@@ -1,12 +1,6 @@
 NewBarkTown_PlayersHouse_2F_hns_MapScripts::
 	.byte 0
 
-NewBarkTown_PlayersHouse_2F_EventScript_WallClock::
-	lockall
-	setvar VAR_0x8004, MALE
-	goto PlayersHouse_2F_EventScript_CheckWallClock
-	end
-
 NewBarkTown_PlayersHouse_2F_EventScript_NES::
 	msgbox NewBarkTown_PlayersHouse_2F_Text_NES, MSGBOX_SIGN
 	end

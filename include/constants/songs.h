@@ -491,7 +491,7 @@
 #define MUS_RG_SLOW_PALLET          557 // MUS_RG_SLOWMASARA
 #define MUS_RG_TEACHY_TV_MENU       558 // MUS_RG_TVNOIZE
 
-#define END_MUS                     612
+#define END_MUS                     635
 
 // These PH_* constants are phoneme sounds used by the "bard" NPC (see src/bard_music.c and src/mauville_old_man.c).
 // Each comes in a triplet of PH_*_BLEND, PH_*_HELD, and PH_*_SOLO, and the name of each triplet incorporates the English phonetic sound it represents.
@@ -552,7 +552,31 @@
 #define MUS_HG_ELM_LAB              611
 #define MUS_HG_FOLLOW_ME_1          612
 
-#define LAST_SONG                   MUS_HG_FOLLOW_ME_1  // Change with the last song above, so mods can pick it too
+#define MUS_HG_CHERRYGROVE          613
+#define MUS_HG_ENCOUNTER_RIVAL      614
+#define MUS_HG_FOLLOW_ME_2          615
+#define MUS_HG_GYM                  616
+#define MUS_HG_ICE_PATH             617
+#define MUS_HG_KIMONO_GIRL          618
+#define MUS_HG_OAK                  619
+#define MUS_HG_POKE_CENTER          620
+#define MUS_HG_POKE_MART            621
+#define MUS_HG_RIVAL_EXIT           622
+#define MUS_HG_ROUTE29              623
+#define MUS_HG_ROUTE30              624
+#define MUS_HG_SPROUT_TOWER         625
+#define MUS_HG_VIOLET               626
+#define MUS_HG_VS_WILD              627
+#define MUS_HG_VS_TRAINER           628
+#define MUS_HG_VS_GYM_LEADER        629
+#define MUS_HG_VS_RIVAL             630
+#define MUS_HG_VICTORY_WILD         631
+#define MUS_HG_VICTORY_TRAINER      632
+#define MUS_HG_VICTORY_GYM_LEADER   633
+#define MUS_HG_ENCOUNTER_BOY_1      634
+#define MUS_HG_ENCOUNTER_SAGE       635
+
+#define LAST_SONG                   MUS_HG_ENCOUNTER_SAGE  // Change with the last song above, so mods can pick it too
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

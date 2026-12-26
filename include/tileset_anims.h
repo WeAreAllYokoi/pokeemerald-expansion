@@ -40,5 +40,6 @@ void InitTilesetAnim_CeladonGym(void);
 void InitTilesetAnim_SilphCo(void);
 void InitTilesetAnim_MtEmber(void);
 void InitTilesetAnim_JohtoGeneral(void);
+void InitTilesetAnim_EcruteakTheater(void);
 
 #endif // GUARD_TILESET_ANIMS_H

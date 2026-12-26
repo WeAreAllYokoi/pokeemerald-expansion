@@ -419,3 +419,30 @@ const u16 gMetatileAttributes_NewBarkTown_Hns[] = INCBIN_U16("data/tilesets/seco
 
 const u16 gMetatiles_PlayersHouse_Hns[] = INCBIN_U16("data/tilesets/secondary/players_house_hns/metatiles.bin");
 const u16 gMetatileAttributes_PlayersHouse_Hns[] = INCBIN_U16("data/tilesets/secondary/players_house_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_Cave_Default_Hns[] = INCBIN_U16("data/tilesets/secondary/cave_default_hns/metatiles.bin");
+const u16 gMetatileAttributes_Cave_Default_Hns[] = INCBIN_U16("data/tilesets/secondary/cave_default_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_CherrygroveCity_Hns[] = INCBIN_U16("data/tilesets/secondary/cherrygrove_city_hns/metatiles.bin");
+const u16 gMetatileAttributes_CherrygroveCity_Hns[] = INCBIN_U16("data/tilesets/secondary/cherrygrove_city_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_EcruteakTheater_Hns[] = INCBIN_U16("data/tilesets/secondary/ecruteak_theater_hns/metatiles.bin");
+const u16 gMetatileAttributes_EcruteakTheater_Hns[] = INCBIN_U16("data/tilesets/secondary/ecruteak_theater_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_Gate_Standard_Hns[] = INCBIN_U16("data/tilesets/secondary/gate_standard_hns/metatiles.bin");
+const u16 gMetatileAttributes_Gate_Standard_Hns[] = INCBIN_U16("data/tilesets/secondary/gate_standard_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoMart_Hns[] = INCBIN_U16("data/tilesets/secondary/johto_mart_hns/metatiles.bin");
+const u16 gMetatileAttributes_JohtoMart_Hns[] = INCBIN_U16("data/tilesets/secondary/johto_mart_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_Kanto_PokemonCenter_Hns[] = INCBIN_U16("data/tilesets/secondary/kanto_pokemon_center_hns/metatiles.bin");
+const u16 gMetatileAttributes_Kanto_PokemonCenter_Hns[] = INCBIN_U16("data/tilesets/secondary/kanto_pokemon_center_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_PowerPlant_GeneratorRoom_Hns[] = INCBIN_U16("data/tilesets/secondary/power_plant_generator_room_hns/metatiles.bin");
+const u16 gMetatileAttributes_PowerPlant_GeneratorRoom_Hns[] = INCBIN_U16("data/tilesets/secondary/power_plant_generator_room_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_TrainerSchool_Hns[] = INCBIN_U16("data/tilesets/secondary/trainer_school_hns/metatiles.bin");
+const u16 gMetatileAttributes_TrainerSchool_Hns[] = INCBIN_U16("data/tilesets/secondary/trainer_school_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_VioletCity_Hns[] = INCBIN_U16("data/tilesets/secondary/violet_city_hns/metatiles.bin");
+const u16 gMetatileAttributes_VioletCity_Hns[] = INCBIN_U16("data/tilesets/secondary/violet_city_hns/metatile_attributes.bin");

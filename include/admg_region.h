@@ -21,6 +21,19 @@ struct ADMG_RegionFlyPlace
     u32 healLocation; // Where the player lands
 };
 
+// The songs a region can have of its own in battle
+enum ADMG_RegionSong
+{
+    ADMG_REGION_SONG_VS_WILD,
+    ADMG_REGION_SONG_VS_TRAINER,
+    ADMG_REGION_SONG_VS_LEADER, // For TRAINER_CLASS_LEADER
+    ADMG_REGION_SONG_VS_RIVAL,  // For TRAINER_CLASS_RIVAL
+    ADMG_REGION_SONG_VICTORY_WILD,
+    ADMG_REGION_SONG_VICTORY_TRAINER,
+    ADMG_REGION_SONG_VICTORY_LEADER,
+    ADMG_REGION_SONGS_COUNT
+};
+
 // A region a hack adds beside Hoenn and Kanto
 struct ADMG_RegionContent
 {
@@ -58,6 +71,17 @@ struct ADMG_RegionContent
     const u32 *regionMapOption; // The map's button in the PokéNav's menu, like graphics/pokenav/options/hoenn_map.png
     const struct ADMG_RegionFlyPlace *flyPlaces;
     u32 flyPlacesCount;
+
+    const u16 *songs; // By enum ADMG_RegionSong. 0, or NULL, is Hoenn's
+
+    // The wild Pokémon follow the time of day, without OW_TIME_OF_DAY_ENCOUNTERS. In wild_encounters.json, a list whose
+    // base_label ends in _Morning is for any time that has no list of its own
+    bool32 hasTimeEncounters;
+
+    // The region's berry trees, from 1 to BERRY_TREES_COUNT - 1. Starting Hoenn over leaves them as they are. The
+    // region's own scripts or code plant them
+    u32 firstBerryTree;
+    u32 berryTreesCount;
 };
 
 // Fills trainers and trainersCount from a table like Trainer sJohtoTrainers[DIFFICULTY_COUNT][JOHTO_TRAINERS_COUNT]
@@ -83,6 +107,15 @@ u32 ADMG_GetLocalBadgeFlag(u32 flag);
 // Whose storage system the PCs name where the player is (ADMG_PC_OWNER_*)
 u32 ADMG_GetPcOwner(void);
 u16 ADMG_ScriptGetPcOwner(void);
+
+// The song the region the player is in has of its own, or hoennSong
+u32 ADMG_GetRegionSong(enum ADMG_RegionSong song, u32 hoennSong);
+
+// Whether a map is in a region whose wild Pokémon follow the time of day
+bool32 ADMG_MapHasTimeEncounters(u32 mapId);
+
+// For the nurse after the player loses: whether they've beaten the first Gym Leader where they are
+u16 ADMG_ScriptHasBeatenFirstLeader(void);
 
 // The rival's name in the region the player is in, or NULL if it isn't one a hack adds
 u8 *ADMG_GetRegionRivalName(void);

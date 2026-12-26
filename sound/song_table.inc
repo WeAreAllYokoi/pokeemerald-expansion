@@ -619,6 +619,29 @@ gSongTable::
 	song mus_hg_new_bark, MUSIC_PLAYER_BGM, 0
 	song mus_hg_elm_lab, MUSIC_PLAYER_BGM, 0
 	song mus_hg_follow_me_1, MUSIC_PLAYER_BGM, 0
+	song mus_hg_cherrygrove, MUSIC_PLAYER_BGM, 0
+	song mus_hg_encounter_rival, MUSIC_PLAYER_BGM, 0
+	song mus_hg_follow_me_2, MUSIC_PLAYER_BGM, 0
+	song mus_hg_gym, MUSIC_PLAYER_BGM, 0
+	song mus_hg_ice_path, MUSIC_PLAYER_BGM, 0
+	song mus_hg_kimono_girl, MUSIC_PLAYER_BGM, 0
+	song mus_hg_oak, MUSIC_PLAYER_BGM, 0
+	song mus_hg_poke_center, MUSIC_PLAYER_BGM, 0
+	song mus_hg_poke_mart, MUSIC_PLAYER_BGM, 0
+	song mus_hg_rival_exit, MUSIC_PLAYER_BGM, 0
+	song mus_hg_route29, MUSIC_PLAYER_BGM, 0
+	song mus_hg_route30, MUSIC_PLAYER_BGM, 0
+	song mus_hg_sprout_tower, MUSIC_PLAYER_BGM, 0
+	song mus_hg_violet, MUSIC_PLAYER_BGM, 0
+	song mus_hg_vs_wild, MUSIC_PLAYER_BGM, 0
+	song mus_hg_vs_trainer, MUSIC_PLAYER_BGM, 0
+	song mus_hg_vs_gym_leader, MUSIC_PLAYER_BGM, 0
+	song mus_hg_vs_rival, MUSIC_PLAYER_BGM, 0
+	song mus_hg_victory_wild, MUSIC_PLAYER_BGM, 0
+	song mus_hg_victory_trainer, MUSIC_PLAYER_BGM, 0
+	song mus_hg_victory_gym_leader, MUSIC_PLAYER_BGM, 0
+	song mus_hg_encounter_boy_1, MUSIC_PLAYER_BGM, 0
+	song mus_hg_encounter_sage, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

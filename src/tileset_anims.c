@@ -1523,3 +1523,38 @@ static void QueueAnimTiles_JohtoGeneral_Waterfall(u16 timer)
     const u16 *src = frame + (34 * (TILE_SIZE_4BPP / 2));
     AppendTilesetAnimToBuffer(src, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(450)), 12 * TILE_SIZE_4BPP);
 }
+
+// Ecruteak City's theater and Violet City's Gym, from Heart & Soul
+static const u16 sEcruteakTheater_Flower_Frame0[] = INCGFX_U16("data/tilesets/secondary/ecruteak_theater_hns/anim/flower/0.png", ".4bpp");
+static const u16 sEcruteakTheater_Flower_Frame1[] = INCGFX_U16("data/tilesets/secondary/ecruteak_theater_hns/anim/flower/1.png", ".4bpp");
+static const u16 sEcruteakTheater_Flower_Frame2[] = INCGFX_U16("data/tilesets/secondary/ecruteak_theater_hns/anim/flower/2.png", ".4bpp");
+static const u16 sEcruteakTheater_Flower_Frame3[] = INCGFX_U16("data/tilesets/secondary/ecruteak_theater_hns/anim/flower/3.png", ".4bpp");
+static const u16 sEcruteakTheater_Flower_Frame4[] = INCGFX_U16("data/tilesets/secondary/ecruteak_theater_hns/anim/flower/4.png", ".4bpp");
+static const u16 *const sEcruteakTheater_Flower[] = {
+    sEcruteakTheater_Flower_Frame0,
+    sEcruteakTheater_Flower_Frame1,
+    sEcruteakTheater_Flower_Frame2,
+    sEcruteakTheater_Flower_Frame3,
+    sEcruteakTheater_Flower_Frame4
+};
+
+static void TilesetAnim_EcruteakTheater(u16 timer);
+static void QueueAnimTiles_EcruteakTheater_Flower(u16 timer);
+
+void InitTilesetAnim_EcruteakTheater(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 960;
+    sSecondaryTilesetAnimCallback = TilesetAnim_EcruteakTheater;
+}
+
+static void TilesetAnim_EcruteakTheater(u16 timer)
+{
+    if (timer % 10 == 0)
+        QueueAnimTiles_EcruteakTheater_Flower(timer / 10);
+}
+
+static void QueueAnimTiles_EcruteakTheater_Flower(u16 timer)
+{
+    AppendTilesetAnimToBuffer(sEcruteakTheater_Flower[timer % ARRAY_COUNT(sEcruteakTheater_Flower)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(GetNumTilesInPrimary(gMapHeader.mapLayout) + 104)), 4 * TILE_SIZE_4BPP);
+}

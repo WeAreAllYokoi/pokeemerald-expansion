@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_region.h"
 #include "admg_feature_bindings.h"
 #include "battle_setup.h"
 #include "battle_pike.h"
@@ -501,6 +502,12 @@ static const struct WildPokemonInfo *ADMG_EncounterInfoAt(u32 headerId, u32 time
 
 enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area)
 {
+    if (headerId < ADMG_GetWildEncounterHeaderCount() && !InBattlePike()
+     && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE && ADMG_MapHasTimeEncounters(gWildMonHeaders[headerId].mapId))
+    {
+        enum TimeOfDay regionTime = GenConfigTimeOfDay(GetTimeOfDay());
+        return ADMG_EncounterInfoAt(headerId, regionTime, area) != NULL ? regionTime : TIME_OF_DAY_DEFAULT;
+    }
     if (!ADMG_GetFeaturePolicy(ADMG_POLICY_TIME_ENCOUNTERS))
         return TIME_OF_DAY_DEFAULT;
     /* Battle Pike and Battle Pyramid use separate encounter tables and header indices.

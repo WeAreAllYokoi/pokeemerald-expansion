@@ -412,7 +412,7 @@ Here's a rundown, with more information than what's in the comments at [`overwor
 OW_TIME_OF_DAY_ENCOUNTERS            FALSE
 ```
   - **Acceptable values**: `TRUE` or `FALSE`
-  - this option enables or disables the feature. You'll notice your used ROM space changing when this is enabled or disabled, as the [json->C header conversion file](../../tools/wild_encounters/wild_encounters_to_header.py) will generate the `encounterTypes` array in [`wild_encounter.h`](../../include/wild_encounter.h) with different sizes based on whether this value is `TRUE` or `FALSE`.
+  - this option enables or disables the feature. You'll notice your used ROM space changing when this is enabled or disabled, as the [json->C header conversion file](../../tools/wild_encounters/wild_encounters_to_header.py) will generate the `encounterTypes` array in [`wild_encounter.h`](../../include/wild_encounter.h) with different sizes based on whether this value is `TRUE` or `FALSE`. A region you add can have time-based encounters without it: see [Give a region music, day and night Pokémon and berry trees](how_to_add_maps_trainers_regions.md#give-a-region-music-day-and-night-pokémon-and-berry-trees).
 ```
 OW_TIME_OF_DAY_DISABLE_FALLBACK      FALSE
 ```
