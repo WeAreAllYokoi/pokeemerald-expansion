@@ -4425,7 +4425,8 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_HG_ENCOUNTER_GIRL_1)      \
     X(MUS_HG_ENCOUNTER_GIRL_2)      \
     X(MUS_HG_ENCOUNTER_SUSPICIOUS_1)\
-    X(MUS_HG_ENCOUNTER_SUSPICIOUS_2)
+    X(MUS_HG_ENCOUNTER_SUSPICIOUS_2)\
+    X(MUS_HG_RUINS_OF_ALPH)
 
 #define SOUND_LIST_SE               \
     X(SE_USE_ITEM)                  \

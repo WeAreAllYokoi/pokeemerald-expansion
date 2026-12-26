@@ -3448,3 +3448,85 @@ const u16 gTilesetPalettes_Route32_Hns[][16] =
     INCGFX_U16("data/tilesets/secondary/route_32_hns/palettes/11.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/route_32_hns/palettes/12.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_Johto_NorthEast_Hns[] = INCGFX_U32("data/tilesets/primary/johto_north_east_hns/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_Johto_NorthEast_Hns[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/johto_north_east_hns/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_north_east_hns/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_north_east_hns/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_north_east_hns/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_north_east_hns/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_north_east_hns/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_north_east_hns/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_north_east_hns/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_north_east_hns/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_north_east_hns/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_north_east_hns/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_north_east_hns/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_north_east_hns/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_north_east_hns/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_north_east_hns/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/johto_north_east_hns/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_RuinsOfAlph_Outside_Hns[] = INCGFX_U32("data/tilesets/secondary/ruins_of_alph_outside_hns/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_RuinsOfAlph_Outside_Hns[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_RuinsOfAlph_B1F_Hns[] = INCGFX_U32("data/tilesets/secondary/ruins_of_alph_b1_f_hns/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_RuinsOfAlph_B1F_Hns[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f_hns/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f_hns/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f_hns/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f_hns/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f_hns/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f_hns/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f_hns/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f_hns/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f_hns/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f_hns/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f_hns/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f_hns/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_b1_f_hns/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_RuinsOfAlphWriting_Hns[] = INCGFX_U32("data/tilesets/secondary/ruins_of_alph_writing_hns/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_RuinsOfAlphWriting_Hns[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_writing_hns/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_writing_hns/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_writing_hns/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_writing_hns/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_writing_hns/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_writing_hns/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_writing_hns/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_writing_hns/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_writing_hns/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_writing_hns/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_writing_hns/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_writing_hns/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ruins_of_alph_writing_hns/palettes/12.pal", ".gbapal"),
+};

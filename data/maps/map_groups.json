@@ -1177,7 +1177,8 @@
     "Route31_hns",
     "AzaleaTown_hns",
     "Route32_hns",
-    "Route33_hns"
+    "Route33_hns",
+    "RuinsOfAlph_Outside_hns"
   ],
   "gMapGroup_IndoorNewBark_Hns": [
     "NewBarkTown_PlayersHouse_1F_hns",
@@ -1207,7 +1208,9 @@
     "Route30_House_hns",
     "Route30_MrPokemonsHouse_hns",
     "Gate_AzaleaTown_IlexForest_hns",
-    "Route32_PokemonCenter_hns"
+    "Route32_PokemonCenter_hns",
+    "Gate_RuinsOfAlph_Route32_hns",
+    "RuinsOfAlph_Lab_hns"
   ],
   "gMapGroup_Dungeons_Hns": [
     "DarkCave_SouthSide_hns",
@@ -1218,7 +1221,13 @@
     "UnionCave_B1F_hns",
     "UnionCave_B2F_hns",
     "SlowpokeWell_B1F_hns",
-    "SlowpokeWell_B2F_hns"
+    "SlowpokeWell_B2F_hns",
+    "RuinsOfAlph_B1F_hns",
+    "RuinsOfAlph_PuzzleAndRewardChambers_hns",
+    "RuinsOfAlph_WordsRoom1_hns",
+    "RuinsOfAlph_WordsRoom2_hns",
+    "RuinsOfAlph_WordsRoom3_hns",
+    "RuinsOfAlph_WordsRoom4_hns"
   ],
   "gMapGroup_IndoorAzalea_Hns": [
     "AzaleaTown_PokemonCenter_hns",

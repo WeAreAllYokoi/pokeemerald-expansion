@@ -55,6 +55,7 @@
   - [How to use Generic Spots](tutorials/how_to_spots.md)
   - [How to use Dynamic Shop](tutorials/how_to_dynamic_shop.md)
   - [How to make a shop that takes items](tutorials/how_to_barter_shop.md)
+  - [How to add a picture puzzle](tutorials/how_to_sliding_puzzle.md)
   - [How to use Mass Outbreak](tutorials/how_to_mass_outbreak.md)
   - [How to use Overworld Wild Encounters](tutorials/how_to_overworld_wild_encounters.md)
   - [How to use Dynamic Weather](tutorials/how_to_dynamic_weather.md)

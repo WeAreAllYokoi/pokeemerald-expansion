@@ -702,3 +702,6 @@ const u32 gObjectEventPic_RocketF_hns[] = INCGFX_U32("graphics/object_events/pic
 const u32 gObjectEventPic_RocketM_hns[] = INCGFX_U32("graphics/object_events/pics/people/rockets/rocket_m_hns.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_SwimmingLapras_hns[] = INCGFX_U32("graphics/object_events/pics/dolls/swimming_lapras_hns.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_Lapras_hns[] = INCGFX_U16("graphics/object_events/palettes/lapras_hns.pal", ".gbapal");
+const u32 gObjectEventPic_AttendantF_hns[] = INCGFX_U32("graphics/object_events/pics/people/attendant_f_hns.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Fossil_hns[] = INCGFX_U32("graphics/object_events/pics/misc/fossil_hns.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u32 gObjectEventPic_PsychicM_hns[] = INCGFX_U32("graphics/object_events/pics/people/psychic_m_hns.png", ".4bpp", "-mwidth 2 -mheight 4");

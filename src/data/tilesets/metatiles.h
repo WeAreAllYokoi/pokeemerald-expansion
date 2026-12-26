@@ -467,3 +467,15 @@ const u16 gMetatileAttributes_KurtsHouse_Hns[] = INCBIN_U16("data/tilesets/secon
 
 const u16 gMetatiles_Route32_Hns[] = INCBIN_U16("data/tilesets/secondary/route_32_hns/metatiles.bin");
 const u16 gMetatileAttributes_Route32_Hns[] = INCBIN_U16("data/tilesets/secondary/route_32_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_Johto_NorthEast_Hns[] = INCBIN_U16("data/tilesets/primary/johto_north_east_hns/metatiles.bin");
+const u16 gMetatileAttributes_Johto_NorthEast_Hns[] = INCBIN_U16("data/tilesets/primary/johto_north_east_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_RuinsOfAlph_Outside_Hns[] = INCBIN_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/metatiles.bin");
+const u16 gMetatileAttributes_RuinsOfAlph_Outside_Hns[] = INCBIN_U16("data/tilesets/secondary/ruins_of_alph_outside_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_RuinsOfAlph_B1F_Hns[] = INCBIN_U16("data/tilesets/secondary/ruins_of_alph_b1_f_hns/metatiles.bin");
+const u16 gMetatileAttributes_RuinsOfAlph_B1F_Hns[] = INCBIN_U16("data/tilesets/secondary/ruins_of_alph_b1_f_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_RuinsOfAlphWriting_Hns[] = INCBIN_U16("data/tilesets/secondary/ruins_of_alph_writing_hns/metatiles.bin");
+const u16 gMetatileAttributes_RuinsOfAlphWriting_Hns[] = INCBIN_U16("data/tilesets/secondary/ruins_of_alph_writing_hns/metatile_attributes.bin");

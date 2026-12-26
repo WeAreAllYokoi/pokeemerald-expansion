@@ -1138,6 +1138,14 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_JohtoGym,
         .palettes = sDoorAnimPalettes_JohtoGym
     },
+    {
+        .metatileNum = METATILE_Johto_General_Door_Sliding_Hns,
+        .tileset = &gTileset_Johto_NorthEast_Hns,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_JohtoPokeCenter,
+        .palettes = sDoorAnimPalettes_JohtoPokeCenter
+    },
     {},
 };
 

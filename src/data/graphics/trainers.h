@@ -502,6 +502,12 @@ const u16 gTrainerPalette_RocketGruntFHns[] = INCGFX_U16("graphics/trainers/pale
 const u32 gTrainerFrontPic_ProtonHns[] = INCGFX_U32("graphics/trainers/front_pics/proton_hns.png", ".4bpp.smol");
 const u16 gTrainerPalette_ProtonHns[] = INCGFX_U16("graphics/trainers/palettes/proton_hns.pal", ".gbapal");
 
+const u32 gTrainerFrontPic_SuperNerdHns[] = INCGFX_U32("graphics/trainers/front_pics/super_nerd_hns.png", ".4bpp.smol");
+const u16 gTrainerPalette_SuperNerdHns[] = INCGFX_U16("graphics/trainers/palettes/super_nerd_hns.pal", ".gbapal");
+
+const u32 gTrainerFrontPic_PsychicMHns[] = INCGFX_U32("graphics/trainers/front_pics/psychic_m_hns.png", ".4bpp.smol");
+const u16 gTrainerPalette_PsychicMHns[] = INCGFX_U16("graphics/trainers/palettes/psychic_m_hns.pal", ".gbapal");
+
 static const u8 gTrainerBackPic_None[] = INCGFX_U8("graphics/trainers/back_pics/none.png", ".4bpp");
 const u8 gTrainerBackPic_Brendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan.png", ".4bpp");
 const u8 gTrainerBackPic_May[] = INCGFX_U8("graphics/trainers/back_pics/may.png", ".4bpp");
@@ -1302,5 +1308,13 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_PROTON_HNS] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ProtonHns, gTrainerPalette_ProtonHns),
+    },
+    [TRAINER_PIC_SUPER_NERD_HNS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SuperNerdHns, gTrainerPalette_SuperNerdHns),
+    },
+    [TRAINER_PIC_PSYCHIC_M_HNS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PsychicMHns, gTrainerPalette_PsychicMHns),
     },
 };

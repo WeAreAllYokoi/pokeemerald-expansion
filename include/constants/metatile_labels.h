@@ -1100,5 +1100,8 @@
 // Heart & Soul's Johto tilesets
 #define METATILE_CherrygroveCity_Door_Red_Hns        0x2EB
 #define METATILE_VioletCity_Dojo_Door_Hns            0x32B
+#define METATILE_RuinsOfAlphWriting_HoleLeft_Hns     0x302
+#define METATILE_RuinsOfAlphWriting_HoleRight_Hns    0x303
+#define METATILE_RuinsOfAlphWriting_OpenWall_Hns     0x308
 
 #endif // GUARD_METATILE_LABELS_H

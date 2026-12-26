@@ -1337,6 +1337,16 @@
 	.4byte ITEM_NONE
 	.endm
 
+	@ Shows a picture puzzle, one of the SLIDING_PUZZLE constants. VAR_RESULT is TRUE if the player solved it and FALSE if
+	@ they quit. If solved is TRUE, it shows the finished picture instead.
+	.macro slidingpuzzle puzzleId:req, solved=FALSE
+	fadescreen FADE_TO_BLACK
+	callnative ScrCmd_slidingpuzzle, requests_effects=1
+	.2byte \puzzleId
+	.byte \solved
+	waitstate
+	.endm
+
 	@ Used as the endpoint for a Pokemart item list
 	.macro pokemartlistend
 	.4byte ITEM_NONE

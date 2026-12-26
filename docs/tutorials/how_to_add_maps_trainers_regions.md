@@ -221,6 +221,12 @@ time of day at a time.
 `include/constants/regions/johto.h`, and put the first and how many in `.firstBerryTree` and `.berryTreesCount`. Plant
 them in the region's reset script with `setberrytree`. Starting Hoenn's story over then leaves them alone.
 
+## Give a region a fossil lab
+
+Rustboro City's lab works on one fossil at a time, and starting Hoenn over clears it. Give your region's lab two region
+variables of its own, one for the stage and one for the Pokémon. Players can then have a fossil in each lab at once.
+`data/maps/RuinsOfAlph_Lab_hns/scripts.inc` is a whole example. Its menu lists only the fossils the player has.
+
 ## Add a trainer
 
 1. In `include/constants/opponents.h`, define the trainer with the next number and raise the count:

@@ -14,6 +14,9 @@ Johto_EventScript_ResetFlags::
 	setflag FLAG_HIDE_AZALEA_TOWN_TAILED_SLOWPOKES
 	setflag FLAG_HIDE_AZALEA_TOWN_SILVER
 	setflag FLAG_HIDE_KURT_2
+	setflag FLAG_ITEM_DOME_FOSSIL
+	setflag FLAG_ITEM_HELIX_FOSSIL
+	setflag FLAG_ITEM_OLD_AMBER
 	end
 
 @ For a character or a mod that takes the player to Johto. It sets Johto up the first time only

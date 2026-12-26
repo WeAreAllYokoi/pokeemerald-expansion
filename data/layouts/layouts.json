@@ -9818,6 +9818,105 @@
       "border_filepath": "data/layouts/SlowpokeWell_B2F_hns/border.bin",
       "blockdata_filepath": "data/layouts/SlowpokeWell_B2F_hns/map.bin",
       "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_RUINS_OF_ALPH_OUTSIDE_HNS",
+      "name": "RuinsOfAlph_Outside_hns_Layout",
+      "width": 46,
+      "height": 48,
+      "primary_tileset": "gTileset_Johto_NorthEast_Hns",
+      "secondary_tileset": "gTileset_RuinsOfAlph_Outside_Hns",
+      "border_filepath": "data/layouts/RuinsOfAlph_Outside_hns/border.bin",
+      "blockdata_filepath": "data/layouts/RuinsOfAlph_Outside_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_GATE_RUINS_OF_ALPH_ROUTE32_HNS",
+      "name": "Gate_RuinsOfAlph_Route32_hns_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_Gate_Standard_Hns",
+      "border_filepath": "data/layouts/Gate_RuinsOfAlph_Route32_hns/border.bin",
+      "blockdata_filepath": "data/layouts/Gate_RuinsOfAlph_Route32_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_RUINS_OF_ALPH_LAB_HNS",
+      "name": "RuinsOfAlph_Lab_hns_Layout",
+      "width": 10,
+      "height": 9,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_House_Lab_Hns",
+      "border_filepath": "data/layouts/RuinsOfAlph_Lab_hns/border.bin",
+      "blockdata_filepath": "data/layouts/RuinsOfAlph_Lab_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_RUINS_OF_ALPH_B1F_HNS",
+      "name": "RuinsOfAlph_B1F_hns_Layout",
+      "width": 29,
+      "height": 32,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_RuinsOfAlph_B1F_Hns",
+      "border_filepath": "data/layouts/RuinsOfAlph_B1F_hns/border.bin",
+      "blockdata_filepath": "data/layouts/RuinsOfAlph_B1F_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_RUINS_OF_ALPH_PUZZLE_AND_REWARD_CHAMBERS_HNS",
+      "name": "RuinsOfAlph_PuzzleAndRewardChambers_hns_Layout",
+      "width": 26,
+      "height": 68,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_RuinsOfAlphWriting_Hns",
+      "border_filepath": "data/layouts/RuinsOfAlph_PuzzleAndRewardChambers_hns/border.bin",
+      "blockdata_filepath": "data/layouts/RuinsOfAlph_PuzzleAndRewardChambers_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_RUINS_OF_ALPH_WORDS_ROOM1_HNS",
+      "name": "RuinsOfAlph_WordsRoom1_hns_Layout",
+      "width": 20,
+      "height": 17,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_RuinsOfAlphWriting_Hns",
+      "border_filepath": "data/layouts/RuinsOfAlph_WordsRoom1_hns/border.bin",
+      "blockdata_filepath": "data/layouts/RuinsOfAlph_WordsRoom1_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_RUINS_OF_ALPH_WORDS_ROOM2_HNS",
+      "name": "RuinsOfAlph_WordsRoom2_hns_Layout",
+      "width": 20,
+      "height": 13,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_RuinsOfAlphWriting_Hns",
+      "border_filepath": "data/layouts/RuinsOfAlph_WordsRoom2_hns/border.bin",
+      "blockdata_filepath": "data/layouts/RuinsOfAlph_WordsRoom2_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_RUINS_OF_ALPH_WORDS_ROOM3_HNS",
+      "name": "RuinsOfAlph_WordsRoom3_hns_Layout",
+      "width": 20,
+      "height": 13,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_RuinsOfAlphWriting_Hns",
+      "border_filepath": "data/layouts/RuinsOfAlph_WordsRoom3_hns/border.bin",
+      "blockdata_filepath": "data/layouts/RuinsOfAlph_WordsRoom3_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_RUINS_OF_ALPH_WORDS_ROOM4_HNS",
+      "name": "RuinsOfAlph_WordsRoom4_hns_Layout",
+      "width": 20,
+      "height": 13,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_RuinsOfAlphWriting_Hns",
+      "border_filepath": "data/layouts/RuinsOfAlph_WordsRoom4_hns/border.bin",
+      "blockdata_filepath": "data/layouts/RuinsOfAlph_WordsRoom4_hns/map.bin",
+      "layout_version": "hns"
     }
   ]
 }

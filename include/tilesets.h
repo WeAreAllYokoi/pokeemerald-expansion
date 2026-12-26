@@ -81,5 +81,9 @@ extern const struct Tileset gTileset_Barn_Hns;
 extern const struct Tileset gTileset_Cave_Gray_Hns;
 extern const struct Tileset gTileset_KurtsHouse_Hns;
 extern const struct Tileset gTileset_Route32_Hns;
+extern const struct Tileset gTileset_Johto_NorthEast_Hns;
+extern const struct Tileset gTileset_RuinsOfAlph_Outside_Hns;
+extern const struct Tileset gTileset_RuinsOfAlph_B1F_Hns;
+extern const struct Tileset gTileset_RuinsOfAlphWriting_Hns;
 
 #endif //GUARD_tilesets_H

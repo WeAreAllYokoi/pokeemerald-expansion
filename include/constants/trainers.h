@@ -188,6 +188,8 @@ enum TrainerPicID
     TRAINER_PIC_ROCKET_GRUNT_M_HNS,
     TRAINER_PIC_ROCKET_GRUNT_F_HNS,
     TRAINER_PIC_PROTON_HNS,
+    TRAINER_PIC_SUPER_NERD_HNS,
+    TRAINER_PIC_PSYCHIC_M_HNS,
     TRAINER_PIC_COUNT,
     // Keep the enum 32-bit even while the built-in IDs fit in fewer bits
     TRAINER_PIC_ID_MAX = 0xFFFFFFFF,

@@ -456,6 +456,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PushableBou
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketF_hns;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketM_hns;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwimmingLapras_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AttendantF_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Fossil_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PsychicM_hns;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
@@ -848,6 +851,9 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_ROCKET_F_HNS] = &gObjectEventGraphicsInfo_RocketF_hns,
     [OBJ_EVENT_GFX_ROCKET_M_HNS] = &gObjectEventGraphicsInfo_RocketM_hns,
     [OBJ_EVENT_GFX_SWIMMING_LAPRAS_HNS] = &gObjectEventGraphicsInfo_SwimmingLapras_hns,
+    [OBJ_EVENT_GFX_ATTENDANT_F_HNS] = &gObjectEventGraphicsInfo_AttendantF_hns,
+    [OBJ_EVENT_GFX_FOSSIL_HNS] = &gObjectEventGraphicsInfo_Fossil_hns,
+    [OBJ_EVENT_GFX_PSYCHIC_M_HNS] = &gObjectEventGraphicsInfo_PsychicM_hns,
     [OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG]      = &gObjectEventGraphicsInfo_BreakableRockFrlg,
     [OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG]    = &gObjectEventGraphicsInfo_PushableBoulderFrlg,
     [OBJ_EVENT_GFX_FOSSIL_FRLG]              = &gObjectEventGraphicsInfo_FossilFrlg,

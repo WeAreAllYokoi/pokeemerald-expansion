@@ -1768,3 +1768,47 @@ const struct Tileset gTileset_Route32_Hns =
     .metatileAttributes = gMetatileAttributes_Route32_Hns,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_Johto_NorthEast_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Johto_NorthEast_Hns,
+    .palettes = gTilesetPalettes_Johto_NorthEast_Hns,
+    .metatiles = gMetatiles_Johto_NorthEast_Hns,
+    .metatileAttributes = gMetatileAttributes_Johto_NorthEast_Hns,
+    .callback = InitTilesetAnim_JohtoGeneral,
+};
+
+const struct Tileset gTileset_RuinsOfAlph_Outside_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RuinsOfAlph_Outside_Hns,
+    .palettes = gTilesetPalettes_RuinsOfAlph_Outside_Hns,
+    .metatiles = gMetatiles_RuinsOfAlph_Outside_Hns,
+    .metatileAttributes = gMetatileAttributes_RuinsOfAlph_Outside_Hns,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RuinsOfAlph_B1F_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RuinsOfAlph_B1F_Hns,
+    .palettes = gTilesetPalettes_RuinsOfAlph_B1F_Hns,
+    .metatiles = gMetatiles_RuinsOfAlph_B1F_Hns,
+    .metatileAttributes = gMetatileAttributes_RuinsOfAlph_B1F_Hns,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RuinsOfAlphWriting_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RuinsOfAlphWriting_Hns,
+    .palettes = gTilesetPalettes_RuinsOfAlphWriting_Hns,
+    .metatiles = gMetatiles_RuinsOfAlphWriting_Hns,
+    .metatileAttributes = gMetatileAttributes_RuinsOfAlphWriting_Hns,
+    .callback = NULL,
+};

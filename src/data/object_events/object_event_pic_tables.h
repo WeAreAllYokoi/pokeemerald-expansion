@@ -2752,3 +2752,15 @@ static const struct SpriteFrameImage sPicTable_SwimmingLapras_hns[] = {
     overworld_frame(gObjectEventPic_SwimmingLapras_hns, 4, 4, 4),
     overworld_frame(gObjectEventPic_SwimmingLapras_hns, 4, 4, 5),
 };
+
+static const struct SpriteFrameImage sPicTable_AttendantF_hns[] = {
+    overworld_ascending_frames(gObjectEventPic_AttendantF_hns, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Fossil_hns[] = {
+    overworld_frame(gObjectEventPic_Fossil_hns, 2, 2, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_PsychicM_hns[] = {
+    overworld_ascending_frames(gObjectEventPic_PsychicM_hns, 2, 4),
+};
