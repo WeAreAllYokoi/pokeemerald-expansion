@@ -2417,7 +2417,7 @@ static void HandleSetEffectTorment(struct BattleCalcValues *cv, struct SetEffect
     {
         gBattleMons[se->effectBattler].volatiles.torment = TRUE;
         if (IsMaxMove(cv->move))
-            gBattleMons[se->effectBattler].volatiles.tormentTimer = 3;
+            gBattleMons[se->effectBattler].volatiles.tormentTimer = B_TORMENT_TIMER;
         PrepareStringBattleWithWait(STRINGID_PKMNSUBJECTEDTOTORMENT, se->effectBattler);
         BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
     }
