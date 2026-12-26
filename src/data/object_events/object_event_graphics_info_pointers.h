@@ -441,6 +441,21 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TowerBeam_h
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Twin_hns;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WorkerM_hns;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Youngster_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlackBelt_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bugsy_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Camper_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CooltrainerF_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CooltrainerM_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Firebreather_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kurt_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_KurtLyingDown_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NoTailSlowpoke_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Picnicker_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Proton_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PushableBoulder_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketF_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketM_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwimmingLapras_hns;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
@@ -818,6 +833,21 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_TWIN_HNS] = &gObjectEventGraphicsInfo_Twin_hns,
     [OBJ_EVENT_GFX_WORKER_M_HNS] = &gObjectEventGraphicsInfo_WorkerM_hns,
     [OBJ_EVENT_GFX_YOUNGSTER_HNS] = &gObjectEventGraphicsInfo_Youngster_hns,
+    [OBJ_EVENT_GFX_BLACK_BELT_HNS] = &gObjectEventGraphicsInfo_BlackBelt_hns,
+    [OBJ_EVENT_GFX_BUGSY_HNS] = &gObjectEventGraphicsInfo_Bugsy_hns,
+    [OBJ_EVENT_GFX_CAMPER_HNS] = &gObjectEventGraphicsInfo_Camper_hns,
+    [OBJ_EVENT_GFX_COOLTRAINER_F_HNS] = &gObjectEventGraphicsInfo_CooltrainerF_hns,
+    [OBJ_EVENT_GFX_COOLTRAINER_M_HNS] = &gObjectEventGraphicsInfo_CooltrainerM_hns,
+    [OBJ_EVENT_GFX_FIREBREATHER_HNS] = &gObjectEventGraphicsInfo_Firebreather_hns,
+    [OBJ_EVENT_GFX_KURT_HNS] = &gObjectEventGraphicsInfo_Kurt_hns,
+    [OBJ_EVENT_GFX_KURT_LYING_DOWN_HNS] = &gObjectEventGraphicsInfo_KurtLyingDown_hns,
+    [OBJ_EVENT_GFX_NO_TAIL_SLOWPOKE_HNS] = &gObjectEventGraphicsInfo_NoTailSlowpoke_hns,
+    [OBJ_EVENT_GFX_PICNICKER_HNS] = &gObjectEventGraphicsInfo_Picnicker_hns,
+    [OBJ_EVENT_GFX_PROTON_HNS] = &gObjectEventGraphicsInfo_Proton_hns,
+    [OBJ_EVENT_GFX_PUSHABLE_BOULDER_HNS] = &gObjectEventGraphicsInfo_PushableBoulder_hns,
+    [OBJ_EVENT_GFX_ROCKET_F_HNS] = &gObjectEventGraphicsInfo_RocketF_hns,
+    [OBJ_EVENT_GFX_ROCKET_M_HNS] = &gObjectEventGraphicsInfo_RocketM_hns,
+    [OBJ_EVENT_GFX_SWIMMING_LAPRAS_HNS] = &gObjectEventGraphicsInfo_SwimmingLapras_hns,
     [OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG]      = &gObjectEventGraphicsInfo_BreakableRockFrlg,
     [OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG]    = &gObjectEventGraphicsInfo_PushableBoulderFrlg,
     [OBJ_EVENT_GFX_FOSSIL_FRLG]              = &gObjectEventGraphicsInfo_FossilFrlg,

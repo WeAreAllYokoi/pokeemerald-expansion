@@ -10,6 +10,10 @@ Johto_EventScript_ResetFlags::
 	setflag FLAG_HIDE_TRAINER_SCHOOL_EARL
 	setflag FLAG_HIDE_VIOLET_CITY_AIDE
 	setflag FLAG_HIDE_VIOLET_CITY_KIMONO_GIRL
+	setflag FLAG_HIDE_AZALEA_TOWN_SLOWPOKE
+	setflag FLAG_HIDE_AZALEA_TOWN_TAILED_SLOWPOKES
+	setflag FLAG_HIDE_AZALEA_TOWN_SILVER
+	setflag FLAG_HIDE_KURT_2
 	end
 
 @ For a character or a mod that takes the player to Johto. It sets Johto up the first time only
@@ -101,3 +105,23 @@ Johto_Pokemart_OneBadge:
 	.4byte ITEM_REPEL
 	.4byte ITEM_ESCAPE_ROPE
 	pokemartlistend
+
+@ The Balls Kurt makes, and the Berry each takes
+	.align 2
+Johto_KurtsBalls:
+	.4byte ITEM_LOVE_BALL, ITEM_PECHA_BERRY, 1
+	.4byte ITEM_LURE_BALL, ITEM_RAWST_BERRY, 1
+	.4byte ITEM_FRIEND_BALL, ITEM_CHERI_BERRY, 1
+	.4byte ITEM_HEAVY_BALL, ITEM_ORAN_BERRY, 1
+	.4byte ITEM_MOON_BALL, ITEM_CHESTO_BERRY, 1
+	.4byte ITEM_FAST_BALL, ITEM_ASPEAR_BERRY, 1
+	.4byte ITEM_LEVEL_BALL, ITEM_PERSIM_BERRY, 1
+	bartershoplistend
+
+Johto_Movement_JumpUp:
+	jump_up
+	step_end
+
+Johto_Movement_JumpDown:
+	jump_down
+	step_end

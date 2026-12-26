@@ -491,7 +491,7 @@
 #define MUS_RG_SLOW_PALLET          557 // MUS_RG_SLOWMASARA
 #define MUS_RG_TEACHY_TV_MENU       558 // MUS_RG_TVNOIZE
 
-#define END_MUS                     635
+#define END_MUS                     644
 
 // These PH_* constants are phoneme sounds used by the "bard" NPC (see src/bard_music.c and src/mauville_old_man.c).
 // Each comes in a triplet of PH_*_BLEND, PH_*_HELD, and PH_*_SOLO, and the name of each triplet incorporates the English phonetic sound it represents.
@@ -576,7 +576,17 @@
 #define MUS_HG_ENCOUNTER_BOY_1      634
 #define MUS_HG_ENCOUNTER_SAGE       635
 
-#define LAST_SONG                   MUS_HG_ENCOUNTER_SAGE  // Change with the last song above, so mods can pick it too
+#define MUS_HG_AZALEA               636
+#define MUS_HG_ROUTE34              637
+#define MUS_HG_UNION_CAVE           638
+#define MUS_HG_VS_ROCKET            639
+#define MUS_HG_ENCOUNTER_ROCKET     640
+#define MUS_HG_ENCOUNTER_GIRL_1     641
+#define MUS_HG_ENCOUNTER_GIRL_2     642
+#define MUS_HG_ENCOUNTER_SUSPICIOUS_1 643
+#define MUS_HG_ENCOUNTER_SUSPICIOUS_2 644
+
+#define LAST_SONG                   MUS_HG_ENCOUNTER_SUSPICIOUS_2  // Change with the last song above, so mods can pick it too
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

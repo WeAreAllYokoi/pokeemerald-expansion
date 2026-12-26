@@ -1322,6 +1322,21 @@
 	.4byte \products
 	.endm
 
+	@ Opens a shop that takes items instead of money. offers is a list of what's for sale: for each, three .4byte values
+	@ with the item, the item it costs and how many. It ends with bartershoplistend.
+	@ The player pays for one kind of item and the shop closes. VAR_RESULT is then TRUE, VAR_0x8004 is the item and
+	@ VAR_0x8005 how many. The script gives it: the bag has room. VAR_RESULT is FALSE if the player bought nothing.
+	.macro bartershop offers:req
+	callnative ScrCmd_bartershop, requests_effects=1
+	.4byte \offers
+	waitstate
+	.endm
+
+	@ Used as the endpoint for a barter shop's list
+	.macro bartershoplistend
+	.4byte ITEM_NONE
+	.endm
+
 	@ Used as the endpoint for a Pokemart item list
 	.macro pokemartlistend
 	.4byte ITEM_NONE

@@ -1558,3 +1558,35 @@ static void QueueAnimTiles_EcruteakTheater_Flower(u16 timer)
 {
     AppendTilesetAnimToBuffer(sEcruteakTheater_Flower[timer % ARRAY_COUNT(sEcruteakTheater_Flower)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(GetNumTilesInPrimary(gMapHeader.mapLayout) + 104)), 4 * TILE_SIZE_4BPP);
 }
+
+// Azalea Town's Gym, from Heart & Soul
+static const u16 sAzaleaTownGym_Flower_Frame0[] = INCGFX_U16("data/tilesets/secondary/azalea_town_gym_hns/anim/yellow_flower/0.png", ".4bpp");
+static const u16 sAzaleaTownGym_Flower_Frame1[] = INCGFX_U16("data/tilesets/secondary/azalea_town_gym_hns/anim/yellow_flower/1.png", ".4bpp");
+static const u16 sAzaleaTownGym_Flower_Frame2[] = INCGFX_U16("data/tilesets/secondary/azalea_town_gym_hns/anim/yellow_flower/2.png", ".4bpp");
+static const u16 *const sAzaleaTownGym_Flower[] = {
+    sAzaleaTownGym_Flower_Frame0,
+    sAzaleaTownGym_Flower_Frame1,
+    sAzaleaTownGym_Flower_Frame2,
+    sAzaleaTownGym_Flower_Frame1
+};
+
+static void TilesetAnim_AzaleaTownGym(u16 timer);
+static void QueueAnimTiles_AzaleaTownGym_Flower(u16 timer);
+
+void InitTilesetAnim_AzaleaTownGym(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 960;
+    sSecondaryTilesetAnimCallback = TilesetAnim_AzaleaTownGym;
+}
+
+static void TilesetAnim_AzaleaTownGym(u16 timer)
+{
+    if (timer % 10 == 0)
+        QueueAnimTiles_AzaleaTownGym_Flower(timer / 10);
+}
+
+static void QueueAnimTiles_AzaleaTownGym_Flower(u16 timer)
+{
+    AppendTilesetAnimToBuffer(sAzaleaTownGym_Flower[timer % ARRAY_COUNT(sAzaleaTownGym_Flower)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(GetNumTilesInPrimary(gMapHeader.mapLayout) + 99)), 4 * TILE_SIZE_4BPP);
+}

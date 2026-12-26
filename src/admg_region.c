@@ -4,6 +4,7 @@
 #include "admg_retention.h"
 #include "admg_state.h"
 #include "berry.h"
+#include "clock.h"
 #include "event_data.h"
 #include "item.h"
 #include "main.h"
@@ -167,6 +168,10 @@ ADMG_Word ADMG_InitRegionalContent(ADMG_Word region)
         RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
     else if (gADMG_Regions[ADMG_GetRegionSlot(region)].resetScript != NULL)
         RunScriptImmediately(gADMG_Regions[ADMG_GetRegionSlot(region)].resetScript);
+    // Hoenn's clock scene starts the clock. A player who begins in an added region never sees it, and the game's daily
+    // events would never happen
+    if (region != REGION_KANTO && !FlagGet(FLAG_SYS_CLOCK_SET))
+        InitTimeBasedEvents();
     gADMG_RegionalContext[0] |= 1u << region;
     return ADMG_REGION_INITIALIZED;
 }

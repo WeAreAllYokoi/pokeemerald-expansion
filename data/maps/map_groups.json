@@ -80,7 +80,8 @@
     "gMapGroup_IndoorCherrygrove_Hns",
     "gMapGroup_IndoorViolet_Hns",
     "gMapGroup_IndoorJohtoRoutes_Hns",
-    "gMapGroup_Dungeons_Hns"
+    "gMapGroup_Dungeons_Hns",
+    "gMapGroup_IndoorAzalea_Hns"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1173,7 +1174,10 @@
     "VioletCity_hns",
     "Route29_hns",
     "Route30_hns",
-    "Route31_hns"
+    "Route31_hns",
+    "AzaleaTown_hns",
+    "Route32_hns",
+    "Route33_hns"
   ],
   "gMapGroup_IndoorNewBark_Hns": [
     "NewBarkTown_PlayersHouse_1F_hns",
@@ -1201,12 +1205,26 @@
     "Gate_Route29_Route46_hns",
     "Gate_Route31_VioletCity_hns",
     "Route30_House_hns",
-    "Route30_MrPokemonsHouse_hns"
+    "Route30_MrPokemonsHouse_hns",
+    "Gate_AzaleaTown_IlexForest_hns",
+    "Route32_PokemonCenter_hns"
   ],
   "gMapGroup_Dungeons_Hns": [
     "DarkCave_SouthSide_hns",
     "SproutTower_1F_hns",
     "SproutTower_2F_hns",
-    "SproutTower_3F_hns"
+    "SproutTower_3F_hns",
+    "UnionCave_1F_hns",
+    "UnionCave_B1F_hns",
+    "UnionCave_B2F_hns",
+    "SlowpokeWell_B1F_hns",
+    "SlowpokeWell_B2F_hns"
+  ],
+  "gMapGroup_IndoorAzalea_Hns": [
+    "AzaleaTown_PokemonCenter_hns",
+    "AzaleaTown_Mart_hns",
+    "AzaleaTown_KurtsHouse_hns",
+    "AzaleaTown_House1_hns",
+    "AzaleaTown_Gym_hns"
   ]
 }

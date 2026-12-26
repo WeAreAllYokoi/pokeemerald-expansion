@@ -52,7 +52,8 @@
     F(SKILL_SWAP) \
     F(SNATCH) \
     F(OVERHEAT) \
-    F(ROOST)
+    F(ROOST) \
+    F(U_TURN)
 
 #define FOREACH_HM(F) \
     F(CUT) \

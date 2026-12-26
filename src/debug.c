@@ -4416,7 +4416,16 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_HG_VICTORY_TRAINER)       \
     X(MUS_HG_VICTORY_GYM_LEADER)    \
     X(MUS_HG_ENCOUNTER_BOY_1)       \
-    X(MUS_HG_ENCOUNTER_SAGE)
+    X(MUS_HG_ENCOUNTER_SAGE)        \
+    X(MUS_HG_AZALEA)                \
+    X(MUS_HG_ROUTE34)               \
+    X(MUS_HG_UNION_CAVE)            \
+    X(MUS_HG_VS_ROCKET)             \
+    X(MUS_HG_ENCOUNTER_ROCKET)      \
+    X(MUS_HG_ENCOUNTER_GIRL_1)      \
+    X(MUS_HG_ENCOUNTER_GIRL_2)      \
+    X(MUS_HG_ENCOUNTER_SUSPICIOUS_1)\
+    X(MUS_HG_ENCOUNTER_SUSPICIOUS_2)
 
 #define SOUND_LIST_SE               \
     X(SE_USE_ITEM)                  \

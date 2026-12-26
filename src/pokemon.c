@@ -5102,12 +5102,17 @@ u16 GetBattleBGM(void)
         {
         case TRAINER_CLASS_AQUA_LEADER:
         case TRAINER_CLASS_MAGMA_LEADER:
-            return MUS_VS_AQUA_MAGMA_LEADER;
+            return ADMG_GetRegionSong(ADMG_REGION_SONG_VS_TEAM, MUS_VS_AQUA_MAGMA_LEADER);
         case TRAINER_CLASS_TEAM_AQUA:
         case TRAINER_CLASS_TEAM_MAGMA:
         case TRAINER_CLASS_AQUA_ADMIN:
         case TRAINER_CLASS_MAGMA_ADMIN:
-            return MUS_VS_AQUA_MAGMA;
+            return ADMG_GetRegionSong(ADMG_REGION_SONG_VS_TEAM, MUS_VS_AQUA_MAGMA);
+        case TRAINER_CLASS_TEAM_ROCKET_FRLG:
+        case TRAINER_CLASS_ROCKET_ADMIN:
+            if (GetCurrentRegion() == REGION_KANTO)
+                return MUS_RG_VS_TRAINER;
+            return ADMG_GetRegionSong(ADMG_REGION_SONG_VS_TEAM, ADMG_GetRegionSong(ADMG_REGION_SONG_VS_TRAINER, MUS_VS_TRAINER));
         case TRAINER_CLASS_LEADER:
             return ADMG_GetRegionSong(ADMG_REGION_SONG_VS_LEADER, MUS_VS_GYM_LEADER);
         case TRAINER_CLASS_CHAMPION:
@@ -5115,7 +5120,8 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_RIVAL:
             if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER))
                 return MUS_VS_RIVAL;
-            if (!StringCompare(GetTrainerNameFromId(TRAINER_BATTLE_PARAM.opponentA), gText_BattleWallyName))
+            // The trainer's own name, because a player can call a region's rival WALLY
+            if (!StringCompare(GetTrainerStructFromId(TRAINER_BATTLE_PARAM.opponentA)->trainerName, gText_BattleWallyName))
                 return MUS_VS_TRAINER;
             return ADMG_GetRegionSong(ADMG_REGION_SONG_VS_RIVAL, MUS_VS_RIVAL);
         case TRAINER_CLASS_ELITE_FOUR:

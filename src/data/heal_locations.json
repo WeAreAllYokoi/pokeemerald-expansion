@@ -375,6 +375,22 @@
       "y": 46,
       "respawn_map": "MAP_VIOLET_CITY_POKEMON_CENTER_HNS",
       "respawn_npc": "LOCALID_VIOLET_CITY_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_ROUTE_32_HNS",
+      "map": "MAP_ROUTE32_HNS",
+      "x": 25,
+      "y": 85,
+      "respawn_map": "MAP_ROUTE32_POKEMON_CENTER_HNS",
+      "respawn_npc": "LOCALID_ROUTE_32_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_AZALEA_TOWN_HNS",
+      "map": "MAP_AZALEA_TOWN_HNS",
+      "x": 31,
+      "y": 16,
+      "respawn_map": "MAP_AZALEA_TOWN_POKEMON_CENTER_HNS",
+      "respawn_npc": "LOCALID_AZALEA_TOWN_NURSE"
     }
   ]
 }

@@ -11,7 +11,13 @@ VioletCity_OnFrame::
 VioletCity_OnTransition::
 	setflag FLAG_VISITED_VIOLET_CITY
 	callnative UpdateJohtoOutdoors
+	call_if_eq VAR_VIOLET_CITY_STATE, 0, VioletCity_EventScript_FirstVisit
 	end
+
+@ From now on, the man on Route 32 sends the player back until they've finished here
+VioletCity_EventScript_FirstVisit:
+	setvar VAR_VIOLET_CITY_STATE, 1
+	return
 
 VioletCity_EventScript_Earl::
 	lock

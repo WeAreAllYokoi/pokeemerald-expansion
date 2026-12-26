@@ -115,8 +115,9 @@ either for a region, delete `test/region.c` and both `#if TESTING` parts of `src
    ```
 
    Leave out `.rivalName` if the player doesn't name a rival. With it, up to 7 letters, `special NameRegionRival` in a
-   script opens the naming screen, and `{RIVAL}` in the region's text is the name the player chose. The screen shows
-   Kanto's rival unless `.rivalIcon` and `.rivalIconPalette` give another, as Johto's do.
+   script opens the naming screen, and `{RIVAL}` in the region's text is the name the player chose. A trainer whose name
+   is `{RIVAL}` has it in battle too. The screen shows Kanto's rival unless `.rivalIcon` and `.rivalIconPalette` give
+   another, as Johto's do.
 
 6. Add two functions that scripts can call. Put them in a `.c` file that includes `global.h` and `admg_region.h`:
 
@@ -203,8 +204,10 @@ map's top left, so they match `.regionMapSections`. The player's icon and the Po
 These go in the region's row too, and each is optional.
 
 **Battle music.** `.songs` is a list by `enum ADMG_RegionSong`: the battles with wild Pokémon, trainers, Gym Leaders
-(`TRAINER_CLASS_LEADER`) and rivals (`TRAINER_CLASS_RIVAL`), and the fanfares after beating wild Pokémon, trainers and Gym
-Leaders. Rivals have the trainers' fanfare. A song you leave out is Hoenn's.
+(`TRAINER_CLASS_LEADER`), rivals (`TRAINER_CLASS_RIVAL`) and a villain team (Team Aqua's, Team Magma's and Team Rocket's
+classes), and the fanfares after beating wild Pokémon, trainers and Gym Leaders. Rivals and the team have the trainers'
+fanfare. A song you leave out is Hoenn's, except that Team Rocket's battles without one have the region's trainers'
+song.
 
 **Wild Pokémon by time of day.** With `.hasTimeEncounters = TRUE`, the region's wild Pokémon change with the time even
 when `OW_TIME_OF_DAY_ENCOUNTERS` is off for the rest of the game. End the names of a map's lists in

@@ -3,7 +3,9 @@
 
 #include "admg_trainer.h"
 #include "admg_state.h"
+#include "string_util.h"
 
+#include "constants/characters.h"
 #include "constants/moves.h"
 #include "constants/trainers.h"
 #include "constants/battle.h"
@@ -327,7 +329,12 @@ SHARED_INLINE const u8 *GetTrainerClassNameFromId(enum TrainerId trainerId)
 
 SHARED_INLINE const u8 *GetTrainerNameFromId(enum TrainerId trainerId)
 {
-    return GetTrainerStructFromId(trainerId)->trainerName;
+    const u8 *name = GetTrainerStructFromId(trainerId)->trainerName;
+
+    // A trainer named {RIVAL} has the name the player gave the rival where they are
+    if (name[0] == PLACEHOLDER_BEGIN && name[1] == PLACEHOLDER_ID_RIVAL)
+        return GetExpandedPlaceholder(PLACEHOLDER_ID_RIVAL);
+    return name;
 }
 
 SHARED_INLINE const enum TrainerPicID GetTrainerPicFromId(enum TrainerId trainerId)

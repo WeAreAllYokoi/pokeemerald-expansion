@@ -446,3 +446,24 @@ const u16 gMetatileAttributes_TrainerSchool_Hns[] = INCBIN_U16("data/tilesets/se
 
 const u16 gMetatiles_VioletCity_Hns[] = INCBIN_U16("data/tilesets/secondary/violet_city_hns/metatiles.bin");
 const u16 gMetatileAttributes_VioletCity_Hns[] = INCBIN_U16("data/tilesets/secondary/violet_city_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_Johto_South_Hns[] = INCBIN_U16("data/tilesets/primary/johto_south_hns/metatiles.bin");
+const u16 gMetatileAttributes_Johto_South_Hns[] = INCBIN_U16("data/tilesets/primary/johto_south_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_AzaleaTown_Hns[] = INCBIN_U16("data/tilesets/secondary/azalea_town_hns/metatiles.bin");
+const u16 gMetatileAttributes_AzaleaTown_Hns[] = INCBIN_U16("data/tilesets/secondary/azalea_town_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_AzaleaTown_Gym_Hns[] = INCBIN_U16("data/tilesets/secondary/azalea_town_gym_hns/metatiles.bin");
+const u16 gMetatileAttributes_AzaleaTown_Gym_Hns[] = INCBIN_U16("data/tilesets/secondary/azalea_town_gym_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_Barn_Hns[] = INCBIN_U16("data/tilesets/secondary/barn_hns/metatiles.bin");
+const u16 gMetatileAttributes_Barn_Hns[] = INCBIN_U16("data/tilesets/secondary/barn_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_Cave_Gray_Hns[] = INCBIN_U16("data/tilesets/secondary/cave_gray_hns/metatiles.bin");
+const u16 gMetatileAttributes_Cave_Gray_Hns[] = INCBIN_U16("data/tilesets/secondary/cave_gray_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_KurtsHouse_Hns[] = INCBIN_U16("data/tilesets/secondary/kurts_house_hns/metatiles.bin");
+const u16 gMetatileAttributes_KurtsHouse_Hns[] = INCBIN_U16("data/tilesets/secondary/kurts_house_hns/metatile_attributes.bin");
+
+const u16 gMetatiles_Route32_Hns[] = INCBIN_U16("data/tilesets/secondary/route_32_hns/metatiles.bin");
+const u16 gMetatileAttributes_Route32_Hns[] = INCBIN_U16("data/tilesets/secondary/route_32_hns/metatile_attributes.bin");

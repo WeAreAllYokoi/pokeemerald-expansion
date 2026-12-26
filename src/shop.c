@@ -1,9 +1,11 @@
 #include "global.h"
+#include "berry.h"
 #include "bg.h"
 #include "data.h"
 #include "decompress.h"
 #include "decoration.h"
 #include "decoration_inventory.h"
+#include "event_data.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
@@ -44,6 +46,7 @@
 
 #define TAG_SCROLL_ARROW   2100
 #define TAG_ITEM_ICON_BASE 9110 // immune to time blending
+#define TAG_BARTER_ICON    (TAG_ITEM_ICON_BASE + 2)
 
 #define MAX_ITEMS_SHOWN 8
 #define SHOP_MENU_PALETTE_ID (gMapHeader.mapLayout->layoutVersion == LAYOUT_VERSION_HNS ? 6 : gMapHeader.mapLayout->isFrlg ? 11 : 12)
@@ -60,6 +63,7 @@ enum {
     WIN_QUANTITY_IN_BAG,
     WIN_QUANTITY_PRICE,
     WIN_MESSAGE,
+    WIN_BARTER_COST, // In place of WIN_MONEY: how many the player has of what the item costs
 };
 
 enum {
@@ -72,6 +76,7 @@ enum {
     MART_TYPE_NORMAL,
     MART_TYPE_DECOR,
     MART_TYPE_DECOR2,
+    MART_TYPE_BARTER,
 };
 
 // shop view window NPC info enum
@@ -106,11 +111,13 @@ struct ShopData
     u8 scrollIndicatorsTaskId;
     u8 iconSlot;
     u8 itemSpriteIds[2];
+    u8 barterSpriteId;
     s16 viewportObjects[OBJECT_EVENTS_COUNT][5];
 };
 
 static EWRAM_DATA struct MartInfo sMartInfo = {0};
 static EWRAM_DATA struct ShopData *sShopData = NULL;
+static EWRAM_DATA const struct BarterOffer *sBarterOffers = NULL;
 static EWRAM_DATA struct ListMenuItem *sListMenuItems = NULL;
 static EWRAM_DATA u8 (*sItemNames)[ITEM_NAME_LENGTH + 2] = {0};
 static EWRAM_DATA u8 sPurchaseHistoryId = 0;
@@ -159,6 +166,8 @@ static void Task_HandleShopMenuBuy(u8 taskId);
 static void Task_HandleShopMenuSell(u8 taskId);
 static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, struct ListMenu *list);
 static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y);
+static void BuyMenuShowBarterCost(s32 item);
+static void MapPostLoadHook_LeaveBarterShop(void);
 
 static const struct YesNoFuncTable sShopPurchaseYesNoFuncs =
 {
@@ -321,6 +330,15 @@ static const struct WindowTemplate sShopBuyMenuWindowTemplates[] =
         .paletteNum = 15,
         .baseBlock = 0x01A2,
     },
+    [WIN_BARTER_COST] = {
+        .bg = 0,
+        .tilemapLeft = 1,
+        .tilemapTop = 1,
+        .width = 10,
+        .height = 3,
+        .paletteNum = 15,
+        .baseBlock = 0x0222, // After the yes and no window
+    },
     DUMMY_WIN_TEMPLATE
 };
 
@@ -343,6 +361,61 @@ static const u8 sShopBuyMenuTextColors[][3] =
 };
 
 static const u32 sShopItemsListDummy[] = { ITEM_NONE };
+
+// Everything else sells decorations
+static bool32 IsSellingItems(void)
+{
+    return sMartInfo.martType == MART_TYPE_NORMAL || sMartInfo.martType == MART_TYPE_BARTER;
+}
+
+static u32 GetItemForSale(u32 i)
+{
+    return sMartInfo.martType == MART_TYPE_BARTER ? sBarterOffers[i].item : sMartInfo.itemList[i];
+}
+
+static const struct BarterOffer *GetBarterOffer(u32 item)
+{
+    const struct BarterOffer *offer = sBarterOffers;
+
+    while (offer->item != item && offer->item != ITEM_NONE)
+        offer++;
+    return offer;
+}
+
+static u32 GetCostOfOne(u32 item)
+{
+    if (sMartInfo.martType == MART_TYPE_BARTER)
+        return GetBarterOffer(item)->costCount;
+    if (sMartInfo.martType == MART_TYPE_NORMAL)
+        return GetItemPrice(item) >> IsPokeNewsActive(POKENEWS_SLATEPORT);
+    return gDecorations[item].price;
+}
+
+// How much the player has to spend on an item
+static u32 GetFunds(u32 item)
+{
+    if (sMartInfo.martType == MART_TYPE_BARTER)
+        return CountTotalItemQuantityInBag(GetBarterOffer(item)->costItem);
+    return GetMoney(&gSaveBlock1Ptr->money);
+}
+
+// Such as "3 Pecha": a Berry leaves out the word. If that's wider than the room there is, only the number and a cross.
+// The window at the top left has the item's picture
+static void StringCopyShortBarterCost(u8 *dst, u32 costItem, u32 count, s32 room)
+{
+    u8 *end = ConvertIntToDecimalStringN(dst, count, STR_CONV_MODE_LEFT_ALIGN, MAX_ITEM_DIGITS + 1);
+
+    *end++ = CHAR_SPACE;
+    if (GetItemPocket(costItem) == POCKET_BERRIES)
+        StringCopy(end, GetBerryInfo(ItemIdToBerryType(costItem))->name);
+    else
+        CopyItemNameHandlePlural(costItem, end, count);
+    if (GetStringWidth(FONT_NARROW, dst, 0) > room)
+    {
+        ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, MAX_ITEM_DIGITS + 1);
+        StringExpandPlaceholders(dst, gText_xVar1);
+    }
+}
 
 static u8 CreateShopMenu(u8 martType)
 {
@@ -530,6 +603,7 @@ static void CB2_InitBuyMenu(void)
         sShopData->scrollIndicatorsTaskId = TASK_NONE;
         sShopData->itemSpriteIds[0] = SPRITE_NONE;
         sShopData->itemSpriteIds[1] = SPRITE_NONE;
+        sShopData->barterSpriteId = SPRITE_NONE;
         if (sMartInfo.martType == MART_TYPE_NORMAL)
             TryBuildDynamicShopItemList(&sMartInfo.itemList, &sMartInfo.itemCount);
         BuyMenuBuildListMenuTemplate();
@@ -577,7 +651,7 @@ static void BuyMenuBuildListMenuTemplate(void)
     sListMenuItems = Alloc((sMartInfo.itemCount + 1) * sizeof(*sListMenuItems));
     sItemNames = Alloc((sMartInfo.itemCount + 1) * sizeof(*sItemNames));
     for (i = 0; i < sMartInfo.itemCount; i++)
-        BuyMenuSetListEntry(&sListMenuItems[i], sMartInfo.itemList[i], sItemNames[i]);
+        BuyMenuSetListEntry(&sListMenuItems[i], GetItemForSale(i), sItemNames[i]);
 
     StringCopy(sItemNames[i], gText_Cancel2);
     sListMenuItems[i].name = sItemNames[i];
@@ -596,7 +670,7 @@ static void BuyMenuBuildListMenuTemplate(void)
 
 static void BuyMenuSetListEntry(struct ListMenuItem *menuItem, enum Item item, u8 *name)
 {
-    if (sMartInfo.martType == MART_TYPE_NORMAL)
+    if (IsSellingItems())
         CopyItemName(item, name);
     else
         StringCopy(name, gDecorations[item].name);
@@ -620,7 +694,7 @@ static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, s
     sShopData->iconSlot ^= 1;
     if (item != LIST_CANCEL)
     {
-        if (sMartInfo.martType == MART_TYPE_NORMAL)
+        if (IsSellingItems())
             description = GetItemDescription(item);
         else
             description = gDecorations[item].description;
@@ -632,6 +706,8 @@ static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, s
 
     FillWindowPixelBuffer(WIN_ITEM_DESCRIPTION, PIXEL_FILL(0));
     BuyMenuPrint(WIN_ITEM_DESCRIPTION, description, 3, 1, 0, COLORID_NORMAL);
+    if (sMartInfo.martType == MART_TYPE_BARTER)
+        BuyMenuShowBarterCost(item);
 }
 
 static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)
@@ -640,30 +716,52 @@ static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)
 
     if (itemId != LIST_CANCEL)
     {
-        if (sMartInfo.martType == MART_TYPE_NORMAL)
-        {
-            ConvertIntToDecimalStringN(
-                gStringVar1,
-                GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT),
-                STR_CONV_MODE_LEFT_ALIGN,
-                6);
-        }
-        else
-        {
-            ConvertIntToDecimalStringN(
-                gStringVar1,
-                gDecorations[itemId].price,
-                STR_CONV_MODE_LEFT_ALIGN,
-                6);
-        }
-
+        ConvertIntToDecimalStringN(gStringVar1, GetCostOfOne(itemId), STR_CONV_MODE_LEFT_ALIGN, 6);
         if (GetItemImportance(itemId) && (CheckBagHasItem(itemId, 1) || CheckPCHasItem(itemId, 1)))
             StringCopy(gStringVar4, gText_SoldOut);
+        else if (sMartInfo.martType == MART_TYPE_BARTER)
+        {
+            u32 fontId;
+
+            CopyItemName(itemId, gStringVar3);
+            fontId = GetFontIdToFit(gStringVar3, FONT_NARROW, 0, sShopBuyMenuListTemplate.textNarrowWidth);
+            StringCopyShortBarterCost(gStringVar4, GetBarterOffer(itemId)->costItem, GetCostOfOne(itemId),
+                120 - sShopBuyMenuListTemplate.item_X - GetStringWidth(fontId, gStringVar3, 0) - 4);
+        }
         else
             StringExpandPlaceholders(gStringVar4, gText_PokedollarVar1);
         x = GetStringRightAlignXOffset(FONT_NARROW, gStringVar4, 120);
         AddTextPrinterParameterized4(windowId, FONT_NARROW, x, y, 0, 0, sShopBuyMenuTextColors[COLORID_ITEM_LIST], TEXT_SKIP_DRAW, gStringVar4);
     }
+}
+
+// The item's cost, at the top left: its picture and how many the player has. Nothing for LIST_CANCEL
+static void BuyMenuShowBarterCost(s32 item)
+{
+    if (sShopData->barterSpriteId != SPRITE_NONE)
+    {
+        FreeSpriteTilesByTag(TAG_BARTER_ICON);
+        FreeSpritePaletteByTag(TAG_BARTER_ICON);
+        DestroySprite(&gSprites[sShopData->barterSpriteId]);
+        sShopData->barterSpriteId = SPRITE_NONE;
+    }
+    FillWindowPixelBuffer(WIN_BARTER_COST, PIXEL_FILL(1));
+    if (item != LIST_CANCEL)
+    {
+        u32 spriteId = AddItemIconSprite(TAG_BARTER_ICON, TAG_BARTER_ICON, GetBarterOffer(item)->costItem);
+
+        if (spriteId != MAX_SPRITES)
+        {
+            sShopData->barterSpriteId = spriteId;
+            gSprites[spriteId].x = 24;
+            gSprites[spriteId].y = 24;
+            gSprites[spriteId].oam.priority = 0;
+        }
+        ConvertIntToDecimalStringN(gStringVar1, GetFunds(item), STR_CONV_MODE_LEFT_ALIGN, MAX_ITEM_DIGITS + 1);
+        StringExpandPlaceholders(gStringVar4, gText_InBagVar1);
+        BuyMenuPrint(WIN_BARTER_COST, gStringVar4, 25, 5, 0, COLORID_NORMAL);
+    }
+    CopyWindowToVram(WIN_BARTER_COST, COPYWIN_GFX);
 }
 
 static void BuyMenuAddScrollIndicatorArrows(void)
@@ -704,7 +802,7 @@ static void BuyMenuAddItemIcon(enum Item item, u8 iconSlot)
     if (*spriteIdPtr != SPRITE_NONE)
         return;
 
-    if (sMartInfo.martType == MART_TYPE_NORMAL || item == ITEM_LIST_END)
+    if (IsSellingItems() || item == ITEM_LIST_END)
     {
         spriteId = AddItemIconSprite(iconSlot + TAG_ITEM_ICON_BASE, iconSlot + TAG_ITEM_ICON_BASE, item);
         if (spriteId != MAX_SPRITES)
@@ -770,7 +868,10 @@ static void BuyMenuInitWindows(void)
     DeactivateAllTextPrinters();
     LoadUserWindowBorderGfx(WIN_MONEY, 1, BG_PLTT_ID(13));
     LoadMessageBoxGfx(WIN_MONEY, 0xA, BG_PLTT_ID(14));
-    PutWindowTilemap(WIN_MONEY);
+    if (sMartInfo.martType == MART_TYPE_BARTER)
+        DrawStdFrameWithCustomTileAndPalette(WIN_BARTER_COST, FALSE, 1, 13);
+    else
+        PutWindowTilemap(WIN_MONEY);
     PutWindowTilemap(WIN_ITEM_LIST);
     PutWindowTilemap(WIN_ITEM_DESCRIPTION);
 }
@@ -790,8 +891,11 @@ static void BuyMenuDrawGraphics(void)
 {
     BuyMenuDrawMapGraphics();
     BuyMenuCopyMenuBgToBg1TilemapBuffer();
-    AddMoneyLabelObject(19, 11);
-    PrintMoneyAmountInMoneyBoxWithBorder(WIN_MONEY, 1, 13, GetMoney(&gSaveBlock1Ptr->money));
+    if (sMartInfo.martType != MART_TYPE_BARTER)
+    {
+        AddMoneyLabelObject(19, 11);
+        PrintMoneyAmountInMoneyBoxWithBorder(WIN_MONEY, 1, 13, GetMoney(&gSaveBlock1Ptr->money));
+    }
     ScheduleBgCopyTilemapToVram(0);
     ScheduleBgCopyTilemapToVram(1);
     ScheduleBgCopyTilemapToVram(2);
@@ -1017,23 +1121,29 @@ static void Task_BuyMenu(u8 taskId)
             BuyMenuRemoveScrollIndicatorArrows();
             BuyMenuPrintCursor(tListTaskId, COLORID_GRAY_CURSOR);
 
-            if (sMartInfo.martType == MART_TYPE_NORMAL)
-                sShopData->totalCost = (GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT));
-            else
-                sShopData->totalCost = gDecorations[itemId].price;
+            sShopData->totalCost = GetCostOfOne(itemId);
 
             if (GetItemImportance(itemId) && (CheckBagHasItem(itemId, 1) || CheckPCHasItem(itemId, 1)))
                 BuyMenuDisplayMessage(taskId, gText_ThatItemIsSoldOut, BuyMenuReturnToItemList);
-            else if (!IsEnoughMoney(&gSaveBlock1Ptr->money, sShopData->totalCost))
+            else if (GetFunds(itemId) < sShopData->totalCost)
             {
-                BuyMenuDisplayMessage(taskId, gText_YouDontHaveMoney, BuyMenuReturnToItemList);
+                if (sMartInfo.martType == MART_TYPE_BARTER)
+                {
+                    CopyItemNameHandlePlural(GetBarterOffer(itemId)->costItem, gStringVar1, 2);
+                    StringExpandPlaceholders(gStringVar4, gText_BarterDontHaveEnough);
+                    BuyMenuDisplayMessage(taskId, gStringVar4, BuyMenuReturnToItemList);
+                }
+                else
+                {
+                    BuyMenuDisplayMessage(taskId, gText_YouDontHaveMoney, BuyMenuReturnToItemList);
+                }
             }
             else
             {
-                if (sMartInfo.martType == MART_TYPE_NORMAL)
+                if (IsSellingItems())
                 {
                     CopyItemName(itemId, gStringVar1);
-                    if (GetItemImportance(itemId))
+                    if (GetItemImportance(itemId) && sMartInfo.martType == MART_TYPE_NORMAL)
                     {
                         ConvertIntToDecimalStringN(gStringVar2, sShopData->totalCost, STR_CONV_MODE_LEFT_ALIGN, 6);
                         StringExpandPlaceholders(gStringVar4, gText_YouWantedVar1ThatllBeVar2);
@@ -1090,7 +1200,10 @@ static void Task_BuyHowManyDialogueInit(u8 taskId)
     if (sShopData->totalCost == 0)
         maxQuantity = MAX_BAG_ITEM_CAPACITY;
     else
-        maxQuantity = GetMoney(&gSaveBlock1Ptr->money) / sShopData->totalCost;
+        maxQuantity = GetFunds(tItemId) / sShopData->totalCost;
+
+    if (GetItemImportance(tItemId)) // Only a barter shop gets here with one
+        maxQuantity = 1;
 
     if (maxQuantity > MAX_BAG_ITEM_CAPACITY)
         sShopData->maxQuantity = MAX_BAG_ITEM_CAPACITY;
@@ -1107,7 +1220,7 @@ static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
 
     if (AdjustQuantityAccordingToDPadInput(&tItemCount, sShopData->maxQuantity) == TRUE)
     {
-        sShopData->totalCost = (GetItemPrice(tItemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * tItemCount;
+        sShopData->totalCost = GetCostOfOne(tItemId) * tItemCount;
         BuyMenuPrintItemQuantityAndPrice(taskId);
     }
     else
@@ -1123,7 +1236,18 @@ static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
             CopyItemName(tItemId, gStringVar1);
             ConvertIntToDecimalStringN(gStringVar2, tItemCount, STR_CONV_MODE_LEFT_ALIGN, MAX_ITEM_DIGITS);
             ConvertIntToDecimalStringN(gStringVar3, sShopData->totalCost, STR_CONV_MODE_LEFT_ALIGN, MAX_MONEY_DIGITS);
-            BuyMenuDisplayMessage(taskId, gText_Var1AndYouWantedVar2, BuyMenuConfirmPurchase);
+            if (sMartInfo.martType == MART_TYPE_BARTER)
+            {
+                u8 *end = ConvertIntToDecimalStringN(gStringVar3, sShopData->totalCost, STR_CONV_MODE_LEFT_ALIGN, MAX_ITEM_DIGITS + 1);
+
+                *end++ = CHAR_SPACE;
+                CopyItemNameHandlePlural(GetBarterOffer(tItemId)->costItem, end, sShopData->totalCost);
+                BuyMenuDisplayMessage(taskId, gText_BarterAndYouWanted, BuyMenuConfirmPurchase);
+            }
+            else
+            {
+                BuyMenuDisplayMessage(taskId, gText_Var1AndYouWantedVar2, BuyMenuConfirmPurchase);
+            }
         }
         else if (JOY_NEW(B_BUTTON))
         {
@@ -1149,7 +1273,23 @@ static void BuyMenuTryMakePurchase(u8 taskId)
 
     PutWindowTilemap(WIN_ITEM_LIST);
 
-    if (sMartInfo.martType == MART_TYPE_NORMAL)
+    if (sMartInfo.martType == MART_TYPE_BARTER)
+    {
+        // The shop only takes the cost. The script that opened it gives the item
+        if (CheckBagHasSpace(tItemId, tItemCount) && RemoveBagItem(GetBarterOffer(tItemId)->costItem, sShopData->totalCost))
+        {
+            gSpecialVar_0x8004 = tItemId;
+            gSpecialVar_0x8005 = tItemCount;
+            gSpecialVar_Result = TRUE;
+            PlaySE(SE_SHOP);
+            ExitBuyMenu(taskId);
+        }
+        else
+        {
+            BuyMenuDisplayMessage(taskId, gText_NoMoreRoomForThis, BuyMenuReturnToItemList);
+        }
+    }
+    else if (sMartInfo.martType == MART_TYPE_NORMAL)
     {
         if (AddBagItem(tItemId, tItemCount) == TRUE)
         {
@@ -1252,9 +1392,19 @@ static void BuyMenuReturnToItemList(u8 taskId)
 static void BuyMenuPrintItemQuantityAndPrice(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
+    u32 *contentIds = gTasks[taskId].contentIds;
 
     FillWindowPixelBuffer(WIN_QUANTITY_PRICE, PIXEL_FILL(1));
-    PrintMoneyAmount(WIN_QUANTITY_PRICE, CalculateMoneyTextHorizontalPosition(sShopData->totalCost), 1, sShopData->totalCost, TEXT_SKIP_DRAW);
+    if (sMartInfo.martType == MART_TYPE_BARTER)
+    {
+        StringCopyShortBarterCost(gStringVar4, GetBarterOffer(tItemId)->costItem, sShopData->totalCost, 80 - 28);
+        AddTextPrinterParameterized4(WIN_QUANTITY_PRICE, FONT_NARROW, GetStringRightAlignXOffset(FONT_NARROW, gStringVar4, 80), 1, 0, 0,
+            sShopBuyMenuTextColors[COLORID_NORMAL], TEXT_SKIP_DRAW, gStringVar4);
+    }
+    else
+    {
+        PrintMoneyAmount(WIN_QUANTITY_PRICE, CalculateMoneyTextHorizontalPosition(sShopData->totalCost), 1, sShopData->totalCost, TEXT_SKIP_DRAW);
+    }
     ConvertIntToDecimalStringN(gStringVar1, tItemCount, STR_CONV_MODE_LEADING_ZEROS, MAX_ITEM_DIGITS);
     StringExpandPlaceholders(gStringVar4, gText_xVar1);
     BuyMenuPrint(WIN_QUANTITY_PRICE, gStringVar4, 0, 1, 0, COLORID_NORMAL);
@@ -1262,7 +1412,7 @@ static void BuyMenuPrintItemQuantityAndPrice(u8 taskId)
 
 static void ExitBuyMenu(u8 taskId)
 {
-    gFieldCallback = MapPostLoadHook_ReturnToShopMenu;
+    gFieldCallback = sMartInfo.martType == MART_TYPE_BARTER ? MapPostLoadHook_LeaveBarterShop : MapPostLoadHook_ReturnToShopMenu;
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_ExitBuyMenu;
 }
@@ -1271,7 +1421,8 @@ static void Task_ExitBuyMenu(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        RemoveMoneyLabelObject();
+        if (sMartInfo.martType != MART_TYPE_BARTER)
+            RemoveMoneyLabelObject();
         BuyMenuFreeMemory();
         SetMainCallback2(CB2_ReturnToField);
         DestroyTask(taskId);
@@ -1311,6 +1462,21 @@ static void RecordItemPurchase(u8 taskId)
     }
 }
 
+static void Task_LeaveBarterShop(u8 taskId)
+{
+    if (IsWeatherNotFadingIn() == TRUE)
+    {
+        DestroyTask(taskId);
+        ScriptContext_Enable();
+    }
+}
+
+static void MapPostLoadHook_LeaveBarterShop(void)
+{
+    FadeInFromBlack();
+    CreateTask(Task_LeaveBarterShop, 8);
+}
+
 #undef tItemCount
 #undef tItemId
 #undef tListTaskId
@@ -1337,4 +1503,24 @@ void CreateDecorationShop2Menu(const u32 *itemsForSale)
     CreateShopMenu(MART_TYPE_DECOR2);
     SetShopItemsForSale(itemsForSale);
     SetShopMenuCallback(ScriptContext_Enable);
+}
+
+void ScrCmd_bartershop(struct ScriptContext *ctx)
+{
+    const struct BarterOffer *offers = (const struct BarterOffer *)ScriptReadWord(ctx);
+
+    Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE | SCREFF_HARDWARE);
+    Script_RequestWriteVar(VAR_RESULT);
+    Script_RequestWriteVar(VAR_0x8004);
+    Script_RequestWriteVar(VAR_0x8005);
+
+    LockPlayerFieldControls();
+    sMartInfo.martType = MART_TYPE_BARTER;
+    sMartInfo.itemCount = 0;
+    sBarterOffers = offers;
+    while (offers[sMartInfo.itemCount].item != ITEM_NONE)
+        sMartInfo.itemCount++;
+    gSpecialVar_Result = FALSE;
+    // There's nothing to sell, so it goes straight to what's for sale
+    Task_HandleShopMenuBuy(CreateTask(TaskDummy, 8));
 }

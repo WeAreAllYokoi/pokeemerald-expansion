@@ -282,6 +282,38 @@ TEST("Johto has its own battle music and wild Pokémon by time of day, and Hoenn
     EXPECT(!ADMG_MapHasTimeEncounters(MAP_ROUTE101));
 }
 
+TEST("Team Rocket has Johto's own battle music there")
+{
+    ADMG_InitRegionalEventData();
+    PutPlayerIn(REGION_JOHTO);
+    EXPECT_EQ(ADMG_GetRegionSong(ADMG_REGION_SONG_VS_TEAM, MUS_VS_AQUA_MAGMA), MUS_HG_VS_ROCKET);
+    PutPlayerIn(REGION_HOENN);
+    EXPECT_EQ(ADMG_GetRegionSong(ADMG_REGION_SONG_VS_TEAM, MUS_VS_AQUA_MAGMA), MUS_VS_AQUA_MAGMA);
+}
+
+TEST("Beginning in an added region starts the clock, and beginning in Kanto doesn't")
+{
+    enum Region region;
+    PARAMETRIZE { region = REGION_JOHTO; }
+    PARAMETRIZE { region = REGION_KANTO; }
+
+    ADMG_InitRegionalEventData();
+    FlagClear(FLAG_SYS_CLOCK_SET);
+
+    EXPECT_EQ(ADMG_InitRegionalContent(region), ADMG_REGION_INITIALIZED);
+
+    EXPECT_EQ(FlagGet(FLAG_SYS_CLOCK_SET), region == REGION_JOHTO);
+}
+
+TEST("A trainer named {RIVAL} has the name the player gave the region's rival")
+{
+    ADMG_InitRegionalEventData();
+    PutPlayerIn(REGION_JOHTO);
+    StringCopy(ADMG_GetRegionRivalName(), COMPOUND_STRING("SAM"));
+    EXPECT_EQ(StringCompare(GetTrainerNameFromId(TRAINER_JOHTO_RIVAL_CYNDAQUIL_2), COMPOUND_STRING("SAM")), 0);
+    EXPECT_EQ(StringCompare(GetTrainerNameFromId(TRAINER_JOHTO_BUGSY), COMPOUND_STRING("BUGSY")), 0);
+}
+
 TEST("Moves need Johto's badges in Johto and Hoenn's in Hoenn")
 {
     ADMG_InitRegionalEventData();

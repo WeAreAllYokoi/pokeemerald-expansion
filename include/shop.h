@@ -10,4 +10,13 @@ void CreateDecorationShop1Menu(const u32 *itemsForSale);
 void CreateDecorationShop2Menu(const u32 *itemsForSale);
 void CB2_ExitSellMenu(void);
 
+// What each item costs in a barter shop: costCount of costItem. In a script it's three .4byte values. A list ends with
+// ITEM_NONE
+struct BarterOffer
+{
+    u32 item;
+    u32 costItem;
+    u32 costCount;
+};
+
 #endif // GUARD_SHOP_H

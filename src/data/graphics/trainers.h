@@ -484,6 +484,24 @@ const u16 gTrainerPalette_SilverHns[] = INCGFX_U16("graphics/trainers/palettes/s
 const u32 gTrainerFrontPic_YoungsterHns[] = INCGFX_U32("graphics/trainers/front_pics/youngster_hns.png", ".4bpp.smol");
 const u16 gTrainerPalette_YoungsterHns[] = INCGFX_U16("graphics/trainers/palettes/youngster_hns.pal", ".gbapal");
 
+const u32 gTrainerFrontPic_LeaderBugsyHns[] = INCGFX_U32("graphics/trainers/front_pics/leader_bugsy_hns.png", ".4bpp.smol");
+const u16 gTrainerPalette_LeaderBugsyHns[] = INCGFX_U16("graphics/trainers/palettes/leader_bugsy_hns.pal", ".gbapal");
+
+const u32 gTrainerFrontPic_TwinsHns[] = INCGFX_U32("graphics/trainers/front_pics/twins_hns.png", ".4bpp.smol");
+const u16 gTrainerPalette_TwinsHns[] = INCGFX_U16("graphics/trainers/palettes/twins_hns.pal", ".gbapal");
+
+const u32 gTrainerFrontPic_FirebreatherHns[] = INCGFX_U32("graphics/trainers/front_pics/firebreather_hns.png", ".4bpp.smol");
+const u16 gTrainerPalette_FirebreatherHns[] = INCGFX_U16("graphics/trainers/palettes/firebreather_hns.pal", ".gbapal");
+
+const u32 gTrainerFrontPic_RocketGruntMHns[] = INCGFX_U32("graphics/trainers/front_pics/rocket_grunt_m_hns.png", ".4bpp.smol");
+const u16 gTrainerPalette_RocketGruntMHns[] = INCGFX_U16("graphics/trainers/palettes/rocket_grunt_m_hns.pal", ".gbapal");
+
+const u32 gTrainerFrontPic_RocketGruntFHns[] = INCGFX_U32("graphics/trainers/front_pics/rocket_grunt_f_hns.png", ".4bpp.smol");
+const u16 gTrainerPalette_RocketGruntFHns[] = INCGFX_U16("graphics/trainers/palettes/rocket_grunt_f_hns.pal", ".gbapal");
+
+const u32 gTrainerFrontPic_ProtonHns[] = INCGFX_U32("graphics/trainers/front_pics/proton_hns.png", ".4bpp.smol");
+const u16 gTrainerPalette_ProtonHns[] = INCGFX_U16("graphics/trainers/palettes/proton_hns.pal", ".gbapal");
+
 static const u8 gTrainerBackPic_None[] = INCGFX_U8("graphics/trainers/back_pics/none.png", ".4bpp");
 const u8 gTrainerBackPic_Brendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan.png", ".4bpp");
 const u8 gTrainerBackPic_May[] = INCGFX_U8("graphics/trainers/back_pics/may.png", ".4bpp");
@@ -1260,5 +1278,29 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_YOUNGSTER_HNS] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_YoungsterHns, gTrainerPalette_YoungsterHns),
+    },
+    [TRAINER_PIC_LEADER_BUGSY_HNS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderBugsyHns, gTrainerPalette_LeaderBugsyHns),
+    },
+    [TRAINER_PIC_TWINS_HNS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_TwinsHns, gTrainerPalette_TwinsHns),
+    },
+    [TRAINER_PIC_FIREBREATHER_HNS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_FirebreatherHns, gTrainerPalette_FirebreatherHns),
+    },
+    [TRAINER_PIC_ROCKET_GRUNT_M_HNS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_RocketGruntMHns, gTrainerPalette_RocketGruntMHns),
+    },
+    [TRAINER_PIC_ROCKET_GRUNT_F_HNS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_RocketGruntFHns, gTrainerPalette_RocketGruntFHns),
+    },
+    [TRAINER_PIC_PROTON_HNS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ProtonHns, gTrainerPalette_ProtonHns),
     },
 };

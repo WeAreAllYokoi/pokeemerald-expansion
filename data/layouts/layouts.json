@@ -9653,6 +9653,171 @@
       "border_filepath": "data/layouts/SproutTower_3F_hns/border.bin",
       "blockdata_filepath": "data/layouts/SproutTower_3F_hns/map.bin",
       "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_AZALEA_TOWN_HNS",
+      "name": "AzaleaTown_hns_Layout",
+      "width": 62,
+      "height": 36,
+      "primary_tileset": "gTileset_Johto_South_Hns",
+      "secondary_tileset": "gTileset_AzaleaTown_Hns",
+      "border_filepath": "data/layouts/AzaleaTown_hns/border.bin",
+      "blockdata_filepath": "data/layouts/AzaleaTown_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_ROUTE32_HNS",
+      "name": "Route32_hns_Layout",
+      "width": 42,
+      "height": 103,
+      "primary_tileset": "gTileset_Johto_General_Hns",
+      "secondary_tileset": "gTileset_Route32_Hns",
+      "border_filepath": "data/layouts/Route32_hns/border.bin",
+      "blockdata_filepath": "data/layouts/Route32_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_ROUTE33_HNS",
+      "name": "Route33_hns_Layout",
+      "width": 44,
+      "height": 40,
+      "primary_tileset": "gTileset_Johto_South_Hns",
+      "secondary_tileset": "gTileset_AzaleaTown_Hns",
+      "border_filepath": "data/layouts/Route33_hns/border.bin",
+      "blockdata_filepath": "data/layouts/Route33_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_AZALEA_TOWN_POKEMON_CENTER_HNS",
+      "name": "AzaleaTown_PokemonCenter_hns_Layout",
+      "width": 16,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_Kanto_PokemonCenter_Hns",
+      "border_filepath": "data/layouts/AzaleaTown_PokemonCenter_hns/border.bin",
+      "blockdata_filepath": "data/layouts/AzaleaTown_PokemonCenter_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_AZALEA_TOWN_MART_HNS",
+      "name": "AzaleaTown_Mart_hns_Layout",
+      "width": 14,
+      "height": 9,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_JohtoMart_Hns",
+      "border_filepath": "data/layouts/AzaleaTown_Mart_hns/border.bin",
+      "blockdata_filepath": "data/layouts/AzaleaTown_Mart_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_AZALEA_TOWN_KURTS_HOUSE_HNS",
+      "name": "AzaleaTown_KurtsHouse_hns_Layout",
+      "width": 25,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_KurtsHouse_Hns",
+      "border_filepath": "data/layouts/AzaleaTown_KurtsHouse_hns/border.bin",
+      "blockdata_filepath": "data/layouts/AzaleaTown_KurtsHouse_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_AZALEA_TOWN_HOUSE1_HNS",
+      "name": "AzaleaTown_House1_hns_Layout",
+      "width": 11,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_Barn_Hns",
+      "border_filepath": "data/layouts/AzaleaTown_House1_hns/border.bin",
+      "blockdata_filepath": "data/layouts/AzaleaTown_House1_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_AZALEA_TOWN_GYM_HNS",
+      "name": "AzaleaTown_Gym_hns_Layout",
+      "width": 24,
+      "height": 60,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_AzaleaTown_Gym_Hns",
+      "border_filepath": "data/layouts/AzaleaTown_Gym_hns/border.bin",
+      "blockdata_filepath": "data/layouts/AzaleaTown_Gym_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_GATE_AZALEA_TOWN_ILEX_FOREST_HNS",
+      "name": "Gate_AzaleaTown_IlexForest_hns_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_Gate_Standard_Hns",
+      "border_filepath": "data/layouts/Gate_AzaleaTown_IlexForest_hns/border.bin",
+      "blockdata_filepath": "data/layouts/Gate_AzaleaTown_IlexForest_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_ROUTE32_POKEMON_CENTER_HNS",
+      "name": "Route32_PokemonCenter_hns_Layout",
+      "width": 16,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_Kanto_PokemonCenter_Hns",
+      "border_filepath": "data/layouts/Route32_PokemonCenter_hns/border.bin",
+      "blockdata_filepath": "data/layouts/Route32_PokemonCenter_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_UNION_CAVE_1F_HNS",
+      "name": "UnionCave_1F_hns_Layout",
+      "width": 48,
+      "height": 60,
+      "primary_tileset": "gTileset_Johto_General_Hns",
+      "secondary_tileset": "gTileset_Cave_Default_Hns",
+      "border_filepath": "data/layouts/UnionCave_1F_hns/border.bin",
+      "blockdata_filepath": "data/layouts/UnionCave_1F_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_UNION_CAVE_B1F_HNS",
+      "name": "UnionCave_B1F_hns_Layout",
+      "width": 48,
+      "height": 48,
+      "primary_tileset": "gTileset_Johto_General_Hns",
+      "secondary_tileset": "gTileset_Cave_Default_Hns",
+      "border_filepath": "data/layouts/UnionCave_B1F_hns/border.bin",
+      "blockdata_filepath": "data/layouts/UnionCave_B1F_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_UNION_CAVE_B2F_HNS",
+      "name": "UnionCave_B2F_hns_Layout",
+      "width": 40,
+      "height": 50,
+      "primary_tileset": "gTileset_Johto_General_Hns",
+      "secondary_tileset": "gTileset_Cave_Default_Hns",
+      "border_filepath": "data/layouts/UnionCave_B2F_hns/border.bin",
+      "blockdata_filepath": "data/layouts/UnionCave_B2F_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_SLOWPOKE_WELL_B1F_HNS",
+      "name": "SlowpokeWell_B1F_hns_Layout",
+      "width": 32,
+      "height": 32,
+      "primary_tileset": "gTileset_Johto_General_Hns",
+      "secondary_tileset": "gTileset_Cave_Gray_Hns",
+      "border_filepath": "data/layouts/SlowpokeWell_B1F_hns/border.bin",
+      "blockdata_filepath": "data/layouts/SlowpokeWell_B1F_hns/map.bin",
+      "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_SLOWPOKE_WELL_B2F_HNS",
+      "name": "SlowpokeWell_B2F_hns_Layout",
+      "width": 34,
+      "height": 30,
+      "primary_tileset": "gTileset_Johto_General_Hns",
+      "secondary_tileset": "gTileset_Cave_Gray_Hns",
+      "border_filepath": "data/layouts/SlowpokeWell_B2F_hns/border.bin",
+      "blockdata_filepath": "data/layouts/SlowpokeWell_B2F_hns/map.bin",
+      "layout_version": "hns"
     }
   ]
 }

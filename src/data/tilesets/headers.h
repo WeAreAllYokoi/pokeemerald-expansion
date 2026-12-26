@@ -1691,3 +1691,80 @@ const struct Tileset gTileset_VioletCity_Hns =
     .metatileAttributes = gMetatileAttributes_VioletCity_Hns,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_Johto_South_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Johto_South_Hns,
+    .palettes = gTilesetPalettes_Johto_South_Hns,
+    .metatiles = gMetatiles_Johto_South_Hns,
+    .metatileAttributes = gMetatileAttributes_Johto_South_Hns,
+    .callback = InitTilesetAnim_JohtoGeneral,
+};
+
+const struct Tileset gTileset_AzaleaTown_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AzaleaTown_Hns,
+    .palettes = gTilesetPalettes_AzaleaTown_Hns,
+    .metatiles = gMetatiles_AzaleaTown_Hns,
+    .metatileAttributes = gMetatileAttributes_AzaleaTown_Hns,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AzaleaTown_Gym_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AzaleaTown_Gym_Hns,
+    .palettes = gTilesetPalettes_AzaleaTown_Gym_Hns,
+    .metatiles = gMetatiles_AzaleaTown_Gym_Hns,
+    .metatileAttributes = gMetatileAttributes_AzaleaTown_Gym_Hns,
+    .callback = InitTilesetAnim_AzaleaTownGym,
+};
+
+const struct Tileset gTileset_Barn_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Barn_Hns,
+    .palettes = gTilesetPalettes_Barn_Hns,
+    .metatiles = gMetatiles_Barn_Hns,
+    .metatileAttributes = gMetatileAttributes_Barn_Hns,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Cave_Gray_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Cave_Gray_Hns,
+    .palettes = gTilesetPalettes_Cave_Gray_Hns,
+    .metatiles = gMetatiles_Cave_Gray_Hns,
+    .metatileAttributes = gMetatileAttributes_Cave_Gray_Hns,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_KurtsHouse_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KurtsHouse_Hns,
+    .palettes = gTilesetPalettes_KurtsHouse_Hns,
+    .metatiles = gMetatiles_KurtsHouse_Hns,
+    .metatileAttributes = gMetatileAttributes_KurtsHouse_Hns,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Route32_Hns =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Route32_Hns,
+    .palettes = gTilesetPalettes_Route32_Hns,
+    .metatiles = gMetatiles_Route32_Hns,
+    .metatileAttributes = gMetatileAttributes_Route32_Hns,
+    .callback = NULL,
+};

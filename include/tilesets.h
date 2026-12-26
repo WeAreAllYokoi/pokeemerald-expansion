@@ -74,5 +74,12 @@ extern const struct Tileset gTileset_Kanto_PokemonCenter_Hns;
 extern const struct Tileset gTileset_PowerPlant_GeneratorRoom_Hns;
 extern const struct Tileset gTileset_TrainerSchool_Hns;
 extern const struct Tileset gTileset_VioletCity_Hns;
+extern const struct Tileset gTileset_Johto_South_Hns;
+extern const struct Tileset gTileset_AzaleaTown_Hns;
+extern const struct Tileset gTileset_AzaleaTown_Gym_Hns;
+extern const struct Tileset gTileset_Barn_Hns;
+extern const struct Tileset gTileset_Cave_Gray_Hns;
+extern const struct Tileset gTileset_KurtsHouse_Hns;
+extern const struct Tileset gTileset_Route32_Hns;
 
 #endif //GUARD_tilesets_H
