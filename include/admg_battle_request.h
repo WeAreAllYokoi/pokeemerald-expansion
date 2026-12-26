@@ -14,6 +14,7 @@ enum ADMG_MultiBattleFormat
 // ADMG_ScriptStartMultiBattle puts its status in VAR_RESULT
 // STARTED means the battle start task is queued; waitstate waits for the battle to finish
 // The battle's end then replaces VAR_RESULT with its B_OUTCOME_*
+// The queued task can still refuse the battle: VAR_RESULT is then ADMG_BATTLE_REQUEST_REFUSED after waitstate
 // Refusal statuses start at ADMG_BATTLE_REQUEST_REFUSED_MIN, above all B_OUTCOME_* values
 // Handle a refusal without entering waitstate
 enum ADMG_BattleRequestStatus

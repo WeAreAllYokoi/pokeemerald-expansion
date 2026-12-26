@@ -50,7 +50,7 @@
     "preserve_immediates_and_zero_sentinels": true,
     "preserve_weather_and_comparison_values": true,
     "trainer_operands": "S3-C_gate",
-    "unclassified_source_or_operand": "explicit_review_failure; never_guessed_or_dropped",
+    "unclassified_source_or_operand": "an unlisted flag or variable name passes through unchanged; an unlisted map or command, and a flag that is 0 in a Kanto map, are refused",
     "polymorphic_object_field": "Pushable boulder trainer_type is the documented reveal flag; ordinary trainer_type values remain unchanged"
   },
   "consumer_reconciliation": {

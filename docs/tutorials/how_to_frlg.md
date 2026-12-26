@@ -26,7 +26,7 @@ For Porymap to work with FRLG maps you need to adjust a few settings (`Options >
 ![porymap_identifier](./img/frlg/porymap_identifier.png)
 
 ## How to add maps
-For maps to be included in the build process they need to have a custom attribute `region` with the value `REGION_KANTO` or `REGION_HOENN` for their respective games. 
+For maps to be included in the build process they need to have a custom attribute `region` with the value `REGION_KANTO` or `REGION_HOENN` for their respective games. In a build of Emerald, a map of your own can have any other region in `include/constants/regions.h` too.
 
 If you create a new map, the `region` will not be there, and must be added manually in the `map.json` or through Porymap.
 

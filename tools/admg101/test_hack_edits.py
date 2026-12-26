@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What the generators do with a romhacker's edits: moving an NPC, and changing the maps, layouts, tilesets and trainers.
+"""What the generators do with a romhacker's edits: maps, layouts, tilesets, trainers, flags and regions.
 Run: python test_hack_edits.py (stdlib unittest; each case edits its own copy of the files the generators read)."""
 
 import json
@@ -16,6 +16,8 @@ INPUTS = (
     "data/layouts",
     "data/maps",
     "include/constants",
+    "src/data/region_map/region_map_sections.json",
+    "src/data/region_map/region_map_sections.json.txt",
     "src/data/tilesets/headers.h",
     "tools/admg101",
     "tools/mapjson/required_map_defines.json",
@@ -37,6 +39,9 @@ OUTPUTS = (
     "tools/admg101/trainer-operands.json",
 )
 MAPJSON = ROOT / "tools/mapjson/mapjson"
+JSONPROC = ROOT / "tools/jsonproc/jsonproc"
+# mapjson reads it, and only a build makes it
+MAP_GROUPS = ROOT / "include/constants/map_groups.h"
 ROOTS = ("generate_regional_roots.py",)
 STATE = (
     "generate_state_namespace.py",
@@ -104,6 +109,13 @@ class HackEdits(unittest.TestCase):
         self.assertIn(old, text)
         path.write_text(text.replace(old, new), encoding="utf-8")
 
+    def add_flags(self, lines):
+        path = self.tree / "include/constants/flags.h"
+        text = path.read_text(encoding="utf-8")
+        count = "#define FLAGS_COUNT (DAILY_FLAGS_END + 1)\n"
+        self.assertIn(count, text)
+        path.write_text(text.replace(count, f"{lines}\n#define FLAGS_COUNT (DAILY_FLAGS_END + 2)\n"), encoding="utf-8")
+
     def add_map(self, name):
         maps = self.tree / "data/maps"
         shutil.copytree(maps / "LittlerootTown_BrendansHouse_1F", maps / name)
@@ -170,9 +182,78 @@ class HackEdits(unittest.TestCase):
         self.edit_json("data/maps/NewHouse/map.json", lambda data: data.update(name="LittlerootTown_BrendansHouse_1F"))
         self.assert_refused(ROOTS, "data/maps/NewHouse/map.json", "must be NewHouse")
 
-    def test_a_map_in_another_region_is_refused(self):
-        self.edit_json("data/maps/LittlerootTown/map.json", lambda data: data.update(region="REGION_JOHTO"))
-        self.assert_refused(STATE, "LittlerootTown")
+    def test_a_map_in_another_region(self):
+        self.edit_json("data/maps/LittlerootTown/map.json", lambda data: data.update(region="REGION_JOTHO"))
+        self.assert_refused(STATE, "LittlerootTown", "REGION_JOTHO")
+        regions = self.tree / "include/constants/regions.h"
+        text = regions.read_text(encoding="utf-8")
+        regions.write_text(
+            text.replace("    REGIONS_COUNT,", "    REGION_NEW /* ours */ = 11, // new\n    REGIONS_COUNT,"),
+            encoding="utf-8",
+        )
+        for region in ("REGION_NEW", "REGION_JOHTO"):
+            self.edit_json("data/maps/LittlerootTown/map.json", lambda data: data.update(region=region))
+            self.generate_all()
+        if not (MAPJSON.exists() and MAP_GROUPS.exists()):
+            self.skipTest("the game isn't built, so mapjson is unchecked")
+        result = self.map_events("LittlerootTown", "FLAG_BADGE01_GET")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(", FLAG_BADGE01_GET", self.text("data/maps/LittlerootTown/events.inc"))
+
+    @unittest.skipUnless(JSONPROC.exists(), "jsonproc isn't built")
+    def test_a_map_section_in_another_region(self):
+        folder = "src/data/region_map"
+        section = {"id": "MAPSEC_NEW", "name": "NEW", "region": "REGION_JOHTO"}
+        self.edit_json(f"{folder}/region_map_sections.json", lambda data: data["map_sections"].append(section))
+        names = [f"{folder}/region_map_sections.json", f"{folder}/region_map_sections.json.txt", "entries.h"]
+        subprocess.run([str(JSONPROC), *names], cwd=self.tree, check=True)
+        regions = self.text("entries.h").split("gMapSectionRegions[MAPSEC_COUNT]")[1].split("};")[0]
+        self.assertEqual(
+            [line.strip() for line in regions.splitlines() if "[" in line], ["[MAPSEC_NEW] = REGION_JOHTO,"]
+        )
+
+    def rewrite_pallet_town(self, line):
+        script = "tools/admg101/rewrite_state_operands.py"
+        source = "data/maps/PalletTown_Frlg/scripts.inc"
+        return subprocess.run(
+            [sys.executable, "-B", script, "--source", source],
+            cwd=self.tree,
+            capture_output=True,
+            text=True,
+            input=line,
+        )
+
+    def map_events(self, name, flag):
+        folder = f"data/maps/{name}"
+        self.edit_json(f"{folder}/map.json", lambda data: data["object_events"][0].update(flag=flag))
+        arguments = ["map", "emerald", f"{folder}/map.json", "data/layouts/layouts.json", folder]
+        return subprocess.run(
+            [str(MAPJSON), *arguments, "--state-catalog=tools/admg101/state-operands.json"],
+            cwd=self.tree,
+            capture_output=True,
+            text=True,
+        )
+
+    def test_a_kanto_map_with_the_hacks_own_flag(self):
+        self.add_flags("#define FLAG_NEW 0x960\n#define FLAG_UNNUMBERED (0)")
+        self.generate_all()
+        result = self.rewrite_pallet_town("\tsetflag FLAG_NEW\n\tsetflag FLAG_BADGE01_GET\n")
+        self.assertEqual(result.stdout, "\tsetflag FLAG_NEW\n\tsetflag ADMG_KANTO_FLAG_BADGE01_GET\n", result.stderr)
+        result = self.rewrite_pallet_town("\tsetflag FLAG_UNNUMBERED\n")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("FLAG_UNNUMBERED, which is 0 in flags.h", result.stderr)
+        if not (MAPJSON.exists() and MAP_GROUPS.exists()):
+            self.skipTest("the game isn't built, so a flag in map.json is unchecked")
+        result = self.map_events("PalletTown_Frlg", "FLAG_NEW")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("FLAG_NEW", self.text("data/maps/PalletTown_Frlg/events.inc"))
+        self.assertIn(
+            "FLAG_UNNUMBERED, which is 0 in flags.h", self.map_events("PalletTown_Frlg", "FLAG_UNNUMBERED").stderr
+        )
+
+    def test_a_flag_past_the_count_is_refused_by_name(self):
+        self.add_flags("#define FLAG_NEW 0x961")
+        self.assert_refused(STATE, "FLAG_NEW", "Raise FLAGS_COUNT")
 
     def test_giving_a_kanto_flag_or_variable_a_value_is_refused(self):
         flags = self.tree / "include/constants/flags.h"
@@ -180,6 +261,12 @@ class HackEdits(unittest.TestCase):
         for name in ("FLAG_HIDE_BULBASAUR_BALL", "FLAG_SYS_VS_SEEKER_CHARGING"):
             flags.write_text(original + f"\n#undef {name}\n# define {name} 0x20\n", encoding="utf-8")
             self.assert_refused(STATE, name)
+        # Renaming an unused flag leaves the 0 that flags.h gives the first two names later
+        for name in ("FLAG_HIDE_BULBASAUR_BALL", "FLAG_HIDE_UNION_ROOM_PLAYER_1", "FLAG_SPECIAL_FLAG_UNUSED_0x4002"):
+            text = original.replace("#define FLAG_UNUSED_0x021 ", f"#define {name} ")
+            self.assertNotEqual(text, original)
+            flags.write_text(text, encoding="utf-8")
+            self.assert_refused(STATE, "belongs to Kanto", name)
         flags.write_text(original, encoding="utf-8")
         variables = self.tree / "include/constants/vars.h"
         original = variables.read_text(encoding="utf-8")
@@ -264,6 +351,8 @@ class HackEdits(unittest.TestCase):
         self.generate_all()
         ids = self.text("include/constants/admg_state_ids.h")
         self.assertIn("#define ADMG_KANTO_FLAG_SYS_B_DASH FLAG_SYS_B_DASH\n", ids)
+        self.assertIn("#define ADMG_KANTO_VAR_DAYS_FRLG VAR_DAYS\n", ids)
+        self.assertIn("#define VAR_DAYS_FRLG VAR_DAYS\n", self.text("include/constants/admg_frlg_var_aliases.h"))
         routes = self.text("src/data/admg_state_routes.h")
         shared = next(line for line in routes.splitlines() if "sADMG_SharedFlags" in line)
         self.assertIn(" FLAG_SYS_B_DASH,", shared)

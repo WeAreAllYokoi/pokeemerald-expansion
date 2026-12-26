@@ -25,7 +25,7 @@ Games built from this fork run only on ADMG-101. They won't work in an emulator 
 | **You work in** | C#, with the SDK | This repository, in C, as with upstream |
 | **Good for** | Adding to the game, or running a game server | A new game with its own story, region and rules |
 | **Players get** | Your mod | A patch for their own Pokémon Emerald ROM |
-| **Runs on** | Our numbered builds, such as build 47 | ADMG-101, prepared from your hack's own symbol table |
+| **Runs on** | Our numbered builds, such as build 48 | ADMG-101, prepared from your hack's own symbol table |
 
 ## An SDK for your own hack
 
@@ -97,7 +97,7 @@ our latest changes, commit your work, then run this in your hack:
 git pull --no-rebase https://github.com/WeAreAllYokoi/pokeemerald-expansion admg-101
 ```
 
-To move to a numbered build instead, use its tag in place of `admg-101`, such as `build-47`.
+To move to a numbered build instead, use its tag in place of `admg-101`, such as `build-48`.
 
 Take RHH's updates from here, not straight from their repository. We fit each one to the options that change without a
 rebuild, and you'd have to do that work again.

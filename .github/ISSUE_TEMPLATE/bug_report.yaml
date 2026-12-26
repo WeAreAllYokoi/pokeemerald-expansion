@@ -7,7 +7,7 @@ body:
     attributes:
       label: Build
       description: The numbered build, or the commit your hack is based on.
-      placeholder: build 47
+      placeholder: build 48
     validations:
       required: true
   - type: textarea

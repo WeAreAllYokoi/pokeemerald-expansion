@@ -252,24 +252,25 @@ string generate_map_connections_text(Json map_data) {
     return text.str();
 }
 
-// Only typed event state fields use the owner-qualified catalogue. Region data,
-// trainer IDs, weather, comparison values and other resource fields are untouched.
+// A Kanto map's flags and variables use Kanto's own numbers when the catalogue lists the name. Any other name is the
+// hack's own, or one of Hoenn's, and keeps its number. Maps in other regions are left alone.
 string admg_state_operand(const Json &map_data, const Json &event, const string &field, const string &kind) {
     string operand = json_to_string(event, field);
     string region = json_to_string(map_data, "region", true);
     if (region.empty()) region = "REGION_HOENN";
-    if (region != "REGION_HOENN" && region != "REGION_KANTO")
-        FATAL_ERROR("Unknown state source owner for map %s.\n", json_to_string(map_data, "name").c_str());
     if (region != "REGION_KANTO" || admg_state_catalog.is_null()) return operand;
     string map_name = json_to_string(map_data, "name");
     if (admg_state_catalog["map_owners"][map_name]["owner"].string_value() != "kanto")
         FATAL_ERROR("State catalogue owner mismatch for %s.\n", map_name.c_str());
     if (operand == "0") return operand; // Immediate/optional zero keeps its meaning.
     string table = operand.rfind("FLAG_", 0) == 0 ? "flags" : "vars";
+    if (kind == "flag" && table != "flags")
+        FATAL_ERROR("%s uses %s where a flag belongs.\n", map_name.c_str(), operand.c_str());
+    for (const auto &flag : admg_state_catalog["flags_without_a_number"].array_items())
+        if (flag.string_value() == operand)
+            FATAL_ERROR("%s uses %s, which is 0 in flags.h. Give it a number.\n", map_name.c_str(), operand.c_str());
     string replacement = admg_state_catalog[table][operand]["generated"].string_value();
-    if (replacement.empty() || (kind == "flag" && table != "flags"))
-        FATAL_ERROR("Unclassified %s operand %s in %s.\n", kind.c_str(), operand.c_str(), map_name.c_str());
-    return replacement;
+    return replacement.empty() ? operand : replacement;
 }
 
 string admg_object_trainer_type(const Json &map_data, const Json &event) {

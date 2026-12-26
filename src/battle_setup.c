@@ -38,6 +38,7 @@
 #include "metatile_behavior.h"
 #include "mirage_tower.h"
 #include "palette.h"
+#include "party_menu.h"
 #include "random.h"
 #include "safari_zone.h"
 #include "script.h"
@@ -269,6 +270,8 @@ enum { ADMG_FB_CONTENT_A, ADMG_FB_CONTENT_B };
 
 static void Task_BattleStart(u8 taskId);
 static void Task_BattleStart_Debug(u8 taskId);
+static void CB2_EndMultiBattle(void);
+static void GiveBackPartyAfterMultiBattle(void);
 
 static bool8 ADMG_TrySelectFieldBattlePartner(bool8 prepareFollower, enum TrainerId *identity, bool8 *deferred)
 {
@@ -326,8 +329,16 @@ static bool8 ADMG_FieldBattleContextCurrent(u8 taskId, u64 generation)
 static void ADMG_RejectFieldBattleTask(u8 taskId)
 {
     if (!ADMG_FieldBattleTaskOwned(taskId)) return;
+    // The task's own record, because a changed gMain.savedCallback is one of the reasons to refuse
+    bool8 isMultiBattle = GetWordTaskArg(taskId, ADMG_FB_SAVED_CALLBACK) == (u32)CB2_EndMultiBattle;
     DestroyTask(taskId);
     ADMG_DiscardNativeBattleAssociation();
+    if (isMultiBattle)
+    {
+        // The script goes on as after a battle, but without CB2_EndMultiBattle the party would stay as short as it was made
+        GiveBackPartyAfterMultiBattle();
+        gSpecialVar_Result = ADMG_BATTLE_REQUEST_REFUSED;
+    }
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
@@ -499,7 +510,7 @@ void BattleSetup_StartDoubleWildBattle(void)
     DoStandardWildBattle(TRUE);
 }
 
-static bool8 ADMG_StartMultiBattle(void);
+static bool8 ADMG_StartMultiBattle(enum MultiBattleType multiType);
 
 // Resume the script so a refused start doesn't leave the multi-battle macros stuck at waitstate
 // BattleSetup_StartMultiBattle sets VAR_RESULT to ADMG_BATTLE_REQUEST_REFUSED before queuing this task
@@ -509,12 +520,12 @@ static void Task_ADMG_ResumeRefusedBattleScript(u8 taskId)
     ScriptContext_Enable();
 }
 
-void BattleSetup_StartMultiBattle(void)
+void BattleSetup_StartMultiBattle(struct ScriptContext *ctx)
 {
-    void (*savedCallback)(void) = gMain.savedCallback;
-    if (ADMG_StartMultiBattle())
+    enum MultiBattleType multiType = ScriptReadByte(ctx);
+
+    if (ADMG_StartMultiBattle(multiType))
         return;
-    gMain.savedCallback = savedCallback;
     gSpecialVar_Result = ADMG_BATTLE_REQUEST_REFUSED;
     CreateTask(Task_ADMG_ResumeRefusedBattleScript, 80);
 }
@@ -540,7 +551,8 @@ ADMG_NATIVE_ENTRY void ADMG_ScriptStartMultiBattle(struct ScriptContext *ctx)
     u32 opponentB = ScriptReadWord(ctx);
     const u8 *defeatTextB = (const u8 *)ScriptReadWord(ctx);
     u32 partner = ScriptReadHalfword(ctx);
-    u32 flags, type;
+    u32 flags;
+    enum MultiBattleType type;
 
     switch (format)
     {
@@ -583,61 +595,107 @@ ADMG_NATIVE_ENTRY void ADMG_ScriptStartMultiBattle(struct ScriptContext *ctx)
     }
 
     TrainerBattleParameter previous = gTrainerBattleParameter;
-    u32 previousPartner = gPartnerTrainerId, previousType = gSpecialVar_0x8005;
-    void (*savedCallback)(void) = gMain.savedCallback;
+    u32 previousPartner = gPartnerTrainerId;
     InitTrainerBattleParameter();
     TRAINER_BATTLE_PARAM.opponentA = opponentA;
     TRAINER_BATTLE_PARAM.defeatTextA = (u8 *)defeatTextA;
     TRAINER_BATTLE_PARAM.opponentB = type == MULTI_BATTLE_2_VS_1 ? TRAINER_NONE : opponentB;
     TRAINER_BATTLE_PARAM.defeatTextB = (u8 *)defeatTextB;
     gPartnerTrainerId = TRAINER_PARTNER(partner);
-    gSpecialVar_0x8005 = type;
-    if (ADMG_StartMultiBattle())
+    // This battle takes the first half of the party, so an order chosen earlier doesn't count
+    ClearSelectedPartyOrder();
+    if (ADMG_StartMultiBattle(type))
     {
         gSpecialVar_Result = ADMG_BATTLE_REQUEST_STARTED;
         return;
     }
     gTrainerBattleParameter = previous;
     gPartnerTrainerId = previousPartner;
-    gSpecialVar_0x8005 = previousType;
-    gMain.savedCallback = savedCallback;
     gBattleTypeFlags = 0;
     gSpecialVar_Result = ADMG_BATTLE_REQUEST_REFUSED;
 }
 
-static bool8 ADMG_StartMultiBattle(void)
+static bool8 ADMG_StartMultiBattle(enum MultiBattleType multiType)
 {
-    gBattleScripting.specialTrainerBattleType = SPECIAL_BATTLE_MULTI;
-    gMain.savedCallback = CB2_EndSpecialTrainerBattle;
+    MainCallback savedCallback = gMain.savedCallback;
+    bool8 started;
 
-    if (gSpecialVar_0x8005 & MULTI_BATTLE_2_VS_WILD) // Player + AI against wild mon
+    gBattleTypeFlags = BATTLE_TYPE_DOUBLE | BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER;
+    if (multiType != MULTI_BATTLE_2_VS_WILD)
     {
-        gBattleTypeFlags = BATTLE_TYPE_DOUBLE | BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER;
-    }
-    else if (gSpecialVar_0x8005 & MULTI_BATTLE_2_VS_1) // Player + AI against one trainer
-    {
-        TRAINER_BATTLE_PARAM.opponentB = 0xFFFF;
-        gBattleTypeFlags = BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER;
-    }
-    else // MULTI_BATTLE_2_VS_2
-    {
-        gBattleTypeFlags = BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_TWO_OPPONENTS | BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER;
+        gBattleTypeFlags |= BATTLE_TYPE_TRAINER;
+        if (multiType == MULTI_BATTLE_2_VS_2)
+            gBattleTypeFlags |= BATTLE_TYPE_TWO_OPPONENTS;
+        else
+            TRAINER_BATTLE_PARAM.opponentB = 0xFFFF;
     }
 
+    if (gSelectedOrderFromParty[0])
+    {
+        SavePlayerParty();
+        ReducePlayerPartyToSelectedMons();
+    }
     FillPartnerParty(gPartnerTrainerId);
-    if (gSpecialVar_0x8005 & MULTI_BATTLE_CHOOSE_MONS) // Skip mons restoring(done in the script)
-        gBattleScripting.specialTrainerBattleType = 0xFF;
 
-    if (gSpecialVar_0x8005 & MULTI_BATTLE_2_VS_WILD)
+    // The start task remembers this callback and refuses the battle if it changes, so set it first
+    gMain.savedCallback = CB2_EndMultiBattle;
+
+    if (multiType == MULTI_BATTLE_2_VS_WILD)
     {
-        { u64 queued = ADMG_BeginStateAccessCheck(); CreateBattleStartTask(GetWildBattleTransition(), 0); if (!ADMG_EndStateAccessCheck(queued)) return FALSE; }
-        IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
-        IncrementGameStat(GAME_STAT_WILD_BATTLES);
-        IncrementDailyWildBattles();
-        TryUpdateGymLeaderRematchFromWild();
-        return TRUE;
+        u64 queued = ADMG_BeginStateAccessCheck();
+        CreateBattleStartTask(GetWildBattleTransition(), 0);
+        started = ADMG_EndStateAccessCheck(queued);
+        if (started)
+        {
+            IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+            IncrementGameStat(GAME_STAT_WILD_BATTLES);
+            IncrementDailyWildBattles();
+            TryUpdateGymLeaderRematchFromWild();
+        }
     }
-    return DoTrainerBattle();
+    else
+    {
+        started = DoTrainerBattle();
+    }
+
+    if (!started)
+    {
+        GiveBackPartyAfterMultiBattle();
+        gMain.savedCallback = savedCallback;
+    }
+    return started;
+}
+
+static void GiveBackPartyAfterMultiBattle(void)
+{
+    if (gSelectedOrderFromParty[0])
+    {
+        for (u32 i = 0; i < PARTY_SIZE; i++)
+        {
+            if (gSelectedOrderFromParty[i])
+                SavePlayerPartyMon(gSelectedOrderFromParty[i] - 1, &gParties[B_TRAINER_PLAYER][i]);
+        }
+        LoadPlayerParty();
+        ClearSelectedPartyOrder();
+    }
+    else
+    {
+        // A script can save the party before the battle and load it afterwards, as the SDK's multi battle scripts do
+        for (u32 i = 0; i < PARTY_SIZE; i++)
+        {
+            if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE)
+                SavePlayerPartyMon(i, &gParties[B_TRAINER_PLAYER][i]);
+        }
+        // More than before if the player caught one
+        if (gPartiesCount[B_TRAINER_PLAYER] > *GetSavedPlayerPartyCount())
+            *GetSavedPlayerPartyCount() = gPartiesCount[B_TRAINER_PLAYER];
+    }
+}
+
+static void CB2_EndMultiBattle(void)
+{
+    GiveBackPartyAfterMultiBattle();
+    SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
 

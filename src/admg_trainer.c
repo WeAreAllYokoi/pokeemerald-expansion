@@ -7,7 +7,8 @@
 #include "admg_extended.h"
 
 _Static_assert(TRAINERS_COUNT_EMERALD <= MAX_TRAINERS_COUNT_EMERALD, "more trainers than MAX_TRAINERS_COUNT_EMERALD has defeat flags for");
-_Static_assert(FLAGS_COUNT <= ADMG_STATE_KANTO_NATIVE_FLAGS_FIRST, "the flags in flags.h run into Kanto's flags; see the note above TRAINERS_COUNT_EMERALD in opponents.h");
+_Static_assert(FLAGS_COUNT <= ADMG_STATE_KANTO_NATIVE_FLAGS_FIRST, "the flags in flags.h run into Kanto's flags");
+_Static_assert(VARS_END < ADMG_STATE_KANTO_NATIVE_VARS_FIRST, "the variables in vars.h run into Kanto's variables");
 _Static_assert(TRAINER_PARTNER(PARTNER_COUNT) <= ADMG_KANTO_TRAINER_FIRST, "the trainers and partners run into Kanto's trainers");
 
 const struct Trainer gADMG_AddedTrainers[DIFFICULTY_COUNT] = {0};

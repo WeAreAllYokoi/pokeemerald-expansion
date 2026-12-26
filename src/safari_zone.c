@@ -255,7 +255,7 @@ static struct Pokeblock *SafariZoneGetActivePokeblock(void)
 {
     GetPokeblockFeederWithinRange();
 
-    if (gSpecialVar_Result == 0xFFFF)
+    if (gSpecialVar_Result >= NUM_POKEBLOCK_FEEDERS) // -1 when no feeder is in range
         return NULL;
     else
         return &sPokeblockFeeders[gSpecialVar_Result].pokeblock;

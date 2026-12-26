@@ -1,13 +1,14 @@
 /* Generated from the reviewed trainer lock; source ownership is not current region. */
 #ifndef ADMG_TRAINER_IDS_H
 #define ADMG_TRAINER_IDS_H
+#include "constants/admg_state_ids.h"
 #define ADMG_KANTO_TRAINER_FIRST 0x0400
 #define ADMG_KANTO_TRAINER_LAST 0x06FF
 #define ADMG_KANTO_TRAINER_SLOTS 768
 #define ADMG_KANTO_TRAINERS_COUNT 624
 #define TRAINERS_COUNT_FRLG 624
 #define MAX_TRAINERS_COUNT_FRLG 768
-#define ADMG_KANTO_DEFEAT_FLAG_FIRST 0x0E60
+#define ADMG_KANTO_DEFEAT_FLAG_FIRST (ADMG_STATE_KANTO_NATIVE_FLAGS_FIRST + 0x500)
 #define ADMG_KANTO_DEFEAT_FLAG_COUNT 768
 /* Zero remains a placeholder; its native row is selected through an owned lookup. */
 #ifndef TRAINER_NONE
