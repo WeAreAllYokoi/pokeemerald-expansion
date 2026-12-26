@@ -1054,7 +1054,7 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .metatileNum = METATILE_Johto_General_Door_Hns,
         .tileset = &gTileset_Johto_General_Hns,
         .sound = DOOR_SOUND_NORMAL,
-        .size = DOOR_SIZE_1x2,
+        .size = DOOR_SIZE_1x1,
         .tiles = sDoorAnimTiles_JohtoGeneral,
         .palettes = sDoorAnimPalettes_JohtoGeneral
     },
@@ -1062,7 +1062,7 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .metatileNum = METATILE_Johto_General_Door_Sliding_Hns,
         .tileset = &gTileset_Johto_General_Hns,
         .sound = DOOR_SOUND_SLIDING,
-        .size = DOOR_SIZE_1x2,
+        .size = DOOR_SIZE_1x1,
         .tiles = sDoorAnimTiles_JohtoPokeCenter,
         .palettes = sDoorAnimPalettes_JohtoPokeCenter
     },
@@ -1070,7 +1070,7 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .metatileNum = METATILE_Johto_General_Door_Gym_Hns,
         .tileset = &gTileset_Johto_General_Hns,
         .sound = DOOR_SOUND_SLIDING,
-        .size = DOOR_SIZE_1x2,
+        .size = DOOR_SIZE_1x1,
         .tiles = sDoorAnimTiles_JohtoGym,
         .palettes = sDoorAnimPalettes_JohtoGym
     },
@@ -1078,7 +1078,7 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .metatileNum = METATILE_NewBarkTown_Door_Yellow_Hns,
         .tileset = &gTileset_NewBarkTown_Hns,
         .sound = DOOR_SOUND_NORMAL,
-        .size = DOOR_SIZE_1x2,
+        .size = DOOR_SIZE_1x1,
         .tiles = sDoorAnimTiles_NewBarkTownYellow,
         .palettes = sDoorAnimPalettes_NewBarkTownYellow
     },
@@ -1086,7 +1086,7 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .metatileNum = METATILE_NewBarkTown_Door_Red_Hns,
         .tileset = &gTileset_NewBarkTown_Hns,
         .sound = DOOR_SOUND_NORMAL,
-        .size = DOOR_SIZE_1x2,
+        .size = DOOR_SIZE_1x1,
         .tiles = sDoorAnimTiles_NewBarkTownRed,
         .palettes = sDoorAnimPalettes_NewBarkTownRed
     },
@@ -1094,7 +1094,7 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .metatileNum = METATILE_NewBarkTown_Door_Blue_Hns,
         .tileset = &gTileset_NewBarkTown_Hns,
         .sound = DOOR_SOUND_NORMAL,
-        .size = DOOR_SIZE_1x2,
+        .size = DOOR_SIZE_1x1,
         .tiles = sDoorAnimTiles_HnsCerulean,
         .palettes = sDoorAnimPalettes_NewBarkTownBlue
     },
@@ -1102,7 +1102,7 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .metatileNum = METATILE_CherrygroveCity_Door_Red_Hns,
         .tileset = &gTileset_CherrygroveCity_Hns,
         .sound = DOOR_SOUND_NORMAL,
-        .size = DOOR_SIZE_1x2,
+        .size = DOOR_SIZE_1x1,
         .tiles = sDoorAnimTiles_NewBarkTownRed,
         .palettes = sDoorAnimPalettes_CherrygroveRed
     },
@@ -1110,7 +1110,7 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .metatileNum = METATILE_VioletCity_Dojo_Door_Hns,
         .tileset = &gTileset_VioletCity_Hns,
         .sound = DOOR_SOUND_NORMAL,
-        .size = DOOR_SIZE_1x2,
+        .size = DOOR_SIZE_1x1,
         .tiles = sDoorAnimTiles_DojoDoor,
         .palettes = sDoorAnimPalettes_VioletDojo
     },
@@ -1118,7 +1118,7 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .metatileNum = METATILE_Johto_General_Door_Hns,
         .tileset = &gTileset_Johto_South_Hns,
         .sound = DOOR_SOUND_NORMAL,
-        .size = DOOR_SIZE_1x2,
+        .size = DOOR_SIZE_1x1,
         .tiles = sDoorAnimTiles_JohtoGeneral,
         .palettes = sDoorAnimPalettes_JohtoGeneral
     },
@@ -1126,7 +1126,7 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .metatileNum = METATILE_Johto_General_Door_Sliding_Hns,
         .tileset = &gTileset_Johto_South_Hns,
         .sound = DOOR_SOUND_SLIDING,
-        .size = DOOR_SIZE_1x2,
+        .size = DOOR_SIZE_1x1,
         .tiles = sDoorAnimTiles_JohtoPokeCenter,
         .palettes = sDoorAnimPalettes_JohtoPokeCenter
     },
@@ -1134,7 +1134,7 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .metatileNum = METATILE_Johto_General_Door_Gym_Hns,
         .tileset = &gTileset_Johto_South_Hns,
         .sound = DOOR_SOUND_SLIDING,
-        .size = DOOR_SIZE_1x2,
+        .size = DOOR_SIZE_1x1,
         .tiles = sDoorAnimTiles_JohtoGym,
         .palettes = sDoorAnimPalettes_JohtoGym
     },
