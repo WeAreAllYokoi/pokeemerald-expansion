@@ -73,6 +73,14 @@
               9
             ]
           }
+        },
+        {
+          "type": "hidden_mons",
+          "encounter_rates": [
+            60,
+            30,
+            10
+          ]
         }
       ],
       "encounters": [

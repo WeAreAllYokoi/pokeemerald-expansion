@@ -4,6 +4,7 @@
 - [What is the Time-Based Encounters feature?](#what-is-the-time-based-encounters-feature)
   - [Sounds rad, how do I add it to my romhack?](#sounds-rad-how-do-i-add-it-to-my-romhack)
   - [I've never added one by hand, but I want to!](#ive-never-added-one-by-hand-but-i-want-to)
+  - [Can I choose how rare each Pokémon is?](#can-i-choose-how-rare-each-pokémon-is)
   - [What are "supported suffixes?"](#what-are-supported-suffixes)
   - [That's a lot of manual editing.](#thats-a-lot-of-manual-editing)
   - [That's *still* a lot of editing.](#thats-still-a-lot-of-editing)
@@ -368,6 +369,30 @@ Okay, we have it duplicated. We leave the value for "map": the same as the origi
 ```
 And there we go! It has the `_Night` suffix, has Spiky Eared Pichu right up at the top of the list, has a couple of fishing encounters, and will jumpscare us with about a 20% chance every time we break a rock with rock smash. That's what the `encounter_rate` line means, by the way- the overall percentage you have of encountering *any* of the Pokémon listed.
 Congrats! You've just created a brand new encounter group, set its time, and adjusted the encounters! I'd highly recommend doing this [with Porymap](https://huderlem.github.io/porymap/manual/editing-wild-encounters.html)- the interface is very useful for editing maps, including wild encounters!
+
+### Can I choose how rare each Pokémon is?
+Yes! By default, a Pokémon's place in the list decides its chance, and every list has a set length: 12 for land, 5 for surfing and for Rock Smash, 10 for fishing and 3 for hidden Pokémon. Give the Pokémon in a list a `"chance"`, and the list can have as many as you like, up to 64:
+
+```json
+"land_mons": {
+  "encounter_rate": 20,
+  "mons": [
+    { "min_level": 13, "max_level": 14, "species": "SPECIES_ODDISH", "chance": 60 },
+    { "min_level": 13, "max_level": 14, "species": "SPECIES_POOCHYENA", "chance": 37.5 },
+    { "min_level": 13, "max_level": 13, "species": "SPECIES_EEVEE", "chance": 2.5 }
+  ]
+}
+```
+
+- Every Pokémon in the list needs a chance, and they have to add up to 100.
+- Chances have at most two decimals, so the rarest a Pokémon can be is `0.01`.
+- The order doesn't matter.
+- In `fishing_mons`, each Pokémon also says which rod catches it: `"rod": "old_rod"`, `"good_rod"` or `"super_rod"`. The chances of each rod add up to 100, and the 64 are for all three rods together.
+
+If something doesn't add up, the build stops and names the map and the list. Lists without a `"chance"` work as they always have, and the DexNav scrolls when a list doesn't fit on its screen.
+
+> **NOTE**: Porymap 6.3.1 opens these lists and keeps your chances and rods when it saves, but it doesn't show them, so type them in the file. The percentages it shows are the default ones. It also names the rods by row, so put extra fishing Pokémon after the first ten if you want its names for those ten to stay right. When a list is shorter than the default length, Porymap fills it up with `SPECIES_NONE`. The build skips those. Copy and Paste in Porymap keep only the default number of Pokémon, so copy longer lists in the file.
+
 
 ### What are "supported suffixes?"
 Vanilla Pokémon games usually work with 4 different times of day:

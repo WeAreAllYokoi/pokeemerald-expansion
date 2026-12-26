@@ -1754,16 +1754,18 @@ static void PopulateSpeciesFromTrainerLocation(int matchCallId, u8 *destStr)
         numSpecies = 0;
         if (gWildMonHeaders[i].encounterTypes[timeOfDay].landMonsInfo)
         {
-            slot = GetLandEncounterSlotForMatchCall();
-            species[numSpecies] = gWildMonHeaders[i].encounterTypes[timeOfDay].landMonsInfo->wildPokemon[slot].species;
+            const struct WildPokemonInfo *landMonsInfo = gWildMonHeaders[i].encounterTypes[timeOfDay].landMonsInfo;
+            slot = ChooseWildMonIndexForMatchCall(landMonsInfo, WILD_AREA_LAND);
+            species[numSpecies] = landMonsInfo->wildPokemon[slot].species;
             numSpecies++;
         }
 
         timeOfDay = GetTimeOfDayForEncounters(i, WILD_AREA_WATER);
         if (gWildMonHeaders[i].encounterTypes[timeOfDay].waterMonsInfo)
         {
-            slot = GetWaterEncounterSlotForMatchCall();
-            species[numSpecies] = gWildMonHeaders[i].encounterTypes[timeOfDay].waterMonsInfo->wildPokemon[slot].species;
+            const struct WildPokemonInfo *waterMonsInfo = gWildMonHeaders[i].encounterTypes[timeOfDay].waterMonsInfo;
+            slot = ChooseWildMonIndexForMatchCall(waterMonsInfo, WILD_AREA_WATER);
+            species[numSpecies] = waterMonsInfo->wildPokemon[slot].species;
             numSpecies++;
         }
 
