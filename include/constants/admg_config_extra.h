@@ -444,6 +444,7 @@
     F(OW_DISABLE_POKEFEEDERS, 1) \
     F(OW_DROUGHT_DARK_AT_NIGHT, 1) \
     F(OW_LIGHTNING_SOFT, 1) \
+    F(OW_NIGHT_BRIGHTNESS, 100) \
 
 #define ADMG_CONFIG_EXTRA_TAG(_name, _maximum) CONFIG_##_name,
 
@@ -897,6 +898,7 @@ enum ADMG_ConfigExtraTag
 #define ADMG_CONFIG_EXTRA_MAX_OW_DISABLE_POKEFEEDERS (1)
 #define ADMG_CONFIG_EXTRA_MAX_OW_DROUGHT_DARK_AT_NIGHT (1)
 #define ADMG_CONFIG_EXTRA_MAX_OW_LIGHTNING_SOFT (1)
+#define ADMG_CONFIG_EXTRA_MAX_OW_NIGHT_BRIGHTNESS (100)
 
 // Battle and event scripts need numeric tags because the assembler can't read the enum
 // config_changes.c checks each value against its CONFIG_<name> tag
@@ -1339,5 +1341,6 @@ enum ADMG_ConfigExtraTag
 #define ADMG_CONFIG_TAG_OW_DISABLE_POKEFEEDERS 0x11B4
 #define ADMG_CONFIG_TAG_OW_DROUGHT_DARK_AT_NIGHT 0x11B5
 #define ADMG_CONFIG_TAG_OW_LIGHTNING_SOFT 0x11B6
+#define ADMG_CONFIG_TAG_OW_NIGHT_BRIGHTNESS 0x11B7
 
 #endif
