@@ -1200,6 +1200,8 @@ const struct ADMG_AddedMapSection *GetAddedMapSection(mapsec_u16_t mapSecId)
 
 const struct RegionMapLocation *GetRegionMapLocation(mapsec_u16_t mapSecId)
 {
+    if (IsRegionMapSec(mapSecId))
+        return &gRegionMapSections[mapSecId - FIRST_REGION_MAPSEC];
     if (mapSecId >= FIRST_ADDED_MAPSEC)
         return GetAddedMapSection(mapSecId) != NULL ? &GetAddedMapSection(mapSecId)->location : &sNoMapSection;
     return &gRegionMapEntries[mapSecId];
@@ -1207,7 +1209,7 @@ const struct RegionMapLocation *GetRegionMapLocation(mapsec_u16_t mapSecId)
 
 bool32 IsMapSecNamed(mapsec_u16_t mapSecId)
 {
-    return mapSecId < MAPSEC_NONE || GetAddedMapSection(mapSecId) != NULL;
+    return mapSecId < MAPSEC_NONE || IsRegionMapSec(mapSecId) || GetAddedMapSection(mapSecId) != NULL;
 }
 
 enum RegionMapType GetRegionMapType(u32 mapSecId)
@@ -2639,14 +2641,15 @@ u32 FilterFlyDestination(struct RegionMap* regionMap)
     case MAPSEC_EVER_GRANDE_CITY:
         return (FlagGet(FLAG_LANDMARK_POKEMON_LEAGUE) && regionMap->posWithinMapSec == 0 ? HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE : HEAL_LOCATION_EVER_GRANDE_CITY);
     default:
-        if (regionMap->mapSecId >= FIRST_ADDED_MAPSEC)
+        if (GetAddedRegionFlyPlace(regionMap->mapSecId) != NULL)
+            return GetAddedRegionFlyPlace(regionMap->mapSecId)->healLocation;
+        if (regionMap->mapSecId >= FIRST_ADDED_MAPSEC && regionMap->mapSecId <= LAST_ADDED_MAPSEC)
         {
             const struct ADMG_AddedMapSection *added = GetAddedMapSection(regionMap->mapSecId);
             return added != NULL && added->healLocation != HEAL_LOCATION_NONE ? added->healLocation : WARP_ID_NONE;
         }
-        if (GetAddedRegionFlyPlace(regionMap->mapSecId) != NULL)
-            return GetAddedRegionFlyPlace(regionMap->mapSecId)->healLocation;
-        if (sMapHealLocations[regionMap->mapSecId].healLocation != HEAL_LOCATION_NONE)
+        if (regionMap->mapSecId < ARRAY_COUNT(sMapHealLocations)
+         && sMapHealLocations[regionMap->mapSecId].healLocation != HEAL_LOCATION_NONE)
             return sMapHealLocations[regionMap->mapSecId].healLocation;
         else
             return WARP_ID_NONE;
@@ -2661,6 +2664,6 @@ void SetFlyDestination(struct RegionMap* regionMap)
         SetWarpDestinationToHealLocation(flyDestination);
     else if (GetAddedMapSection(regionMap->mapSecId) != NULL)
         SetWarpDestinationToMapWarp(GetAddedMapSection(regionMap->mapSecId)->flyMap, WARP_ID_NONE);
-    else
+    else if (regionMap->mapSecId < ARRAY_COUNT(sMapHealLocations))
         SetWarpDestinationToMapWarp(sMapHealLocations[regionMap->mapSecId].map, WARP_ID_NONE);
 }

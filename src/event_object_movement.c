@@ -3382,7 +3382,8 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u32 graphicsId)
      && gADMG_AddedObjectEventGraphics[graphicsId - FIRST_ADDED_OBJ_EVENT_GFX] != NULL)
         return gADMG_AddedObjectEventGraphics[graphicsId - FIRST_ADDED_OBJ_EVENT_GFX];
 
-    if (graphicsId >= NUM_OBJ_EVENT_GFX)
+    // The dynamic IDs, and any ID between them and the graphics before them, have no graphics of their own
+    if (graphicsId >= NUM_OBJ_EVENT_GFX || gObjectEventGraphicsInfoPointers[graphicsId] == NULL)
         graphicsId = OBJ_EVENT_GFX_NINJA_BOY;
 
     playerCharacter = ADMG_GetPlayerCharacterGraphicsInfo(graphicsId);

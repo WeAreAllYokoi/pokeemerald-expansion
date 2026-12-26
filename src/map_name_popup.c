@@ -677,7 +677,7 @@ static void LoadMapNamePopUpWindowBg(void)
 
     if (regionMapSectionId >= FIRST_ADDED_MAPSEC)
     {
-        regionMapSectionId = 0; // an added section's theme is in its row
+        regionMapSectionId = 0; // an added section's theme is in its row, and a region's sections use the first theme
     }
     else if (regionMapSectionId >= KANTO_MAPSEC_START)
     {

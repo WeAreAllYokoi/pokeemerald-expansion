@@ -2,19 +2,36 @@
 #ifndef GUARD_CONSTANTS_REGION_MAP_SECTIONS_H
 #define GUARD_CONSTANTS_REGION_MAP_SECTIONS_H
 
+// Sections with a "region" start above every section a mod can add (LAST_ADDED_MAPSEC), so adding one never moves the
+// game's own. At the end of the list it moves no other.
+#define FIRST_REGION_MAPSEC        0x1000
+
+// A saved Pokémon keeps the number of the place it was met, so a section's number can't change once players have saves.
 enum {
 ## for map_section in map_sections
+{% if not existsIn(map_section, "region") %}
     {{ map_section.id }},
+{% endif %}
 ## endfor
     MAPSEC_NONE,
-    MAPSEC_COUNT
+    MAPSEC_COUNT,
+
+    // The sections with a "region" in region_map_sections.json
+    BEFORE_REGION_MAPSECS = FIRST_REGION_MAPSEC - 1,
+## for map_section in map_sections
+{% if existsIn(map_section, "region") %}
+    {{ map_section.id }},
+{% endif %}
+## endfor
+    REGION_MAPSECS_END
 };
+#define REGION_MAPSECS_COUNT       (REGION_MAPSECS_END - FIRST_REGION_MAPSEC)
 
 // Special location IDs that use the same value space as MAPSECs.
-// They sit right below FIRST_ADDED_MAPSEC, leaving the numbers under them to the sections in region_map_sections.json.
-#define METLOC_SPECIAL_EGG         0x3FD
-#define METLOC_IN_GAME_TRADE       0x3FE
-#define METLOC_FATEFUL_ENCOUNTER   0x3FF
+// They sit right below FIRST_ADDED_MAPSEC, leaving the numbers under them to the sections without a "region".
+#define METLOC_SPECIAL_EGG         0xFD
+#define METLOC_IN_GAME_TRADE       0xFE
+#define METLOC_FATEFUL_ENCOUNTER   0xFF
 
 #define KANTO_MAPSEC_START  MAPSEC_PALLET_TOWN
 #define KANTO_MAPSEC_END    MAPSEC_SPECIAL_AREA

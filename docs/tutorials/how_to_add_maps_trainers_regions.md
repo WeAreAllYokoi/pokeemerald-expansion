@@ -42,7 +42,10 @@ A map's region comes from its place on the region map, called its map section. T
 Pokémon evolves differently by region. The map's name shows as usual. The region map shows Hoenn until you
 [give the region its own](#give-a-region-badges-a-pokédex-and-a-map).
 
-There's room for about 800 more sections. The build stops if you add too many.
+Give a section in Hoenn or Kanto a region too, `"REGION_HOENN"` or `"REGION_KANTO"`. Sections with a region are numbered
+apart from the game's own and from those that mods add, so a new one doesn't move the others. There's room for more than
+12,000, and for only 43 more without a region. The build stops if you add too many. In Emerald's own style, the sign that
+shows the map's name is always the wooden one for these sections.
 
 ## Give a region a story of its own
 
@@ -274,7 +277,10 @@ Raising `FLAGS_COUNT` or `MAX_TRAINERS_COUNT_EMERALD` changes where the save kee
 change can load with the wrong flags and variables. Decide how much room you need before players start.
 
 A save also keeps maps, layouts and map sections by their place in their lists. Once players have saves, add new ones
-only at the end of a list, and don't remove or reorder the others.
+only at the end of a list, and don't remove or reorder the others. Give each new map section a `"region"`.
+
+It keeps the graphics of every character on the player's map by number as well. In `include/constants/event_objects.h`, add
+new ones right before `NUM_OBJ_EVENT_GFX`.
 
 ## If the build stops
 
@@ -285,7 +291,9 @@ only at the end of a list, and don't remove or reorder the others.
 | `redeclaration of enumerator 'MAP_`, or `MAP_` ... `is already defined` | Give the copied map an `id` of its own |
 | Another `symbol` ... `is already defined` | Rename the labels in the copied `scripts.inc`, or remove its second include |
 | `has a region that include/constants/regions.h doesn't list` | Check the spelling of the region |
-| `has more map sections than fit` | Remove some map sections |
+| `has more map sections without a region than fit` | Give the ones you added a `"region"` |
+| `has more map sections with a region than fit` | Remove some map sections |
+| `objectGraphicsReachDynamicGraphics` | Move the graphics you added to right before `NUM_OBJ_EVENT_GFX` |
 | `trainers past TRAINERS_COUNT_EMERALD` | Raise the count to the number it gives |
 | `more trainers than MAX_TRAINERS_COUNT_EMERALD` | Raise that number |
 | `the names of Kanto trainers` | Rename your trainer |

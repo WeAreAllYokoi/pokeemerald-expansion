@@ -1285,6 +1285,8 @@ static u16 GetNightMusicFromTrack(u16 track)
 {
     if (GetTimeOfDay() != TIME_NIGHT)
         return track;
+    if (track < START_MUS || track > END_MUS)
+        return track; // Such as MUS_NONE, which isn't in the table
     if (sNightMusicTable[track - START_MUS] >= START_MUS && sNightMusicTable[track - START_MUS] <= END_MUS)
         return sNightMusicTable[track - START_MUS];
     return track;

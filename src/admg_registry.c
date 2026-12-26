@@ -26,6 +26,10 @@ STATIC_ASSERT(LAST_ADDED_TRAINER_PIC < TAG_NONE, addedTrainerPicsHaveATag);
 STATIC_ASSERT((LAST_ADDED_SPECIES & ~OBJ_EVENT_MON_SPECIES_MASK) == 0, addedSpeciesFitGraphicsIds);
 STATIC_ASSERT(LAST_ADDED_ITEM < VARS_START && LAST_ADDED_MOVE < VARS_START, addedIdsAreNoVariables);
 
+// Graphics added before the dynamic IDs could reach their numbers
+STATIC_ASSERT(NUM_OBJ_EVENT_GFX_BEFORE_VARS < OBJ_EVENT_GFX_VARS, objectGraphicsReachDynamicGraphics);
+STATIC_ASSERT(NUM_OBJ_EVENT_GFX <= FIRST_ADDED_OBJ_EVENT_GFX, builtInObjectGraphicsReachFirstAddedObjectGraphics);
+
 u32 ADMG_RandomSpecies(u32 first, u32 baseEnd)
 {
     // Combine the requested base range with the added species range

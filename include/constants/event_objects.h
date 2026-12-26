@@ -413,6 +413,30 @@ enum
     OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG,
     OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG,
     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
+    NUM_OBJ_EVENT_GFX_BEFORE_VARS,
+
+    // The dynamic graphics IDs: each shows the graphics whose ID is in its VAR_OBJ_GFX_ID_X variable
+    // More info about them in include/constants/vars.h
+    // A save keeps the graphics ID of each character on the player's map, so these stay where they are and new graphics
+    // go after them
+    OBJ_EVENT_GFX_VARS = 389,
+    OBJ_EVENT_GFX_VAR_0 = OBJ_EVENT_GFX_VARS,
+    OBJ_EVENT_GFX_VAR_1,
+    OBJ_EVENT_GFX_VAR_2,
+    OBJ_EVENT_GFX_VAR_3,
+    OBJ_EVENT_GFX_VAR_4,
+    OBJ_EVENT_GFX_VAR_5,
+    OBJ_EVENT_GFX_VAR_6,
+    OBJ_EVENT_GFX_VAR_7,
+    OBJ_EVENT_GFX_VAR_8,
+    OBJ_EVENT_GFX_VAR_9,
+    OBJ_EVENT_GFX_VAR_A,
+    OBJ_EVENT_GFX_VAR_B,
+    OBJ_EVENT_GFX_VAR_C,
+    OBJ_EVENT_GFX_VAR_D,
+    OBJ_EVENT_GFX_VAR_E,
+    OBJ_EVENT_GFX_VAR_F,
+
     OBJ_EVENT_GFX_FAT_MAN_HNS,
     OBJ_EVENT_GFX_LASS_HNS,
     OBJ_EVENT_GFX_LITTLE_BOY_HNS,
@@ -479,31 +503,8 @@ enum
 // #define OBJ_EVENT_GFX_MEW OBJ_EVENT_GFX_NINJA_BOY
 // #define OBJ_EVENT_GFX_LUGIA OBJ_EVENT_GFX_NINJA_BOY
 
-// NOTE: The maximum amount of object events has been expanded from 255 to 65535.
-// Since dynamic graphics ids still require at least 16 free values, the actual limit
-// is 65519, but even considering follower Pokémon, this should be more than enough :)
-
-
-// These are dynamic object gfx ids.
-// They correspond with the values of the VAR_OBJ_GFX_ID_X vars.
-// More info about them in include/constants/vars.h
-#define OBJ_EVENT_GFX_VARS   (NUM_OBJ_EVENT_GFX + 1)
-#define OBJ_EVENT_GFX_VAR_0  (OBJ_EVENT_GFX_VARS + 0x0)
-#define OBJ_EVENT_GFX_VAR_1  (OBJ_EVENT_GFX_VARS + 0x1)
-#define OBJ_EVENT_GFX_VAR_2  (OBJ_EVENT_GFX_VARS + 0x2)
-#define OBJ_EVENT_GFX_VAR_3  (OBJ_EVENT_GFX_VARS + 0x3)
-#define OBJ_EVENT_GFX_VAR_4  (OBJ_EVENT_GFX_VARS + 0x4)
-#define OBJ_EVENT_GFX_VAR_5  (OBJ_EVENT_GFX_VARS + 0x5)
-#define OBJ_EVENT_GFX_VAR_6  (OBJ_EVENT_GFX_VARS + 0x6)
-#define OBJ_EVENT_GFX_VAR_7  (OBJ_EVENT_GFX_VARS + 0x7)
-#define OBJ_EVENT_GFX_VAR_8  (OBJ_EVENT_GFX_VARS + 0x8)
-#define OBJ_EVENT_GFX_VAR_9  (OBJ_EVENT_GFX_VARS + 0x9)
-#define OBJ_EVENT_GFX_VAR_A  (OBJ_EVENT_GFX_VARS + 0xA)
-#define OBJ_EVENT_GFX_VAR_B  (OBJ_EVENT_GFX_VARS + 0xB)
-#define OBJ_EVENT_GFX_VAR_C  (OBJ_EVENT_GFX_VARS + 0xC)
-#define OBJ_EVENT_GFX_VAR_D  (OBJ_EVENT_GFX_VARS + 0xD)
-#define OBJ_EVENT_GFX_VAR_E  (OBJ_EVENT_GFX_VARS + 0xE)
-#define OBJ_EVENT_GFX_VAR_F  (OBJ_EVENT_GFX_VARS + 0xF)
+// NOTE: The maximum amount of object events has been expanded from 255. Graphics that mods add start at
+// FIRST_ADDED_OBJ_EVENT_GFX, so NUM_OBJ_EVENT_GFX can't pass it.
 
 // Don't use (1u << 15) to avoid conflict with BLEND_IMMUNE_FLAG.
 #define OBJ_EVENT_MON               (1u << 14)

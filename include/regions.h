@@ -5,16 +5,23 @@
 #include "constants/regions.h"
 
 enum KantoSubRegion GetKantoSubregion(u32 mapSecId);
-extern const u8 gMapSectionRegions[];
-// The region of an added section (FIRST_ADDED_MAPSEC and up): its row's, or Hoenn.
+// The region of each section from FIRST_REGION_MAPSEC
+extern const u8 gRegionMapSectionRegions[];
+
+SHARED_INLINE bool32 IsRegionMapSec(u32 sectionId)
+{
+    return sectionId >= FIRST_REGION_MAPSEC && sectionId < REGION_MAPSECS_END;
+}
+
+// The region of an added section (FIRST_ADDED_MAPSEC to LAST_ADDED_MAPSEC): its row's, or Hoenn.
 enum Region GetAddedMapSecRegion(u32 mapSecId);
 
 SHARED_INLINE enum Region GetRegionForSectionId(u32 sectionId)
 {
+    if (IsRegionMapSec(sectionId))
+        return gRegionMapSectionRegions[sectionId - FIRST_REGION_MAPSEC];
     if (sectionId >= FIRST_ADDED_MAPSEC)
         return GetAddedMapSecRegion(sectionId);
-    if (sectionId < MAPSEC_COUNT && gMapSectionRegions[sectionId] != REGION_NONE)
-        return gMapSectionRegions[sectionId];
     if (sectionId >= KANTO_MAPSEC_START && sectionId < MAPSEC_SPECIAL_AREA)
         return REGION_KANTO;
     return REGION_HOENN;

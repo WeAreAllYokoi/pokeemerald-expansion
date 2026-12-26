@@ -7,6 +7,7 @@
 #include "berry.h"
 #include "data.h"
 #include "event_data.h"
+#include "event_object_movement.h"
 #include "field_move.h"
 #include "item.h"
 #include "overworld.h"
@@ -16,6 +17,7 @@
 #include "string_util.h"
 #include "constants/berry.h"
 #include "constants/characters.h"
+#include "constants/event_objects.h"
 #include "constants/flags.h"
 #include "constants/heal_locations.h"
 #include "constants/items.h"
@@ -168,6 +170,34 @@ TEST("A new day clears only an added region's daily flags")
     EXPECT(!FlagGet(FLAG_TEST_REGION_DAILY));
     EXPECT(!FlagGet(ADMG_REGION_DAILY_FLAG(ADMG_TEST_REGION_SLOT, ADMG_REGION_DAILY_FLAGS - 1)));
     EXPECT(FlagGet(FLAG_TEST_REGION_HIDE_RIVAL));
+}
+
+TEST("A region's places have numbers apart from the game's own and from mods'")
+{
+    EXPECT_EQ(MAPSEC_NONE, 209);
+    EXPECT_EQ(METLOC_SPECIAL_EGG, 253);
+    EXPECT_EQ(METLOC_FATEFUL_ENCOUNTER, 255);
+    EXPECT_EQ(FIRST_ADDED_MAPSEC, 256);
+    EXPECT_EQ(MAPSEC_NEW_BARK_TOWN, FIRST_REGION_MAPSEC);
+    EXPECT_EQ(GetRegionForSectionId(MAPSEC_NEW_BARK_TOWN), REGION_JOHTO);
+    EXPECT_EQ(GetRegionForSectionId(MAPSEC_ROUTE_33), REGION_JOHTO);
+    EXPECT_EQ(GetRegionForSectionId(MAPSEC_PALLET_TOWN), REGION_KANTO);
+    EXPECT_EQ(GetRegionForSectionId(MAPSEC_NONE), REGION_HOENN);
+    EXPECT(IsMapSecNamed(MAPSEC_NEW_BARK_TOWN));
+    EXPECT(!IsMapSecNamed(MAPSEC_NONE));
+    EXPECT(!IsMapSecNamed(LAST_ADDED_MAPSEC));
+    EXPECT(!IsMapSecNamed(REGION_MAPSECS_END));
+    EXPECT_EQ(GetRegionMapLocation(MAPSEC_NEW_BARK_TOWN)->x, 19);
+}
+
+TEST("The dynamic graphics IDs keep their numbers and have no graphics of their own")
+{
+    EXPECT_EQ(OBJ_EVENT_GFX_VAR_0, 389);
+    EXPECT_EQ(OBJ_EVENT_GFX_VAR_F, 404);
+    VarSet(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SILVER_HNS);
+    EXPECT_EQ(GetObjectEventGraphicsInfo(OBJ_EVENT_GFX_VAR_0), GetObjectEventGraphicsInfo(OBJ_EVENT_GFX_SILVER_HNS));
+    VarSet(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_VAR_1);
+    EXPECT_EQ(GetObjectEventGraphicsInfo(OBJ_EVENT_GFX_VAR_0), GetObjectEventGraphicsInfo(OBJ_EVENT_GFX_NINJA_BOY));
 }
 
 TEST("Every flag and variable of the added regions has storage of its own")

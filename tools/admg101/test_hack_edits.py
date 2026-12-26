@@ -209,25 +209,40 @@ class HackEdits(unittest.TestCase):
         self.edit_json(f"{folder}/region_map_sections.json", lambda data: data["map_sections"].append(section))
         names = [f"{folder}/region_map_sections.json", f"{folder}/region_map_sections.json.txt", "entries.h"]
         subprocess.run([str(JSONPROC), *names], cwd=self.tree, check=True)
-        regions = self.text("entries.h").split("gMapSectionRegions[MAPSEC_COUNT]")[1].split("};")[0]
+        regions = self.text("entries.h").split("gRegionMapSectionRegions[REGION_MAPSECS_COUNT]")[1].split("};")[0]
         listed = [line.strip() for line in regions.splitlines() if "[" in line]
-        self.assertEqual(listed.count("[MAPSEC_NEW] = REGION_JOHTO,"), 1)
+        self.assertEqual(listed.count("[MAPSEC_NEW - FIRST_REGION_MAPSEC] = REGION_JOHTO,"), 1)
         # Hoenn's and Kanto's sections have no region of their own in the file, so they aren't listed
         self.assertFalse([line for line in listed if "MAPSEC_LITTLEROOT_TOWN" in line or "MAPSEC_PALLET_TOWN" in line])
 
     @unittest.skipUnless(JSONPROC.exists(), "jsonproc isn't built")
-    def test_map_sections_past_the_first_256(self):
+    def test_a_new_map_section_moves_no_other(self):
+        before = self.section_lists()
+        added = [{"id": f"MAPSEC_NEW_{number}", "name": f"NEW {number}", "region": "REGION_HOENN"} for number in range(300)]
+        path = "src/data/region_map/region_map_sections.json"
+        # Between two of the game's own sections, where one without a region would move all the sections after it
+        self.edit_json(path, lambda data: data["map_sections"].insert(1, added[0]))
+        self.assertEqual(self.section_lists()[0], before[0])
+        self.edit_json(path, lambda data: data["map_sections"].pop(1))
+        self.edit_json(path, lambda data: data["map_sections"].extend(added))
+        base, regions = self.section_lists()
+        self.assertEqual(base, before[0])
+        self.assertEqual(regions[: len(before[1])], before[1])
+        self.assertEqual(regions[len(before[1]) :], [section["id"] for section in added])
+
+    @unittest.skipUnless(JSONPROC.exists(), "jsonproc isn't built")
+    def test_the_games_own_map_sections_keep_their_numbers(self):
+        base = self.section_lists()[0]
+        self.assertEqual((base[0], base[208], base.index("MAPSEC_NONE")), ("MAPSEC_LITTLEROOT_TOWN", "MAPSEC_TRAINER_HILL", 209))
+
+    def section_lists(self):
+        """The map sections of the generated header in order: the game's own with MAPSEC_NONE, then the regions'."""
         folder = "src/data/region_map"
-        added = [{"id": f"MAPSEC_NEW_{number}", "name": f"NEW {number}"} for number in range(300)]
-        self.edit_json(f"{folder}/region_map_sections.json", lambda data: data["map_sections"].extend(added))
-        template = f"{folder}/region_map_sections.constants.json.txt"
-        names = [f"{folder}/region_map_sections.json", template, "sections.h"]
+        names = [f"{folder}/region_map_sections.json", f"{folder}/region_map_sections.constants.json.txt", "sections.h"]
         subprocess.run([str(JSONPROC), *names], cwd=self.tree, check=True)
-        header = self.text("sections.h")
-        sections = re.findall(r"^    (MAPSEC_\w+)", header, re.MULTILINE)
-        special = [int(number, 16) for number in re.findall(r"#define METLOC_\w+\s+(0x\w+)", header)]
-        self.assertGreater(sections.index("MAPSEC_NEW_299"), 0xFF)
-        self.assertLess(sections.index("MAPSEC_NONE"), min(special), "a section shares a met location's number")
+        sections = re.findall(r"^    (MAPSEC_\w+),$", self.text("sections.h"), re.MULTILINE)
+        count = sections.index("MAPSEC_COUNT")
+        return sections[:count], sections[count + 1 :]
 
     def rewrite_pallet_town(self, line):
         script = "tools/admg101/rewrite_state_operands.py"

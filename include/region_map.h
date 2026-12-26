@@ -148,8 +148,10 @@ u32 FilterFlyDestination(struct RegionMap* regionMap);
 void SetFlyDestination(struct RegionMap* regionMap);
 
 extern const struct RegionMapLocation gRegionMapEntries[];
+// The sections with a "region" in region_map_sections.json, from FIRST_REGION_MAPSEC
+extern const struct RegionMapLocation gRegionMapSections[];
 
-// A region map section added at run time (FIRST_ADDED_MAPSEC and up).
+// A region map section added at run time (FIRST_ADDED_MAPSEC to LAST_ADDED_MAPSEC).
 struct ADMG_AddedMapSection
 {
     struct RegionMapLocation location; // name, and x, y, width, height on its region map (width 0: not on the map)
@@ -164,11 +166,11 @@ struct ADMG_AddedMapSection
 
 extern const struct ADMG_AddedMapSection gADMG_AddedMapSections[];
 
-// A section's row: a base section's, or an added one's. Base sections read exactly as before.
+// A section's row: a base section's, a region's or an added one's.
 const struct RegionMapLocation *GetRegionMapLocation(mapsec_u16_t mapSecId);
 // An added section's row, or NULL for a base or unregistered section.
 const struct ADMG_AddedMapSection *GetAddedMapSection(mapsec_u16_t mapSecId);
-// A section with a name: below MAPSEC_NONE, or a registered added section.
+// A section with a name: below MAPSEC_NONE, a region's, or a registered added section.
 bool32 IsMapSecNamed(mapsec_u16_t mapSecId);
 extern const struct RegionMapInfo gRegionMapInfos[];
 // Any region map's art, an added region's too
