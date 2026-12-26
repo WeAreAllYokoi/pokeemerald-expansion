@@ -2389,6 +2389,53 @@ static void MoveCursorSideways(s32 direction)
     }
 }
 
+// A new press always moves the cursor. A held button stops where the next move would leave the list, or go round to the
+// other end of the list or, on land, of the row.
+static bool32 ShouldMoveCursor(u32 button)
+{
+    enum DexNavListIds listId = DEXNAV_LIST_LAND;
+    u32 row = sDexNavUiDataPtr->cursorRow;
+    u32 col = sDexNavUiDataPtr->cursorCol;
+    u32 scroll, maxScroll;
+
+    if (JOY_NEW(button))
+        return TRUE;
+    if (!JOY_REPEAT(button))
+        return FALSE;
+
+    if (row == ROW_WATER)
+        listId = DEXNAV_LIST_WATER;
+    else if (row == ROW_HIDDEN)
+        listId = DEXNAV_LIST_HIDDEN;
+    scroll = sDexNavUiDataPtr->lists[listId].scroll;
+    maxScroll = GetListMaxScroll(listId);
+
+    if (listId == DEXNAV_LIST_LAND)
+    {
+        switch (button)
+        {
+        case DPAD_UP:
+            return row != ROW_LAND_TOP || scroll != 0;
+        case DPAD_DOWN:
+            return row != ROW_LAND_BOT || scroll != maxScroll;
+        case DPAD_LEFT:
+            return col != 0;
+        default:
+            return col != COL_LAND_MAX;
+        }
+    }
+
+    switch (button)
+    {
+    case DPAD_LEFT:
+        return col != 0 || scroll != 0;
+    case DPAD_RIGHT:
+        return col != sDexNavListLayouts[listId].columns - 1 || scroll != maxScroll;
+    default:
+        return FALSE;
+    }
+}
+
 static void Task_DexNavMain(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -2404,7 +2451,7 @@ static void Task_DexNavMain(u8 taskId)
         BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB_BLACK);
         task->func = Task_DexNavFadeAndExit;
     }
-    else if (JOY_NEW(DPAD_UP))
+    else if (ShouldMoveCursor(DPAD_UP))
     {
         if (sDexNavUiDataPtr->cursorRow == ROW_WATER)
         {
@@ -2427,7 +2474,7 @@ static void Task_DexNavMain(u8 taskId)
         PlaySE(SE_RG_BAG_CURSOR);
         UpdateCursorPosition();
     }
-    else if (JOY_NEW(DPAD_DOWN))
+    else if (ShouldMoveCursor(DPAD_DOWN))
     {
         if (sDexNavUiDataPtr->cursorRow == ROW_HIDDEN)
         {
@@ -2452,9 +2499,15 @@ static void Task_DexNavMain(u8 taskId)
         PlaySE(SE_RG_BAG_CURSOR);
         UpdateCursorPosition();
     }
-    else if (JOY_NEW(DPAD_LEFT) || JOY_NEW(DPAD_RIGHT))
+    else if (ShouldMoveCursor(DPAD_LEFT))
     {
-        MoveCursorSideways(JOY_NEW(DPAD_LEFT) ? -1 : 1);
+        MoveCursorSideways(-1);
+        PlaySE(SE_RG_BAG_CURSOR);
+        UpdateCursorPosition();
+    }
+    else if (ShouldMoveCursor(DPAD_RIGHT))
+    {
+        MoveCursorSideways(1);
         PlaySE(SE_RG_BAG_CURSOR);
         UpdateCursorPosition();
     }
