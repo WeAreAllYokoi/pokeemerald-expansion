@@ -274,6 +274,28 @@ static const u8 sDoorAnimPalettes_NewBarkTownBlue[] = {7, 7, 7, 7, 7, 7, 7, 7};
 static const u8 sDoorAnimTiles_DojoDoor[] = INCGFX_U8("graphics/door_anims/dojo_door_hns.png", ".4bpp");
 static const u8 sDoorAnimPalettes_CherrygroveRed[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_VioletDojo[] = {12, 12, 12, 12, 12, 12, 12, 12};
+static const u8 sDoorAnimTiles_Goldenrod[] = INCGFX_U8("graphics/door_anims/goldenrod_hns.png", ".4bpp");
+static const u8 sDoorAnimTiles_Cianwood[] = INCGFX_U8("graphics/door_anims/cianwood_hns.png", ".4bpp");
+static const u8 sDoorAnimTiles_HnsViridian[] = INCGFX_U8("graphics/door_anims/viridian_hns.png", ".4bpp");
+static const u8 sDoorAnimTiles_HnsVermilion[] = INCGFX_U8("graphics/door_anims/vermilion_hns.png", ".4bpp");
+static const u8 sDoorAnimTiles_HnsSafariZone[] = INCGFX_U8("graphics/door_anims/safari_zone_hns.png", ".4bpp");
+static const u8 sDoorAnimTiles_DojoDoorEcruteak[] = INCGFX_U8("graphics/door_anims/dojo_door_ecruteak_hns.png", ".4bpp");
+static const u8 sDoorAnimTiles_Olivine[] = INCGFX_U8("graphics/door_anims/olivine_hns.png", ".4bpp");
+static const u8 sDoorAnimTiles_BlackthornCity[] = INCGFX_U8("graphics/door_anims/blackthorn_city_hns.png", ".4bpp");
+static const u8 sDoorAnimTiles_HnsDeptStoreElevator[] = INCGFX_U8("graphics/door_anims/dept_store_elevator_hns.png", ".4bpp");
+static const u8 sDoorAnimTiles_RocketElevator[] = INCGFX_U8("graphics/door_anims/rocket_elevator_hns.png", ".4bpp");
+static const u8 sDoorAnimPalettes_Goldenrod[] = {10, 10, 10, 10, 10, 10, 10, 10};
+static const u8 sDoorAnimPalettes_Azalea[] = {5, 5, 5, 5, 5, 5, 5, 5};
+static const u8 sDoorAnimPalettes_Cianwood[] = {11, 11, 11, 11, 11, 11, 11, 11};
+static const u8 sDoorAnimPalettes_ViridianHns[] = {8, 8, 8, 8, 8, 8, 8, 8};
+static const u8 sDoorAnimPalettes_VermilionHns[] = {9, 9, 9, 9, 9, 9, 9, 9};
+static const u8 sDoorAnimPalettes_JohtoSafariZone[] = {9, 9, 9, 9, 9, 9, 9, 9};
+static const u8 sDoorAnimPalettes_EcruteakDojo[] = {10, 10, 10, 10, 10, 10, 10, 10};
+static const u8 sDoorAnimPalettes_Olivine[] = {11, 11, 11, 11, 11, 11, 11, 11};
+static const u8 sDoorAnimPalettes_Blackthorn[] = {7, 7, 7, 7, 7, 7, 7, 7};
+static const u8 sDoorAnimPalettes_DeptStoreHns[] = {8, 8, 8, 8, 8, 8, 8, 8};
+static const u8 sDoorAnimPalettes_RocketElevator[] = {2, 2, 2, 2, 2, 2, 2, 2};
+static const u8 sDoorAnimPalettes_DragonsDenShrine[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_General[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PokeCenter[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_Gym[] = {5, 5, 5, 5, 5, 5, 5, 5};
@@ -1145,6 +1167,166 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x1,
         .tiles = sDoorAnimTiles_JohtoPokeCenter,
         .palettes = sDoorAnimPalettes_JohtoPokeCenter
+    },
+    {
+        .metatileNum = METATILE_Johto_General_Door_Hns,
+        .tileset = &gTileset_Johto_NorthWest_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_JohtoGeneral,
+        .palettes = sDoorAnimPalettes_JohtoGeneral
+    },
+    {
+        .metatileNum = METATILE_Johto_General_Door_Sliding_Hns,
+        .tileset = &gTileset_Johto_NorthWest_Hns,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_JohtoPokeCenter,
+        .palettes = sDoorAnimPalettes_JohtoPokeCenter
+    },
+    {
+        .metatileNum = METATILE_Johto_General_Door_Gym_Hns,
+        .tileset = &gTileset_Johto_NorthWest_Hns,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_JohtoGym,
+        .palettes = sDoorAnimPalettes_JohtoGym
+    },
+    {
+        .metatileNum = METATILE_Johto_General_Door_Hns,
+        .tileset = &gTileset_Kanto_General_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_JohtoGeneral,
+        .palettes = sDoorAnimPalettes_JohtoGeneral
+    },
+    {
+        .metatileNum = METATILE_Johto_General_Door_Sliding_Hns,
+        .tileset = &gTileset_Kanto_General_Hns,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_JohtoPokeCenter,
+        .palettes = sDoorAnimPalettes_JohtoPokeCenter
+    },
+    {
+        .metatileNum = METATILE_Johto_General_Door_Gym_Hns,
+        .tileset = &gTileset_Kanto_General_Hns,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_JohtoGym,
+        .palettes = sDoorAnimPalettes_JohtoGym
+    },
+    {
+        .metatileNum = METATILE_Goldenrod_Door_Hns,
+        .tileset = &gTileset_Goldenrod_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_Goldenrod,
+        .palettes = sDoorAnimPalettes_Goldenrod
+    },
+    {
+        .metatileNum = METATILE_MahoganyTown_Door_Hns,
+        .tileset = &gTileset_MahoganyTown_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_NewBarkTownYellow,
+        .palettes = sDoorAnimPalettes_Azalea
+    },
+    {
+        .metatileNum = METATILE_CianwoodCity_Door_Hns,
+        .tileset = &gTileset_CianwoodCity_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_Cianwood,
+        .palettes = sDoorAnimPalettes_Cianwood
+    },
+    {
+        .metatileNum = METATILE_ViridianCity_Door_Hns,
+        .tileset = &gTileset_ViridianCity_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_HnsViridian,
+        .palettes = sDoorAnimPalettes_ViridianHns
+    },
+    {
+        .metatileNum = METATILE_OlivineCity_Door_Vermilion_Hns,
+        .tileset = &gTileset_OlivineCity_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_HnsVermilion,
+        .palettes = sDoorAnimPalettes_VermilionHns
+    },
+    {
+        .metatileNum = METATILE_SafariZoneJohto_Door_Hns,
+        .tileset = &gTileset_SafariZoneJohto_Hns,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_HnsSafariZone,
+        .palettes = sDoorAnimPalettes_JohtoSafariZone
+    },
+    {
+        .metatileNum = METATILE_EcruteakCity_Door_Hns,
+        .tileset = &gTileset_Ecruteak_City_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_DojoDoorEcruteak,
+        .palettes = sDoorAnimPalettes_EcruteakDojo
+    },
+    {
+        .metatileNum = METATILE_BellchimeTrail_Door_Hns,
+        .tileset = &gTileset_BellchimeTrail_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_DojoDoorEcruteak,
+        .palettes = sDoorAnimPalettes_EcruteakDojo
+    },
+    {
+        .metatileNum = METATILE_OlivineCity_Door_Hns,
+        .tileset = &gTileset_OlivineCity_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_Olivine,
+        .palettes = sDoorAnimPalettes_Olivine
+    },
+    {
+        .metatileNum = METATILE_Blackthorn_Door_Hns,
+        .tileset = &gTileset_Blackthorn_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_BlackthornCity,
+        .palettes = sDoorAnimPalettes_Blackthorn
+    },
+    {
+        .metatileNum = METATILE_DepartmentStore_Door_Hns,
+        .tileset = &gTileset_DepartmentStore_Hns,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_HnsDeptStoreElevator,
+        .palettes = sDoorAnimPalettes_DeptStoreHns
+    },
+    {
+        .metatileNum = METATILE_GoldenrodUnderground_Elevator_Hns,
+        .tileset = &gTileset_GoldenrodUndergroundTunnel_Hns,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_RocketElevator,
+        .palettes = sDoorAnimPalettes_RocketElevator
+    },
+    {
+        .metatileNum = METATILE_GoldenrodUnderground_Elevator_Hns,
+        .tileset = &gTileset_Goldenrod_Underground_Storage_Hns,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_RocketElevator,
+        .palettes = sDoorAnimPalettes_RocketElevator
+    },
+    {
+        .metatileNum = METATILE_DragonDen_Shrine_Door_Hns,
+        .tileset = &gTileset_Cave_DragonsDen_Hns,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_DojoDoor,
+        .palettes = sDoorAnimPalettes_DragonsDenShrine
     },
     {},
 };

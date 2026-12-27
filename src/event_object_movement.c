@@ -360,6 +360,7 @@ static void (*const sMovementTypeCallbacks[])(struct Sprite *) =
     [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_LEFT] = MovementType_WalkSlowlyInPlace,
     [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_RIGHT] = MovementType_WalkSlowlyInPlace,
     [MOVEMENT_TYPE_FOLLOW_PLAYER] = MovementType_FollowPlayer,
+    [MOVEMENT_TYPE_TOWER_BEAM] = MovementType_TowerBeam,
     [MOVEMENT_TYPE_WANDER_AROUND_OWE] = MovementType_OverworldWildEncounter_WanderAround,
     [MOVEMENT_TYPE_CHASE_PLAYER_OWE] = MovementType_OverworldWildEncounter_ChasePlayer,
     [MOVEMENT_TYPE_FLEE_PLAYER_OWE] = MovementType_OverworldWildEncounter_FleePlayer,
@@ -498,6 +499,7 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
     [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_LEFT] = DIR_WEST,
     [MOVEMENT_TYPE_WALK_SLOWLY_IN_PLACE_RIGHT] = DIR_EAST,
     [MOVEMENT_TYPE_FOLLOW_PLAYER] = DIR_SOUTH,
+    [MOVEMENT_TYPE_TOWER_BEAM] = DIR_SOUTH,
     [MOVEMENT_TYPE_WANDER_AROUND_OWE] = DIR_SOUTH,
     [MOVEMENT_TYPE_CHASE_PLAYER_OWE] = DIR_SOUTH,
     [MOVEMENT_TYPE_FLEE_PLAYER_OWE] = DIR_SOUTH,
@@ -623,6 +625,24 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Slowpoke_hns,          OBJ_EVENT_PAL_TAG_SLOWPOKE_HNS},
     {gObjectEventPal_Rocket2_hns,           OBJ_EVENT_PAL_TAG_ROCKET_2_HNS},
     {gObjectEventPal_Lapras_hns,            OBJ_EVENT_PAL_TAG_LAPRAS_HNS},
+    {gObjectEventPal_Rocket3_hns,           OBJ_EVENT_PAL_TAG_ROCKET_3_HNS},
+    {gObjectEventPal_Chuck_hns,             OBJ_EVENT_PAL_TAG_CHUCK_HNS},
+    {gObjectEventPal_Clair_hns,             OBJ_EVENT_PAL_TAG_CLAIR_HNS},
+    {gObjectEventPal_Eusine_hns,            OBJ_EVENT_PAL_TAG_EUSINE_HNS},
+    {gObjectEventPal_Janine_hns,            OBJ_EVENT_PAL_TAG_JANINE_HNS},
+    {gObjectEventPal_Jasmine_hns,           OBJ_EVENT_PAL_TAG_JASMINE_HNS},
+    {gObjectEventPal_Karen_hns,             OBJ_EVENT_PAL_TAG_KAREN_HNS},
+    {gObjectEventPal_Lance_hns,             OBJ_EVENT_PAL_TAG_LANCE_HNS},
+    {gObjectEventPal_LegendaryShadow_hns,   OBJ_EVENT_PAL_TAG_LEGENDARY_SHADOW_HNS},
+    {gObjectEventPal_Morty_hns,             OBJ_EVENT_PAL_TAG_MORTY_HNS},
+    {gObjectEventPal_Rocket4_hns,           OBJ_EVENT_PAL_TAG_ROCKET_4_HNS},
+    {gObjectEventPal_Pryce_hns,             OBJ_EVENT_PAL_TAG_PRYCE_HNS},
+    {gObjectEventPal_ShinyGyarados_hns,     OBJ_EVENT_PAL_TAG_SHINY_GYARADOS_HNS},
+    {gObjectEventPal_SSAqua_hns,            OBJ_EVENT_PAL_TAG_SSAQUA_HNS},
+    {gObjectEventPal_Train_hns,             OBJ_EVENT_PAL_TAG_TRAIN_HNS},
+    {gObjectEventPal_Whirlpool_hns,         OBJ_EVENT_PAL_TAG_WHIRLPOOL_HNS},
+    {gObjectEventPal_Whitney_hns,           OBJ_EVENT_PAL_TAG_WHITNEY_HNS},
+    {gObjectEventPal_Will_hns,              OBJ_EVENT_PAL_TAG_WILL_HNS},
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else
@@ -5222,6 +5242,56 @@ bool8 MovementType_RotateClockwise_Step3(struct ObjectEvent *objectEvent, struct
     SetObjectEventDirection(objectEvent, direction);
     sprite->sTypeFuncId = 0;
     return TRUE;
+}
+
+// Plays the left, right and down animations in turn, without moving: the theater's beam and the whirlpools
+movement_type_def(MovementType_TowerBeam, gMovementTypeFuncs_TowerBeam)
+
+bool8 MovementType_TowerBeam_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    ClearObjectEventMovement(objectEvent, sprite);
+    ObjectEventSetSingleMovement(objectEvent, sprite, MOVEMENT_ACTION_WALK_IN_PLACE_FAST_LEFT);
+    sprite->sTypeFuncId = 1;
+    return TRUE;
+}
+
+bool8 MovementType_TowerBeam_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    if (ObjectEventExecSingleMovementAction(objectEvent, sprite))
+    {
+        ObjectEventSetSingleMovement(objectEvent, sprite, MOVEMENT_ACTION_WALK_IN_PLACE_NORMAL_LEFT);
+        sprite->sTypeFuncId = 2;
+    }
+    return FALSE;
+}
+
+bool8 MovementType_TowerBeam_Step2(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    if (ObjectEventExecSingleMovementAction(objectEvent, sprite))
+    {
+        ObjectEventSetSingleMovement(objectEvent, sprite, MOVEMENT_ACTION_WALK_IN_PLACE_NORMAL_RIGHT);
+        sprite->sTypeFuncId = 3;
+    }
+    return FALSE;
+}
+
+bool8 MovementType_TowerBeam_Step3(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    if (ObjectEventExecSingleMovementAction(objectEvent, sprite))
+    {
+        ObjectEventSetSingleMovement(objectEvent, sprite, MOVEMENT_ACTION_WALK_IN_PLACE_NORMAL_DOWN);
+        sprite->sTypeFuncId = 4;
+    }
+    return FALSE;
+}
+
+bool8 MovementType_TowerBeam_Step4(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    if (ObjectEventExecSingleMovementAction(objectEvent, sprite))
+    {
+        sprite->sTypeFuncId = 0; // Loop back to beginning
+    }
+    return FALSE;
 }
 
 movement_type_def(MovementType_WalkBackAndForth, gMovementTypeFuncs_WalkBackAndForth)

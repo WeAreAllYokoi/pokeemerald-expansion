@@ -634,6 +634,8 @@ static const s8 sFriendshipEventModifiers[][3] =
     [FRIENDSHIP_EVENT_FAINT_FIELD_PSN] = {-5, -5, -10},
     [FRIENDSHIP_EVENT_FAINT_LARGE]     = {-5, -5, -10},
     [FRIENDSHIP_EVENT_MASSAGE]         = { 3,  3,  3 },
+    [FRIENDSHIP_EVENT_HAIRCUT_OLDER]   = {66, 66, 66},
+    [FRIENDSHIP_EVENT_HAIRCUT_YOUNGER] = {99, 99, 99},
 };
 
 static const struct SpeciesItem sAlteringCaveWildMonHeldItems[] =
@@ -5261,6 +5263,9 @@ const u16 *GetMonSpritePalFromSpeciesIsEgg(enum Species species, bool32 isShiny,
 
 bool32 IsMoveHM(enum Move move)
 {
+    // Outside Johto Whirlpool is an ordinary move, so it can always be forgotten; its HM can teach it again
+    if (move == MOVE_WHIRLPOOL)
+        return FALSE;
     return FALSE FOREACH_HM(OR_MOVE_IS_HM);
 }
 

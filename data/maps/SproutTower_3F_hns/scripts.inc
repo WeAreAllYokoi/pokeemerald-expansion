@@ -100,7 +100,8 @@ SproutTower_3F_EventScript_SageLi::
 	closemessage
 	trainerbattle_no_intro TRAINER_JOHTO_LI, SproutTower_Text_SageLi_Beaten
 	msgbox SproutTower_Text_SageLi_TakeFlash, MSGBOX_DEFAULT
-	giveitem ITEM_HM_FLASH
+	setvar VAR_0x8004, ITEM_HM_FLASH
+	call Johto_EventScript_GiveHM
 	setflag FLAG_JOHTO_RECEIVED_HM_FLASH
 	msgbox SproutTower_Text_SageLi_FlashExplain, MSGBOX_DEFAULT
 	closemessage

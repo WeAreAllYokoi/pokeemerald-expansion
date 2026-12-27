@@ -1,5 +1,6 @@
 #include "global.h"
 #include "main.h"
+#include "admg_region.h"
 #include "credits.h"
 #include "event_data.h"
 #include "hall_of_fame.h"
@@ -13,6 +14,8 @@
 
 int GameClear(void)
 {
+    const struct ADMG_RegionContent *region = ADMG_GetCurrentAddedRegion();
+    u32 clearFlag = region != NULL && region->gameClearFlag != 0 ? region->gameClearFlag : FLAG_SYS_GAME_CLEAR;
     int i;
     bool32 ribbonGet;
     struct RibbonCounter {
@@ -22,22 +25,18 @@ int GameClear(void)
 
     HealPlayerParty();
 
-    if (FlagGet(FLAG_SYS_GAME_CLEAR) == TRUE)
-    {
-        gHasHallOfFameRecords = TRUE;
-    }
-    else
-    {
-        gHasHallOfFameRecords = FALSE;
-        FlagSet(FLAG_SYS_GAME_CLEAR);
-    }
+    // The regions share the Hall of Fame, so this region's flag can't tell whether it has teams already
+    gHasHallOfFameRecords = GetGameStat(GAME_STAT_ENTERED_HOF) != 0;
+    FlagSet(clearFlag);
 
     if (GetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME) == 0)
         SetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME, (gSaveBlock2Ptr->playTimeHours << 16) | (gSaveBlock2Ptr->playTimeMinutes << 8) | gSaveBlock2Ptr->playTimeSeconds);
 
     SetContinueGameWarpStatus();
 
-    if (gSaveBlock2Ptr->playerGender == MALE)
+    if (region != NULL && region->homeHealLocation != HEAL_LOCATION_NONE)
+        SetContinueGameWarpToHealLocation(region->homeHealLocation);
+    else if (gSaveBlock2Ptr->playerGender == MALE)
         SetContinueGameWarpToHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F);
     else
         SetContinueGameWarpToHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F);
@@ -100,16 +99,9 @@ bool8 EnterHallOfFame(void)
     int i;
     bool8 gaveAtLeastOneRibbon;
     HealPlayerParty();
-    // Kanto's Hall of Fame keeps its own game-clear flag.
-    if (FlagGet(ADMG_KANTO_FLAG_SYS_GAME_CLEAR) == TRUE)
-    {
-        gHasHallOfFameRecords = TRUE;
-    }
-    else
-    {
-        gHasHallOfFameRecords = FALSE;
-        FlagSet(ADMG_KANTO_FLAG_SYS_GAME_CLEAR);
-    }
+    // Kanto keeps its own game-clear flag, but the regions share the Hall of Fame
+    gHasHallOfFameRecords = GetGameStat(GAME_STAT_ENTERED_HOF) != 0;
+    FlagSet(ADMG_KANTO_FLAG_SYS_GAME_CLEAR);
     if (GetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME) == 0)
     {
         SetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME, (gSaveBlock2Ptr->playTimeHours << 16) | (gSaveBlock2Ptr->playTimeMinutes << 8) | gSaveBlock2Ptr->playTimeSeconds);

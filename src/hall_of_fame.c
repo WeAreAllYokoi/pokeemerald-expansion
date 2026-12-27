@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_region.h"
 #include "admg_character.h"
 #include "hall_of_fame.h"
 #include "task.h"
@@ -385,7 +386,7 @@ static bool8 InitHallOfFameScreen(void)
         if (!gPaletteFade.active)
         {
             SetMainCallback2(CB2_HallOfFame);
-            PlayBGM(MUS_HALL_OF_FAME);
+            PlayBGM(ADMG_GetRegionSong(ADMG_REGION_SONG_HALL_OF_FAME, MUS_HALL_OF_FAME));
             return FALSE;
         }
         break;

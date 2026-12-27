@@ -22,7 +22,30 @@ Route31_EventScript_Youngster::
 Route31_EventScript_SleepyMan::
 	lock
 	faceplayer
+	goto_if_eq VAR_KENYA, 1, Route31_EventScript_SleepyMan_AskForKenya
 	msgbox Route31_Text_SleepyMan, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+Route31_EventScript_SleepyMan_AskForKenya::
+	msgbox Route31_Text_SleepyManGotMail, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, FALSE, Route31_EventScript_SleepyMan_Fail
+	special DeliverKenya
+	goto_if_eq VAR_RESULT, FALSE, Route31_EventScript_SleepyMan_Fail
+	msgbox Route31_Text_HandOverMailMon, MSGBOX_DEFAULT
+	delay 55
+	callnative UpdateFollowingPokemon
+	msgbox Route31_Text_ReadingMail, MSGBOX_DEFAULT
+	giveitem ITEM_TM_REST
+	msgbox Route31_Text_DescribeRest, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_KENYA, 2
+	release
+	end
+
+Route31_EventScript_SleepyMan_Fail::
+	msgbox Route31_Text_SleepyManFail, MSGBOX_DEFAULT
 	closemessage
 	release
 	end
@@ -74,6 +97,37 @@ Route31_Text_BugCatcherWade1_After:
 	.string "you have six with you.\p"
 	.string "If you catch one, it'll go to\n"
 	.string "your BOX automatically.$"
+
+Route31_Text_SleepyManGotMail:
+	.string "…Zzzz… Huh?\p"
+	.string "What's that? You have MAIL\n"
+	.string "for me?$"
+
+Route31_Text_SleepyManFail:
+	.string "…Zzzz…$"
+
+Route31_Text_HandOverMailMon:
+	.string "{PLAYER} handed over the\n"
+	.string "POKéMON holding the MAIL.$"
+
+Route31_Text_ReadingMail:
+	.string "Let's see…\p"
+	.string "Thanks for bringing this to\n"
+	.string "me.\p"
+	.string "My friend's a good guy, and\n"
+	.string "you're swell too!\p"
+	.string "I'd like to do something good\n"
+	.string "in return too!\p"
+	.string "I know! I want you to have\n"
+	.string "this!$"
+
+Route31_Text_DescribeRest:
+	.string "...Zzz...\p"
+	.string "...Umm... Rest!\p"
+	.string "The phrase 'recover fast' became\n"
+	.string "shortened to 'Rest,' you see?\p"
+	.string "This is a move to sleep and recover\n"
+	.string "some HP.$"
 
 Route31_Text_SleepyMan:
 	.string "… Hnuurg… Huh?\p"

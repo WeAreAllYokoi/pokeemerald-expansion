@@ -24,6 +24,11 @@
       "map": "MAP_NEW_BARK_TOWN_HNS",
       "offset": 5,
       "direction": "right"
+    },
+    {
+      "map": "MAP_ROUTE46_HNS",
+      "offset": 24,
+      "direction": "up"
     }
   ],
   "object_events": [
@@ -281,14 +286,14 @@
       "y": 10,
       "elevation": 0,
       "dest_map": "MAP_GATE_ROUTE29_ROUTE46_HNS",
-      "dest_warp_id": "0"
+      "dest_warp_id": "1"
     },
     {
       "x": 35,
       "y": 10,
       "elevation": 0,
       "dest_map": "MAP_GATE_ROUTE29_ROUTE46_HNS",
-      "dest_warp_id": "0"
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

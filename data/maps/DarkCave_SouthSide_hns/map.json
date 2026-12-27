@@ -219,6 +219,20 @@
       "elevation": 0,
       "dest_map": "MAP_ROUTE31_HNS",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 34,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_DARK_CAVE_NORTH_SIDE_HNS",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 56,
+      "y": 47,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE46_HNS",
+      "dest_warp_id": "2"
     }
   ],
   "coord_events": [],

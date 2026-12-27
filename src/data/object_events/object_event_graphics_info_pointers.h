@@ -459,6 +459,44 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwimmingLap
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AttendantF_hns;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Fossil_hns;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PsychicM_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Archer_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ariana_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AttendantM_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bill_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bruno_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Burglar_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Channeler_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Chuck_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Clair_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Engineer_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Eusine_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Giovanni_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Girl1_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Janine_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Jasmine_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Juggler_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Karen_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Koga_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lance_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LegendaryShadow_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LinkReceptionist_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Morty_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MysteryEventDeliveryman_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Petrel_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Pryce_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sabrina_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sailor_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ShinyGyarados_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SkierF_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SkierM_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SsAqua_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwimmerF_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwimmerM_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TrainEast_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Whirlpool_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Whitney_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Will_hns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WorkerF_hns;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
@@ -854,6 +892,44 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_ATTENDANT_F_HNS] = &gObjectEventGraphicsInfo_AttendantF_hns,
     [OBJ_EVENT_GFX_FOSSIL_HNS] = &gObjectEventGraphicsInfo_Fossil_hns,
     [OBJ_EVENT_GFX_PSYCHIC_M_HNS] = &gObjectEventGraphicsInfo_PsychicM_hns,
+    [OBJ_EVENT_GFX_ARCHER_HNS] = &gObjectEventGraphicsInfo_Archer_hns,
+    [OBJ_EVENT_GFX_ARIANA_HNS] = &gObjectEventGraphicsInfo_Ariana_hns,
+    [OBJ_EVENT_GFX_ATTENDANT_M_HNS] = &gObjectEventGraphicsInfo_AttendantM_hns,
+    [OBJ_EVENT_GFX_BILL_HNS] = &gObjectEventGraphicsInfo_Bill_hns,
+    [OBJ_EVENT_GFX_BRUNO_HNS] = &gObjectEventGraphicsInfo_Bruno_hns,
+    [OBJ_EVENT_GFX_BURGLAR_HNS] = &gObjectEventGraphicsInfo_Burglar_hns,
+    [OBJ_EVENT_GFX_CHANNELER_HNS] = &gObjectEventGraphicsInfo_Channeler_hns,
+    [OBJ_EVENT_GFX_CHUCK_HNS] = &gObjectEventGraphicsInfo_Chuck_hns,
+    [OBJ_EVENT_GFX_CLAIR_HNS] = &gObjectEventGraphicsInfo_Clair_hns,
+    [OBJ_EVENT_GFX_ENGINEER_HNS] = &gObjectEventGraphicsInfo_Engineer_hns,
+    [OBJ_EVENT_GFX_EUSINE_HNS] = &gObjectEventGraphicsInfo_Eusine_hns,
+    [OBJ_EVENT_GFX_GIOVANNI_HNS] = &gObjectEventGraphicsInfo_Giovanni_hns,
+    [OBJ_EVENT_GFX_GIRL_1_HNS] = &gObjectEventGraphicsInfo_Girl1_hns,
+    [OBJ_EVENT_GFX_JANINE_HNS] = &gObjectEventGraphicsInfo_Janine_hns,
+    [OBJ_EVENT_GFX_JASMINE_HNS] = &gObjectEventGraphicsInfo_Jasmine_hns,
+    [OBJ_EVENT_GFX_JUGGLER_HNS] = &gObjectEventGraphicsInfo_Juggler_hns,
+    [OBJ_EVENT_GFX_KAREN_HNS] = &gObjectEventGraphicsInfo_Karen_hns,
+    [OBJ_EVENT_GFX_KOGA_HNS] = &gObjectEventGraphicsInfo_Koga_hns,
+    [OBJ_EVENT_GFX_LANCE_HNS] = &gObjectEventGraphicsInfo_Lance_hns,
+    [OBJ_EVENT_GFX_LEGENDARY_SHADOW_HNS] = &gObjectEventGraphicsInfo_LegendaryShadow_hns,
+    [OBJ_EVENT_GFX_LINK_RECEPTIONIST_HNS] = &gObjectEventGraphicsInfo_LinkReceptionist_hns,
+    [OBJ_EVENT_GFX_MORTY_HNS] = &gObjectEventGraphicsInfo_Morty_hns,
+    [OBJ_EVENT_GFX_MYSTERY_EVENT_DELIVERYMAN_HNS] = &gObjectEventGraphicsInfo_MysteryEventDeliveryman_hns,
+    [OBJ_EVENT_GFX_PETREL_HNS] = &gObjectEventGraphicsInfo_Petrel_hns,
+    [OBJ_EVENT_GFX_PRYCE_HNS] = &gObjectEventGraphicsInfo_Pryce_hns,
+    [OBJ_EVENT_GFX_SABRINA_HNS] = &gObjectEventGraphicsInfo_Sabrina_hns,
+    [OBJ_EVENT_GFX_SAILOR_HNS] = &gObjectEventGraphicsInfo_Sailor_hns,
+    [OBJ_EVENT_GFX_SHINY_GYARADOS_HNS] = &gObjectEventGraphicsInfo_ShinyGyarados_hns,
+    [OBJ_EVENT_GFX_SKIER_F_HNS] = &gObjectEventGraphicsInfo_SkierF_hns,
+    [OBJ_EVENT_GFX_SKIER_M_HNS] = &gObjectEventGraphicsInfo_SkierM_hns,
+    [OBJ_EVENT_GFX_SS_AQUA_HNS] = &gObjectEventGraphicsInfo_SsAqua_hns,
+    [OBJ_EVENT_GFX_SWIMMER_F_HNS] = &gObjectEventGraphicsInfo_SwimmerF_hns,
+    [OBJ_EVENT_GFX_SWIMMER_M_HNS] = &gObjectEventGraphicsInfo_SwimmerM_hns,
+    [OBJ_EVENT_GFX_TRAIN_EAST_HNS] = &gObjectEventGraphicsInfo_TrainEast_hns,
+    [OBJ_EVENT_GFX_WHIRLPOOL_HNS] = &gObjectEventGraphicsInfo_Whirlpool_hns,
+    [OBJ_EVENT_GFX_WHITNEY_HNS] = &gObjectEventGraphicsInfo_Whitney_hns,
+    [OBJ_EVENT_GFX_WILL_HNS] = &gObjectEventGraphicsInfo_Will_hns,
+    [OBJ_EVENT_GFX_WORKER_F_HNS] = &gObjectEventGraphicsInfo_WorkerF_hns,
     [OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG]      = &gObjectEventGraphicsInfo_BreakableRockFrlg,
     [OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG]    = &gObjectEventGraphicsInfo_PushableBoulderFrlg,
     [OBJ_EVENT_GFX_FOSSIL_FRLG]              = &gObjectEventGraphicsInfo_FossilFrlg,

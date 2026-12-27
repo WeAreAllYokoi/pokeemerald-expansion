@@ -4426,7 +4426,52 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_HG_ENCOUNTER_GIRL_2)      \
     X(MUS_HG_ENCOUNTER_SUSPICIOUS_1)\
     X(MUS_HG_ENCOUNTER_SUSPICIOUS_2)\
-    X(MUS_HG_RUINS_OF_ALPH)
+    X(MUS_HG_RUINS_OF_ALPH)         \
+    X(MUS_HG_BELL_TOWER)            \
+    X(MUS_HG_BUG_CATCHING_CONTEST)  \
+    X(MUS_HG_BUG_CONTEST_PREP)      \
+    X(MUS_HG_BURNED_TOWER)          \
+    X(MUS_HG_CIANWOOD)              \
+    X(MUS_HG_CLAIR)                 \
+    X(MUS_HG_DANCE_THEATER)         \
+    X(MUS_HG_DRAGONS_DEN)           \
+    X(MUS_HG_ECRUTEAK)              \
+    X(MUS_HG_EUSINE)                \
+    X(MUS_HG_GAME_CORNER)           \
+    X(MUS_HG_GOLDENROD)             \
+    X(MUS_HG_HALL_OF_FAME)          \
+    X(MUS_HG_KIMONO_GIRL_DANCE)     \
+    X(MUS_HG_LIGHTHOUSE)            \
+    X(MUS_HG_MAGNET_TRAIN)          \
+    X(MUS_HG_NATIONAL_PARK)         \
+    X(MUS_HG_OBTAIN_EGG)            \
+    X(MUS_HG_POKEMON_LEAGUE)        \
+    X(MUS_HG_RADIO_ROCKET)          \
+    X(MUS_HG_ROCKET_TAKEOVER)       \
+    X(MUS_HG_ROUTE26)               \
+    X(MUS_HG_ROUTE38)               \
+    X(MUS_HG_ROUTE42)               \
+    X(MUS_HG_ROUTE47)               \
+    X(MUS_HG_SAFARI_ZONE)           \
+    X(MUS_HG_SAFARI_ZONE_GATE)      \
+    X(MUS_HG_TEAM_ROCKET_HQ)        \
+    X(MUS_HG_VICTORY_ROAD)          \
+    X(MUS_HG_VS_HO_OH)              \
+    X(MUS_HG_VS_LUGIA)              \
+    X(MUS_HG_ENCOUNTER_BOY_2)       \
+    X(MUS_HG_ENCOUNTER_KIMONO_GIRL) \
+    X(MUS_HG_VS_CHAMPION)           \
+    X(MUS_HG_BUG_CONTEST_1ST_PLACE) \
+    X(MUS_HG_BUG_CONTEST_2ND_PLACE) \
+    X(MUS_HG_BUG_CONTEST_3RD_PLACE) \
+    X(MUS_HG_RADIO_OAK)             \
+    X(MUS_HG_RADIO_MARCH)           \
+    X(MUS_HG_RADIO_JINGLE)          \
+    X(MUS_HG_RADIO_BUENA)           \
+    X(MUS_HG_RADIO_UNOWN)           \
+    X(MUS_HG_RADIO_LULLABY)         \
+    X(MUS_HG_CREDITS)               \
+    X(MUS_HG_END)
 
 #define SOUND_LIST_SE               \
     X(SE_USE_ITEM)                  \

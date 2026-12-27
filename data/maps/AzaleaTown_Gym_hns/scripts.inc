@@ -523,6 +523,7 @@ AzaleaTown_Gym_EventScript_Bugsy::
 	msgbox AzaleaTown_Gym_Text_HiveBadgeSpeech, MSGBOX_DEFAULT
 	setflag FLAG_JOHTO_BADGE02_GET
 	setflag FLAG_DEFEATED_AZALEA_TOWN_GYM
+	addvar VAR_NUM_BADGES, 1
 	settrainerflag TRAINER_JOHTO_AMY_AND_MAY
 	settrainerflag TRAINER_JOHTO_BENNY
 	settrainerflag TRAINER_JOHTO_JOSH
@@ -532,6 +533,9 @@ AzaleaTown_Gym_EventScript_Bugsy::
 	setvar VAR_AZALEA_TOWN_STATE, 5
 	closemessage
 	setflag FLAG_HIDE_AZALEA_TOWN_FARFETCHD
+	setflag FLAG_JOHTO_LEARNED_HEADBUTT
+	clearflag FLAG_HIDE_ILEX_FOREST_APPRENTICE
+	clearflag FLAG_HIDE_ILEX_FOREST_FARFETCHD_1
 	release
 	end
 

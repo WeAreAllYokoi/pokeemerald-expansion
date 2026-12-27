@@ -1,4 +1,5 @@
 #include "global.h"
+#include "regions.h"
 #include "admg_developer_tools.h"
 #include "admg_region.h"
 #include "admg_retention.h"
@@ -14,6 +15,7 @@
 #include "battle_util.h"
 #include "berry.h"
 #include "bg.h"
+#include "bug_contest.h"
 #include "cable_club.h"
 #include "credits_frlg.h"
 #include "clock.h"
@@ -1304,6 +1306,13 @@ u16 GetLocationMusic(struct WarpData *warp)
         return MUS_MT_CHIMNEY;
 
     const struct MapHeader *mapHeader = GetMapHeader(warp->mapId);
+    u32 slot = ADMG_GetRegionSlot(GetRegionForSectionId(mapHeader->regionMapSectionId));
+    if (slot < ADMG_REGION_SLOTS && gADMG_Regions[slot].getStorySong != NULL)
+    {
+        u32 song = gADMG_Regions[slot].getStorySong(warp->mapId);
+        if (song != 0)
+            return song;
+    }
     if (mapHeader->nightMusic != MUS_NONE && GetTimeOfDay() == TIME_NIGHT)
         return mapHeader->nightMusic;
     
@@ -1366,7 +1375,11 @@ void Overworld_PlaySpecialMapMusic(void)
     if (gDisableMapMusicChangeOnMapLoad == MUSIC_DISABLE_KEEP)
         return;
 
-    if (music != MUS_ABNORMAL_WEATHER && music != MUS_NONE)
+    if (GetCurrentRegion() == REGION_JOHTO && VarGet(VAR_RADIO_MUSIC) != 0)
+    {
+        music = VarGet(VAR_RADIO_MUSIC);
+    }
+    else if (music != MUS_ABNORMAL_WEATHER && music != MUS_NONE)
     {
         if (gSaveBlock1Ptr->savedMusic)
             music = gSaveBlock1Ptr->savedMusic;
@@ -2046,6 +2059,28 @@ void CB2_WhiteOut(void)
         SetFieldVBlankCallback();
         SetMainCallback1(CB1_Overworld);
         SetMainCallback2(CB2_Overworld);
+    }
+}
+
+// The contest ends, and the player gets their party back, with no walk to a Pokémon Center
+void CB2_BugContestWhiteOut(void)
+{
+    u8 state;
+
+    if (++gMain.state >= 120)
+    {
+        FieldClearVBlankHBlankCallbacks();
+        StopMapMusic();
+        ResetInitialPlayerAvatarState();
+        ScriptContext_Init();
+        UnlockPlayerFieldControls();
+        gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+        state = 0;
+        DoMapLoadLoop(&state);
+        SetFieldVBlankCallback();
+        SetMainCallback1(CB1_Overworld);
+        SetMainCallback2(CB2_Overworld);
+        ScriptContext_SetupScript(BugContest_EventScript_WhiteOut);
     }
 }
 

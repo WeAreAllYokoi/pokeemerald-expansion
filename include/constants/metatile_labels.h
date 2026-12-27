@@ -1103,5 +1103,18 @@
 #define METATILE_RuinsOfAlphWriting_HoleLeft_Hns     0x302
 #define METATILE_RuinsOfAlphWriting_HoleRight_Hns    0x303
 #define METATILE_RuinsOfAlphWriting_OpenWall_Hns     0x308
+#define METATILE_BellchimeTrail_Door_Hns             0x333
+#define METATILE_Blackthorn_Door_Hns                 0x291
+#define METATILE_CianwoodCity_Door_Hns               0x29A
+#define METATILE_DepartmentStore_Door_Hns      0x28D
+#define METATILE_DragonDen_Shrine_Door_Hns           0x2FF
+#define METATILE_EcruteakCity_Door_Hns               0x333
+#define METATILE_GoldenrodUnderground_Elevator_Hns   0x2AB
+#define METATILE_Goldenrod_Door_Hns                  0x284
+#define METATILE_MahoganyTown_Door_Hns               0x2A2
+#define METATILE_OlivineCity_Door_Hns                0x312
+#define METATILE_OlivineCity_Door_Vermilion_Hns      0x29E
+#define METATILE_SafariZoneJohto_Door_Hns            0x2D2
+#define METATILE_ViridianCity_Door_Hns  0x31B
 
 #endif // GUARD_METATILE_LABELS_H

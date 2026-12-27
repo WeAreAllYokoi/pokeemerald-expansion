@@ -644,6 +644,29 @@ gSpecials::
 	def_special ADMG_ScriptGetPcOwner
 	def_special ADMG_ScriptHasBeatenFirstLeader
 	def_special NameRegionRival, waitstate=1
+	def_special GiveJohtoGiftMon
+	def_special ReleaseJohtoBeasts
+	def_special GetHeadbuttUser
+	def_special GiveAwayMagikarp
+	def_special ReturnShuckie
+	def_special DeliverKenya
+	def_special IsCelebiLeading
+	def_special BuenaShowPasswords, waitstate=1
+	def_special BuenaCheckAnswer
+	def_special BuenaRollReward
+	def_special GiveOddEgg
+	def_special KeepOnlyFirstPartyMon
+	def_special HaircutOlderBrother
+	def_special HaircutYoungerBrother
+	def_special GivePartyNationalRibbon
+	def_special PlayVoltorbFlip, waitstate=1
+	def_special EnterBugContestMode
+	def_special ExitBugContestMode
+	def_special JudgeBugContestMon
+	def_special TransferBugContestMon
+	def_special RemoveSportBalls
+	def_special ShowBugContestChosenMon
+	def_special ADMG_ScriptIsGameClear
 
 .if ALLOCATE_SPECIAL_TABLE
 gSpecialsEnd::

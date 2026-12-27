@@ -1771,3 +1771,7 @@ bool8 MetatileBehavior_IsTrainerTowerMonitor(u8 metatileBehavior)
         return FALSE;
 }
 
+bool8 MetatileBehavior_IsHeadbuttTree(u8 metatileBehavior)
+{
+    return metatileBehavior == MB_HEADBUTT_TREE;
+}

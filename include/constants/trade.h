@@ -23,6 +23,9 @@ enum InGameTradeID
     INGAME_TRADE_SEEL,
     // Johto
     INGAME_TRADE_ONIX,
+    INGAME_TRADE_MACHOP,
+    INGAME_TRADE_STEELIX,
+    INGAME_TRADE_VOLTORB,
 };
 
 // Return values for CanTradeSelectedMon and CanSpinTradeMon

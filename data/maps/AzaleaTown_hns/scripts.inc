@@ -1,6 +1,11 @@
 AzaleaTown_hns_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, AzaleaTown_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, AzaleaTown_OnFrame
 	.byte 0
+
+AzaleaTown_OnFrame::
+	map_script_2 VAR_AZALEA_TOWN_STATE, 8, AzaleaTown_EventScript_GSBall
+	.2byte 0
 
 AzaleaTown_OnTransition:
 	setflag FLAG_VISITED_AZALEA_TOWN
@@ -319,3 +324,84 @@ AzaleaTown_Text_CharcoalKilnSign:
 AzaleaTown_Text_IlexForestSign:
 	.string "ILEX FOREST\p"
 	.string "Enter through the gate.$"
+
+AzaleaTown_EventScript_GSBall::
+	lock
+	applymovement LOCALID_PLAYER, AzaleaTown_Movement_PlayerGSBall
+	waitmovement 0
+	clearflag FLAG_HIDE_AZALEA_TOWN_KURT
+	addobject LOCALID_AZALEA_TOWN_KURT_GS
+	opendoor 19, 11
+	waitdooranim
+	waitmovement 0
+	closedoor 19, 11
+	waitdooranim
+	applymovement LOCALID_AZALEA_TOWN_KURT_GS, AzaleaTown_Movement_Kurt2
+	playse SE_M_PETAL_DANCE
+	waitmovement 0
+	msgbox AzaleaTown_Text_Kurt1, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_PETAL_DANCE
+	msgbox AzaleaTown_Text_Kurt2, MSGBOX_DEFAULT
+	giveitem ITEM_GS_BALL
+	waitse
+	playse SE_M_PETAL_DANCE
+	turnobject LOCALID_AZALEA_TOWN_KURT_GS, DIR_WEST
+	turnobject LOCALID_PLAYER, DIR_WEST
+	playse SE_M_PETAL_DANCE
+	waitse
+	turnobject LOCALID_AZALEA_TOWN_KURT_GS, DIR_SOUTH
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	msgbox AzaleaTown_Text_Kurt3, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_AZALEA_TOWN_KURT_GS, AzaleaTown_Movement_KurtLeave
+	delay 60
+	opendoor 19, 11
+	waitdooranim
+	waitmovement 0
+	setflag FLAG_HIDE_AZALEA_TOWN_KURT
+	removeobject LOCALID_AZALEA_TOWN_KURT_GS
+	closedoor 19, 11
+	waitdooranim
+	setvar VAR_AZALEA_TOWN_STATE, 9
+	release
+	end
+
+AzaleaTown_Movement_Kurt2:
+	walk_down
+	walk_down
+	walk_down
+	face_right
+	delay_8
+	face_left
+	delay_8
+	face_down
+	step_end
+
+AzaleaTown_Movement_PlayerGSBall:
+	walk_down
+	walk_down
+	walk_down
+	face_left
+	delay_16
+	face_right
+	delay_8
+	face_up
+	step_end
+
+AzaleaTown_Movement_KurtLeave:
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+AzaleaTown_Text_Kurt1:
+	.string "ILEX FOREST is restless!\p"
+	.string "What is going on?$"
+
+AzaleaTown_Text_Kurt2:
+	.string "{PLAYER}, here's your GS BALL back!$"
+
+AzaleaTown_Text_Kurt3:
+	.string "Could you go see why ILEX FOREST\n"
+	.string "is so restless?$"

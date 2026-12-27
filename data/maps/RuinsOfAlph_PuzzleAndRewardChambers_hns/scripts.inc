@@ -379,3 +379,7 @@ RuinsOfAlph_PuzzleAndRewardChambers_Text_Receptionist2:
 RuinsOfAlph_PuzzleAndRewardChambers_Text_Receptionist3:
 	.string "Now a hole in the wall too?!\n"
 	.string "This is getting spooky.$"
+
+RuinsOfAlph_PuzzleAndRewardChambers_MapScript_StatueDescription::
+	msgbox RuinsOfAlph_PuzzleAndRewardChambers_Text_Statue, MSGBOX_SIGN
+	end

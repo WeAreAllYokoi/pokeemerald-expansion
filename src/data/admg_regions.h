@@ -46,6 +46,13 @@ const struct ADMG_RegionContent gADMG_Regions[ADMG_REGION_SLOTS] =
         .hasTimeEncounters = TRUE,
         .firstBerryTree = BERRY_TREES_JOHTO_FIRST,
         .berryTreesCount = BERRY_TREES_JOHTO_COUNT,
+        .roamerRoutes = sJohtoRoamerRoutes,
+        .roamerRoutesCount = ARRAY_COUNT(sJohtoRoamerRoutes),
+        .getStorySong = GetJohtoStorySong,
+        .gameClearFlag = FLAG_JOHTO_IS_CHAMPION,
+        .homeHealLocation = HEAL_LOCATION_NEW_BARK_TOWN_HNS,
+        .creditsPages = gJohtoCreditsPages,
+        .creditsPagesCount = ARRAY_COUNT(gJohtoCreditsPages),
     },
 #if TESTING
     [ADMG_TEST_REGION_SLOT] =

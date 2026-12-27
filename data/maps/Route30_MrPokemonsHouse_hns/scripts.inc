@@ -71,7 +71,24 @@ Route30_MrPokemonsHouse_EventScript_GiveEgg::
 Route30_MrPokemonsHouse_EventScript_MrPokemon::
 	lock
 	faceplayer
+	checkitem ITEM_RED_SCALE
+	goto_if_eq VAR_RESULT, TRUE, Route30_MrPokemonsHouse_EventScript_RedScale
 	msgbox Route30_MrPokemonsHouse_Text_AlwaysNewDiscoveries, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+Route30_MrPokemonsHouse_EventScript_RedScale::
+	msgbox Route30_MrPokemonsHouse_Text_GimmeTheScale, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, FALSE, Route30_MrPokemonsHouse_EventScript_KeptRedScale
+	giveitem ITEM_EXP_SHARE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	removeitem ITEM_RED_SCALE
+	release
+	end
+
+Route30_MrPokemonsHouse_EventScript_KeptRedScale::
+	msgbox Route30_MrPokemonsHouse_Text_Disappointed, MSGBOX_DEFAULT
 	closemessage
 	release
 	end
@@ -154,6 +171,19 @@ Route30_MrPokemonsHouse_Text_DependingOnYou:
 Route30_MrPokemonsHouse_Text_AlwaysNewDiscoveries:
 	.string "Life is delightful!\n"
 	.string "Always, new discoveries to be made.$"
+
+Route30_MrPokemonsHouse_Text_GimmeTheScale:
+	.string "Hm? That SCALE! What's that?\n"
+	.string "A red GYARADOS?\p"
+	.string "That's rare! I, I want it…\p"
+	.string "{PLAYER}, would you care to\n"
+	.string "trade it?\p"
+	.string "I can offer this EXP.SHARE\n"
+	.string "that I got from PROF.OAK.$"
+
+Route30_MrPokemonsHouse_Text_Disappointed:
+	.string "That's disappointing.\n"
+	.string "That happens to be very rare.$"
 
 Route30_MrPokemonsHouse_Text_OakIntro:
 	.string "OAK: Aha! So you're {PLAYER}!\p"

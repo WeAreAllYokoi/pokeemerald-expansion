@@ -821,6 +821,7 @@ enum Item
     ITEM_HM06 = 687,
     ITEM_HM07 = 688,
     ITEM_HM08 = 689,
+    ITEM_HM09 = 882, // Item numbers are saved, so a new HM takes the next free one
 
 
     /* Expands to:
@@ -1054,6 +1055,15 @@ enum Item
 
     // Johto
     ITEM_MYSTERY_EGG = 874,
+    ITEM_RAINBOW_WING = 875,
+    ITEM_SILVER_WING = 876,
+    ITEM_SQUIRT_BOTTLE = 877,
+    ITEM_CLEAR_BELL = 878,
+    ITEM_TIDAL_BELL = 879,
+    ITEM_SECRET_POTION = 880,
+    ITEM_RED_SCALE = 881,
+    // 882 is ITEM_HM09
+    ITEM_GS_BALL = 883,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

@@ -1146,6 +1146,83 @@ static const struct MenuAction MultichoiceList_DaysOfWeek[] =
     {gText_Exit},
 };
 
+static const struct MenuAction MultichoiceList_JohtoPrizeMons[] =
+{
+    {COMPOUND_STRING("ABRA{CLEAR_TO 0x61}120 C.")},
+    {COMPOUND_STRING("CLEFAIRY{CLEAR_TO 0x61}500 C.")},
+    {COMPOUND_STRING("MUNCHLAX{CLEAR_TO 0x58}2,800 C.")},
+    {COMPOUND_STRING("DRATINI{CLEAR_TO 0x58}5,500 C.")},
+    {COMPOUND_STRING("PORYGON{CLEAR_TO 0x58}6,500 C.")},
+    {gText_Exit},
+};
+
+static const struct MenuAction MultichoiceList_7Floors[] =
+{
+    {gText_Floor6},
+    {gText_Floor5},
+    {gText_Floor4},
+    {gText_Floor3},
+    {gText_Floor2},
+    {gText_Floor1},
+    {COMPOUND_STRING("Floor 0")},
+    {gText_Exit},
+};
+
+static const struct MenuAction MultichoiceList_TradeOrBattle[] =
+{
+    {COMPOUND_STRING("TRADE")},
+    {COMPOUND_STRING("BATTLE")},
+    {gText_Exit},
+};
+
+static const struct MenuAction MultichoiceList_GoldSilver[] =
+{
+    {COMPOUND_STRING("GOLD")},
+    {COMPOUND_STRING("SILVER")},
+};
+
+static const struct MenuAction MultichoiceList_ElderQuiz1[] =
+{
+    {COMPOUND_STRING("Pal")},
+    {COMPOUND_STRING("Underling")},
+    {COMPOUND_STRING("Friend")},
+};
+
+static const struct MenuAction MultichoiceList_ElderQuiz2[] =
+{
+    {COMPOUND_STRING("Strategy")},
+    {COMPOUND_STRING("Training")},
+    {COMPOUND_STRING("Cheating")},
+};
+
+static const struct MenuAction MultichoiceList_ElderQuiz3[] =
+{
+    {COMPOUND_STRING("Weak person")},
+    {COMPOUND_STRING("Tough person")},
+    {COMPOUND_STRING("Anybody")},
+};
+
+static const struct MenuAction MultichoiceList_ElderQuiz4[] =
+{
+    {COMPOUND_STRING("Love")},
+    {COMPOUND_STRING("Violence")},
+    {COMPOUND_STRING("Knowledge")},
+};
+
+static const struct MenuAction MultichoiceList_ElderQuiz5[] =
+{
+    {COMPOUND_STRING("Tough")},
+    {COMPOUND_STRING("Weak")},
+    {COMPOUND_STRING("Both")},
+};
+
+static const struct MenuAction MultichoiceList_SingleOrDouble[] =
+{
+    {COMPOUND_STRING("SINGLE BATTLE")},
+    {COMPOUND_STRING("DOUBLE BATTLE")},
+    {gText_Exit},
+};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
@@ -1308,6 +1385,16 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_EGGS_VICTORIES_QUIT]                        = MULTICHOICE(sMultichoiceList_Eggs_Victories_Quit),
     [MULTI_HOF_EGGS_VICTORIES_QUIT]                    = MULTICHOICE(sMultichoiceList_HOF_Eggs_Victories_Quit),
     [MULTI_DAYS_OF_WEEK]                 = MULTICHOICE(MultichoiceList_DaysOfWeek),
+    [MULTI_PRIZE_MONS] = MULTICHOICE(MultichoiceList_JohtoPrizeMons),
+    [MULTI_7FLOORS] = MULTICHOICE(MultichoiceList_7Floors),
+    [MULTI_TRADE_OR_BATTLE] = MULTICHOICE(MultichoiceList_TradeOrBattle),
+    [MULTI_SINGLE_OR_DOUBLE] = MULTICHOICE(MultichoiceList_SingleOrDouble),
+    [MULTI_GOLDSILVER] = MULTICHOICE(MultichoiceList_GoldSilver),
+    [MULTI_ELDERQUIZ1] = MULTICHOICE(MultichoiceList_ElderQuiz1),
+    [MULTI_ELDERQUIZ2] = MULTICHOICE(MultichoiceList_ElderQuiz2),
+    [MULTI_ELDERQUIZ3] = MULTICHOICE(MultichoiceList_ElderQuiz3),
+    [MULTI_ELDERQUIZ4] = MULTICHOICE(MultichoiceList_ElderQuiz4),
+    [MULTI_ELDERQUIZ5] = MULTICHOICE(MultichoiceList_ElderQuiz5),
 };
 
 const u8 *const gStdStrings[] =
@@ -1351,6 +1438,7 @@ const u8 *const gStdStrings[] =
     [STDSTRING_VOLCANO_BADGE] = gText_Volcanobadge,
     [STDSTRING_EARTH_BADGE]   = gText_Earthbadge,
     [STDSTRING_COINS]         = COMPOUND_STRING("COINS"),
+    [STDSTRING_MEDICINE]      = COMPOUND_STRING("MEDICINE"),
 };
 
 static const u8 sLinkServicesMultichoiceIds[] =

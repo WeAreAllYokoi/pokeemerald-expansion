@@ -3194,3 +3194,21 @@
 	.2byte \partnerId
 	waitstate
 	.endm
+
+	@ Shows a help window; see src/data/help_window.h for the list
+	.macro showhelpwindow id:req
+	callnative ShowHelpInfoWindow, requests_effects=1
+	.2byte \id
+	.endm
+
+	.macro hidehelpwindow
+	callnative HideHelpInfoWindow, requests_effects=1
+	.endm
+
+	@ Shows a help window until the player presses a button
+	.macro helpwindow id:req
+	showhelpwindow \id
+	waitbuttonpress
+	hidehelpwindow
+	closemessage
+	.endm

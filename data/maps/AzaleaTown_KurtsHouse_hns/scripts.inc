@@ -54,6 +54,8 @@ AzaleaTown_KurtsHouse_EventScript_Girl2::
 	goto_if_eq VAR_AZALEA_TOWN_STATE, 4, AzaleaTown_KurtsHouse_EventScript_Girl4
 	goto_if_eq VAR_AZALEA_TOWN_STATE, 5, AzaleaTown_KurtsHouse_EventScript_Girl4
 	goto_if_eq VAR_AZALEA_TOWN_STATE, 6, AzaleaTown_KurtsHouse_EventScript_Girl4
+	goto_if_eq VAR_AZALEA_TOWN_STATE, 8, AzaleaTown_KurtsHouse_EventScript_Girl5
+	goto_if_eq VAR_AZALEA_TOWN_STATE, 9, AzaleaTown_KurtsHouse_EventScript_Girl5
 
 	msgbox KurtsHouse_Text_GranddaughterDad, MSGBOX_DEFAULT
 	closemessage
@@ -103,8 +105,12 @@ AzaleaTown_KurtsHouse_EventScript_Kurt::
 	lock
 	faceplayer
 	call_if_unset FLAG_GOT_KURTS_FAST_BALL, AzaleaTown_KurtsHouse_EventScript_GiveFastBall
+	goto_if_eq VAR_AZALEA_TOWN_STATE, 8, AzaleaTown_KurtsHouse_EventScript_KurtGsBall2
+	goto_if_eq VAR_AZALEA_TOWN_STATE, 9, AzaleaTown_KurtsHouse_EventScript_KurtGsBall3
+	call_if_unset FLAG_CAUGHT_CELEBI, AzaleaTown_KurtsHouse_EventScript_KurtCheckGSBall
 	msgbox KurtsHouse_Text_KurtAskYouHaveAnApricorn, MSGBOX_DEFAULT
 	closemessage
+AzaleaTown_KurtsHouse_EventScript_KurtMakeBalls::
 	bartershop Johto_KurtsBalls
 	goto_if_eq VAR_RESULT, FALSE, AzaleaTown_KurtsHouse_EventScript_KurtCancel
 	msgbox KurtsHouse_Text_KurtGetStarted, MSGBOX_DEFAULT
@@ -283,3 +289,97 @@ KurtsHouse_Text_OakPhoto:
 KurtsHouse_Text_CelebiStatue:
 	.string "It's a statue of the forest's\n"
 	.string "protector.$"
+
+AzaleaTown_KurtsHouse_EventScript_Girl5::
+	msgbox KurtsHouse_Text_GranddaughterSound, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
+AzaleaTown_KurtsHouse_EventScript_KurtCheckGSBall::
+	checkitem ITEM_GS_BALL
+	goto_if_eq VAR_RESULT, TRUE, AzaleaTown_KurtsHouse_EventScript_KurtGsBall
+	return
+
+AzaleaTown_KurtsHouse_EventScript_KurtGsBall::
+	msgbox KurtsHouse_Text_KurtWhatIsThat, MSGBOX_DEFAULT
+	closemessage
+	removeitem ITEM_GS_BALL
+	playse SE_BANG
+	applymovement LOCALID_AZALEA_TOWN_KURT, AzaleaTownKurt_Movement_Making_Ball
+	waitmovement 0
+	playse SE_BANG
+	applymovement LOCALID_AZALEA_TOWN_KURT, AzaleaTownKurt_Movement_Making_Ball
+	waitmovement 0
+	faceplayer
+	msgbox KurtsHouse_Text_KurtThisBallStartedToShake, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_PETAL_DANCE
+	waitse
+	playse SE_PIN
+	applymovement LOCALID_AZALEA_TOWN_KURT, Common_Movement_ExclamationMark
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement LOCALID_PLAYER
+	waitse
+	playse SE_M_PETAL_DANCE
+	waitse
+	applymovement LOCALID_AZALEA_TOWN_KURT, AzaleaTownKurt_Movement_Look_Around
+	applymovement LOCALID_PLAYER, AzaleaTownKurt_Movement_Look_Around
+	waitmovement 0
+	waitmovement 0
+AzaleaTown_KurtsHouse_EventScript_KurtGsBall2::
+	msgbox KurtsHouse_Text_Kurt_Whatwasthat, MSGBOX_DEFAULT
+	setvar VAR_AZALEA_TOWN_STATE, 8
+	closemessage
+	release
+	end
+
+AzaleaTown_KurtsHouse_EventScript_KurtGsBall3::
+	msgbox KurtsHouse_Text_Forest, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	msgbox KurtsHouse_Text_BallAnyway, MSGBOX_DEFAULT
+	closemessage
+	goto AzaleaTown_KurtsHouse_EventScript_KurtMakeBalls
+	release
+	end
+
+AzaleaTownKurt_Movement_Look_Around:
+	face_left
+	delay_8
+	face_right
+	delay_8
+	face_up
+	delay_8
+	face_down
+	delay_8
+	face_left
+	step_end
+
+KurtsHouse_Text_BallAnyway:
+	.string "Anyway, can I make you some BALLS?$"
+
+KurtsHouse_Text_KurtWhatIsThat:
+	.string "Wh-what is that?\p"
+	.string "I've never seen one before.\p"
+	.string "It looks a like a POKé BALL, but\n"
+	.string "it appears to be something else.\p"
+	.string "Let me check it for you.$"
+
+KurtsHouse_Text_KurtThisBallStartedToShake:
+	.string "{PLAYER}!\p"
+	.string "This BALL started to shake\n"
+	.string "while I was checking it.\p"
+	.string "There must be something to this!$"
+
+KurtsHouse_Text_Kurt_Whatwasthat:
+	.string "What was that sound?!\p"
+	.string "Let's go outside to investigate!$"
+
+KurtsHouse_Text_GranddaughterSound:
+	.string "Did that sound come from\n"
+	.string "ILEX FOREST????$"
+
+KurtsHouse_Text_Forest:
+	.string "Did you check ILEX FOREST yet?\n"
+	.string "It sounds very restless.$"

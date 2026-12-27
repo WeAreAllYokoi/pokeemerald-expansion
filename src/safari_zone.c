@@ -51,6 +51,9 @@ bool32 GetSafariZoneFlag(void)
 
 void ResetSafariZoneFlag(void)
 {
+    // However the player left, Johto's gate mustn't think they're still inside
+    if (sActiveSafari == SAFARI_EVENT_JOHTO)
+        VarSet(VAR_JOHTO_SAFARI_ZONE_STATE, 1);
     sActiveSafari = SAFARI_EVENT_NONE;
 }
 
@@ -110,6 +113,8 @@ void SetSafariWarpState(u32 state)
 {
     if (sActiveSafari == SAFARI_EVENT_KANTO)
         VarSet(ADMG_KANTO_VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, state);
+    else if (sActiveSafari == SAFARI_EVENT_JOHTO)
+        VarSet(VAR_JOHTO_SAFARI_ZONE_STATE, 1); // The gate's own script sets 2 on the way in
     else
         VarSet(VAR_SAFARI_WARP_STATE, state);
 }
@@ -251,7 +256,7 @@ void GetPokeblockFeederWithinRange(void)
     gSpecialVar_Result = -1;
 }
 
-static struct Pokeblock *SafariZoneGetActivePokeblock(void)
+struct Pokeblock *SafariZoneGetActivePokeblock(void)
 {
     GetPokeblockFeederWithinRange();
 

@@ -81,13 +81,6 @@ struct CreditsData
     u16 unused[7];
 };
 
-struct CreditsEntry
-{
-    u8 unk; // Never read
-    bool8 isTitle;
-    const u8 *text;
-};
-
 static EWRAM_DATA u16 sSavedTaskId = 0;
 EWRAM_DATA bool8 gHasHallOfFameRecords = 0;
 static EWRAM_DATA struct CreditsData *sCreditsData = {0};
@@ -170,6 +163,7 @@ static const u8 sTheEnd_LetterMap_D[] =
 };
 
 #include "data/credits.h"
+#include "data/credits_johto.h"
 
 static const struct BgTemplate sBackgroundTemplates[] =
 {
@@ -328,6 +322,28 @@ static const struct SpriteTemplate sSpriteTemplate_CreditsMonBg =
     .callback = SpriteCB_CreditsMonBg,
 };
 
+// The region's own credits, or NULL for Emerald's
+static const struct ADMG_RegionContent *GetRegionWithCredits(void)
+{
+    const struct ADMG_RegionContent *region = ADMG_GetCurrentAddedRegion();
+
+    return region != NULL && region->creditsPages != NULL ? region : NULL;
+}
+
+static u32 GetCreditsPageCount(void)
+{
+    const struct ADMG_RegionContent *region = GetRegionWithCredits();
+
+    return region != NULL ? region->creditsPagesCount : PAGE_COUNT;
+}
+
+static const struct CreditsEntry *GetCreditsEntry(u32 page, u32 entry)
+{
+    const struct ADMG_RegionContent *region = GetRegionWithCredits();
+
+    return region != NULL ? region->creditsPages[page][entry] : sCreditsEntryPointerTable[page][entry];
+}
+
 static void VBlankCB_Credits(void)
 {
     LoadOam();
@@ -457,7 +473,7 @@ static void CB2_StartCreditsSequenceEmerald(void)
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     EnableInterrupts(INTR_FLAG_VBLANK);
     SetVBlankCallback(VBlankCB_Credits);
-    m4aSongNumStart(MUS_CREDITS);
+    m4aSongNumStart(ADMG_GetRegionSong(ADMG_REGION_SONG_CREDITS, MUS_CREDITS));
     SetMainCallback2(CB2_Credits);
     sCreditsData = AllocZeroed(sizeof(struct CreditsData));
 
@@ -700,7 +716,7 @@ static void Task_CreditsTheEnd6(u8 taskId)
             FadeOutBGM(8);
 
         if (gTasks[taskId].tDelay == 6840)
-            m4aSongNumStart(MUS_END);
+            m4aSongNumStart(ADMG_GetRegionSong(ADMG_REGION_SONG_THE_END, MUS_END));
 
         gTasks[taskId].tDelay--;
     }
@@ -769,14 +785,14 @@ static void Task_UpdatePage(u8 taskId)
     case 2:
         if (gTasks[gTasks[taskId].tMainTaskId].func == Task_CreditsMain)
         {
-            if (gTasks[taskId].tCurrentPage < PAGE_COUNT)
+            if (gTasks[taskId].tCurrentPage < GetCreditsPageCount())
             {
                 // Print text for this Credits page
                 for (i = 0; i < ENTRIES_PER_PAGE; i++)
                     PrintCreditsText(
-                        sCreditsEntryPointerTable[gTasks[taskId].tCurrentPage][i]->text,
+                        GetCreditsEntry(gTasks[taskId].tCurrentPage, i)->text,
                          5 + i * 16,
-                         sCreditsEntryPointerTable[gTasks[taskId].tCurrentPage][i]->isTitle);
+                         GetCreditsEntry(gTasks[taskId].tCurrentPage, i)->isTitle);
                 CopyWindowToVram(0, COPYWIN_GFX);
 
                 gTasks[taskId].tCurrentPage++;
@@ -842,7 +858,7 @@ static void Task_UpdatePage(u8 taskId)
 
 #undef tDelay
 
-#define PAGE_INTERVAL (PAGE_COUNT / 9) // 9 scenes (5 bike scenes, 4 Pokémon interludes)
+#define PAGE_INTERVAL (GetCreditsPageCount() / 9) // 9 scenes (5 bike scenes, 4 Pokémon interludes)
 
 static u8 CheckChangeScene(u8 page, u8 taskId)
 {

@@ -56,3 +56,7 @@ RuinsOfAlph_B1F_Text_Gramps:
 	.string "tombs of kings.\p"
 	.string "Like the pyramids, for\n"
 	.string "instance.$"
+
+RuinsOfAlph_PuzzleAndRewardChambers_EventScript_GSBALL::
+	finditem ITEM_GS_BALL
+	end

@@ -24,6 +24,11 @@
       "map": "MAP_ROUTE32_HNS",
       "offset": -4,
       "direction": "down"
+    },
+    {
+      "map": "MAP_ROUTE36_HNS",
+      "offset": -2,
+      "direction": "left"
     }
   ],
   "object_events": [

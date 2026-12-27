@@ -16,6 +16,7 @@
 #include "battle_partner.h"
 #include "battle_tower.h"
 #include "battle_transition.h"
+#include "bug_contest.h"
 #include "event_data.h"
 #include "admg_state.h"
 #include "event_object_movement.h"
@@ -84,6 +85,7 @@ enum TransitionType
 // this file's functions
 static void DoBattlePikeWildBattle(void);
 static void DoSafariBattle(void);
+static void DoBugContestBattle(void);
 static void DoGhostBattle(void);
 static void DoStandardWildBattle(bool32 isDouble);
 static void CB2_EndWildBattle(void);
@@ -488,6 +490,8 @@ void BattleSetup_StartWildBattle(void)
 {
     if (GetSafariZoneFlag())
         DoSafariBattle();
+    else if (GetBugContestFlag())
+        DoBugContestBattle();
     else if (CheckSilphScopeInPokemonTower(gSaveBlock1Ptr->location.mapId))
         DoGhostBattle();
     else
@@ -717,6 +721,19 @@ static void DoSafariBattle(void)
     if (!DoesSafariUsePlayerPokemon())
         gBattleTypeFlags |= BATTLE_TYPE_SAFARI;
     { u64 queued = ADMG_BeginStateAccessCheck(); CreateBattleStartTask(GetWildBattleTransition(), 0); if (!ADMG_EndStateAccessCheck(queued)) return; }
+}
+
+static void DoBugContestBattle(void)
+{
+    LockPlayerFieldControls();
+    FreezeObjectEvents();
+    StopPlayerAvatar();
+    gMain.savedCallback = CB2_EndBugContestBattle;
+    gBattleTypeFlags = 0;
+    { u64 queued = ADMG_BeginStateAccessCheck(); CreateBattleStartTask(GetWildBattleTransition(), 0); if (!ADMG_EndStateAccessCheck(queued)) return; }
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
+    IncrementDailyWildBattles();
 }
 
 static void DoGhostBattle(void)

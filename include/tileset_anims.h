@@ -42,5 +42,7 @@ void InitTilesetAnim_MtEmber(void);
 void InitTilesetAnim_JohtoGeneral(void);
 void InitTilesetAnim_EcruteakTheater(void);
 void InitTilesetAnim_AzaleaTownGym(void);
+void InitTilesetAnim_BlackthornGym(void);
+void InitTilesetAnim_NationalPark(void);
 
 #endif // GUARD_TILESET_ANIMS_H

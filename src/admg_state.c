@@ -22,6 +22,7 @@ EWRAM_DATA u32 gADMG_TextColorScratch[2] = {0};
 EWRAM_DATA u8 gADMG_FeatureBindingFlags[(ADMG_STATE_FEATURE_BINDING_FLAGS_COUNT + 7) / 8] = {0};
 EWRAM_DATA u32 gADMG_FeatureBindingVars[ADMG_STATE_FEATURE_BINDING_VARS_COUNT] = {0};
 EWRAM_DATA struct ADMG_RegionState gADMG_RegionStates[ADMG_REGION_SLOTS] = {0};
+EWRAM_DATA struct Roamer gADMG_RegionRoamers[ADMG_REGION_SLOTS][ADMG_REGION_ROAMERS] = {0};
 // Saved bits reserved for regional content initialization
 EWRAM_DATA u32 gADMG_RegionalContext[1] = {0};
 _Static_assert(ADMG_REGION_STORY_FLAGS + ADMG_REGION_TRAINERS == ADMG_REGION_FLAGS, "a region's flags are its story flags and its trainers' defeat flags");
@@ -373,6 +374,7 @@ void ADMG_ClearRegionProgress(u32 slot)
     if (slot >= ADMG_REGION_SLOTS)
         return;
     memset(&gADMG_RegionStates[slot], 0, sizeof(gADMG_RegionStates[slot]));
+    memset(&gADMG_RegionRoamers[slot], 0, sizeof(gADMG_RegionRoamers[slot]));
     gADMG_RegionStates[slot].rivalName[0] = EOS;
 }
 
@@ -484,6 +486,7 @@ u32 ADMG_GetRegionalSaveRegions(struct ADMG_SaveRegion *regions)
     regions[5] = (struct ADMG_SaveRegion){ADMG_SAVE_SECTION_REGIONAL_CONTEXT, gADMG_RegionalContext, sizeof(gADMG_RegionalContext)};
     regions[6] = (struct ADMG_SaveRegion){ADMG_SAVE_SECTION_REGIONAL_KANTO_SERVICES, &gADMG_KantoServices, sizeof(gADMG_KantoServices)};
     regions[7] = (struct ADMG_SaveRegion){ADMG_SAVE_SECTION_ADDED_REGIONS, gADMG_RegionStates, sizeof(gADMG_RegionStates)};
+    regions[8] = (struct ADMG_SaveRegion){ADMG_SAVE_SECTION_REGION_ROAMERS, gADMG_RegionRoamers, sizeof(gADMG_RegionRoamers)};
     return ADMG_SAVE_REGIONAL_REGIONS;
 }
 

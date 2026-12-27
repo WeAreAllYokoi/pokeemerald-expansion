@@ -2,10 +2,12 @@
 #define GUARD_ADMG_REGION_H
 
 #include "admg_native.h"
+#include "credits.h"
 #include "constants/admg_regions.h"
 #include "constants/items.h"
 #include "constants/pokedex.h"
 #include "constants/regions.h"
+#include "roamer.h"
 
 // Queries for a map's region and FRLG layout, plus setting a region up and starting it over
 // Kanto story flags and vars use the separate banks declared in admg_state.h
@@ -32,6 +34,9 @@ enum ADMG_RegionSong
     ADMG_REGION_SONG_VICTORY_WILD,
     ADMG_REGION_SONG_VICTORY_TRAINER,
     ADMG_REGION_SONG_VICTORY_LEADER,
+    ADMG_REGION_SONG_HALL_OF_FAME,
+    ADMG_REGION_SONG_CREDITS,
+    ADMG_REGION_SONG_THE_END,
     ADMG_REGION_SONGS_COUNT
 };
 
@@ -74,6 +79,8 @@ struct ADMG_RegionContent
     u32 flyPlacesCount;
 
     const u16 *songs; // By enum ADMG_RegionSong. 0, or NULL, is Hoenn's
+    // The song the story puts on a map in place of the map's own, or 0. NULL if it never does
+    u32 (*getStorySong)(u32 mapId);
 
     // The wild Pokémon follow the time of day, without OW_TIME_OF_DAY_ENCOUNTERS. In wild_encounters.json, a list whose
     // base_label ends in _Morning is for any time that has no list of its own
@@ -83,6 +90,17 @@ struct ADMG_RegionContent
     // region's own scripts or code plant them
     u32 firstBerryTree;
     u32 berryTreesCount;
+
+    // Where roaming Pokémon go, for ADMG_AddRegionRoamer: ADMG_ROAMER_ROUTE_MAPS maps to a row, with at least three real
+    // ones and no map twice, and a row for every map in it
+    const MapId (*roamerRoutes)[ADMG_ROAMER_ROUTE_MAPS];
+    u32 roamerRoutesCount;
+
+    // The end of the region's story, for the script special GameClear. Without homeHealLocation it's Hoenn's
+    u16 gameClearFlag;
+    u32 homeHealLocation; // Where the player continues from after the Hall of Fame
+    const struct CreditsEntry *const (*creditsPages)[ENTRIES_PER_PAGE]; // At least 9 pages. NULL is Emerald's credits
+    u32 creditsPagesCount;
 };
 
 // Fills trainers and trainersCount from a table like Trainer sJohtoTrainers[DIFFICULTY_COUNT][JOHTO_TRAINERS_COUNT]
@@ -108,6 +126,10 @@ u32 ADMG_GetLocalBadgeFlag(u32 flag);
 // Whose storage system the PCs name where the player is (ADMG_PC_OWNER_*)
 u32 ADMG_GetPcOwner(void);
 u16 ADMG_ScriptGetPcOwner(void);
+
+// TRUE once the player has entered the Hall of Fame in the region they're in
+bool32 ADMG_IsGameClear(void);
+u16 ADMG_ScriptIsGameClear(void);
 
 // The song the region the player is in has of its own, or hoennSong
 u32 ADMG_GetRegionSong(enum ADMG_RegionSong song, u32 hoennSong);

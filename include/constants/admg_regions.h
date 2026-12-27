@@ -9,6 +9,7 @@
 #define ADMG_REGION_SLOT_JOHTO  0
 #define ADMG_REGION_SLOT_ALOLA  1
 #define ADMG_REGION_SLOTS       4
+#define ADMG_REGION_ROAMERS     2 // Pokémon that can roam each of them at once
 
 // The game clears the first flags of a slot every day
 #define ADMG_REGION_DAILY_FLAGS         64

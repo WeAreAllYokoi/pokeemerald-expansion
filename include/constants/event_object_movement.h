@@ -94,7 +94,8 @@
 #define MOVEMENT_TYPE_RAISE_HAND_AND_STOP              0x59
 #define MOVEMENT_TYPE_RAISE_HAND_AND_JUMP              0x5A
 #define MOVEMENT_TYPE_RAISE_HAND_AND_SWIM              0x5B
-#define NUM_MOVEMENT_TYPES                             0x5C
+#define MOVEMENT_TYPE_TOWER_BEAM                       0x5C // In Ecruteak's theater
+#define NUM_MOVEMENT_TYPES                             0x5D
 
 #define MOVEMENT_ACTION_FACE_DOWN                       0x0
 #define MOVEMENT_ACTION_FACE_UP                         0x1

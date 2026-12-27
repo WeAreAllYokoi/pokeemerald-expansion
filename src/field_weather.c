@@ -144,6 +144,7 @@ static const struct WeatherCallbacks sWeatherFuncs[] =
     [WEATHER_DROUGHT]            = {Drought_InitVars,       Drought_Main,       Drought_InitAll,       Drought_Finish},
     [WEATHER_DOWNPOUR]           = {Downpour_InitVars,      Thunderstorm_Main,  Downpour_InitAll,      Thunderstorm_Finish},
     [WEATHER_UNDERWATER_BUBBLES] = {Bubbles_InitVars,       Bubbles_Main,       Bubbles_InitAll,       Bubbles_Finish},
+    [WEATHER_LEAVES]             = {Leaves_InitVars,        Leaves_Main,        Leaves_InitAll,        Leaves_Finish},
 };
 
 void (*const gWeatherPalStateFuncs[])(void) =
@@ -217,6 +218,7 @@ void StartWeather(void)
         gWeatherPtr->sandstormSpritesCreated = 0;
         gWeatherPtr->sandstormSwirlSpritesCreated = 0;
         gWeatherPtr->bubblesSpritesCreated = 0;
+        gWeatherPtr->leafSpriteCount = 0;
         gWeatherPtr->lightenedFogSpritePalsCount = 0;
         Weather_SetBlendCoeffs(16, 0);
         gWeatherPtr->currWeather = 0;
@@ -227,11 +229,11 @@ void StartWeather(void)
     }
 }
 
-// sWeatherFuncs only covers WEATHER_NONE through WEATHER_UNDERWATER_BUBBLES
+// sWeatherFuncs only covers WEATHER_NONE through WEATHER_UNDERWATER_BUBBLES, and WEATHER_LEAVES
 // Use WEATHER_NONE for higher IDs so they cannot index past the table
 static u8 ADMG_LiveWeather(u8 weather)
 {
-    return weather <= WEATHER_UNDERWATER_BUBBLES ? weather : WEATHER_NONE;
+    return weather <= WEATHER_UNDERWATER_BUBBLES || weather == WEATHER_LEAVES ? weather : WEATHER_NONE;
 }
 
 void SetNextWeather(u8 weather)
@@ -1237,6 +1239,7 @@ static const u8 sWeatherNames[WEATHER_COUNT][24] = {
     [WEATHER_ROUTE119_CYCLE]     = _("ROUTE119 CYCLE"),
     [WEATHER_ROUTE123_CYCLE]     = _("ROUTE123 CYCLE"),
     [WEATHER_FOG]                = _("FOG"),
+    [WEATHER_LEAVES]             = _("LEAVES"),
 };
 
 static const u8 sDebugText_WeatherNotDefined[] = _("NOT DEFINED!!!");

@@ -652,6 +652,51 @@ gSongTable::
 	song mus_hg_encounter_suspicious_1, MUSIC_PLAYER_BGM, 0
 	song mus_hg_encounter_suspicious_2, MUSIC_PLAYER_BGM, 0
 	song mus_hg_ruins_of_alph, MUSIC_PLAYER_BGM, 0
+	song mus_hg_bell_tower, MUSIC_PLAYER_BGM, 0
+	song mus_hg_bug_catching_contest, MUSIC_PLAYER_BGM, 0
+	song mus_hg_bug_contest_prep, MUSIC_PLAYER_BGM, 0
+	song mus_hg_burned_tower, MUSIC_PLAYER_BGM, 0
+	song mus_hg_cianwood, MUSIC_PLAYER_BGM, 0
+	song mus_hg_clair, MUSIC_PLAYER_BGM, 0
+	song mus_hg_dance_theater, MUSIC_PLAYER_BGM, 0
+	song mus_hg_dragons_den, MUSIC_PLAYER_BGM, 0
+	song mus_hg_ecruteak, MUSIC_PLAYER_BGM, 0
+	song mus_hg_eusine, MUSIC_PLAYER_BGM, 0
+	song mus_hg_game_corner, MUSIC_PLAYER_BGM, 0
+	song mus_hg_goldenrod, MUSIC_PLAYER_BGM, 0
+	song mus_hg_hall_of_fame, MUSIC_PLAYER_BGM, 0
+	song mus_hg_kimono_girl_dance, MUSIC_PLAYER_BGM, 0
+	song mus_hg_lighthouse, MUSIC_PLAYER_BGM, 0
+	song mus_hg_magnet_train, MUSIC_PLAYER_BGM, 0
+	song mus_hg_national_park, MUSIC_PLAYER_BGM, 0
+	song mus_hg_obtain_egg, MUSIC_PLAYER_BGM, 0
+	song mus_hg_pokemon_league, MUSIC_PLAYER_BGM, 0
+	song mus_hg_radio_rocket, MUSIC_PLAYER_BGM, 0
+	song mus_hg_rocket_takeover, MUSIC_PLAYER_BGM, 0
+	song mus_hg_route26, MUSIC_PLAYER_BGM, 0
+	song mus_hg_route38, MUSIC_PLAYER_BGM, 0
+	song mus_hg_route42, MUSIC_PLAYER_BGM, 0
+	song mus_hg_route47, MUSIC_PLAYER_BGM, 0
+	song mus_hg_safari_zone, MUSIC_PLAYER_BGM, 0
+	song mus_hg_safari_zone_gate, MUSIC_PLAYER_BGM, 0
+	song mus_hg_team_rocket_hq, MUSIC_PLAYER_BGM, 0
+	song mus_hg_victory_road, MUSIC_PLAYER_BGM, 0
+	song mus_hg_vs_ho_oh, MUSIC_PLAYER_BGM, 0
+	song mus_hg_vs_lugia, MUSIC_PLAYER_BGM, 0
+	song mus_hg_encounter_boy_2, MUSIC_PLAYER_BGM, 0
+	song mus_hg_encounter_kimono_girl, MUSIC_PLAYER_BGM, 0
+	song mus_hg_vs_champion, MUSIC_PLAYER_BGM, 0
+	song mus_hg_bug_contest_1st_place, MUSIC_PLAYER_BGM, 0
+	song mus_hg_bug_contest_2nd_place, MUSIC_PLAYER_BGM, 0
+	song mus_hg_bug_contest_3rd_place, MUSIC_PLAYER_BGM, 0
+	song mus_hg_radio_oak, MUSIC_PLAYER_BGM, 0
+	song mus_hg_radio_march, MUSIC_PLAYER_BGM, 0
+	song mus_hg_radio_jingle, MUSIC_PLAYER_BGM, 0
+	song mus_hg_radio_buena, MUSIC_PLAYER_BGM, 0
+	song mus_hg_radio_unown, MUSIC_PLAYER_BGM, 0
+	song mus_hg_radio_lullaby, MUSIC_PLAYER_BGM, 0
+	song mus_hg_credits, MUSIC_PLAYER_BGM, 0
+	song mus_hg_end, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

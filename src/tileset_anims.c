@@ -1590,3 +1590,115 @@ static void QueueAnimTiles_AzaleaTownGym_Flower(u16 timer)
 {
     AppendTilesetAnimToBuffer(sAzaleaTownGym_Flower[timer % ARRAY_COUNT(sAzaleaTownGym_Flower)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(GetNumTilesInPrimary(gMapHeader.mapLayout) + 99)), 4 * TILE_SIZE_4BPP);
 }
+
+// BlackthornGym, from Heart & Soul
+
+
+static void TilesetAnim_BlackthornGym(u16 timer);
+static void QueueAnimTiles_BlackthornGym_Lava(u16 timer);
+
+void InitTilesetAnim_BlackthornGym(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 160;
+    sSecondaryTilesetAnimCallback = TilesetAnim_BlackthornGym;
+}
+
+static void TilesetAnim_BlackthornGym(u16 timer)
+{
+    if (timer % 16 == 1)
+        QueueAnimTiles_BlackthornGym_Lava(timer / 16);
+}
+
+static void QueueAnimTiles_BlackthornGym_Lava(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_Lavaridge_Cave_Lava);
+    AppendTilesetAnimToBuffer(gTilesetAnims_Lavaridge_Cave_Lava[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(GetNumTilesInPrimary(gMapHeader.mapLayout) + 321)), 4 * TILE_SIZE_4BPP);
+}
+
+// NationalPark, from Heart & Soul
+static const u16 sNationalPark_LargeFountain_Frame0[] = INCGFX_U16("data/tilesets/secondary/national_park_hns/anim/large_fountain/0.png", ".4bpp");
+static const u16 sNationalPark_LargeFountain_Frame1[] = INCGFX_U16("data/tilesets/secondary/national_park_hns/anim/large_fountain/1.png", ".4bpp");
+static const u16 sNationalPark_LargeFountain_Frame2[] = INCGFX_U16("data/tilesets/secondary/national_park_hns/anim/large_fountain/2.png", ".4bpp");
+static const u16 sNationalPark_LargeFountain_Frame3[] = INCGFX_U16("data/tilesets/secondary/national_park_hns/anim/large_fountain/3.png", ".4bpp");
+static const u16 *const sNationalPark_LargeFountain[] = {
+    sNationalPark_LargeFountain_Frame0,
+    sNationalPark_LargeFountain_Frame1,
+    sNationalPark_LargeFountain_Frame2,
+    sNationalPark_LargeFountain_Frame3
+};
+static const u16 sNationalPark_SmallFountain_Frame0[] = INCGFX_U16("data/tilesets/secondary/national_park_hns/anim/small_fountain/0.png", ".4bpp");
+static const u16 sNationalPark_SmallFountain_Frame1[] = INCGFX_U16("data/tilesets/secondary/national_park_hns/anim/small_fountain/1.png", ".4bpp");
+static const u16 sNationalPark_SmallFountain_Frame2[] = INCGFX_U16("data/tilesets/secondary/national_park_hns/anim/small_fountain/2.png", ".4bpp");
+static const u16 sNationalPark_SmallFountain_Frame3[] = INCGFX_U16("data/tilesets/secondary/national_park_hns/anim/small_fountain/3.png", ".4bpp");
+static const u16 sNationalPark_SmallFountain_Frame4[] = INCGFX_U16("data/tilesets/secondary/national_park_hns/anim/small_fountain/4.png", ".4bpp");
+static const u16 *const sNationalPark_SmallFountain[] = {
+    sNationalPark_SmallFountain_Frame0,
+    sNationalPark_SmallFountain_Frame1,
+    sNationalPark_SmallFountain_Frame2,
+    sNationalPark_SmallFountain_Frame3,
+    sNationalPark_SmallFountain_Frame4
+};
+static const u16 sNationalPark_RedFlower_Frame0[] = INCGFX_U16("data/tilesets/secondary/national_park_hns/anim/red_flower/0.png", ".4bpp");
+static const u16 sNationalPark_RedFlower_Frame1[] = INCGFX_U16("data/tilesets/secondary/national_park_hns/anim/red_flower/1.png", ".4bpp");
+static const u16 sNationalPark_RedFlower_Frame2[] = INCGFX_U16("data/tilesets/secondary/national_park_hns/anim/red_flower/2.png", ".4bpp");
+static const u16 *const sNationalPark_RedFlower[] = {
+    sNationalPark_RedFlower_Frame0,
+    sNationalPark_RedFlower_Frame1,
+    sNationalPark_RedFlower_Frame2,
+    sNationalPark_RedFlower_Frame1
+};
+static const u16 sNationalPark_YellowFlower_Frame0[] = INCGFX_U16("data/tilesets/secondary/national_park_hns/anim/yellow_flower/0.png", ".4bpp");
+static const u16 sNationalPark_YellowFlower_Frame1[] = INCGFX_U16("data/tilesets/secondary/national_park_hns/anim/yellow_flower/1.png", ".4bpp");
+static const u16 sNationalPark_YellowFlower_Frame2[] = INCGFX_U16("data/tilesets/secondary/national_park_hns/anim/yellow_flower/2.png", ".4bpp");
+static const u16 *const sNationalPark_YellowFlower[] = {
+    sNationalPark_YellowFlower_Frame2,
+    sNationalPark_YellowFlower_Frame1,
+    sNationalPark_YellowFlower_Frame0,
+    sNationalPark_YellowFlower_Frame1
+};
+
+static void TilesetAnim_NationalPark(u16 timer);
+static void QueueAnimTiles_NationalPark_LargeFountain(u16 timer);
+static void QueueAnimTiles_NationalPark_SmallFountain(u16 timer);
+static void QueueAnimTiles_NationalPark_RedFlower(u16 timer);
+static void QueueAnimTiles_NationalPark_YellowFlower(u16 timer);
+
+void InitTilesetAnim_NationalPark(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 960;
+    sSecondaryTilesetAnimCallback = TilesetAnim_NationalPark;
+}
+
+static void TilesetAnim_NationalPark(u16 timer)
+{
+    if (timer % 10 == 0)
+        QueueAnimTiles_NationalPark_LargeFountain(timer / 10);
+    if (timer % 12 == 1)
+        QueueAnimTiles_NationalPark_SmallFountain(timer / 12);
+    if (timer % 16 == 2)
+        QueueAnimTiles_NationalPark_RedFlower(timer / 16);
+    if (timer % 16 == 12)
+        QueueAnimTiles_NationalPark_YellowFlower(timer / 16);
+}
+
+static void QueueAnimTiles_NationalPark_LargeFountain(u16 timer)
+{
+    AppendTilesetAnimToBuffer(sNationalPark_LargeFountain[timer % ARRAY_COUNT(sNationalPark_LargeFountain)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(GetNumTilesInPrimary(gMapHeader.mapLayout) + 88)), 0x100);
+}
+
+static void QueueAnimTiles_NationalPark_SmallFountain(u16 timer)
+{
+    AppendTilesetAnimToBuffer(sNationalPark_SmallFountain[timer % ARRAY_COUNT(sNationalPark_SmallFountain)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(GetNumTilesInPrimary(gMapHeader.mapLayout) + 104)), 0x100);
+}
+
+static void QueueAnimTiles_NationalPark_RedFlower(u16 timer)
+{
+    AppendTilesetAnimToBuffer(sNationalPark_RedFlower[timer % ARRAY_COUNT(sNationalPark_RedFlower)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(GetNumTilesInPrimary(gMapHeader.mapLayout) + 96)), 0x80);
+}
+
+static void QueueAnimTiles_NationalPark_YellowFlower(u16 timer)
+{
+    AppendTilesetAnimToBuffer(sNationalPark_YellowFlower[timer % ARRAY_COUNT(sNationalPark_YellowFlower)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(GetNumTilesInPrimary(gMapHeader.mapLayout) + 100)), 0x80);
+}

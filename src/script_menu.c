@@ -25,7 +25,6 @@
 #include "admg_feature_settings.h"
 #include "admg_retention.h"
 #include "config/overworld.h"
-#include "constants/admg_state_ids.h"
 #include "constants/field_specials.h"
 #include "constants/items.h"
 #include "constants/script_menu.h"
@@ -801,7 +800,7 @@ static void CreatePCMultichoice(void)
         pixelWidth = DisplayTextAndGetWidth(sPCNameStrings[i], pixelWidth);
     }
 
-    if (ADMG_IsFrlgContext() ? FlagGet(ADMG_KANTO_FLAG_SYS_GAME_CLEAR) : FlagGet(FLAG_SYS_GAME_CLEAR))
+    if (ADMG_IsGameClear())
     {
         pixelWidth = DisplayTextAndGetWidth(gText_HallOfFame, pixelWidth);
     }
@@ -809,7 +808,7 @@ static void CreatePCMultichoice(void)
     width = ConvertPixelWidthToTileWidth(pixelWidth);
 
     // Include Hall of Fame option if player is champion
-    if (ADMG_IsFrlgContext() ? FlagGet(ADMG_KANTO_FLAG_SYS_GAME_CLEAR) : FlagGet(FLAG_SYS_GAME_CLEAR))
+    if (ADMG_IsGameClear())
     {
         numChoices = 4;
         windowId = CreateWindowFromRect(0, 0, width, 8);

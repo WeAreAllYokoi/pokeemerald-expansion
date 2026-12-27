@@ -41,6 +41,7 @@ void ResetSafariZoneFlag(void);
 void SetSafariWarpState(u32 state);
 void ClearSafariWarpState(void);
 void EnterSafariMode(enum SafariEvents safariId);
+struct Pokeblock *SafariZoneGetActivePokeblock(void);
 void SetSafariExitWarp(void);
 void ExitSafariMode(void);
 bool32 ShouldRetireFromSafariOnWhiteout(void);

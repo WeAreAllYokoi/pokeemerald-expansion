@@ -197,6 +197,19 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "RuinsOfAlph_B1F_EventScript_HelixFossil",
       "flag": "FLAG_ITEM_HELIX_FOSSIL"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 5,
+      "y": 4,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RuinsOfAlph_PuzzleAndRewardChambers_EventScript_GSBALL",
+      "flag": "FLAG_ITEM_GS_BALL"
     }
   ],
   "warp_events": [
@@ -205,7 +218,7 @@
       "y": 16,
       "elevation": 0,
       "dest_map": "MAP_RUINS_OF_ALPH_OUTSIDE_HNS",
-      "dest_warp_id": "4"
+      "dest_warp_id": "5"
     },
     {
       "x": 5,

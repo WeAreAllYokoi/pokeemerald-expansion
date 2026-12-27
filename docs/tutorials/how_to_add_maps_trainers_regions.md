@@ -224,6 +224,35 @@ time of day at a time.
 `include/constants/regions/johto.h`, and put the first and how many in `.firstBerryTree` and `.berryTreesCount`. Plant
 them in the region's reset script with `setberrytree`. Starting Hoenn's story over then leaves them alone.
 
+**Music the story changes.** `.getStorySong` is a function that gets a map and returns the song it should have right now,
+or 0 for the map's own. Johto's plays Team Rocket's song in Goldenrod City while they hold the Radio Tower.
+
+## Give a region roaming Pokémon
+
+Two Pokémon can roam each region at once. They move from map to map, and the player meets them in the grass.
+
+1. List the maps they visit in `.roamerRoutes` and the number of rows in `.roamerRoutesCount`. Each row starts with a map
+   and then has the ones the Pokémon can go to from there. Every map in a row needs a row of its own, and each row needs
+   at least three maps. `sJohtoRoamerRoutes` in `src/data/admg_region_johto.h` is a whole example.
+2. When the story lets one loose, call `ADMG_AddRegionRoamer(REGION_SINNOH, SPECIES_CRESSELIA, 50)`. It returns `FALSE`
+   if two are already roaming there. `ReleaseJohtoBeasts` in `src/region_johto.c` does it from a script.
+
+They stay in the save file, and `ADMG_RemoveRegionRoamers` takes them away.
+
+## Give a region an ending
+
+When the player beats the region's Champion, the script special `GameClear` saves their team in the Hall of Fame and
+rolls the credits. The regions share the Hall of Fame. Without these fields, the region has Hoenn's ending.
+
+| Field | What it's for |
+|---|---|
+| `.gameClearFlag` | The flag set when the player becomes Champion |
+| `.homeHealLocation` | The heal location where the player continues afterwards |
+| `.creditsPages`, `.creditsPagesCount` | The credits, five lines to a page and at least nine pages. `src/data/credits_johto.h` is a whole example |
+
+`.songs` has the ending's three songs too: `ADMG_REGION_SONG_HALL_OF_FAME`, `ADMG_REGION_SONG_CREDITS` and
+`ADMG_REGION_SONG_THE_END`.
+
 ## Give a region a fossil lab
 
 Rustboro City's lab works on one fossil at a time, and starting Hoenn over clears it. Give your region's lab two region

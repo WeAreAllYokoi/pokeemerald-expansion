@@ -301,6 +301,22 @@ TEST("The PCs name Bill in Johto, and Lanette in Hoenn once the player has met h
     EXPECT_EQ(ADMG_GetPcOwner(), ADMG_PC_OWNER_LANETTE);
 }
 
+TEST("Each region has its own Hall of Fame flag")
+{
+    TEST_INIT_KANTO();
+    PutPlayerIn(REGION_JOHTO);
+    EXPECT(!ADMG_IsGameClear());
+    FlagSet(FLAG_JOHTO_IS_CHAMPION);
+    EXPECT(ADMG_IsGameClear());
+    PutPlayerIn(REGION_HOENN);
+    EXPECT(!ADMG_IsGameClear());
+    FlagSet(FLAG_SYS_GAME_CLEAR);
+    FlagClear(FLAG_JOHTO_IS_CHAMPION);
+    EXPECT(ADMG_IsGameClear());
+    PutPlayerIn(REGION_JOHTO);
+    EXPECT(!ADMG_IsGameClear());
+}
+
 TEST("Johto has its own battle music and wild Pokémon by time of day, and Hoenn doesn't")
 {
     ADMG_InitRegionalEventData();

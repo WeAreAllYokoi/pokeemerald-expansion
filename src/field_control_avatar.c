@@ -1,4 +1,5 @@
 #include "global.h"
+#include "regions.h"
 #include "admg_character.h"
 #include "admg_developer_tools.h"
 #include "admg_region.h"
@@ -6,6 +7,7 @@
 #include "admg_feature_bindings.h"
 #include "battle_setup.h"
 #include "bike.h"
+#include "bug_contest.h"
 #include "coord_event_weather.h"
 #include "daycare.h"
 #include "debug.h"
@@ -495,6 +497,8 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
     }
     if (MetatileBehavior_IsPC(metatileBehavior) == TRUE)
         return EventScript_PC;
+    if (MetatileBehavior_IsHeadbuttTree(metatileBehavior) && GetCurrentRegion() == REGION_JOHTO)
+        return Johto_EventScript_Headbutt;
     if (MetatileBehavior_IsClosedSootopolisDoor(metatileBehavior) == TRUE)
         return EventScript_ClosedSootopolisDoor;
     if (MetatileBehavior_IsSkyPillarClosedDoor(metatileBehavior) == TRUE)
@@ -822,6 +826,8 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     }
 
     if (SafariZoneTakeStep() == TRUE)
+        return TRUE;
+    if (BugContestCheckTimeLimit() == TRUE)
         return TRUE;
     if (CountSSTidalStep(1) == TRUE)
     {

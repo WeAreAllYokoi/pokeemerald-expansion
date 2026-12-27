@@ -63,16 +63,8 @@ EventScript_TurnOffPC::
 	end
 
 EventScript_AccessHallOfFame::
-	specialvar VAR_RESULT, ADMG_ScriptIsFrlgContext
-	goto_if_eq VAR_RESULT, TRUE, EventScript_AccessHallOfFameFrlg
-	goto_if_unset FLAG_SYS_GAME_CLEAR, EventScript_TurnOffPC
-	goto EventScript_AccessHallOfFameOpen
-	end
-
-EventScript_AccessHallOfFameFrlg:
-	goto_if_unset ADMG_KANTO_FLAG_SYS_GAME_CLEAR, EventScript_TurnOffPC
-
-EventScript_AccessHallOfFameOpen:
+	specialvar VAR_RESULT, ADMG_ScriptIsGameClear
+	goto_if_eq VAR_RESULT, FALSE, EventScript_TurnOffPC
 	playse SE_PC_LOGIN
 	special AccessHallOfFamePC
 	goto EventScript_AccessPC

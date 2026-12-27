@@ -491,7 +491,7 @@
 #define MUS_RG_SLOW_PALLET          557 // MUS_RG_SLOWMASARA
 #define MUS_RG_TEACHY_TV_MENU       558 // MUS_RG_TVNOIZE
 
-#define END_MUS                     645
+#define END_MUS                     690
 
 // These PH_* constants are phoneme sounds used by the "bard" NPC (see src/bard_music.c and src/mauville_old_man.c).
 // Each comes in a triplet of PH_*_BLEND, PH_*_HELD, and PH_*_SOLO, and the name of each triplet incorporates the English phonetic sound it represents.
@@ -587,7 +587,55 @@
 #define MUS_HG_ENCOUNTER_SUSPICIOUS_2 644
 #define MUS_HG_RUINS_OF_ALPH        645
 
-#define LAST_SONG                   MUS_HG_RUINS_OF_ALPH  // Change with the last song above, so mods can pick it too
+#define MUS_HG_BELL_TOWER           646
+#define MUS_HG_BUG_CATCHING_CONTEST 647
+#define MUS_HG_BUG_CONTEST_PREP     648
+#define MUS_HG_BURNED_TOWER         649
+#define MUS_HG_CIANWOOD             650
+#define MUS_HG_CLAIR                651
+#define MUS_HG_DANCE_THEATER        652
+#define MUS_HG_DRAGONS_DEN          653
+#define MUS_HG_ECRUTEAK             654
+#define MUS_HG_EUSINE               655
+#define MUS_HG_GAME_CORNER          656
+#define MUS_HG_GOLDENROD            657
+#define MUS_HG_HALL_OF_FAME         658
+#define MUS_HG_KIMONO_GIRL_DANCE    659
+#define MUS_HG_LIGHTHOUSE           660
+#define MUS_HG_MAGNET_TRAIN         661
+#define MUS_HG_NATIONAL_PARK        662
+#define MUS_HG_OBTAIN_EGG           663
+#define MUS_HG_POKEMON_LEAGUE       664
+#define MUS_HG_RADIO_ROCKET         665
+#define MUS_HG_ROCKET_TAKEOVER      666
+#define MUS_HG_ROUTE26              667
+#define MUS_HG_ROUTE38              668
+#define MUS_HG_ROUTE42              669
+#define MUS_HG_ROUTE47              670
+#define MUS_HG_SAFARI_ZONE          671
+#define MUS_HG_SAFARI_ZONE_GATE     672
+#define MUS_HG_TEAM_ROCKET_HQ       673
+#define MUS_HG_VICTORY_ROAD         674
+#define MUS_HG_VS_HO_OH             675
+#define MUS_HG_VS_LUGIA             676
+#define MUS_HG_ENCOUNTER_BOY_2      677
+#define MUS_HG_ENCOUNTER_KIMONO_GIRL 678
+#define MUS_HG_VS_CHAMPION          679
+
+#define MUS_HG_BUG_CONTEST_1ST_PLACE 680
+#define MUS_HG_BUG_CONTEST_2ND_PLACE 681
+#define MUS_HG_BUG_CONTEST_3RD_PLACE 682
+#define MUS_HG_RADIO_OAK            683
+#define MUS_HG_RADIO_MARCH          684
+#define MUS_HG_RADIO_JINGLE         685
+#define MUS_HG_RADIO_BUENA          686
+#define MUS_HG_RADIO_UNOWN          687
+#define MUS_HG_RADIO_LULLABY        688
+
+#define MUS_HG_CREDITS              689
+#define MUS_HG_END                  690
+
+#define LAST_SONG                   MUS_HG_END  // Change with the last song above, so mods can pick it too
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

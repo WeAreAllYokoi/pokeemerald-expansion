@@ -1,6 +1,7 @@
 #include "global.h"
 #include "pokenav.h"
 #include "event_data.h"
+#include "regions.h"
 #include "main.h"
 #include "sound.h"
 #include "constants/songs.h"
@@ -38,6 +39,10 @@ static const u8 sLastCursorPositions[] =
     [POKENAV_MENU_TYPE_UNLOCK_RIBBONS]    = 3,
     [POKENAV_MENU_TYPE_UNLOCK_MC]         = 3,
     [POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS] = 4,
+    [POKENAV_MENU_TYPE_RADIO]               = 3,
+    [POKENAV_MENU_TYPE_RIBBONS_RADIO]       = 4,
+    [POKENAV_MENU_TYPE_MC_RADIO]            = 4,
+    [POKENAV_MENU_TYPE_MC_RIBBONS_RADIO]    = 5,
     [POKENAV_MENU_TYPE_CONDITION]         = 2,
     [POKENAV_MENU_TYPE_CONDITION_SEARCH]  = 5
 };
@@ -72,6 +77,38 @@ static const u8 sMenuItems[][MAX_POKENAV_MENUITEMS] =
         POKENAV_MENUITEM_RIBBONS,
         [4 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
     },
+    [POKENAV_MENU_TYPE_RADIO] =
+    {
+        POKENAV_MENUITEM_MAP,
+        POKENAV_MENUITEM_CONDITION,
+        POKENAV_MENUITEM_RADIO,
+        [3 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
+    },
+    [POKENAV_MENU_TYPE_RIBBONS_RADIO] =
+    {
+        POKENAV_MENUITEM_MAP,
+        POKENAV_MENUITEM_CONDITION,
+        POKENAV_MENUITEM_RADIO,
+        POKENAV_MENUITEM_RIBBONS,
+        [4 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
+    },
+    [POKENAV_MENU_TYPE_MC_RADIO] =
+    {
+        POKENAV_MENUITEM_MAP,
+        POKENAV_MENUITEM_CONDITION,
+        POKENAV_MENUITEM_MATCH_CALL,
+        POKENAV_MENUITEM_RADIO,
+        [4 ... MAX_POKENAV_MENUITEMS - 1] = POKENAV_MENUITEM_SWITCH_OFF
+    },
+    [POKENAV_MENU_TYPE_MC_RIBBONS_RADIO] =
+    {
+        POKENAV_MENUITEM_MAP,
+        POKENAV_MENUITEM_CONDITION,
+        POKENAV_MENUITEM_MATCH_CALL,
+        POKENAV_MENUITEM_RADIO,
+        POKENAV_MENUITEM_RIBBONS,
+        POKENAV_MENUITEM_SWITCH_OFF
+    },
     [POKENAV_MENU_TYPE_CONDITION] =
     {
         POKENAV_MENUITEM_CONDITION_PARTY,
@@ -90,6 +127,17 @@ static const u8 sMenuItems[][MAX_POKENAV_MENUITEMS] =
     },
 };
 
+// The row an item is on. It isn't always the item's number: the radio goes above the ribbons
+static s16 GetCursorPosOfMenuItem(u8 menuType, u8 menuItem)
+{
+    for (u32 i = 0; i <= sLastCursorPositions[menuType]; i++)
+    {
+        if (sMenuItems[menuType][i] == menuItem)
+            return i;
+    }
+    return 0;
+}
+
 static u8 GetPokenavMainMenuType(void)
 {
     u8 menuType = POKENAV_MENU_TYPE_DEFAULT;
@@ -105,6 +153,10 @@ static u8 GetPokenavMainMenuType(void)
     {
         menuType = POKENAV_MENU_TYPE_UNLOCK_RIBBONS;
     }
+
+    // The Radio Card only works in Johto
+    if (GetCurrentRegion() == REGION_JOHTO && FlagGet(FLAG_ENABLE_RADIO))
+        menuType += POKENAV_MENU_TYPE_RADIO - POKENAV_MENU_TYPE_DEFAULT;
 
     return menuType;
 }
@@ -130,7 +182,7 @@ bool32 PokenavCallback_Init_MainMenuCursorOnMatchCall(void)
         return FALSE;
 
     menu->menuType = GetPokenavMainMenuType();
-    menu->cursorPos = POKENAV_MENUITEM_MATCH_CALL;
+    menu->cursorPos = GetCursorPosOfMenuItem(menu->menuType, POKENAV_MENUITEM_MATCH_CALL);
     menu->currMenuItem = POKENAV_MENUITEM_MATCH_CALL;
     menu->helpBarIndex = HELPBAR_NONE;
     SetMenuInputHandler(menu);
@@ -144,8 +196,22 @@ bool32 PokenavCallback_Init_MainMenuCursorOnRibbons(void)
         return FALSE;
 
     menu->menuType = GetPokenavMainMenuType();
-    menu->cursorPos = POKENAV_MENUITEM_RIBBONS;
+    menu->cursorPos = GetCursorPosOfMenuItem(menu->menuType, POKENAV_MENUITEM_RIBBONS);
     menu->currMenuItem = POKENAV_MENUITEM_RIBBONS;
+    SetMenuInputHandler(menu);
+    return TRUE;
+}
+
+bool32 PokenavCallback_Init_MainMenuCursorOnRadio(void)
+{
+    struct Pokenav_Menu *menu = AllocSubstruct(POKENAV_SUBSTRUCT_MAIN_MENU_HANDLER, sizeof(struct Pokenav_Menu));
+    if (!menu)
+        return FALSE;
+
+    menu->menuType = GetPokenavMainMenuType();
+    menu->cursorPos = GetCursorPosOfMenuItem(menu->menuType, POKENAV_MENUITEM_RADIO);
+    menu->currMenuItem = POKENAV_MENUITEM_RADIO;
+    menu->helpBarIndex = HELPBAR_NONE;
     SetMenuInputHandler(menu);
     return TRUE;
 }
@@ -188,6 +254,10 @@ static void SetMenuInputHandler(struct Pokenav_Menu *menu)
     case POKENAV_MENU_TYPE_UNLOCK_RIBBONS:
     case POKENAV_MENU_TYPE_UNLOCK_MC:
     case POKENAV_MENU_TYPE_UNLOCK_MC_RIBBONS:
+    case POKENAV_MENU_TYPE_RADIO:
+    case POKENAV_MENU_TYPE_RIBBONS_RADIO:
+    case POKENAV_MENU_TYPE_MC_RADIO:
+    case POKENAV_MENU_TYPE_MC_RIBBONS_RADIO:
         menu->callback = GetMainMenuInputHandler();
         break;
     case POKENAV_MENU_TYPE_CONDITION:
@@ -259,6 +329,10 @@ static u32 HandleMainMenuInput(struct Pokenav_Menu *menu)
                 menu->callback = HandleCantOpenRibbonsInput;
                 return POKENAV_MENU_FUNC_NO_RIBBON_WINNERS;
             }
+        case POKENAV_MENUITEM_RADIO:
+            menu->helpBarIndex = HELPBAR_NONE;
+            SetMenuIdAndCB(menu, POKENAV_RADIO);
+            return POKENAV_MENU_FUNC_OPEN_FEATURE;
         case POKENAV_MENUITEM_SWITCH_OFF:
             return POKENAV_MENU_FUNC_EXIT;
         }

@@ -20,4 +20,16 @@ static const struct SafariData sSafariZones[SAFARI_EVENT_COUNT] = {
             .warpId = 0
         }
     },
+    [SAFARI_EVENT_JOHTO] = {
+        .actions = SAFARI_ACTIONS_RSE,
+        .startingBalls = 30,
+        .startingSteps = 1000,
+        .catchMultiplier = 150,
+        .exitWarp = {
+            .mapId = MAP_SAFARI_ZONE_GATE_SAFARI_ZONE_ENTRANCE_HNS,
+            .warpId = WARP_ID_NONE,
+            .x = 9,
+            .y = 3
+        }
+    },
 };

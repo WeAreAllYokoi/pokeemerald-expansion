@@ -118,6 +118,20 @@ u32 ADMG_GetPcOwner(void)
     return FlagGet(FLAG_SYS_PC_LANETTE) ? ADMG_PC_OWNER_LANETTE : ADMG_PC_OWNER_SOMEONE;
 }
 
+bool32 ADMG_IsGameClear(void)
+{
+    const struct ADMG_RegionContent *region = ADMG_GetCurrentAddedRegion();
+
+    if (region != NULL && region->gameClearFlag != 0)
+        return FlagGet(region->gameClearFlag);
+    return FlagGet(ADMG_IsFrlgContext() ? ADMG_KANTO_FLAG_SYS_GAME_CLEAR : FLAG_SYS_GAME_CLEAR);
+}
+
+u16 ADMG_ScriptIsGameClear(void)
+{
+    return ADMG_IsGameClear();
+}
+
 u16 ADMG_ScriptGetPcOwner(void)
 {
     return ADMG_GetPcOwner();

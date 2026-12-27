@@ -37,6 +37,7 @@ VioletCity_Gym_EventScript_Falkner::
 	msgbox VioletGym_Text_Falkner_BadgeExplain, MSGBOX_DEFAULT
 	setflag FLAG_JOHTO_BADGE01_GET
 	setflag FLAG_DEFEATED_VIOLET_GYM
+	addvar VAR_NUM_BADGES, 1
 	settrainerflag TRAINER_JOHTO_ROD
 	settrainerflag TRAINER_JOHTO_ABE
 	giveitem ITEM_TM_ROOST

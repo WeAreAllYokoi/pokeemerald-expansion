@@ -122,6 +122,9 @@ struct ADMG_RegionState
 
 extern struct ADMG_RegionState gADMG_RegionStates[ADMG_REGION_SLOTS];
 
+// A section of its own, so a save from before it still loads
+extern struct Roamer gADMG_RegionRoamers[ADMG_REGION_SLOTS][ADMG_REGION_ROAMERS];
+
 // FireRed builds keep this state inside SaveBlock1; every other build uses the saved section
 #if IS_FRLG && FREE_TRAINER_TOWER == FALSE
 #define ADMG_TOWER_CHALLENGE_ID (gSaveBlock1Ptr->towerChallengeId)

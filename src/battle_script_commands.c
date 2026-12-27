@@ -35,6 +35,7 @@
 #include "money.h"
 #include "malloc.h"
 #include "bg.h"
+#include "bug_contest.h"
 #include "safari_zone.h"
 #include "string_util.h"
 #include "pokemon_icon.h"
@@ -1779,6 +1780,7 @@ static void Cmd_getexp(void)
     case 0: // check if should receive exp at all
         if (IsOnPlayerSide(gBattlerFainted)
             || IsAiVsAiBattle()
+            || GetBugContestFlag() // As in Heart & Soul
             || !BattleTypeAllowsExp())
         {
             gBattleScripting.getexpState = 6; // goto last case

@@ -46,6 +46,13 @@
   "warp_events": [
     {
       "x": 7,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE46_HNS",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 7,
       "y": 9,
       "elevation": 0,
       "dest_map": "MAP_ROUTE29_HNS",
