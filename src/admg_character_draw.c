@@ -17,15 +17,6 @@ enum CharacterMarker
 #define CLOTH_GROUPS 4 // the colors one piece of clothing can have
 #define CLOTH_SHADES 4
 
-#define CLOTH_RED       0
-#define CLOTH_BLUE      1
-#define CLOTH_DARK_GRAY 2
-#define CLOTH_GREEN     7
-#define CLOTH_OLIVE     10
-
-#define HAIR_ANIME    0
-#define HAIR_PONYTAIL 15
-
 enum
 {
     CLOTHES_PANTS,
@@ -263,35 +254,45 @@ struct Drawing
 static const u8 sChoiceCounts[CHARACTER_CHOICE_COUNT] =
 {
     [CHARACTER_GENDER]         = GENDER_COUNT,
-    [CHARACTER_SKIN]           = ARRAY_COUNT(sSkinColors),
-    [CHARACTER_EYES]           = ARRAY_COUNT(sEyes),
-    [CHARACTER_EYE_COLOR]      = ARRAY_COUNT(sIrisColors),
-    [CHARACTER_HAIR]           = ARRAY_COUNT(sHair) + 1,
-    [CHARACTER_HAIR_COLOR]     = ARRAY_COUNT(sHairColors),
-    [CHARACTER_HAT]            = ARRAY_COUNT(sHats) + 1,
-    [CHARACTER_HAT_COLOR]      = ARRAY_COUNT(sClothColors),
+    [CHARACTER_SKIN]           = CHARACTER_SKIN_COUNT,
+    [CHARACTER_EYES]           = CHARACTER_EYES_COUNT,
+    [CHARACTER_EYE_COLOR]      = CHARACTER_EYE_COLOR_COUNT,
+    [CHARACTER_HAIR]           = CHARACTER_HAIR_COUNT,
+    [CHARACTER_HAIR_COLOR]     = CHARACTER_HAIR_COLOR_COUNT,
+    [CHARACTER_HAT]            = CHARACTER_HAT_COUNT,
+    [CHARACTER_HAT_COLOR]      = CHARACTER_CLOTH_COLOR_COUNT,
     [CHARACTER_CLOTHES]        = CHARACTER_CLOTHES_COUNT,
-    [CHARACTER_TOP_COLOR]      = ARRAY_COUNT(sClothColors),
-    [CHARACTER_PANTS_COLOR]    = ARRAY_COUNT(sClothColors),
-    [CHARACTER_SHOES_COLOR]    = ARRAY_COUNT(sClothColors),
-    [CHARACTER_HAIR_TIE_COLOR] = ARRAY_COUNT(sClothColors),
-    [CHARACTER_HAT_TRIM_COLOR] = ARRAY_COUNT(sClothColors),
-    [CHARACTER_TRIM_COLOR]     = ARRAY_COUNT(sClothColors),
-    [CHARACTER_GLOVES_COLOR]   = ARRAY_COUNT(sClothColors),
-    [CHARACTER_BAG_COLOR]      = ARRAY_COUNT(sClothColors),
+    [CHARACTER_TOP_COLOR]      = CHARACTER_CLOTH_COLOR_COUNT,
+    [CHARACTER_PANTS_COLOR]    = CHARACTER_CLOTH_COLOR_COUNT,
+    [CHARACTER_SHOES_COLOR]    = CHARACTER_CLOTH_COLOR_COUNT,
+    [CHARACTER_HAIR_TIE_COLOR] = CHARACTER_CLOTH_COLOR_COUNT,
+    [CHARACTER_HAT_TRIM_COLOR] = CHARACTER_CLOTH_COLOR_COUNT,
+    [CHARACTER_TRIM_COLOR]     = CHARACTER_CLOTH_COLOR_COUNT,
+    [CHARACTER_GLOVES_COLOR]   = CHARACTER_CLOTH_COLOR_COUNT,
+    [CHARACTER_BAG_COLOR]      = CHARACTER_CLOTH_COLOR_COUNT,
     [CHARACTER_IS_ORIGINAL]    = 2,
 };
 
+// A value has to fit in the byte a save keeps for it, below the one for a choice not made yet
+STATIC_ASSERT(CHARACTER_SKIN_COUNT <= CHARACTER_COLOR_AUTO, CharacterSkinReachesAuto);
+STATIC_ASSERT(CHARACTER_EYES_COUNT <= CHARACTER_COLOR_AUTO, CharacterEyesReachAuto);
+STATIC_ASSERT(CHARACTER_EYE_COLOR_COUNT <= CHARACTER_COLOR_AUTO, CharacterEyeColorReachesAuto);
+STATIC_ASSERT(CHARACTER_HAIR_COUNT <= CHARACTER_COLOR_AUTO, CharacterHairReachesAuto);
+STATIC_ASSERT(CHARACTER_HAIR_COLOR_COUNT <= CHARACTER_COLOR_AUTO, CharacterHairColorReachesAuto);
+STATIC_ASSERT(CHARACTER_HAT_COUNT <= CHARACTER_COLOR_AUTO, CharacterHatReachesAuto);
+STATIC_ASSERT(CHARACTER_CLOTHES_COUNT <= CHARACTER_COLOR_AUTO, CharacterClothesReachAuto);
+STATIC_ASSERT(CHARACTER_CLOTH_COLOR_COUNT <= CHARACTER_COLOR_AUTO, CharacterClothColorReachesAuto);
+
 static u32 NextClothColor(u32 color, u32 steps)
 {
-    return (color + steps * 3) % ARRAY_COUNT(sClothColors);
+    return (color + steps * 3) % CHARACTER_CLOTH_COLOR_COUNT;
 }
 
 static bool32 IsTopGreen(const struct CharacterLook *look)
 {
     u32 color = ADMG_GetCharacterChoice(look, CHARACTER_TOP_COLOR);
 
-    return color == CLOTH_GREEN || color == CLOTH_OLIVE;
+    return color == CHARACTER_CLOTH_COLOR_GREEN || color == CHARACTER_CLOTH_COLOR_OLIVE;
 }
 
 u32 ADMG_GetCharacterChoice(const struct CharacterLook *look, enum CharacterChoice choice)
@@ -306,15 +307,15 @@ u32 ADMG_GetCharacterChoice(const struct CharacterLook *look, enum CharacterChoi
     switch (choice)
     {
     case CHARACTER_HAIR:
-        return isGirl ? HAIR_PONYTAIL : HAIR_ANIME;
+        return isGirl ? CHARACTER_HAIR_PONYTAIL : CHARACTER_HAIR_ANIME;
     case CHARACTER_TOP_COLOR:
-        return isGirl ? CLOTH_RED : CLOTH_BLUE;
+        return isGirl ? CHARACTER_CLOTH_COLOR_RED : CHARACTER_CLOTH_COLOR_BLUE;
     case CHARACTER_PANTS_COLOR:
-        return CLOTH_DARK_GRAY;
+        return CHARACTER_CLOTH_COLOR_DARK_GRAY;
     case CHARACTER_SHOES_COLOR:
-        return look->choices[CHARACTER_CLOTHES] == CHARACTER_CLOTHES_DRESS ? CLOTH_DARK_GRAY : CLOTH_RED;
+        return look->choices[CHARACTER_CLOTHES] == CHARACTER_CLOTHES_DRESS ? CHARACTER_CLOTH_COLOR_DARK_GRAY : CHARACTER_CLOTH_COLOR_RED;
     case CHARACTER_HAIR_TIE_COLOR:
-        return CLOTH_GREEN;
+        return CHARACTER_CLOTH_COLOR_GREEN;
     case CHARACTER_HAT_TRIM_COLOR:
         return NextClothColor(ADMG_GetCharacterChoice(look, CHARACTER_HAT_COLOR), 1);
     case CHARACTER_TRIM_COLOR:
@@ -322,7 +323,7 @@ u32 ADMG_GetCharacterChoice(const struct CharacterLook *look, enum CharacterChoi
     case CHARACTER_GLOVES_COLOR:
         return ADMG_GetCharacterChoice(look, CHARACTER_TOP_COLOR);
     case CHARACTER_BAG_COLOR:
-        return IsTopGreen(look) ? CLOTH_RED : CLOTH_GREEN;
+        return IsTopGreen(look) ? CHARACTER_CLOTH_COLOR_RED : CHARACTER_CLOTH_COLOR_GREEN;
     default:
         return 0;
     }
@@ -429,16 +430,11 @@ static void LoadHead(struct Drawing *drawing)
 
     LoadPart(drawing, PART_HEAD, &sHead, 0, 0);
     LoadPart(drawing, PART_EYES, &sEyes[ADMG_GetCharacterChoice(look, CHARACTER_EYES)], 0, 0);
-    if (hair < ARRAY_COUNT(sHair))
-    {
-        for (i = 0; i < HAIR_LAYER_COUNT; i++)
-            LoadPart(drawing, PART_HAIR + i, &sHair[hair][i], hairTie, NextClothColor(hairTie, 1));
-    }
-    if (hat != 0)
-    {
-        for (i = 0; i < HAT_LAYER_COUNT; i++)
-            LoadPart(drawing, PART_HAT + i, &sHats[hat - 1][i], hatColor, hatTrim);
-    }
+    // Being bald and having no hat have rows without pictures, which LoadPart skips
+    for (i = 0; i < HAIR_LAYER_COUNT; i++)
+        LoadPart(drawing, PART_HAIR + i, &sHair[hair][i], hairTie, NextClothColor(hairTie, 1));
+    for (i = 0; i < HAT_LAYER_COUNT; i++)
+        LoadPart(drawing, PART_HAT + i, &sHats[hat][i], hatColor, hatTrim);
 }
 
 static void LoadBody(struct Drawing *drawing)
