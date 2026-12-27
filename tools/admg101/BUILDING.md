@@ -172,6 +172,29 @@ python3 -B tools/admg101/route_r38_config_extra.py .
 
 The checks' own tests: `test_config_read_detection.py` and `test_config_variants_cache.py`.
 
+## When you add an option of your own
+
+An option that's only defined in `include/config/` works, but mods can't change it, and the two checks in the section
+before this one don't notice. To let mods change it as the game starts:
+
+1. Define it in a header in `include/config/`, with its default:
+
+   ```c
+   #define OW_DOUBLE_BERRIES FALSE // If TRUE, the player picks twice the berries
+   ```
+
+2. Add its name and the highest value it can have (1 for TRUE or FALSE) at the end of `OPTIONS` in
+   `tools/admg101/route_r38_config_extra.py`:
+
+   ```python
+   ('OW_DOUBLE_BERRIES', '1'),
+   ```
+
+3. Run `python3 -B tools/admg101/route_r38_config_extra.py .`. It rewrites your definition and adds the option to
+   the list that mods choose from by name. Mods read that list through
+   [an SDK for your own hack](../../README.md#an-sdk-for-your-own-hack).
+4. Read it in ordinary C code, as in `if (OW_DOUBLE_BERRIES)`. The build stops if you use it in an `#if` or in a table.
+
 ## When you change a map, layout, tileset, trainer or flag generator
 
 `python3 -B tools/admg101/test_hack_edits.py` edits maps, layouts, tilesets, trainers, flags and regions on copies of

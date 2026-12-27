@@ -56,6 +56,15 @@ data. [Building for ADMG-101](tools/admg101/BUILDING.md) covers the rest.
 Already have a hack on `pokeemerald-expansion`? [The same tutorial](docs/tutorials/how_to_extended_rom.md) shows how to
 merge this fork into it.
 
+## Work with a coding agent
+
+This repository has a skill, a set of instructions that teaches coding agents to build a hack from it. Claude Code and
+Codex find it when you open your hack's folder. Describe the change you want, then play it yourself to check what the
+agent made.
+
+On Windows, with ADMG-101 installed, the agent can also run your hack in a hidden window, press buttons and take
+pictures. It uses a temporary copy, so your ADMG-101 library and saves stay as they are.
+
 ## Working examples
 
 We build these to show what's possible and to find what the SDK is missing. Use them, change them, or take them apart to

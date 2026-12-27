@@ -3,6 +3,7 @@
 This is Emerald Expansion for ADMG-101, a base for Pokémon ROM hacks, written in C. Follow
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
+- If you're working on someone's own hack, use the `emerald-expansion-hack` skill in `.claude/skills` or `.agents/skills`.
 - Before starting a change meant for this repository, check that it fixes something or supports something mods or hacks
   can't do yet. If it adds content, art, music or a feature to the game, tell the person you're working for that it belongs
   in a mod or their own hack. This doesn't apply to work on their own hack.
