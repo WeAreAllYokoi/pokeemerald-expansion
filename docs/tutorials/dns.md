@@ -68,6 +68,9 @@ A: Shadows can be disabled for certain locations by modifying the `CurrentMapHas
 ### Q: How do I change the default light-blend color?
 A: The default color is handled by the `#define DEFAULT_LIGHT_COLOR` in `src/palette.c`.
 
+### Q: How do I make night darker or brighter?
+A: Set `OW_NIGHT_BRIGHTNESS` in `include/config/overworld.h`, from `0` to `100`. It is the percentage of the night color, `TINT_NIGHT` in `src/overworld.c`, that the game uses. The default is `85`. With `100`, night has exactly the color in `TINT_NIGHT`. With `0`, only what is lit can be seen. If you changed `TINT_NIGHT` before this option existed, set it to `100` to keep your color.
+
 ### Q. How do I use alternate nighttime palettes?
 
 In addition to palette tinting, the DNS allows tilesets to define alternate nighttime palettes.

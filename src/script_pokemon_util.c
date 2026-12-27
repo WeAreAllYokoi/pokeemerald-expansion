@@ -14,6 +14,7 @@
 #include "item.h"
 #include "link.h"
 #include "link_rfu.h"
+#include "load_save.h"
 #include "main.h"
 #include "menu.h"
 #include "overworld.h"
@@ -26,6 +27,7 @@
 #include "random.h"
 #include "random_mon_generation.h"
 #include "script.h"
+#include "script_pokemon_util.h"
 #include "sprite.h"
 #include "string_util.h"
 #include "tv.h"
@@ -37,6 +39,10 @@
 static void CB2_ReturnFromChooseHalfParty(void);
 static void CB2_ReturnFromChooseBattleFrontierParty(void);
 static void HealPlayerBoxes(void);
+
+// While the player's party is short, the slot of each of its Pokémon in the saved, whole party, counted from 1.
+// SavePlayerParty and LoadPlayerParty end it, because the player's party and the saved one are the same then.
+static EWRAM_DATA u8 sShortPartySlots[PARTY_SIZE] = {0};
 
 void HealPlayerParty(void)
 {
@@ -227,6 +233,198 @@ static void CB2_ReturnFromChooseBattleFrontierParty(void)
     }
 
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+}
+
+// Undoes ReducePlayerPartyToSelectedMons. The party has to have been saved before it was reduced: the selected Pokémon go
+// back to their places in it as they are now, and the others come back as they were.
+void RestorePlayerPartyFromSelectedMons(void)
+{
+    SaveSelectedMons();
+    LoadPlayerParty();
+    ClearSelectedPartyOrder();
+}
+
+static void SavePlayerPartyToSlots(const u8 *slots)
+{
+    for (enum PartySlot i = 0; i < PARTY_SIZE; i++)
+    {
+        if (slots[i])
+        {
+            SavePlayerPartyMon(slots[i] - 1, &gParties[B_TRAINER_PLAYER][i]);
+        }
+    }
+}
+
+// Puts the selected Pokémon back in the saved party, as they are now, and leaves the player's party short
+void SaveSelectedMons(void)
+{
+    SavePlayerPartyToSlots(gSelectedOrderFromParty);
+}
+
+bool32 IsPlayerPartyShort(void)
+{
+    return sShortPartySlots[0] != 0;
+}
+
+// How many Pokémon the player has when the whole party is back
+u32 CalculateWholePlayerPartyCount(void)
+{
+    u32 count = CalculatePlayerPartyCount();
+
+    if (IsPlayerPartyShort())
+    {
+        count += *GetSavedPlayerPartyCount();
+        for (enum PartySlot i = 0; i < PARTY_SIZE && sShortPartySlots[i]; i++)
+        {
+            count--;
+        }
+    }
+    return count;
+}
+
+void ForgetShortPlayerParty(void)
+{
+    if (IsPlayerPartyShort())
+    {
+        memset(sShortPartySlots, 0, sizeof(sShortPartySlots));
+        ClearSelectedPartyOrder();
+    }
+}
+
+// Gives the player the whole party back, with the Pokémon of the short one as they are now. A Pokémon that joined the
+// short party, such as a Shedinja, takes a free slot of the whole one or goes to the PC.
+void RestoreShortPlayerParty(void)
+{
+    struct Pokemon gained[PARTY_SIZE];
+    u32 count = 0;
+
+    if (!IsPlayerPartyShort())
+    {
+        return;
+    }
+
+    for (enum PartySlot i = 0; i < PARTY_SIZE; i++)
+    {
+        if (!sShortPartySlots[i] && GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE)
+        {
+            gained[count++] = gParties[B_TRAINER_PLAYER][i];
+        }
+    }
+
+    memcpy(gSelectedOrderFromParty, sShortPartySlots, sizeof(sShortPartySlots));
+    RestorePlayerPartyFromSelectedMons();
+    // One that left the short party leaves its slot empty
+    CompactPartySlots();
+    CalculatePlayerPartyCount();
+
+    for (u32 i = 0; i < count; i++)
+    {
+        if (gPartiesCount[B_TRAINER_PLAYER] < PARTY_SIZE)
+        {
+            gParties[B_TRAINER_PLAYER][gPartiesCount[B_TRAINER_PLAYER]++] = gained[i];
+        }
+        else
+        {
+            CopyMonToPC(&gained[i]);
+        }
+    }
+}
+
+static bool32 HasShortPartyChanged(void)
+{
+    for (enum PartySlot i = 0; i < PARTY_SIZE; i++)
+    {
+        bool32 hasMon = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE;
+
+        if (hasMon != (sShortPartySlots[i] != 0))
+        {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+// Call this before a battle or a choice that shortens the party again. A Pokémon that joined the short party has no slot
+// in the whole one, so the whole one has to come back first.
+void RestoreChangedShortPlayerParty(void)
+{
+    if (IsPlayerPartyShort() && HasShortPartyChanged())
+    {
+        RestoreShortPlayerParty();
+    }
+}
+
+// A caught Pokémon needs the slots of the short party's Pokémon in the whole one, also if a menu has cleared the selection
+void PrepareShortPlayerPartyForBattle(void)
+{
+    RestoreChangedShortPlayerParty();
+    if (IsPlayerPartyShort())
+    {
+        memcpy(gSelectedOrderFromParty, sShortPartySlots, sizeof(sShortPartySlots));
+    }
+}
+
+// Puts the whole party in the save, also while the player's is short. The player's stays short if no Pokémon has joined
+// or left it, because a script can save the game between TrySkyBattle and the battle.
+void SaveWholePlayerParty(void)
+{
+    if (IsPlayerPartyShort() && !HasShortPartyChanged())
+    {
+        SavePlayerPartyToSlots(sShortPartySlots);
+        return;
+    }
+    SavePlayerParty();
+}
+
+// Shortens the party to the Pokémon in these slots, in this order. A slot counts from 1, and 0 ends the list. The whole
+// party has to be saved first. It can run again on the short party, after RestoreChangedShortPlayerParty:
+// gSelectedOrderFromParty and sShortPartySlots then still have each Pokémon's slot in the whole one.
+void ReducePlayerPartyToSlots(const u8 *slots)
+{
+    u8 wholePartySlots[PARTY_SIZE] = {0};
+
+    if (!slots[0])
+    {
+        return;
+    }
+
+    // The Pokémon that this leaves out keep what they gained while the party was short
+    SavePlayerPartyToSlots(sShortPartySlots);
+
+    for (enum PartySlot i = 0; i < PARTY_SIZE && slots[i]; i++)
+    {
+        wholePartySlots[i] = IsPlayerPartyShort() ? sShortPartySlots[slots[i] - 1] : slots[i];
+    }
+
+    memcpy(gSelectedOrderFromParty, slots, sizeof(wholePartySlots));
+    ReducePlayerPartyToSelectedMons();
+    memcpy(gSelectedOrderFromParty, wholePartySlots, sizeof(wholePartySlots));
+    memcpy(sShortPartySlots, wholePartySlots, sizeof(wholePartySlots));
+}
+
+// Saves the party and leaves the selected Pokémon in it. After TrySkyBattle it's saved and short already: then the
+// selection is what TrySkyBattle left, a new choice from the short party, or empty.
+void ReducePlayerPartyForMultiBattle(void)
+{
+    u8 slots[PARTY_SIZE];
+
+    memcpy(slots, gSelectedOrderFromParty, sizeof(slots));
+    if (!IsPlayerPartyShort())
+    {
+        if (slots[0])
+        {
+            SavePlayerParty();
+            ReducePlayerPartyToSlots(slots);
+        }
+    }
+    else if (!slots[0])
+    {
+        memcpy(gSelectedOrderFromParty, sShortPartySlots, sizeof(sShortPartySlots));
+    }
+    else if (memcmp(slots, sShortPartySlots, sizeof(slots)) != 0)
+    {
+        ReducePlayerPartyToSlots(slots);
+    }
 }
 
 void ReducePlayerPartyToSelectedMons(void)

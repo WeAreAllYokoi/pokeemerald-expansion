@@ -50,7 +50,7 @@ struct LinkPlayerObjectEvent
 struct CreditsOverworldCmd
 {
     s16 unk_0;
-    s16 unk_2;
+    s32 unk_2; // The whole MapId in a CREDITSOVWLDCMD_LOADMAP command
     s16 unk_4;
 };
 

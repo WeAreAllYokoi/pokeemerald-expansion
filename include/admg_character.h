@@ -8,7 +8,7 @@
 #include "constants/battle.h"
 #include "sprite.h"
 
-// Values of CHARACTER_CLOTHES
+// Values of CHARACTER_CLOTHES, which saves hold: add new ones just before the count
 enum
 {
     CHARACTER_CLOTHES_SHIRT,
@@ -16,8 +16,6 @@ enum
     CHARACTER_CLOTHES_DRESS, // with an apron for boys
     CHARACTER_CLOTHES_COUNT,
 };
-
-#define CHARACTER_COLOR_AUTO 0xFF
 
 #define CHARACTER_WALK_FRAMES       18 // standing, walking and running
 #define CHARACTER_STANDING_FRAMES   3

@@ -2,6 +2,8 @@
 #include <stdarg.h>
 #include "global.h"
 #include "bg.h"
+#include "dma3.h"
+#include "gpu_regs.h"
 #include "main.h"
 #include "malloc.h"
 #include "m4a.h"
@@ -386,6 +388,21 @@ static void CrashScreen(enum Mode mode, const void *return1, const void *return0
     BitUnPack(sGlyphs1BPP, (void *)(VRAM + TILE_OFFSET_4BPP(TILE0_OFFSET)), &sBitUnPack1BPP);
 
     Vprintf(mode, return1, return0, fmt, va);
+
+    if (mode == MODE_FATALF)
+    {
+        // VBlankIntrWait below turns interrupts back on, so drop whatever the game still had waiting to draw.
+        gMain.vblankCallback = NULL;
+        gMain.hblankCallback = NULL;
+        InitGpuRegManager();
+        ClearDma3Requests();
+        // A fade or a scanline effect that was running would still change this screen, and may already have moved its
+        // background.
+        REG_BLDCNT = 0;
+        DmaStop(0);
+        REG_BG0HOFS = 0;
+        REG_BG0VOFS = 0;
+    }
 
     BusyWaitForVBlank();
     REG_DISPCNT = DISPCNT_MODE_0 | DISPCNT_BG0_ON;

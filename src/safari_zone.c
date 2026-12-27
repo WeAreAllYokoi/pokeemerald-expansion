@@ -344,8 +344,11 @@ u32 GetPokeblockFeederNature(void)
 
 void PrepareStartMenuSafariString()
 {
-    ConvertIntToDecimalStringN(gStringVar1, sSafariZoneStepCounter, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    ConvertIntToDecimalStringN(gStringVar2, sSafariZones[sActiveSafari].startingSteps, STR_CONV_MODE_RIGHT_ALIGN, 3);
+    u32 startingSteps = sSafariZones[sActiveSafari].startingSteps;
+    u32 digits = max(3, CountDigits(max(startingSteps, sSafariZoneStepCounter)));
+
+    ConvertIntToDecimalStringN(gStringVar1, sSafariZoneStepCounter, STR_CONV_MODE_RIGHT_ALIGN, digits);
+    ConvertIntToDecimalStringN(gStringVar2, startingSteps, STR_CONV_MODE_RIGHT_ALIGN, digits);
     ConvertIntToDecimalStringN(gStringVar3, sNumSafariBalls, STR_CONV_MODE_RIGHT_ALIGN, 2);
     StringExpandPlaceholders(gStringVar4, gText_MenuSafariStats);
 }

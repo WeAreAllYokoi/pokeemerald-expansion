@@ -10130,6 +10130,9 @@ bool32 IsSleepClauseEnabled(void)
 
 bool32 PlayerAndPartnerSharePartyMenu(void)
 {
+    if (gBattleStruct != NULL && gBattleStruct->isGivingCaughtMon)
+        return FALSE;
+
     if (AreMultiPartiesHalfTeams())
         return TRUE;
 

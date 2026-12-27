@@ -274,4 +274,5 @@ map-identity-widened | layout | layout O(WarpEvent,mapGroup) | 7 -> 8
 map-identity-widened | layout | layout O(WarpEvent,mapNum) | 6 -> 8
 map-identity-widened | layout | layout O(MapConnection,mapNum) | 9 -> 8
 fly-icon-mapsec | enum | src/region_map.c | mapsec_u16_t -> s16: gSprites[spriteId].data[0] = mapSecId;
+fly-icon-mapsec | enum | src/region_map.c | mapsec_u16_t -> s16: gSprites[spriteId].data[0] = mapSecId;
 ball-enum | mondata | src/battle_script_commands.c | u32 -> u8: gBattleResults.caughtMonBall = GetMonData2(caughtMon, MON_DATA_POKEBALL);

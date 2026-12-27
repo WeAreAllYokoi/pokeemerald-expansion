@@ -122,7 +122,7 @@ static void BuildAreaGlowTilemap(void);
 static void SetAreaHasMon(MapId);
 static void SetSpecialMapHasMon(MapId);
 static mapsec_u16_t GetRegionMapSectionId(MapId);
-static bool8 MapHasSpecies(const struct WildEncounterTypes *, u32, enum Species);
+static bool8 MapHasSpecies(u32, u32, enum Species);
 static bool8 MonListHasSpecies(const struct WildPokemonInfo *, enum Species, enum WildPokemonArea);
 static void DoAreaGlow(void);
 static void Task_ShowPokedexAreaScreen(u8 taskId);
@@ -348,7 +348,7 @@ static void FindMapsWithMon(enum Species species)
         if (GetRegionMapType(headerSectionId) != currentRegionMapType)
             continue;
 
-        if (MapHasSpecies(&gWildMonHeaders[i].encounterTypes[gAreaTimeOfDay], headerSectionId, species))
+        if (MapHasSpecies(i, headerSectionId, species))
         {
             switch (MAP_GROUP(gWildMonHeaders[i].mapId))
             {
@@ -456,7 +456,7 @@ static mapsec_u16_t GetRegionMapSectionId(MapId mapId)
     return GetMapHeader(mapId)->regionMapSectionId;
 }
 
-static bool8 MapHasSpecies(const struct WildEncounterTypes *info, u32 headerSectionId, enum Species species)
+static bool8 MapHasSpecies(u32 headerId, u32 headerSectionId, enum Species species)
 {
     // If this is a header for Altering Cave, skip it if it's not the current Altering Cave encounter set
     if (headerSectionId == MAPSEC_ALTERING_CAVE)
@@ -466,13 +466,13 @@ static bool8 MapHasSpecies(const struct WildEncounterTypes *info, u32 headerSect
             return FALSE;
     }
 
-    if (MonListHasSpecies(info->landMonsInfo, species, WILD_AREA_LAND))
+    if (MonListHasSpecies(GetWildMonInfoAtTime(headerId, gAreaTimeOfDay, WILD_AREA_LAND), species, WILD_AREA_LAND))
         return TRUE;
-    if (MonListHasSpecies(info->waterMonsInfo, species, WILD_AREA_WATER))
+    if (MonListHasSpecies(GetWildMonInfoAtTime(headerId, gAreaTimeOfDay, WILD_AREA_WATER), species, WILD_AREA_WATER))
         return TRUE;
-    if (MonListHasSpecies(info->fishingMonsInfo, species, WILD_AREA_FISHING))
+    if (MonListHasSpecies(GetWildMonInfoAtTime(headerId, gAreaTimeOfDay, WILD_AREA_FISHING), species, WILD_AREA_FISHING))
         return TRUE;
-    if (MonListHasSpecies(info->rockSmashMonsInfo, species, WILD_AREA_ROCKS))
+    if (MonListHasSpecies(GetWildMonInfoAtTime(headerId, gAreaTimeOfDay, WILD_AREA_ROCKS), species, WILD_AREA_ROCKS))
         return TRUE;
     return FALSE;
 }

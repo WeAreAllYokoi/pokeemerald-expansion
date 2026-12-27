@@ -1112,6 +1112,7 @@ void MultiplyPaletteRGBComponents(u16 i, u8 r, u8 g, u8 b)
 #define tMonitorY        data[5]
 #define tBallSpriteId    data[6]
 #define tMonitorSpriteId data[7]
+#define tIsFrlgRecord    data[8]
 #define tStartHofFlash   data[15]
 
 // Sprite data for SpriteCB_PokeballGlowEffect
@@ -1190,7 +1191,9 @@ bool8 FldEff_HallOfFameRecord(void)
     task = &gTasks[CreateTask(Task_HallOfFameRecord, 0xff)];
     task->tNumMons = nPokemon;
     task->tFirstBallX = 117;
-    task->tFirstBallY = ADMG_IsFrlgContext() ? 60 : 52;
+    // The effect the map's script started, so any region can use either one
+    task->tIsFrlgRecord = FieldEffectActiveListContains(FLDEFF_HALL_OF_FAME_RECORD_FRLG);
+    task->tFirstBallY = task->tIsFrlgRecord ? 60 : 52;
     return FALSE;
 }
 
@@ -1206,7 +1209,7 @@ static void HallOfFameRecordEffect_Init(struct Task *task)
     u8 taskId;
     task->tState++;
     task->tBallSpriteId = CreateGlowingPokeballsEffect(task->tNumMons, task->tFirstBallX, task->tFirstBallY, FALSE);
-    if (!ADMG_IsFrlgContext())
+    if (!task->tIsFrlgRecord)
     {
         taskId = FindTaskIdByFunc(Task_HallOfFameRecord);
         CreateHofMonitorSprite(taskId, 120, 24, FALSE);
@@ -1221,7 +1224,7 @@ static void HallOfFameRecordEffect_WaitForBallPlacement(struct Task *task)
 {
     if (gSprites[task->tBallSpriteId].sState > 1)
     {
-        if (ADMG_IsFrlgContext())
+        if (task->tIsFrlgRecord)
             CreateHofMonitorSpriteFrlg(120, 25);
         task->tStartHofFlash++;
         task->tState++;
@@ -1241,7 +1244,7 @@ static void HallOfFameRecordEffect_WaitForSoundAndEnd(struct Task *task)
     if (gSprites[task->tBallSpriteId].sState > 6)
     {
         DestroySprite(&gSprites[task->tBallSpriteId]);
-        if (ADMG_IsFrlgContext())
+        if (task->tIsFrlgRecord)
             FieldEffectActiveListRemove(FLDEFF_HALL_OF_FAME_RECORD_FRLG);
         else
             FieldEffectActiveListRemove(FLDEFF_HALL_OF_FAME_RECORD);
@@ -1471,6 +1474,7 @@ static void SpriteCB_HallOfFameMonitorFrlg(struct Sprite *sprite)
 #undef tMonitorY
 #undef tBallSpriteId
 #undef tMonitorSpriteId
+#undef tIsFrlgRecord
 #undef tStartHofFlash
 #undef sState
 #undef sTimer
