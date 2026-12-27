@@ -5,6 +5,9 @@
 #include "constants/decorations.h"
 #include "constants/field_move.h"
 #include "constants/moves.h"
+#include "event_data.h"
+#include "constants/event_objects.h"
+#include "constants/vars.h"
 
 TEST("Script_HasNoEffect control flow")
 {
@@ -114,4 +117,20 @@ TEST("Script_HasNoEffect variables")
     EXPECT(!Script_HasNoEffect(getPlayerXYVariable1));
     EXPECT(!Script_HasNoEffect(getPlayerXYVariable2));
     EXPECT(!Script_HasNoEffect(checkCoinsVariable));
+}
+
+TEST("A script goes on after it moves someone who isn't on the map")
+{
+    const u8 *moveAbsent = OVERWORLD_SCRIPT(
+        applymovement OBJ_EVENT_ID_FOLLOWER, Common_Movement_WalkUp;
+        end;
+    );
+
+    EXPECT(Script_HasNoEffect(moveAbsent));
+    VarSet(VAR_RESULT, 0);
+    RUN_OVERWORLD_SCRIPT(
+        applymovement OBJ_EVENT_ID_FOLLOWER, Common_Movement_WalkUp;
+        setvar VAR_RESULT, 1;
+    );
+    EXPECT_EQ(VarGet(VAR_RESULT), 1);
 }

@@ -1329,8 +1329,16 @@ bool8 ScrCmd_applymovement(struct ScriptContext *ctx)
     u16 localId = ADMG_SCRIPT_VALUE(ctx, ScriptReadHalfword(ctx), FALSE);
     const u8 *movementScript = (const u8 *)ScriptReadWord(ctx);
     struct ObjectEvent *objEvent;
-    u32 objectId = ADMG_SCRIPT_OBJECT_ID(ctx, localId, FALSE);
+    u8 objectId;
+
     ADMG_SCRIPT_REQUIRE_BACKING(ctx, gSaveBlock1Ptr, FALSE);
+    ADMG_SCRIPT_REQUIRE_INDEX(ctx, localId, 0x100, FALSE);
+
+    // Someone who isn't on the map, such as a follower that's switched off, has nothing to do. The skip changes
+    // nothing, so `waitmovement 0` still waits for the last person who did move.
+    if (TryGetObjectEventIdByLocalIdAndMap(localId, gSaveBlock1Ptr->location.mapId, &objectId))
+        return FALSE;
+
     if (IS_OW_MON_OBJ(&gObjectEvents[objectId])
      || (localId == OBJ_EVENT_ID_FOLLOWER && gObjectEvents[objectId].frozen))
         ADMG_SCRIPT_REQUIRE_INDEX(ctx, gObjectEvents[objectId].spriteId, MAX_SPRITES, FALSE);
