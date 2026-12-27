@@ -519,6 +519,84 @@ TEST("A short party that a Pokémon joined or left comes back whole before it is
     }
 }
 
+TEST("A Pokémon caught by one flyer in a double battle leaves every Pokémon in the PC menu once")
+{
+    u32 seen = 0, taker;
+    u8 slots[PARTY_SIZE] = {0};
+
+    PARAMETRIZE { taker = 0; }
+    PARAMETRIZE { taker = 1; }
+    PARAMETRIZE { taker = 5; }
+
+    MakeParty();
+    SavePlayerParty();
+    slots[0] = taker + 1;
+    ReducePlayerPartyToSlots(slots);
+    gBattleTypeFlags = BATTLE_TYPE_DOUBLE;
+    gBattleStruct = AllocZeroed(sizeof(*gBattleStruct));
+    gBattlersCount = MAX_BATTLERS_COUNT;
+    gBattlerAttacker = B_BATTLER_0;
+    for (enum BattlerId battler = B_BATTLER_0; battler < gBattlersCount; battler++)
+    {
+        gBattlerPositions[battler] = battler;
+        gBattlerPartyIndexes[battler] = 0;
+    }
+    // The second battler has no Pokémon, so it has an empty slot
+    gBattlerPartyIndexes[B_BATTLER_2] = 1;
+    PreparePlayerPartyForCaughtMon();
+
+    EXPECT_EQ(gBattlerPartyIndexes[B_BATTLER_0], taker);
+    EXPECT_NE(gBattlerPartyIndexes[B_BATTLER_2], taker);
+    for (u32 i = 0; i < PARTY_SIZE / 2; i++)
+    {
+        seen |= 1u << (gBattleStruct->battlerPartyOrders[gBattlerAttacker][i] >> 4);
+        seen |= 1u << (gBattleStruct->battlerPartyOrders[gBattlerAttacker][i] & 0xF);
+    }
+    EXPECT_EQ(seen, (1u << PARTY_SIZE) - 1);
+    EXPECT_WHOLE_PARTY;
+    FREE_AND_SET_NULL(gBattleStruct);
+    gBattleTypeFlags = 0;
+}
+
+TEST("A wild battle and a rematch give a short party back whole")
+{
+    u32 exp;
+    bool32 isRematch;
+    const u8 slots[PARTY_SIZE] = {2, 4};
+
+    PARAMETRIZE { isRematch = FALSE; }
+    PARAMETRIZE { isRematch = TRUE; }
+
+    MakeParty();
+    SavePlayerParty();
+    ReducePlayerPartyToSlots(slots);
+    // A menu can clear the selection
+    ClearSelectedPartyOrder();
+    if (isRematch)
+    {
+        InitTrainerBattleParameter();
+        TRAINER_BATTLE_PARAM.opponentA = TRAINER_MAXIE_MOSSDEEP;
+        BattleSetup_StartRematchBattle();
+    }
+    else
+    {
+        CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_WOBBUFFET, 20, 0, OTID_STRUCT_PRESET(0), 0);
+        BattleSetup_StartScriptedWildBattle();
+    }
+    EXPECT_BATTLE_STARTS;
+    PrepareShortPlayerPartyForBattle();
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], 2);
+    EXPECT_EQ(gSelectedOrderFromParty[1], 4);
+    exp = GainExp(1);
+    // Losing skips what the end of a rematch does to the trainer
+    gBattleOutcome = B_OUTCOME_LOST;
+    EndBattle();
+    gBattleOutcome = 0;
+
+    EXPECT_WHOLE_PARTY;
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][3], MON_DATA_EXP), exp);
+}
+
 TEST("Saving or loading the party ends a short one")
 {
     const u8 slots[PARTY_SIZE] = {3, 5};

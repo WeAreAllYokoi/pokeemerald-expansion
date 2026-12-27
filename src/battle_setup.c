@@ -408,6 +408,7 @@ static void Task_BattleStart(u8 taskId)
         if (!ADMG_FieldBattleContextCurrent(taskId, generation)) goto rejected;
         if (done == TRUE)
         {
+            PrepareShortPlayerPartyForBattle();
             PrepareForFollowerNPCBattle();
             data[ADMG_FB_USES] |= 16;
             if (!ADMG_FieldBattleContextCurrent(taskId, generation)) goto rejected;
@@ -1036,8 +1037,16 @@ static void DowngradeBadPoison(void)
     }
 }
 
+// After TrySkyBattle, a wild battle or a rematch is a Sky Battle too, and an NPC follower's battle can shorten the party
+static void GiveBackPartyAfterWildBattleOrRematch(void)
+{
+    RestoreShortPlayerParty();
+    FlagClear(ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_SKY_BATTLE));
+}
+
 static void CB2_EndWildBattle(void)
 {
+    GiveBackPartyAfterWildBattleOrRematch();
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
 
@@ -1064,6 +1073,7 @@ static void CB2_EndWildBattle(void)
 
 static void CB2_EndScriptedWildBattle(void)
 {
+    GiveBackPartyAfterWildBattleOrRematch();
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
 
@@ -1083,6 +1093,7 @@ static void CB2_EndScriptedWildBattle(void)
 
 static void CB2_EndMarowakBattle(void)
 {
+    GiveBackPartyAfterWildBattleOrRematch();
     CpuFill16(0, (void *)BG_PLTT, BG_PLTT_SIZE);
     ResetOamRange(0, 128);
 
@@ -2622,6 +2633,7 @@ static void CB2_EndTrainerBattle(void)
 
 static void CB2_EndRematchBattle(void)
 {
+    GiveBackPartyAfterWildBattleOrRematch();
     if (IsNativeTrainerBattleContent(TRAINER_BATTLE_PARAM.opponentA))
     {
         if (IsPlayerDefeated(gBattleOutcome))
@@ -2667,6 +2679,7 @@ static void CB2_EndRematchBattle(void)
 
 static void CB2_EndSafariBattle(void)
 {
+    GiveBackPartyAfterWildBattleOrRematch();
     IncrementSafariValuesPostBattle(gBattleResults.pokeblockThrows, (gBattleOutcome == B_OUTCOME_CAUGHT));
     if (GetSafariBallCount())
     {

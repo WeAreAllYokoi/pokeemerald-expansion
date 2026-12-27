@@ -13,6 +13,7 @@ bool32 IsPlayerPartyShort(void);
 void ForgetShortPlayerParty(void);
 void RestoreShortPlayerParty(void);
 void RestoreChangedShortPlayerParty(void);
+void PrepareShortPlayerPartyForBattle(void);
 void SaveWholePlayerParty(void);
 void SaveSelectedMons(void);
 void RestorePlayerPartyFromSelectedMons(void);

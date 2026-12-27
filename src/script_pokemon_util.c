@@ -338,6 +338,16 @@ void RestoreChangedShortPlayerParty(void)
     }
 }
 
+// A caught Pokémon needs the slots of the short party's Pokémon in the whole one, also if a menu has cleared the selection
+void PrepareShortPlayerPartyForBattle(void)
+{
+    RestoreChangedShortPlayerParty();
+    if (IsPlayerPartyShort())
+    {
+        memcpy(gSelectedOrderFromParty, sShortPartySlots, sizeof(sShortPartySlots));
+    }
+}
+
 // Puts the whole party in the save, also while the player's is short. The player's stays short if no Pokémon has joined
 // or left it, because a script can save the game between TrySkyBattle and the battle.
 void SaveWholePlayerParty(void)

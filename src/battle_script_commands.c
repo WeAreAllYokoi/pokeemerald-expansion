@@ -6122,8 +6122,9 @@ static void Cmd_handleballthrow(void)
     }
 }
 
-// In a battle with a partner, the player's party can be short: only the selected Pokémon took part. Bring the others back
-// before the caught one joins them or goes to the PC, and move what the battle keeps for each slot along with its Pokémon.
+// In a Sky Battle or a battle with a partner, the player's party can be short: only the selected Pokémon took part. Bring
+// the others back before the caught one joins them or goes to the PC, and move what the battle keeps for each slot along
+// with its Pokémon.
 // Running it again changes nothing, because it clears the selection.
 void PreparePlayerPartyForCaughtMon(void)
 {
@@ -6172,6 +6173,13 @@ void PreparePlayerPartyForCaughtMon(void)
             {
                 gBattlerPartyIndexes[battler] = order[slot] - 1;
             }
+            else if (GetBattlerTrainer(battler) == B_TRAINER_PLAYER)
+            {
+                // Without a Pokémon of its own. The menu's order would leave one out if both battlers had the same slot
+                bool32 isFirstTaken = gBattlerPartyIndexes[GetPartnerBattler(battler)] == PARTY_SLOT_0;
+
+                gBattlerPartyIndexes[battler] = isFirstTaken ? PARTY_SLOT_1 : PARTY_SLOT_0;
+            }
         }
         RestorePlayerPartyFromSelectedMons();
     }
@@ -6189,7 +6197,7 @@ static void Cmd_givecaughtmon(void)
     CMD_ARGS(const u8 *passInstr);
     enum GiveCaughtMonStates state = gBattleCommunication[MULTIUSE_STATE];
 
-    if (state == GIVECAUGHTMON_CHECK_PARTY_SIZE && HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
+    if (state == GIVECAUGHTMON_CHECK_PARTY_SIZE && (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER) || IsPlayerPartyShort()))
     {
         PreparePlayerPartyForCaughtMon();
     }
@@ -6483,7 +6491,7 @@ static void Cmd_trygivecaughtmonnick(void)
     {
     case 0:
         // The screen that follows the naming screen depends on whether the whole party is full
-        if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
+        if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER) || IsPlayerPartyShort())
         {
             PreparePlayerPartyForCaughtMon();
         }
