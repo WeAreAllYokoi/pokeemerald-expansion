@@ -1431,7 +1431,15 @@ void BoxMonToMon(const struct BoxPokemon *src, struct Pokemon *dest)
     SetMonData(dest, MON_DATA_MAIL, &value);
     value = GetBoxMonData(&dest->box, MON_DATA_HP_LOST);
     CalculateMonStats(dest);
-    value = GetMonData(dest, MON_DATA_MAX_HP) - value;
+    if (value >= dest->maxHP)
+    {
+        // Its max HP can be lower than when it was stored. The loss is kept for when it is higher again
+        dest->hp = 0;
+        SetBoxMonData(&dest->box, MON_DATA_HP_LOST, &value);
+        return;
+    }
+
+    value = dest->maxHP - value;
     SetMonData(dest, MON_DATA_HP, &value);
 }
 
@@ -6418,6 +6426,10 @@ enum Species SanitizeSpeciesId(enum Species species)
     {
         return SPECIES_NONE;
     }
+
+    // While the game still knows a removed mod's species, its ID is valid but its row is the same as SPECIES_NONE's
+    if (species >= FIRST_ADDED_SPECIES && !IsSpeciesEnabled(species))
+        return SPECIES_NONE;
 
     assertf(species == SPECIES_NONE || IsSpeciesEnabled(species), "disabled species: %d", species)
     {
