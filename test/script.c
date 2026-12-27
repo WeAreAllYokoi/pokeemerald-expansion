@@ -1,6 +1,7 @@
 #include "global.h"
 #include "test/test.h"
 #include "test/overworld_script.h"
+#include "event_data.h"
 #include "script.h"
 #include "constants/decorations.h"
 #include "constants/field_move.h"
@@ -114,4 +115,36 @@ TEST("Script_HasNoEffect variables")
     EXPECT(!Script_HasNoEffect(getPlayerXYVariable1));
     EXPECT(!Script_HasNoEffect(getPlayerXYVariable2));
     EXPECT(!Script_HasNoEffect(checkCoinsVariable));
+}
+
+TEST("addvar subtracts a negative number")
+{
+    VarSet(VAR_TEMP_0, 3);
+    VarSet(VAR_TEMP_1, 0x20000);
+    VarSet(VAR_TEMP_2, 1);
+    RUN_OVERWORLD_SCRIPT(
+        addvar VAR_TEMP_0, -1;
+        addvar VAR_TEMP_1, -0x8000;
+        addvar VAR_TEMP_2, 0x7FFF;
+        addvar VAR_TEMP_2, 0x7FFF;
+        addvar VAR_TEMP_2, 1;
+    );
+    EXPECT_EQ(VarGet(VAR_TEMP_0), 2);
+    EXPECT_EQ(VarGet(VAR_TEMP_1), 0x18000);
+    EXPECT_EQ(VarGet(VAR_TEMP_2), 0x10000);
+}
+
+TEST("Script comparisons with -1 still match after addvar goes below 0")
+{
+    VarSet(VAR_TEMP_0, 0);
+    VarSet(VAR_TEMP_1, 0);
+    RUN_OVERWORLD_SCRIPT(
+        addvar VAR_TEMP_0, -1;
+        goto_if_ne VAR_TEMP_0, -1, Done;
+        setvar VAR_TEMP_1, 1;
+      Done:
+        end;
+    );
+    EXPECT_EQ(VarGet(VAR_TEMP_0), 0xFFFFFFFF);
+    EXPECT_EQ(VarGet(VAR_TEMP_1), 1);
 }

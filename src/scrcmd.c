@@ -628,9 +628,8 @@ bool8 ScrCmd_compare_var_to_var(struct ScriptContext *ctx)
     return FALSE;
 }
 
-// Note: addvar doesn't support adding from a variable in vanilla. If you were to
-// add a VarGet() to the above, make sure you change the `addvar VAR_*, -1`
-// in the contest scripts to `subvar VAR_*, 1`, else contests will break.
+// The number is signed, because scripts subtract with a negative one, as the contest scripts do. It isn't read as a
+// variable: -1 would be taken for a variable's ID.
 bool8 ScrCmd_addvar(struct ScriptContext *ctx)
 {
     u32 varId = ScriptReadHalfword(ctx);
@@ -639,7 +638,7 @@ bool8 ScrCmd_addvar(struct ScriptContext *ctx)
     Script_RequestEffects(SCREFF_V1);
     Script_RequestWriteVar(varId);
 
-    *ptr += ScriptReadHalfword(ctx);
+    *ptr += (s16)ScriptReadHalfword(ctx);
     return FALSE;
 }
 
