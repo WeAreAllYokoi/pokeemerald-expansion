@@ -874,7 +874,11 @@ void rockSmashRNG(struct ScriptContext *ctx)
     if (headerId != HEADER_NONE)
     {
         timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_ROCKS);
-        encounterChance = WildEncounterOdds(gWildMonHeaders[headerId].encounterTypes[timeOfDay].rockSmashMonsInfo->encounterRate, TRUE);
+        const struct WildPokemonInfo *wildPokemonInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].rockSmashMonsInfo;
+
+        // A map can have rocks without any Pokémon in them
+        if (wildPokemonInfo != NULL)
+            encounterChance = WildEncounterOdds(wildPokemonInfo->encounterRate, TRUE);
     }
 
     if (OW_ROCK_SMASH_ITEMS >= GEN_6)
