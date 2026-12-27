@@ -10,7 +10,8 @@ MEMORY
     IWRAM            (rwx) : ORIGIN = 0x3000000, LENGTH = 0x7F00
     IWRAM_PERSISTENT (rwx) : ORIGIN = 0x3007F00, LENGTH = 0x100
     ROM               (rx) : ORIGIN = 0x8000000, LENGTH = 32M
-    NATIVE           (rw) : ORIGIN = 0x10000000, LENGTH = 0x70000000
+    NATIVE           (rw) : ORIGIN = 0x10000000, LENGTH = 0x30000000
+    ROMX              (r) : ORIGIN = 0x40000000, LENGTH = 0x10000000
 }
 
 SECTIONS {
@@ -79,6 +80,15 @@ SECTIONS {
     {
         test/*.o(.persistent);
     } > IWRAM_PERSISTENT
+
+    /* Extended ROM data, as in ld_script_modern.ld. It comes before .rodata because an input section goes to the first
+       rule that matches it. */
+    .romx :
+    ALIGN(4)
+    {
+        INCLUDE romx_inputs.ld
+        *.o(.romx*);
+    } > ROMX
 
     /* BEGIN ROM DATA */
     . = 0x8000000;

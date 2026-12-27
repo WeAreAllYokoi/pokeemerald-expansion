@@ -101,7 +101,7 @@ instead, with the ROM CRC-32 taken over the whole ROM, leaving the ROM as it is.
 A GBA cartridge holds at most 32 MiB. On ADMG-101 a hack can have more: data the linker puts in the extended ROM, a
 region at `0x40000000` of up to 256 MiB that ADMG-101 maps when the game starts. The build then writes
 `pokeemerald.admgrom` instead of `pokeemerald.gba`: the 32 MiB cartridge image, then the extended ROM's data. Only
-ADMG-101 can run it: no GBA or emulator can. The build's tests still link everything into the cartridge.
+ADMG-101 can run it: no GBA or emulator can. The test ELF moves the same data.
 
 `ADMG_ROMX` names the groups of data to move. By default it names the four that hold the game's data, as if you had run:
 
@@ -117,16 +117,16 @@ make -j$(nproc) ADMG_ROMX="sound pokemon graphics maps"
 | `maps` | Map layouts and headers (`data/maps.o`), map events, tilesets and animated tiles | 2.52 |
 | `extended` | Nothing more: only the objects marked `EXTENDED_DATA`, which every `ADMG_ROMX` build moves | 0 |
 
-Each group is a file of linker input-section rules in `tools/admg101/romx-groups/`, which the Makefile hands to
-`ld_script_modern.ld`'s `.romx` section. The rules name objects as wildcard patterns (`src/pokemon[.]o`), because a
-plain file name made ld link the named objects first: with patterns, moving data leaves every function and RAM variable
-where the same build without `ADMG_ROMX` has it. A group moves an object's `.rodata` whole, because the build doesn't
-compile with `-fdata-sections`. That's also why `ADMG_ROMX` can't be used with LTO, which `RELEASE=1` turns on: LTO
-compiles with `-fdata-sections` and links objects of its own, so the groups' rules would match nothing. String literals
-and compound strings stay in the cartridge: GCC puts string literals in `.rodata.str*` when it merges constants, which
-every build here does (the Makefile passes `-fmerge-constants`, so `-O0` builds do too). They have to stay, because
-the heap records where a block was allocated as a 25-bit offset from the start of the cartridge (`include/malloc.h`),
-and those locations are string literals.
+Each group is a file of linker input-section rules in `tools/admg101/romx-groups/`, which the Makefile hands to the
+`.romx` section of `ld_script_modern.ld` and `ld_script_test.ld`. The rules name objects as wildcard patterns
+(`src/pokemon[.]o`), because a plain file name made ld link the named objects first: with patterns, moving data leaves
+every function and RAM variable where the same build without `ADMG_ROMX` has it. A group moves an object's `.rodata`
+whole, because the build doesn't compile with `-fdata-sections`. That's also why `ADMG_ROMX` can't be used with LTO,
+which `RELEASE=1` turns on: LTO compiles with `-fdata-sections` and links objects of its own, so the groups' rules would
+match nothing. String literals and compound strings stay in the cartridge: GCC puts string literals in `.rodata.str*`
+when it merges constants, which every build here does (the Makefile passes `-fmerge-constants`, so `-O0` builds do too).
+They have to stay, because the heap records where a block was allocated as a 25-bit offset from the start of the
+cartridge (`include/malloc.h`), and those locations are string literals.
 
 `pokemon` moves `gSpeciesInfo`, one of ADMG-101's relocatable tables, with the pictures, so it is its own group.
 Event scripts (`data/event_scripts.o`) and all code stay in the cartridge. For data a group doesn't cover, mark the

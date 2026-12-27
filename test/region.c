@@ -422,5 +422,6 @@ TEST("An added region's trainers have their own rows and defeat flags")
     EXPECT(ADMG_IsRegionTrainerId(TRAINER_TEST_REGION_RIVAL));
     EXPECT(!ADMG_IsRegionTrainerId(TRAINER_TEST_REGION_RIVAL - 1));
     EXPECT(!ADMG_IsRegionTrainerId(TRAINER_TEST_REGION_LEADER + 1));
-    EXPECT(!ADMG_IsRegionTrainerId(ADMG_REGION_TRAINER(0, 0)));
+    EXPECT(ADMG_IsRegionTrainerId(TRAINER_JOHTO_JOEY));
+    EXPECT(!ADMG_IsRegionTrainerId(ADMG_REGION_TRAINERS_FIRST));
 }

@@ -393,7 +393,7 @@ LD_SCRIPT_TEST := ld_script_test.ld
 $(OBJ_DIR)/ld_script_test.ld: $(LD_SCRIPT_TEST)
 	cd $(OBJ_DIR) && sed "s#tools/#../../tools/#g" ../../$(LD_SCRIPT_TEST) > ld_script_test.ld
 
-$(TESTELF): $(OBJ_DIR)/ld_script_test.ld $(OBJS) $(TEST_OBJS) libagbsyscall tools check-tools
+$(TESTELF): $(OBJ_DIR)/ld_script_test.ld $(OBJ_DIR)/romx_inputs.ld $(OBJS) $(TEST_OBJS) libagbsyscall tools check-tools
 	@echo "cd $(OBJ_DIR) && $(LD) -T ld_script_test.ld -o ../../$@ <objects> <test-objects> <lib>"
 	@cd $(OBJ_DIR) && $(LD) $(TESTLDFLAGS) -T ld_script_test.ld -o ../../$@ $(OBJS_REL) $(TEST_OBJS_REL) $(LIB)
 	$(FIX) $@ -t"$(TITLE)" -c$(GAME_CODE) -m$(MAKER_CODE) -r$(REVISION) -d0 --silent
@@ -682,8 +682,9 @@ generated: $(DATA_SRC_SUBDIR)/mining_minigame/tile_data.h $(DATA_SRC_SUBDIR)/min
 # Linker script
 LD_SCRIPT := ld_script_modern.ld
 
-# ADMG_ROMX's groups as input-section rules for the .romx section of ld_script_modern.ld, which INCLUDEs this file from
-# the directory the link runs in. Rewritten only when it changes, so changing ADMG_ROMX relinks; empty without groups.
+# ADMG_ROMX's groups as input-section rules for the .romx section of ld_script_modern.ld and ld_script_test.ld, which
+# INCLUDE this file from the directory the link runs in. Rewritten only when it changes, so changing ADMG_ROMX relinks;
+# empty without groups.
 ADMG_ROMX_GROUPS := $(basename $(notdir $(wildcard tools/admg101/romx-groups/*.ld)))
 $(foreach group,$(ADMG_ROMX),$(if $(filter $(group),$(ADMG_ROMX_GROUPS)),,$(error ADMG_ROMX: there's no group named $(group). The groups are extended, graphics, maps, pokemon and sound (tools/admg101/romx-groups))))
 ifneq ($(ADMG_ROMX),)

@@ -20,10 +20,12 @@ import importlib.util
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
 import time
+import zlib
 from pathlib import Path
 
 if os.name == "nt":
@@ -34,6 +36,7 @@ else:
 HERE = Path(__file__).resolve().parent
 FORK = HERE.parents[2]
 ROM_START, ROM_END = 0x08000000, 0x0A000000
+ROMX_START = 0x40000000
 TEST_MACRO = re.compile(r"^(?:[A-Z_]*BATTLE_TEST|TEST|ASSUMPTIONS)\b", re.M)
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.S)
@@ -57,6 +60,16 @@ def rom_image(elf):
         at = s["paddr"] - ROM_START
         image[at : at + s["filesz"]] = elf.raw[s["offset"] : s["offset"] + s["filesz"]]
     return image
+
+
+def extended_rom(cartridge, data):
+    """An extended ROM holding both, in the format tools/admgext/admgext.c describes. The recompiler reads its data."""
+    cartridge = bytes(cartridge).ljust(ROM_END - ROM_START, b"\xff")
+    start = len(cartridge) + 0x10000
+    segment = struct.pack("<4I", ROMX_START, len(data), start, 1)
+    header = struct.pack("<8s2H2I12x", b"ADMGEXT1", 1, 1, zlib.crc32(cartridge), 0)
+    header = struct.pack("<8s2H2I12x", b"ADMGEXT1", 1, 1, zlib.crc32(cartridge), zlib.crc32(header + segment))
+    return (cartridge + header + segment).ljust(start, b"\0") + data
 
 
 def symbol(elf, name, kind=None):
@@ -144,7 +157,7 @@ def derive_config(args, admg, work, elf):
     relocatable.write_text("", encoding="utf-8")
     derived = Path(tempfile.mkdtemp(prefix="derived-", dir=work)) / "config"
     argv = ["derive", "--template", template, "--previous-elf", args.template_elf, "--elf", args.elf]
-    argv += ["--rom", work / "test.gba", "--generated", work / "generated", "--relocatable", relocatable]
+    argv += ["--rom", work / "test.admgrom", "--generated", work / "generated", "--relocatable", relocatable]
     # GetConfigInternal has a jump table only in test builds, so no game's recipe lists it.
     argv += ["--output", derived] + [x for name in ["GetConfigInternal", *args.add] for x in ("--add", name)]
     argv += [x for name in args.add_thumb for x in ("--add-thumb", name)]
@@ -224,6 +237,10 @@ def prepare(args):
     for name, value in (("gTestRunnerHeadless", 1), ("gTestRunnerSkipIsFail", 0)):
         rom[symbol(elf, name) - ROM_START] = value
     (work / "test.gba").write_bytes(rom)
+    # The host maps the extended ROM's data from a file of its own
+    romx = b"".join(elf.raw[s["offset"] : s["offset"] + s["size"]] for s in elf.sections if s["name"] == ".romx")
+    (work / "romx.bin").write_bytes(romx)
+    (work / "test.admgrom").write_bytes(extended_rom(rom, romx) if romx else rom)
     (work / "argv-offset.txt").write_text(str(symbol(elf, "gTestRunnerArgv") - ROM_START), encoding="utf-8")
     config = derive_config(args, admg, work, elf)
     generated = work / "generated"
@@ -256,7 +273,7 @@ def run_file(work, name, seconds):
         (Path(folder) / "test.gba").write_bytes(rom)
         host = work / "host/bin/Release/net10.0" / ("NativeTests.exe" if os.name == "nt" else "NativeTests")
         done = subprocess.run(
-            [host, Path(folder) / "test.gba", Path(folder) / "data", str(seconds)],
+            [host, Path(folder) / "test.gba", Path(folder) / "data", str(seconds), work / "romx.bin"],
             capture_output=True,
             text=True,
             encoding="utf-8",

@@ -7,11 +7,15 @@ namespace NativeTests;
 
 /// <summary>
 /// Runs upstream's recompiled test runner in ADMG-101's runtime. Its results go to standard output and its exit code is
-/// this process's. Arguments: the test ROM, a folder for the run's data, and the time limit in seconds.
+/// this process's. Arguments: the test ROM, a folder for the run's data, the time limit in seconds, and the
+/// extended ROM's data, which is an empty file when the build has none.
 /// </summary>
 public static class Runner
 {
     private const string GameId = "upstream-test-runner";
+
+    /// <summary>Where the fork's linker scripts put the extended ROM (ROMX).</summary>
+    private const uint ExtendedRomStart = 0x40000000;
 
     /// <summary>Called just before the runner's <c>swi 0x3</c>, with its exit code.</summary>
     public static void Exit(uint code)
@@ -37,6 +41,10 @@ public static class Runner
         Recomp.RegisterRAMFunctions(Funcs.RAMFunctions);
         int nativeSize = (int)(Data.__native_end - Data.__native_start);
         NativeMemory.Map(Data.__native_start, nativeSize, "platform:native-section");
+
+        string extendedRom = Path.GetFullPath(args[3]);
+        if (new FileInfo(extendedRom).Length is var extendedSize && extendedSize > 0)
+            NativeMemory.MapImage(ExtendedRomStart, extendedRom, 0, (int)extendedSize, "platform:extended-rom");
 
         using var failed = new ManualResetEventSlim();
         Recomp.Start(new SemanticVersion(0, 0, 0), message =>
