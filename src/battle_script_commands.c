@@ -50,6 +50,7 @@
 #include "wild_encounter.h"
 #include "rtc.h"
 #include "party_menu.h"
+#include "script_pokemon_util.h"
 #include "battle_arena.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
@@ -6121,13 +6122,77 @@ static void Cmd_handleballthrow(void)
     }
 }
 
+// In a battle with a partner, the player's party can be short: only the selected Pokémon took part. Bring the others back
+// before the caught one joins them or goes to the PC, and move what the battle keeps for each slot along with its Pokémon.
+// Running it again changes nothing, because it clears the selection.
+void PreparePlayerPartyForCaughtMon(void)
+{
+    // The menu's order was made for the shortened party, or for a menu that shows three Pokémon of each trainer
+    bool32 isOrderOutdated = gSelectedOrderFromParty[0] || PlayerAndPartnerSharePartyMenu();
+
+    if (gSelectedOrderFromParty[0])
+    {
+        u8 order[PARTY_SIZE];
+        struct PartyState partyState[PARTY_SIZE];
+        struct LostItem itemLost[PARTY_SIZE];
+        u8 activeGimmick[PARTY_SIZE];
+        u8 criticalHits[PARTY_SIZE];
+        u32 leveledUp = gLeveledUpInBattle;
+
+        memcpy(order, gSelectedOrderFromParty, sizeof(order));
+        memcpy(partyState, gBattleStruct->partyState[B_TRAINER_PLAYER], sizeof(partyState));
+        memcpy(itemLost, gBattleStruct->itemLost[B_TRAINER_PLAYER], sizeof(itemLost));
+        memcpy(activeGimmick, gBattleStruct->gimmick.activeGimmick[B_TRAINER_PLAYER], sizeof(activeGimmick));
+        memcpy(criticalHits, gPartyCriticalHits, sizeof(criticalHits));
+        memset(gBattleStruct->partyState[B_TRAINER_PLAYER], 0, sizeof(partyState));
+        memset(gBattleStruct->itemLost[B_TRAINER_PLAYER], 0, sizeof(itemLost));
+        memset(gBattleStruct->gimmick.activeGimmick[B_TRAINER_PLAYER], 0, sizeof(activeGimmick));
+        memset(gPartyCriticalHits, 0, sizeof(criticalHits));
+        gLeveledUpInBattle = 0;
+
+        for (enum PartySlot i = PARTY_SLOT_0; i < PARTY_SIZE; i++)
+        {
+            if (order[i])
+            {
+                gBattleStruct->partyState[B_TRAINER_PLAYER][order[i] - 1] = partyState[i];
+                gBattleStruct->itemLost[B_TRAINER_PLAYER][order[i] - 1] = itemLost[i];
+                gBattleStruct->gimmick.activeGimmick[B_TRAINER_PLAYER][order[i] - 1] = activeGimmick[i];
+                gPartyCriticalHits[order[i] - 1] = criticalHits[i];
+                if (leveledUp & (1u << i))
+                {
+                    gLeveledUpInBattle |= 1u << (order[i] - 1);
+                }
+            }
+        }
+        for (enum BattlerId battler = B_BATTLER_0; battler < gBattlersCount; battler++)
+        {
+            enum PartySlot slot = gBattlerPartyIndexes[battler];
+
+            if (GetBattlerTrainer(battler) == B_TRAINER_PLAYER && slot < PARTY_SIZE && order[slot])
+            {
+                gBattlerPartyIndexes[battler] = order[slot] - 1;
+            }
+        }
+        RestorePlayerPartyFromSelectedMons();
+    }
+
+    // The menu that asks which Pokémon to send to the PC has to show all of the player's, not three of each trainer's
+    gBattleStruct->isGivingCaughtMon = TRUE;
+    if (isOrderOutdated)
+    {
+        BufferBattlePartyCurrentOrderBySide(gBattlerAttacker, 0);
+    }
+}
+
 static void Cmd_givecaughtmon(void)
 {
     CMD_ARGS(const u8 *passInstr);
     enum GiveCaughtMonStates state = gBattleCommunication[MULTIUSE_STATE];
-    // Restore players party in order to handle properly the case when a wild mon is caught.
-    if (IsNPCFollowerWildBattle())
-        LoadPlayerParty();
+
+    if (state == GIVECAUGHTMON_CHECK_PARTY_SIZE && HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
+    {
+        PreparePlayerPartyForCaughtMon();
+    }
 
     switch (state)
     {
@@ -6264,9 +6329,6 @@ static void Cmd_givecaughtmon(void)
         break;
     }
     }
-    // Save the player's party again to not interferes with RestorePartyAfterFollowerNPCBattle() called after battle.
-    if (IsNPCFollowerWildBattle())
-        SavePlayerParty();
 }
 
 static void Cmd_trysetcaughtmondexflags(void)
@@ -6420,6 +6482,11 @@ static void Cmd_trygivecaughtmonnick(void)
     switch (gBattleCommunication[MULTIUSE_STATE])
     {
     case 0:
+        // The screen that follows the naming screen depends on whether the whole party is full
+        if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
+        {
+            PreparePlayerPartyForCaughtMon();
+        }
         HandleBattleWindow(YESNOBOX_X_Y, 0);
         BattlePutTextOnWindow(gText_BattleYesNoChoice, B_WIN_YESNO);
         gBattleCommunication[MULTIUSE_STATE]++;

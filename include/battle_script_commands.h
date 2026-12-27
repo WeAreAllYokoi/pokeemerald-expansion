@@ -33,6 +33,7 @@ void TrySynchronizeActivation(enum BattlerId battlerAtk, enum BattlerId effectBa
 void SetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId effectBattler, enum MoveEffect effect, const u8 *battleScript, enum StatusTrigger trigger);
 bool32 CanBattlerSwitch(enum BattlerId battler);
 bool32 HasBattlerViablePartyMonsForSwitch(enum BattlerId battlerId);
+void PreparePlayerPartyForCaughtMon(void);
 void BattleDestroyYesNoCursorAt(u8 cursorPosition);
 void BattleCreateYesNoCursorAt(u8 cursorPosition);
 void BufferMoveToLearnIntoBattleTextBuff2(void);

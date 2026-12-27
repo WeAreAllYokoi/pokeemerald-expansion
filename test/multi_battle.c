@@ -1,14 +1,19 @@
 #include "global.h"
 #include "admg_battle_request.h"
 #include "battle.h"
+#include "battle_script_commands.h"
 #include "battle_setup.h"
+#include "battle_util.h"
 #include "event_data.h"
+#include "follower_npc.h"
 #include "load_save.h"
 #include "main.h"
+#include "malloc.h"
 #include "overworld.h"
 #include "party_menu.h"
 #include "pokemon.h"
 #include "script.h"
+#include "script_pokemon_util.h"
 #include "task.h"
 #include "constants/battle_partner.h"
 #include "constants/battle_special.h"
@@ -189,5 +194,110 @@ TEST("A partner battle refused by its start task gives back the party the player
     SetMainCallback2(sTestCallback2);
 
     EXPECT_EQ(gSpecialVar_Result, ADMG_BATTLE_REQUEST_REFUSED);
+    EXPECT_WHOLE_PARTY;
+}
+
+TEST("A Pokémon caught in a partner battle with chosen Pokémon joins the whole party")
+{
+    u32 exp;
+    struct Pokemon *caught = &gParties[B_TRAINER_OPPONENT_A][0];
+
+    MakeParty();
+    // Room for one more
+    ZeroMonData(&gParties[B_TRAINER_PLAYER][5]);
+    CalculatePlayerPartyCount();
+    CreateMonWithIVs(caught, SPECIES_MAGIKARP, 20, 0, OTID_STRUCT_PRESET(0), 0);
+    gSelectedOrderFromParty[0] = 3;
+    gSelectedOrderFromParty[1] = 1;
+    StartMultiBattle(MULTI_BATTLE_2_VS_WILD, TRAINER_NONE, TRAINER_NONE);
+    EXPECT_BATTLE_STARTS;
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], 2);
+    exp = GainExp(0);
+
+    gBattleStruct = AllocZeroed(sizeof(*gBattleStruct));
+    gBattlersCount = MAX_BATTLERS_COUNT;
+    gBattlerAttacker = B_BATTLER_0;
+    for (enum BattlerId battler = B_BATTLER_0; battler < gBattlersCount; battler++)
+    {
+        gBattlerPositions[battler] = battler;
+        gBattlerPartyIndexes[battler] = 0;
+    }
+    gBattleStruct->partyState[B_TRAINER_PLAYER][0].sentOut = TRUE;
+    gBattleStruct->itemLost[B_TRAINER_PLAYER][1].originalItem = ITEM_ORAN_BERRY;
+    gBattleStruct->gimmick.activeGimmick[B_TRAINER_PLAYER][0] = GIMMICK_MEGA;
+    memset(gPartyCriticalHits, 0, sizeof(gPartyCriticalHits));
+    gPartyCriticalHits[0] = 3;
+    gLeveledUpInBattle = 1 << 0;
+    // The order of a menu for three of each trainer's
+    gBattleStruct->battlerPartyOrders[gBattlerAttacker][0] = 0x03;
+    PreparePlayerPartyForCaughtMon();
+    PreparePlayerPartyForCaughtMon();
+
+    // The first Pokémon in battle is the third in the party, and the second one is the first
+    EXPECT_EQ(gBattlerPartyIndexes[B_BATTLER_0], 2);
+    EXPECT_EQ(gBattlerPartyIndexes[B_BATTLER_2], 0);
+    EXPECT(!gBattleStruct->partyState[B_TRAINER_PLAYER][0].sentOut);
+    EXPECT(gBattleStruct->partyState[B_TRAINER_PLAYER][2].sentOut);
+    EXPECT_EQ(gBattleStruct->itemLost[B_TRAINER_PLAYER][0].originalItem, ITEM_ORAN_BERRY);
+    EXPECT_EQ(gBattleStruct->itemLost[B_TRAINER_PLAYER][1].originalItem, ITEM_NONE);
+    EXPECT_EQ(gBattleStruct->gimmick.activeGimmick[B_TRAINER_PLAYER][0], GIMMICK_NONE);
+    EXPECT_EQ(gBattleStruct->gimmick.activeGimmick[B_TRAINER_PLAYER][2], GIMMICK_MEGA);
+    EXPECT_EQ(gPartyCriticalHits[0], 0);
+    EXPECT_EQ(gPartyCriticalHits[2], 3);
+    EXPECT_EQ(gLeveledUpInBattle, 1 << 2);
+    // The first two Pokémon of the whole party, in its own order
+    EXPECT_EQ(gBattleStruct->battlerPartyOrders[gBattlerAttacker][0], 0x01);
+    EXPECT(!PlayerAndPartnerSharePartyMenu());
+
+    EXPECT_EQ(GiveCapturedMonToPlayer(caught), MON_GIVEN_TO_PARTY);
+    gLeveledUpInBattle = 0;
+    FREE_AND_SET_NULL(gBattleStruct);
+    EndBattle();
+
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], PARTY_SIZE);
+    for (u32 i = 0; i < PARTY_SIZE - 1; i++)
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES), SPECIES_WOBBUFFET + i);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][5], MON_DATA_SPECIES), SPECIES_MAGIKARP);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_EXP), exp);
+}
+
+// The host keeps an NPC follower, so there's none here: these test the parts that PrepareForFollowerNPCBattle uses
+TEST("A party shortened as for a battle with a follower comes back whole, once")
+{
+    u32 exp;
+
+    MakeParty();
+    gBattleTypeFlags = BATTLE_TYPE_INGAME_PARTNER;
+    gSelectedOrderFromParty[0] = 2;
+    gSelectedOrderFromParty[1] = 3;
+    gSelectedOrderFromParty[2] = 5;
+    SavePlayerParty();
+    ReducePlayerPartyToSelectedMons();
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], 3);
+    exp = GainExp(2);
+    RestorePartyAfterFollowerNPCBattle();
+
+    EXPECT_WHOLE_PARTY;
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][4], MON_DATA_EXP), exp);
+
+    exp = GainExp(0);
+    RestorePartyAfterFollowerNPCBattle();
+    EXPECT_WHOLE_PARTY;
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), exp);
+    gBattleTypeFlags = 0;
+}
+
+TEST("Only a partner battle with chosen Pokémon has a party that is already reduced")
+{
+    MakeParty();
+    EXPECT(!IsPartyReducedForMultiBattle());
+    gSelectedOrderFromParty[0] = 4;
+    gMain.savedCallback = NULL;
+    EXPECT(!IsPartyReducedForMultiBattle());
+    StartMultiBattle(MULTI_BATTLE_2_VS_WILD, TRAINER_NONE, TRAINER_NONE);
+    EXPECT(IsPartyReducedForMultiBattle());
+    ResetTasks();
+    EndBattle();
+    EXPECT(!IsPartyReducedForMultiBattle());
     EXPECT_WHOLE_PARTY;
 }

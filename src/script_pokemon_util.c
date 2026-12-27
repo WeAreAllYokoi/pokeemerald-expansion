@@ -14,6 +14,7 @@
 #include "item.h"
 #include "link.h"
 #include "link_rfu.h"
+#include "load_save.h"
 #include "main.h"
 #include "menu.h"
 #include "overworld.h"
@@ -227,6 +228,21 @@ static void CB2_ReturnFromChooseBattleFrontierParty(void)
     }
 
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+}
+
+// Undoes ReducePlayerPartyToSelectedMons. The party has to have been saved before it was reduced: the selected Pokémon go
+// back to their places in it as they are now, and the others come back as they were.
+void RestorePlayerPartyFromSelectedMons(void)
+{
+    for (enum PartySlot i = 0; i < PARTY_SIZE; i++)
+    {
+        if (gSelectedOrderFromParty[i])
+        {
+            SavePlayerPartyMon(gSelectedOrderFromParty[i] - 1, &gParties[B_TRAINER_PLAYER][i]);
+        }
+    }
+    LoadPlayerParty();
+    ClearSelectedPartyOrder();
 }
 
 void ReducePlayerPartyToSelectedMons(void)

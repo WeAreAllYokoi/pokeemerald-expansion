@@ -1808,8 +1808,10 @@ static u16 PartyMenuButtonHandler(s8 *slotPtr)
     if (JOY_NEW(START_BUTTON))
         return START_BUTTON;
 
-    // Cycling player and party teams for in-battle party menu in full-team multis
+    // Cycling player and party teams for in-battle party menu in full-team multis. A partner's Pokémon can't be sent
+    // to the PC.
     if ((gPartyMenu.layout == PARTY_LAYOUT_MULTI_FULL || gPartyMenu.layout == PARTY_LAYOUT_MULTI_FULL_PARTNER)
+     && gPartyMenu.action != PARTY_ACTION_SEND_MON_TO_BOX
      && (JOY_NEW(R_BUTTON) || JOY_NEW(L_BUTTON)))
     {
         return R_BUTTON;

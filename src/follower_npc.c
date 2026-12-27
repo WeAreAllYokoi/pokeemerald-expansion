@@ -1771,14 +1771,17 @@ void PrepareForFollowerNPCBattle(void)
     // Load the partner party if the NPC follower should participate.
     if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER) && FollowerNPCIsBattlePartner())
     {
-        if (AreMultiPartiesHalfTeams())
+        // Saving a party that a multi battle has already reduced would lose the Pokémon left out of it
+        if (!IsPartyReducedForMultiBattle())
         {
-            SavePlayerParty();
-            ChooseFirstEligibleMons();
-            ReducePlayerPartyToSelectedMons();
-            VarSet(VAR_0x8004, FRONTIER_UTIL_FUNC_SET_DATA);
-            VarSet(VAR_0x8005, FRONTIER_DATA_SELECTED_MON_ORDER);
-            CallFrontierUtilFunc();
+            // An order left from an earlier choice would misplace the party after the battle
+            ClearSelectedPartyOrder();
+            if (AreMultiPartiesHalfTeams())
+            {
+                SavePlayerParty();
+                ChooseFirstEligibleMons();
+                ReducePlayerPartyToSelectedMons();
+            }
         }
         gPartnerTrainerId = TRAINER_PARTNER(GetFollowerNPCData(FNPC_DATA_BATTLE_PARTNER));
         FillPartnerParty(gPartnerTrainerId);
@@ -1787,11 +1790,10 @@ void PrepareForFollowerNPCBattle(void)
 
 void RestorePartyAfterFollowerNPCBattle(void)
 {
-    if (!IsPlayerMultiPartyFullTeam())
+    // A caught Pokémon has already brought the whole party back and cleared the order
+    if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER) && gSelectedOrderFromParty[0])
     {
-        VarSet(VAR_0x8004, FRONTIER_UTIL_FUNC_SAVE_PARTY);
-        CallFrontierUtilFunc();
-        LoadPlayerParty();
+        RestorePlayerPartyFromSelectedMons();
     }
 }
 

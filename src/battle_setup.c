@@ -331,6 +331,8 @@ static void ADMG_RejectFieldBattleTask(u8 taskId)
     if (!ADMG_FieldBattleTaskOwned(taskId)) return;
     // The task's own record, because a changed gMain.savedCallback is one of the reasons to refuse
     bool8 isMultiBattle = GetWordTaskArg(taskId, ADMG_FB_SAVED_CALLBACK) == (u32)CB2_EndMultiBattle;
+    // PrepareForFollowerNPCBattle has run, and it can shorten the party
+    bool8 isFollowerPrepared = (gTasks[taskId].data[ADMG_FB_USES] & (8 | 16)) == (8 | 16);
     DestroyTask(taskId);
     ADMG_DiscardNativeBattleAssociation();
     if (isMultiBattle)
@@ -338,6 +340,11 @@ static void ADMG_RejectFieldBattleTask(u8 taskId)
         // The script goes on as after a battle, but without CB2_EndMultiBattle the party would stay as short as it was made
         GiveBackPartyAfterMultiBattle();
         gSpecialVar_Result = ADMG_BATTLE_REQUEST_REFUSED;
+    }
+    else if (isFollowerPrepared && gSelectedOrderFromParty[0])
+    {
+        // RestorePartyAfterFollowerNPCBattle asks gBattleTypeFlags, and a change to them is another reason to refuse
+        RestorePlayerPartyFromSelectedMons();
     }
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
@@ -670,13 +677,7 @@ static void GiveBackPartyAfterMultiBattle(void)
 {
     if (gSelectedOrderFromParty[0])
     {
-        for (u32 i = 0; i < PARTY_SIZE; i++)
-        {
-            if (gSelectedOrderFromParty[i])
-                SavePlayerPartyMon(gSelectedOrderFromParty[i] - 1, &gParties[B_TRAINER_PLAYER][i]);
-        }
-        LoadPlayerParty();
-        ClearSelectedPartyOrder();
+        RestorePlayerPartyFromSelectedMons();
     }
     else
     {
@@ -690,6 +691,12 @@ static void GiveBackPartyAfterMultiBattle(void)
         if (gPartiesCount[B_TRAINER_PLAYER] > *GetSavedPlayerPartyCount())
             *GetSavedPlayerPartyCount() = gPartiesCount[B_TRAINER_PLAYER];
     }
+}
+
+// Whether the battle about to start is a multi battle that has saved the party and left only the chosen Pokémon in it
+bool32 IsPartyReducedForMultiBattle(void)
+{
+    return gMain.savedCallback == CB2_EndMultiBattle && gSelectedOrderFromParty[0] != 0;
 }
 
 static void CB2_EndMultiBattle(void)
