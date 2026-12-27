@@ -548,33 +548,66 @@ void ApplyNewEncryptionKeyToGameStats(u32 newKey)
         ApplyNewEncryptionKeyToWord(&gSaveBlock1Ptr->gameStats[i], newKey);
 }
 
+static void LoadObjEventTemplateFromHeader(u32 slot)
+{
+    const struct ObjectEventTemplate *declared = &gMapHeader.events->objectEvents[slot];
+    struct ObjectEventTemplate *template = &gSaveBlock1Ptr->objectEventTemplates[slot];
+
+    if (declared->kind == OBJ_KIND_CLONE)
+    {
+        // load target object from the connecting map
+        u8 localId = declared->targetLocalId;
+        MapId mapId = declared->targetMapId;
+        const struct MapHeader *connectionMap = GetMapHeader(mapId);
+
+        *template = connectionMap->events->objectEvents[localId - 1];
+        template->localId = declared->localId;
+        template->x = declared->x;
+        template->y = declared->y;
+        template->targetLocalId = localId;
+        template->targetMapId = mapId;
+        template->kind = OBJ_KIND_CLONE;
+    }
+    else
+    {
+        *template = *declared;
+    }
+}
+
 void LoadObjEventTemplatesFromHeader(void)
 {
     // Clear map object templates
     CpuFill32(0, gSaveBlock1Ptr->objectEventTemplates, sizeof(gSaveBlock1Ptr->objectEventTemplates));
 
     for (u32 i = 0; i < gMapHeader.events->objectEventCount; i++)
-    {
-        if (gMapHeader.events->objectEvents[i].kind == OBJ_KIND_CLONE)
-        {
-            // load target object from the connecting map
-            u8 localId = gMapHeader.events->objectEvents[i].targetLocalId;
-            MapId mapId = gMapHeader.events->objectEvents[i].targetMapId;
-            const struct MapHeader *connectionMap = GetMapHeader(mapId);
+        LoadObjEventTemplateFromHeader(i);
+}
 
-            gSaveBlock1Ptr->objectEventTemplates[i] = connectionMap->events->objectEvents[localId - 1];
-            gSaveBlock1Ptr->objectEventTemplates[i].localId = gMapHeader.events->objectEvents[i].localId;
-            gSaveBlock1Ptr->objectEventTemplates[i].x = gMapHeader.events->objectEvents[i].x;
-            gSaveBlock1Ptr->objectEventTemplates[i].y = gMapHeader.events->objectEvents[i].y;
-            gSaveBlock1Ptr->objectEventTemplates[i].targetLocalId = localId;
-            gSaveBlock1Ptr->objectEventTemplates[i].targetMapId = mapId;
-            gSaveBlock1Ptr->objectEventTemplates[i].kind = OBJ_KIND_CLONE;
-        }
-        else
-        {
-            gSaveBlock1Ptr->objectEventTemplates[i] = gMapHeader.events->objectEvents[i];
-        }
+static bool32 IsSaveblockObjEventTemplateCurrent(u32 slot)
+{
+    const struct ObjectEventTemplate *declared = &gMapHeader.events->objectEvents[slot];
+    const struct ObjectEventTemplate *template = &gSaveBlock1Ptr->objectEventTemplates[slot];
+
+    if (template->localId != declared->localId || template->kind != declared->kind)
+        return FALSE;
+    return declared->kind != OBJ_KIND_CLONE
+        || (template->targetLocalId == declared->targetLocalId && template->targetMapId == declared->targetMapId);
+}
+
+// A save holds a copy of its map's objects. One added at the end of the map's list since then comes from the map, and
+// so does one that became a clone, stopped being one or has another target. One removed from the end is cleared. The
+// rest keep what the save says, such as where a script moved them.
+static void MatchSaveblockObjEventTemplatesToHeader(void)
+{
+    u32 count = gMapHeader.events->objectEventCount;
+
+    for (u32 i = 0; i < count; i++)
+    {
+        if (!IsSaveblockObjEventTemplateCurrent(i))
+            LoadObjEventTemplateFromHeader(i);
     }
+    for (u32 i = count; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+        gSaveBlock1Ptr->objectEventTemplates[i] = (struct ObjectEventTemplate) {0};
 }
 
 void LoadSaveblockObjEventScripts(void)
@@ -584,6 +617,7 @@ void LoadSaveblockObjEventScripts(void)
      || gMapHeader.events->objectEventCount > OBJECT_EVENT_TEMPLATES_COUNT)
     { ADMG_StateAccessRejected(0, __func__); return; }
     u32 count = gMapHeader.events->objectEventCount;
+    MatchSaveblockObjEventTemplatesToHeader();
     /* Resolve the entire declared category before copying any pointer. The
      * old fixed-capacity read ran beyond short map arrays and copied unresolved
      * clone declarations. Saved script addresses are never an identity input. */
