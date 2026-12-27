@@ -270,14 +270,12 @@ TEST("A Pokémon caught in a partner battle with chosen Pokémon joins the whole
 TEST("A party shortened as for a battle with a follower comes back whole, once")
 {
     u32 exp;
+    const u8 slots[PARTY_SIZE] = {2, 3, 5};
 
     MakeParty();
     gBattleTypeFlags = BATTLE_TYPE_INGAME_PARTNER;
-    gSelectedOrderFromParty[0] = 2;
-    gSelectedOrderFromParty[1] = 3;
-    gSelectedOrderFromParty[2] = 5;
     SavePlayerParty();
-    ReducePlayerPartyToSelectedMons();
+    ReducePlayerPartyToSlots(slots);
     EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], 3);
     exp = GainExp(2);
     RestorePartyAfterFollowerNPCBattle();
@@ -595,6 +593,30 @@ TEST("A wild battle and a rematch give a short party back whole")
 
     EXPECT_WHOLE_PARTY;
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][3], MON_DATA_EXP), exp);
+}
+
+TEST("A Pokémon that evolution adds to a short party stays after a partner battle")
+{
+    MakeParty();
+    // Room for one more
+    ZeroMonData(&gParties[B_TRAINER_PLAYER][5]);
+    CalculatePlayerPartyCount();
+    EXPECT_EQ(CalculateWholePlayerPartyCount(), PARTY_SIZE - 1);
+    gSelectedOrderFromParty[0] = 3;
+    StartMultiBattle(MULTI_BATTLE_2_VS_WILD, TRAINER_NONE, TRAINER_NONE);
+    EXPECT_BATTLE_STARTS;
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], 1);
+    EXPECT_EQ(CalculateWholePlayerPartyCount(), PARTY_SIZE - 1);
+    CreateMonWithIVs(&gParties[B_TRAINER_PLAYER][1], SPECIES_SHEDINJA, 20, 0, OTID_STRUCT_PRESET(0), 0);
+    // Now the whole party is full, and evolution adds no more
+    EXPECT_EQ(CalculateWholePlayerPartyCount(), PARTY_SIZE);
+    EndBattle();
+    // As a script does that saved the party before the battle
+    LoadPlayerParty();
+
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], PARTY_SIZE);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_SPECIES), SPECIES_WOBBUFFET + 2);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][5], MON_DATA_SPECIES), SPECIES_SHEDINJA);
 }
 
 TEST("Saving or loading the party ends a short one")

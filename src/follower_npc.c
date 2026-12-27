@@ -1801,10 +1801,10 @@ void PrepareForFollowerNPCBattle(void)
 
 void RestorePartyAfterFollowerNPCBattle(void)
 {
-    // A caught Pokémon has already brought the whole party back and cleared the order
-    if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER) && gSelectedOrderFromParty[0])
+    // A caught Pokémon has already brought the whole party back
+    if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
     {
-        RestorePlayerPartyFromSelectedMons();
+        RestoreShortPlayerParty();
     }
 }
 

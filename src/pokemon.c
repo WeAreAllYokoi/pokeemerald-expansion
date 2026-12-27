@@ -6,6 +6,7 @@
 #include "admg_state.h"
 #include "admg_native.h"
 #include "script.h"
+#include "script_pokemon_util.h"
 #include "admg_trainer.h"
 #include "malloc.h"
 #include "apprentice.h"
@@ -3094,13 +3095,8 @@ enum TrainerClassID GetSecretBaseTrainerClass(void)
 
 bool8 IsPlayerPartyAndPokemonStorageFull(void)
 {
-    s32 i;
-
-    for (i = 0; i < PARTY_SIZE; i++)
-        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) == SPECIES_NONE)
-            return FALSE;
-
-    return IsPokemonStorageFull();
+    // Counts the Pokémon that a battle has left out of a short party, because they come back before a caught one is given
+    return CalculateWholePlayerPartyCount() >= PARTY_SIZE && IsPokemonStorageFull();
 }
 
 bool8 IsPokemonStorageFull(void)

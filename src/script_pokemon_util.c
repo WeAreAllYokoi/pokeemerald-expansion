@@ -266,6 +266,22 @@ bool32 IsPlayerPartyShort(void)
     return sShortPartySlots[0] != 0;
 }
 
+// How many Pokémon the player has when the whole party is back
+u32 CalculateWholePlayerPartyCount(void)
+{
+    u32 count = CalculatePlayerPartyCount();
+
+    if (IsPlayerPartyShort())
+    {
+        count += *GetSavedPlayerPartyCount();
+        for (enum PartySlot i = 0; i < PARTY_SIZE && sShortPartySlots[i]; i++)
+        {
+            count--;
+        }
+    }
+    return count;
+}
+
 void ForgetShortPlayerParty(void)
 {
     if (IsPlayerPartyShort())

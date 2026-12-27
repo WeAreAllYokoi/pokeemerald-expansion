@@ -10,6 +10,7 @@ void ReducePlayerPartyToSelectedMons(void);
 void ReducePlayerPartyToSlots(const u8 *slots);
 void ReducePlayerPartyForMultiBattle(void);
 bool32 IsPlayerPartyShort(void);
+u32 CalculateWholePlayerPartyCount(void);
 void ForgetShortPlayerParty(void);
 void RestoreShortPlayerParty(void);
 void RestoreChangedShortPlayerParty(void);

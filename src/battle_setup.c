@@ -678,21 +678,19 @@ static void GiveBackPartyAfterMultiBattle(void)
         // TrySkyBattle ran before it. Its flag would make the next battles Sky Battles too
         GiveBackPartyAfterBattleVariant(TRUE);
     }
-    if (gSelectedOrderFromParty[0])
+    RestoreShortPlayerParty();
+    // A script can save the party before the battle and load it afterwards, as the SDK's multi battle scripts do
+    for (u32 i = 0; i < PARTY_SIZE; i++)
     {
-        RestorePlayerPartyFromSelectedMons();
-    }
-    else
-    {
-        // A script can save the party before the battle and load it afterwards, as the SDK's multi battle scripts do
-        for (u32 i = 0; i < PARTY_SIZE; i++)
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE)
         {
-            if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE)
-                SavePlayerPartyMon(i, &gParties[B_TRAINER_PLAYER][i]);
+            SavePlayerPartyMon(i, &gParties[B_TRAINER_PLAYER][i]);
         }
-        // More than before if the player caught one
-        if (gPartiesCount[B_TRAINER_PLAYER] > *GetSavedPlayerPartyCount())
-            *GetSavedPlayerPartyCount() = gPartiesCount[B_TRAINER_PLAYER];
+    }
+    // More than before if the player caught one, or evolution added one
+    if (gPartiesCount[B_TRAINER_PLAYER] > *GetSavedPlayerPartyCount())
+    {
+        *GetSavedPlayerPartyCount() = gPartiesCount[B_TRAINER_PLAYER];
     }
 }
 
@@ -2512,12 +2510,20 @@ void RecordBattleVariantMons(void)
     VarSet(var, slots);
 }
 
+// Whether the end of this battle brings the party back as it was before, without what it gained. Bring X Pick Y is
+// documented to keep changes only when B_VAR_SKY_BATTLE is set too.
+bool32 IsPartyUndoneAfterBattle(void)
+{
+    return IsPlayerPartyShort()
+        && IsBindingFlagSet(ADMG_BINDING_B_FLAG_BXPY)
+        && !IsBindingFlagSet(ADMG_BINDING_B_FLAG_SKY_BATTLE)
+        && !(BXPY_RETAIN_CHANGES && ADMG_GetFeatureBinding(ADMG_BINDING_B_VAR_SKY_BATTLE) != 0);
+}
+
 // Gives the player the whole party back after a Sky Battle or Bring X Pick Y, or when that battle is refused
 static void GiveBackPartyAfterBattleVariant(bool32 wasFought)
 {
-    bool32 isSkyBattle = IsBindingFlagSet(ADMG_BINDING_B_FLAG_SKY_BATTLE);
-
-    if (!isSkyBattle && !IsBindingFlagSet(ADMG_BINDING_B_FLAG_BXPY))
+    if (!IsBindingFlagSet(ADMG_BINDING_B_FLAG_SKY_BATTLE) && !IsBindingFlagSet(ADMG_BINDING_B_FLAG_BXPY))
     {
         return;
     }
@@ -2526,15 +2532,14 @@ static void GiveBackPartyAfterBattleVariant(bool32 wasFought)
     // what happened since the last save.
     if (IsPlayerPartyShort())
     {
-        // Bring X Pick Y is documented to keep changes only when B_VAR_SKY_BATTLE is set too
-        if (isSkyBattle || (BXPY_RETAIN_CHANGES && ADMG_GetFeatureBinding(ADMG_BINDING_B_VAR_SKY_BATTLE) != 0))
-        {
-            RestoreShortPlayerParty();
-        }
-        else
+        if (IsPartyUndoneAfterBattle())
         {
             LoadPlayerParty();
             ClearSelectedPartyOrder();
+        }
+        else
+        {
+            RestoreShortPlayerParty();
         }
         if (wasFought)
         {

@@ -96,6 +96,7 @@ enum BattleTransition GetWildBattleTransition(void);
 enum BattleTransition GetTrainerBattleTransition(void);
 enum BattleTransition GetSpecialBattleTransition(enum BattleTransitionGroup id);
 bool32 IsPartyReducedForMultiBattle(void);
+bool32 IsPartyUndoneAfterBattle(void);
 void RecordBattleVariantMons(void);
 void ChooseStarter(void);
 void SetMapVarsToTrainerA(void);
