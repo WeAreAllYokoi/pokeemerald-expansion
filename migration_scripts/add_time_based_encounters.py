@@ -50,6 +50,7 @@ def GetWildEncounterFile():
         editMap = True
 
         wEncounters_New = list()
+        existingLabels = {map["base_label"] for map in wEncounters}
         for map in wEncounters:
             for suffix in timeOfDay.values():
                 tempSuffix = "_" + suffix
@@ -72,13 +73,20 @@ def GetWildEncounterFile():
                         tempDict["map"] = tempMapLabel
 
                     tempLabel = map["base_label"] + "_" + suffix
+                    isDefaultTime = k == TIME_OF_DAY_DEFAULT
+                    k += 1
+                    # Keep an encounter the file already has for this time
+                    if tempLabel in existingLabels:
+                        # The game uses both entries, so keep the one without a suffix too
+                        if isDefaultTime:
+                            wEncounters_New.append(map.copy())
+                        continue
                     tempDict["base_label"] = tempLabel
                     wEncounters_New.append(tempDict)
                     if map["base_label"] in wEncounters_New:
                         wEncounters_New[map["base_label"]].pop()
 
                     print(tempLabel + " added")
-                    k += 1
             else:
                 wEncounters_New.append(map.copy())
 

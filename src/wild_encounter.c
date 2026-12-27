@@ -544,10 +544,8 @@ ADMG_NATIVE_ENTRY u32 ADMG_GetTimeEncounterFallback(void)
     return selected < TIMES_OF_DAY_COUNT ? selected : ADMG_GetFeatureSettingDefault(ADMG_SETTING_TIME_ENCOUNTER_FALLBACK);
 }
 
-static const struct WildPokemonInfo *ADMG_EncounterInfoAt(u32 headerId, u32 timeOfDay, u32 area)
+static const struct WildPokemonInfo *GetHeaderEncounterInfo(u32 headerId, enum TimeOfDay timeOfDay, u32 area)
 {
-    if (headerId >= ADMG_GetWildEncounterHeaderCount() || timeOfDay >= TIMES_OF_DAY_COUNT)
-        return NULL;
     const struct WildEncounterTypes *types = &gWildMonHeaders[headerId].encounterTypes[timeOfDay];
     switch (area)
     {
@@ -558,6 +556,13 @@ static const struct WildPokemonInfo *ADMG_EncounterInfoAt(u32 headerId, u32 time
     case WILD_AREA_HIDDEN: return types->hiddenMonsInfo;
     default: return NULL;
     }
+}
+
+static const struct WildPokemonInfo *ADMG_EncounterInfoAt(u32 headerId, u32 timeOfDay, u32 area)
+{
+    if (headerId >= ADMG_GetWildEncounterHeaderCount() || timeOfDay >= TIMES_OF_DAY_COUNT)
+        return NULL;
+    return GetHeaderEncounterInfo(headerId, timeOfDay, area);
 }
 
 enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area)
@@ -573,6 +578,19 @@ enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area
      && !ADMG_GetFeaturePolicy(ADMG_POLICY_DISABLE_TIME_ENCOUNTER_FALLBACK))
         return ADMG_GetTimeEncounterFallback();
     return time;
+}
+
+// The list an area uses at a time of day the caller picks, with the same fallback as an encounter at that hour.
+// headerId must be a real header: checking it means counting them all, which is too slow for a screen that asks for
+// every map.
+const struct WildPokemonInfo *GetWildMonInfoAtTime(u32 headerId, enum TimeOfDay timeOfDay, enum WildPokemonArea area)
+{
+    if (!ADMG_GetFeaturePolicy(ADMG_POLICY_TIME_ENCOUNTERS))
+        return GetHeaderEncounterInfo(headerId, TIME_OF_DAY_DEFAULT, area);
+    const struct WildPokemonInfo *info = GetHeaderEncounterInfo(headerId, timeOfDay, area);
+    if (info == NULL && !ADMG_GetFeaturePolicy(ADMG_POLICY_DISABLE_TIME_ENCOUNTER_FALLBACK))
+        return GetHeaderEncounterInfo(headerId, ADMG_GetTimeEncounterFallback(), area);
+    return info;
 }
 
 ADMG_NATIVE_ENTRY u32 ADMG_GetEffectiveEncounterTime(u32 headerId, u32 area)

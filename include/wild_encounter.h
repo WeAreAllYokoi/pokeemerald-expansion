@@ -94,6 +94,7 @@ u32 ChooseWildMonIndex_Rocks(void);
 u32 ChooseHiddenMonIndex(void);
 bool32 MapHasNoEncounterData(void);
 enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area);
+const struct WildPokemonInfo *GetWildMonInfoAtTime(u32 headerId, enum TimeOfDay timeOfDay, enum WildPokemonArea area);
 
 u32 ChooseWildMonIndexForMatchCall(const struct WildPokemonInfo *wildMonInfo, enum WildPokemonArea area);
 u8 GetLandEncounterSlotForMatchCall(void);
