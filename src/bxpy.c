@@ -325,8 +325,12 @@ static void BXPY_InitTrainerBattleParams(u32 trainerA, const u8 *loseTextA, u32 
     TRAINER_BATTLE_PARAM.opponentA = trainerA;
     TRAINER_BATTLE_PARAM.defeatTextA = (u8*)loseTextA;
 
+    // The partner of an earlier battle would join this one
+    gPartnerTrainerId = PARTNER_NONE;
     if (partnerId != PARTNER_NONE)
+    {
         gPartnerTrainerId = TRAINER_PARTNER(partnerId);
+    }
 
     if (trainerB == TRAINER_NONE)
         return;
