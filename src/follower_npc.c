@@ -1253,12 +1253,10 @@ void SetFollowerNPCSprite(u32 spriteIndex)
     }
 }
 
-static void ChooseFirstEligibleMons(void)
+static void ChooseFirstEligibleMons(u8 *slots)
 {
     u32 i;
     u32 count = 0;
-
-    ClearSelectedPartyOrder();
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
@@ -1266,7 +1264,7 @@ static void ChooseFirstEligibleMons(void)
          && GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG) == FALSE
          && GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE)
         {
-            gSelectedOrderFromParty[count] = (i + 1);
+            slots[count] = (i + 1);
             count++;
         }
 
@@ -1774,13 +1772,26 @@ void PrepareForFollowerNPCBattle(void)
         // Saving a party that a multi battle has already reduced would lose the Pokémon left out of it
         if (!IsPartyReducedForMultiBattle())
         {
+            RestoreChangedShortPlayerParty();
+
+            // A Sky Battle or Bring X Pick Y has saved the party too, but can leave more Pokémon in it than half a team
+            bool32 isReduced = IsPlayerPartyShort();
+
             // An order left from an earlier choice would misplace the party after the battle
-            ClearSelectedPartyOrder();
+            if (!isReduced)
+            {
+                ClearSelectedPartyOrder();
+            }
             if (AreMultiPartiesHalfTeams())
             {
-                SavePlayerParty();
-                ChooseFirstEligibleMons();
-                ReducePlayerPartyToSelectedMons();
+                u8 slots[PARTY_SIZE] = {0};
+
+                if (!isReduced)
+                {
+                    SavePlayerParty();
+                }
+                ChooseFirstEligibleMons(slots);
+                ReducePlayerPartyToSlots(slots);
             }
         }
         gPartnerTrainerId = TRAINER_PARTNER(GetFollowerNPCData(FNPC_DATA_BATTLE_PARTNER));

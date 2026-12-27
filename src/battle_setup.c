@@ -95,8 +95,8 @@ static void TryUpdateGymLeaderRematchFromTrainer(void);
 static void CB2_GiveStarter(void);
 static void CB2_StartFirstBattle(void);
 static void CB2_EndFirstBattle(void);
-static void SaveChangesToPlayerParty(void);
-static void HandleBattleVariantEndParty(void);
+static bool32 IsBindingFlagSet(u32 binding);
+static void GiveBackPartyAfterBattleVariant(bool32 wasFought);
 static void CB2_EndTrainerBattle(void);
 static void CB2_EndSafariBattle(void);
 static bool32 IsPlayerDefeated(u32 battleOutcome);
@@ -335,6 +335,7 @@ static void ADMG_RejectFieldBattleTask(u8 taskId)
     bool8 isFollowerPrepared = (gTasks[taskId].data[ADMG_FB_USES] & (8 | 16)) == (8 | 16);
     DestroyTask(taskId);
     ADMG_DiscardNativeBattleAssociation();
+    GiveBackPartyAfterBattleVariant(FALSE);
     if (isMultiBattle)
     {
         // The script goes on as after a battle, but without CB2_EndMultiBattle the party would stay as short as it was made
@@ -637,11 +638,7 @@ static bool8 ADMG_StartMultiBattle(enum MultiBattleType multiType)
             TRAINER_BATTLE_PARAM.opponentB = 0xFFFF;
     }
 
-    if (gSelectedOrderFromParty[0])
-    {
-        SavePlayerParty();
-        ReducePlayerPartyToSelectedMons();
-    }
+    ReducePlayerPartyForMultiBattle();
     FillPartnerParty(gPartnerTrainerId);
 
     // The start task remembers this callback and refuses the battle if it changes, so set it first
@@ -675,6 +672,11 @@ static bool8 ADMG_StartMultiBattle(enum MultiBattleType multiType)
 
 static void GiveBackPartyAfterMultiBattle(void)
 {
+    if (IsBindingFlagSet(ADMG_BINDING_B_FLAG_SKY_BATTLE))
+    {
+        // TrySkyBattle ran before it. Its flag would make the next battles Sky Battles too
+        GiveBackPartyAfterBattleVariant(TRUE);
+    }
     if (gSelectedOrderFromParty[0])
     {
         RestorePlayerPartyFromSelectedMons();
@@ -2471,50 +2473,70 @@ void BattleSetup_StartTrainerBattle_Debug(void)
     ScriptContext_Stop();
 }
 
-static void SaveChangesToPlayerParty(void)
+static bool32 IsBindingFlagSet(u32 binding)
 {
-    u32 skyBattleFlag = ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_SKY_BATTLE);
-    bool32 isSkyBattle = skyBattleFlag != 0 && FlagGet(skyBattleFlag);
-    // B_VAR_BXPY is the Sky Battle variable, so retaining changes needs that binding
-    u32 bxpyFlag = ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_BXPY);
-    bool32 isBXPY = bxpyFlag != 0 && FlagGet(bxpyFlag) && BXPY_RETAIN_CHANGES
-                 && ADMG_GetFeatureBinding(ADMG_BINDING_B_VAR_SKY_BATTLE) != 0;
+    u32 flag = ADMG_GetFeatureBinding(binding);
 
-    if (!isSkyBattle && !isBXPY)
-        return;
-
-    u8 i = 0, j = 0;
-    u8 participatedPokemon = VarGet(ADMG_GetFeatureBinding(ADMG_BINDING_B_VAR_SKY_BATTLE));
-    for (i = 0; i < PARTY_SIZE; i++)
-    {
-        if ((participatedPokemon >> i & 1) == 1)
-        {
-            SavePlayerPartyMon(i, &gParties[B_TRAINER_PLAYER][j]);
-            j++;
-        }
-    }
+    return flag != 0 && FlagGet(flag);
 }
 
-static void HandleBattleVariantEndParty(void)
+// Sets the variable's bit for the slot in the whole party of each Pokémon that can fly, or that the player picked
+void RecordBattleVariantMons(void)
 {
-    u32 skyBattleFlag = ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_SKY_BATTLE);
-    bool32 isNotSkyBattle = skyBattleFlag == 0 || !FlagGet(skyBattleFlag);
-    u32 bxpyFlag = ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_BXPY);
-    bool32 isNotBXPYBattle = bxpyFlag == 0 || !FlagGet(bxpyFlag);
+    u32 var = ADMG_GetFeatureBinding(ADMG_BINDING_B_VAR_SKY_BATTLE);
+    u32 slots = 0;
 
-    if (isNotSkyBattle && isNotBXPYBattle)
+    if (!var)
+    {
         return;
+    }
 
-    SaveChangesToPlayerParty();
-    LoadPlayerParty();
-    BXPY_TryHealAfterBattle();
-    FlagClear(bxpyFlag);
+    for (enum PartySlot i = 0; i < PARTY_SIZE; i++)
+    {
+        if (gSelectedOrderFromParty[i])
+        {
+            slots |= 1u << (gSelectedOrderFromParty[i] - 1);
+        }
+    }
+    VarSet(var, slots);
+}
+
+// Gives the player the whole party back after a Sky Battle or Bring X Pick Y, or when that battle is refused
+static void GiveBackPartyAfterBattleVariant(bool32 wasFought)
+{
+    bool32 isSkyBattle = IsBindingFlagSet(ADMG_BINDING_B_FLAG_SKY_BATTLE);
+
+    if (!isSkyBattle && !IsBindingFlagSet(ADMG_BINDING_B_FLAG_BXPY))
+    {
+        return;
+    }
+
+    // A flag can still be set when the party is whole, such as after loading a save. Loading the party then would undo
+    // what happened since the last save.
+    if (IsPlayerPartyShort())
+    {
+        // Bring X Pick Y is documented to keep changes only when B_VAR_SKY_BATTLE is set too
+        if (isSkyBattle || (BXPY_RETAIN_CHANGES && ADMG_GetFeatureBinding(ADMG_BINDING_B_VAR_SKY_BATTLE) != 0))
+        {
+            RestoreShortPlayerParty();
+        }
+        else
+        {
+            LoadPlayerParty();
+            ClearSelectedPartyOrder();
+        }
+        if (wasFought)
+        {
+            BXPY_TryHealAfterBattle();
+        }
+    }
+    FlagClear(ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_BXPY));
     FlagClear(ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_SKY_BATTLE));
 }
 
 static void CB2_EndTrainerBattle(void)
 {
-    HandleBattleVariantEndParty();
+    GiveBackPartyAfterBattleVariant(TRUE);
 
     gIsDebugBattle = FALSE;
     if (FollowerNPCIsBattlePartner())

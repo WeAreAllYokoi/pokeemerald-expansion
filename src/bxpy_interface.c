@@ -15,6 +15,7 @@
 #include "event_data.h"
 #include "pokemon_icon.h"
 #include "scanline_effect.h"
+#include "script_pokemon_util.h"
 #include "sound.h"
 #include "item.h"
 #include "string_util.h"
@@ -1990,6 +1991,7 @@ void BXPY_InitializeAndSaveCallback(u32 bringSize, u32 pickSize, u32 battleFlags
 {
     if (BXPY_AllocateStructs())
     {
+        RestoreShortPlayerParty();
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         return;
     }

@@ -49,6 +49,7 @@
 #include "rtc.h"
 #include "script.h"
 #include "script_menu.h"
+#include "script_pokemon_util.h"
 #include "sound.h"
 #include "starter_choose.h"
 #include "string_util.h"
@@ -4442,6 +4443,9 @@ void TrySkyBattle(void)
         ScriptContext_SetupScript(Debug_FlagsAndVarNotSetBattleConfigMessage);
         return;
     }
+    // An earlier Sky Battle that never started leaves the party short
+    RestoreShortPlayerParty();
+    FlagClear(ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_SKY_BATTLE));
     for (i = 0; i < CalculatePlayerPartyCount(); i++)
     {
         struct Pokemon* pokemon = &gParties[B_TRAINER_PLAYER][i];
@@ -4457,23 +4461,22 @@ void TrySkyBattle(void)
 
 void PreparePartyForSkyBattle(void)
 {
-    int i, participatingPokemonSlot = 0;
-    u8 partyCount = CalculatePlayerPartyCount();
+    u8 slots[PARTY_SIZE] = {0};
+    u32 count = 0;
 
     FlagSet(ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_SKY_BATTLE));
     SavePlayerParty();
+    ClearSelectedPartyOrder();
 
-    for (i = 0; i < partyCount; i++)
+    for (enum PartySlot i = 0; i < PARTY_SIZE; i++)
     {
-        struct Pokemon* pokemon = &gParties[B_TRAINER_PLAYER][i];
-
-        if (CanMonParticipateInSkyBattle(pokemon))
-            participatingPokemonSlot += 1 << i;
-        else
-            ZeroMonData(pokemon);
+        if (CanMonParticipateInSkyBattle(&gParties[B_TRAINER_PLAYER][i]))
+        {
+            slots[count++] = i + 1;
+        }
     }
-    VarSet(ADMG_GetFeatureBinding(ADMG_BINDING_B_VAR_SKY_BATTLE),participatingPokemonSlot);
-    CompactPartySlots();
+    ReducePlayerPartyToSlots(slots);
+    RecordBattleVariantMons();
 }
 
 void GetObjectPosition(u32 *xPointer, u32 *yPointer, u32 localId, u32 useTemplate)

@@ -10,6 +10,7 @@
 #include "item.h"
 #include "load_save.h"
 #include "malloc.h"
+#include "party_menu.h"
 #include "pokemon.h"
 #include "pokemon_summary_screen.h"
 #include "random.h"
@@ -31,7 +32,7 @@ static void BXPY_ErrorCheck_ClauseItem(void);
 static void BXPY_ErrorCheck_ClauseSpecialPokemon(void);
 static void BXPY_InitTrainerBattleParams(u32 trainerA, const u8 *loseTextA, u32 trainerB, const u8* loseTextB, u32 partnerId);
 static void BXPY_PrepareEnemyParty(u32 bringSize, u32 battleFlags);
-static void BXPY_PrepareParty(u32 pickSize);
+static void BXPY_PrepareParty(bool32 isFirstTime);
 static void BXPY_DeleteNonAliveMons(void);
 static u32 BXPY_ConvertBattleTypeToFlags(enum BXPYBattleTypes battleType);
 
@@ -44,7 +45,7 @@ static void (*const sBXPYErrorCheckFuncs[])(void) =
     [BXPY_ERROR_CLAUSE_SPECIAL_POKEMON] = BXPY_ErrorCheck_ClauseSpecialPokemon,
 };
 
-// The build's own default; a run-time selection without the variable keeps no changes (SaveChangesToPlayerParty)
+// The build's own default; a run-time selection without the variable keeps no changes (GiveBackPartyAfterBattleVariant)
 _Static_assert((B_VAR_BXPY != 0 && B_VAR_BXPY <= VARS_END) || !ADMG_DEFAULT_BXPY_RETAIN_CHANGES, "If BXPY_RETAIN_CHANGES is TRUE, B_VAR_SKY_BATTLE must be set");
 
 void BXPY_OverworldRun_ErrorCheck_BringSizeTooLarge(void)
@@ -83,8 +84,16 @@ static bool8 BXPY_ShouldHealBeforeBattle(void)
     return (mode == BXPY_HEAL_BEFORE_BATTLE || mode == BXPY_HEAL_ALWAYS);
 }
 
+// Without this, the rules would be checked on a party that a Sky Battle that never started left short
+static void BXPY_EndUnfoughtSkyBattle(void)
+{
+    RestoreShortPlayerParty();
+    FlagClear(ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_SKY_BATTLE));
+}
+
 void BXPY_TryHealBeforeBattle(void)
 {
+    BXPY_EndUnfoughtSkyBattle();
     if (BXPY_ShouldHealBeforeBattle())
         HealPlayerParty();
 }
@@ -304,7 +313,7 @@ void BXPY_Init(enum BXPYBattleTypes battleType, u32 bringSize, u32 pickSize, u32
 void BXPY_PreparePartiesAndInit(u32 bringSize, u32 pickSize, u32 battleFlags, u8* playerEnteredMons, u32 position, enum BXPYPages page, bool32 isFirstTime)
 {
     BXPY_PrepareEnemyParty(bringSize, battleFlags);
-    BXPY_PrepareParty(pickSize);
+    BXPY_PrepareParty(isFirstTime);
 
     BXPY_InitializeAndSaveCallback(bringSize, pickSize, battleFlags, playerEnteredMons, position, page, isFirstTime);
 }
@@ -359,10 +368,21 @@ void BXPY_GetEnemyEnterMons(enum BattlerId battler, u8* enteredMons, u32 pickSiz
     Free(bxpyAiPartyData);
 }
 
-static void BXPY_PrepareParty(u32 pickSize)
+static void BXPY_PrepareParty(bool32 isFirstTime)
 {
-    SavePlayerParty();
-    BXPY_DeleteNonAliveMons();
+    if (isFirstTime)
+    {
+        // A mod can start here, without BXPY_TryHealBeforeBattle
+        BXPY_EndUnfoughtSkyBattle();
+        SavePlayerParty();
+        ClearSelectedPartyOrder();
+        BXPY_DeleteNonAliveMons();
+    }
+    else
+    {
+        // Back from a summary, the party is already short. Saving all of it again would lose the Pokémon left out of it
+        SaveSelectedMons();
+    }
 
     if (gPartnerTrainerId == PARTNER_NONE)
         return;
@@ -372,22 +392,44 @@ static void BXPY_PrepareParty(u32 pickSize)
 
 static void BXPY_DeleteNonAliveMons(void)
 {
+    u8 slots[PARTY_SIZE] = {0};
+    u32 count = 0;
+
     for (enum PartySlot i = 0; i < PARTY_SIZE; i++)
     {
         if (IsMonValidAndAliveForBattle(&gParties[B_TRAINER_PLAYER][i]))
-            continue;
-        ZeroMonData(&gParties[B_TRAINER_PLAYER][i]);
+        {
+            slots[count++] = i + 1;
+        }
     }
-    CompactPartySlots();
+    ReducePlayerPartyToSlots(slots);
+}
+
+static void BXPY_SelectPlayerMons(const u8 *enteredMons)
+{
+    u8 slots[PARTY_SIZE] = {0};
+    u32 count = 0;
+
+    for (enum PartySlot i = 0; i < PARTY_SIZE; i++)
+    {
+        if (enteredMons[i] != BXPY_EMPTY_MON)
+        {
+            slots[count++] = enteredMons[i] + 1;
+        }
+    }
+    ReducePlayerPartyToSlots(slots);
+    RecordBattleVariantMons();
 }
 
 void BXPY_SelectPartyMembers(struct Pokemon *party, u8* enteredMons, enum BattleTrainer trainer)
 {
     struct Pokemon tempParty[PARTY_SIZE];
-    u8 participatingPokemonSlot = 0;
 
     if (trainer == B_TRAINER_PLAYER)
-        VarSet(ADMG_GetFeatureBinding(ADMG_BINDING_B_VAR_SKY_BATTLE), 0);
+    {
+        BXPY_SelectPlayerMons(enteredMons);
+        return;
+    }
 
     ZeroPartyMons(tempParty);
 
@@ -396,12 +438,6 @@ void BXPY_SelectPartyMembers(struct Pokemon *party, u8* enteredMons, enum Battle
         u8 slot = enteredMons[i];
         if (slot == BXPY_EMPTY_MON)
             continue;
-
-        if (trainer == B_TRAINER_PLAYER)
-        {
-            participatingPokemonSlot += 1 << slot;
-            VarSet(ADMG_GetFeatureBinding(ADMG_BINDING_B_VAR_SKY_BATTLE), participatingPokemonSlot);
-        }
 
         CopyMon(&tempParty[i], &party[slot], sizeof(struct Pokemon));
     }

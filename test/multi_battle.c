@@ -4,6 +4,7 @@
 #include "battle_script_commands.h"
 #include "battle_setup.h"
 #include "battle_util.h"
+#include "bxpy.h"
 #include "event_data.h"
 #include "follower_npc.h"
 #include "load_save.h"
@@ -12,11 +13,13 @@
 #include "overworld.h"
 #include "party_menu.h"
 #include "pokemon.h"
+#include "pokemon_storage_system.h"
 #include "script.h"
 #include "script_pokemon_util.h"
 #include "task.h"
 #include "constants/battle_partner.h"
 #include "constants/battle_special.h"
+#include "constants/bxpy.h"
 #include "constants/opponents.h"
 #include "test/test.h"
 
@@ -30,6 +33,8 @@ static MainCallback sTestCallback2;
 static void MakeParty(void)
 {
     sTestCallback2 = gMain.callback2;
+    // An earlier test or case can end with a short party
+    ForgetShortPlayerParty();
     ZeroPlayerPartyMons();
     for (u32 i = 0; i < PARTY_SIZE; i++)
     {
@@ -285,6 +290,250 @@ TEST("A party shortened as for a battle with a follower comes back whole, once")
     EXPECT_WHOLE_PARTY;
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), exp);
     gBattleTypeFlags = 0;
+}
+
+// Neither Sky Battles nor Bring X Pick Y can start here, because they need flags that a mod or a hack chooses. These test
+// the parts that shorten the party and bring it back for them.
+TEST("A party shortened more than once comes back whole")
+{
+    u32 exp;
+    const u8 first[PARTY_SIZE] = {2, 4, 5, 6};
+    const u8 second[PARTY_SIZE] = {3, 1};
+
+    MakeParty();
+    SavePlayerParty();
+    ReducePlayerPartyToSlots(first);
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], 4);
+    ReducePlayerPartyToSlots(second);
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], 2);
+    // The third and the first of those four are the fifth and the second of the whole party
+    EXPECT_EQ(gSelectedOrderFromParty[0], 5);
+    EXPECT_EQ(gSelectedOrderFromParty[1], 2);
+    EXPECT_EQ(gSelectedOrderFromParty[2], 0);
+    exp = GainExp(0);
+    RestorePlayerPartyFromSelectedMons();
+
+    EXPECT_WHOLE_PARTY;
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][4], MON_DATA_EXP), exp);
+}
+
+TEST("Pokémon picked out of order for Bring X Pick Y go back to their own places")
+{
+    u32 exp;
+    // The first Pokémon can't take part, so the ones to pick from start at the second
+    const u8 able[PARTY_SIZE] = {2, 3, 4, 5, 6};
+    u8 picked[PARTY_SIZE] = {1, 0, 2, BXPY_EMPTY_MON, BXPY_EMPTY_MON, BXPY_EMPTY_MON};
+
+    MakeParty();
+    SavePlayerParty();
+    ReducePlayerPartyToSlots(able);
+    BXPY_SelectPartyMembers(gParties[B_TRAINER_PLAYER], picked, B_TRAINER_PLAYER);
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], 3);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_WOBBUFFET + 2);
+    exp = GainExp(0);
+    RestorePlayerPartyFromSelectedMons();
+
+    EXPECT_WHOLE_PARTY;
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_EXP), exp);
+}
+
+TEST("A short party saved again after a summary still comes back whole")
+{
+    u32 exp;
+    const u8 able[PARTY_SIZE] = {2, 3, 4, 5, 6};
+    const u8 picked[PARTY_SIZE] = {4};
+
+    MakeParty();
+    SavePlayerParty();
+    ReducePlayerPartyToSlots(able);
+    exp = GainExp(0);
+    SaveSelectedMons();
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], 5);
+    ReducePlayerPartyToSlots(picked);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_WOBBUFFET + 4);
+    RestoreShortPlayerParty();
+
+    EXPECT_WHOLE_PARTY;
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), exp);
+}
+
+TEST("A partner battle after the party was shortened for a Sky Battle gives the whole party back")
+{
+    u32 exp, choice, count, slot;
+    const u8 flying[PARTY_SIZE] = {2, 4, 5};
+
+    // The selection that TrySkyBattle left, one that something else has cleared, and a new choice from the short party
+    PARAMETRIZE { choice = 0; count = 3; slot = 1; }
+    PARAMETRIZE { choice = 1; count = 3; slot = 1; }
+    PARAMETRIZE { choice = 2; count = 1; slot = 4; }
+
+    MakeParty();
+    SavePlayerParty();
+    ReducePlayerPartyToSlots(flying);
+    if (choice != 0)
+    {
+        ClearSelectedPartyOrder();
+    }
+    if (choice == 2)
+    {
+        gSelectedOrderFromParty[0] = 3;
+    }
+    StartMultiBattle(MULTI_BATTLE_2_VS_WILD, TRAINER_NONE, TRAINER_NONE);
+    EXPECT_BATTLE_STARTS;
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], count);
+    exp = GainExp(0);
+    EndBattle();
+
+    EXPECT_WHOLE_PARTY;
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_EXP), exp);
+}
+
+TEST("Saving the game while the party is short saves the whole party")
+{
+    u32 exp;
+    const u8 slots[PARTY_SIZE] = {3, 5};
+
+    MakeParty();
+    SavePlayerParty();
+    ReducePlayerPartyToSlots(slots);
+    exp = GainExp(1);
+    SaveWholePlayerParty();
+    // A battle can be going on, so the party stays short
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], 2);
+    EXPECT(IsPlayerPartyShort());
+    LoadPlayerParty();
+
+    EXPECT_WHOLE_PARTY;
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][4], MON_DATA_EXP), exp);
+}
+
+TEST("A Pokémon that joined a short party stays with the whole one")
+{
+    bool32 isSaved;
+    const u8 slots[PARTY_SIZE] = {2, 4};
+
+    PARAMETRIZE { isSaved = FALSE; }
+    PARAMETRIZE { isSaved = TRUE; }
+
+    MakeParty();
+    // Room for one more
+    ZeroMonData(&gParties[B_TRAINER_PLAYER][5]);
+    CalculatePlayerPartyCount();
+    SavePlayerParty();
+    ReducePlayerPartyToSlots(slots);
+    CreateMonWithIVs(&gParties[B_TRAINER_PLAYER][2], SPECIES_SHEDINJA, 20, 0, OTID_STRUCT_PRESET(0), 0);
+    CalculatePlayerPartyCount();
+    if (isSaved)
+    {
+        SaveWholePlayerParty();
+        LoadPlayerParty();
+    }
+    else
+    {
+        RestoreShortPlayerParty();
+    }
+
+    EXPECT(!IsPlayerPartyShort());
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], PARTY_SIZE);
+    for (u32 i = 0; i < PARTY_SIZE - 1; i++)
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES), SPECIES_WOBBUFFET + i);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][5], MON_DATA_SPECIES), SPECIES_SHEDINJA);
+}
+
+TEST("Saving a short party gives the whole one back first")
+{
+    u32 exp;
+    const u8 slots[PARTY_SIZE] = {3, 5};
+
+    MakeParty();
+    SavePlayerParty();
+    ReducePlayerPartyToSlots(slots);
+    exp = GainExp(1);
+    SavePlayerParty();
+    EXPECT_WHOLE_PARTY;
+    LoadPlayerParty();
+
+    EXPECT_WHOLE_PARTY;
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][4], MON_DATA_EXP), exp);
+}
+
+TEST("A Pokémon left out when a short party is shortened again keeps what it gained")
+{
+    u32 exp;
+    const u8 first[PARTY_SIZE] = {2, 4};
+    const u8 second[PARTY_SIZE] = {1};
+
+    MakeParty();
+    SavePlayerParty();
+    ReducePlayerPartyToSlots(first);
+    exp = GainExp(1);
+    ReducePlayerPartyToSlots(second);
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], 1);
+    RestoreShortPlayerParty();
+
+    EXPECT_WHOLE_PARTY;
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][3], MON_DATA_EXP), exp);
+}
+
+TEST("A short party that a Pokémon joined or left comes back whole before it is shortened again")
+{
+    enum { UNCHANGED, JOINED, LEFT };
+    u32 change, count;
+    const u8 slots[PARTY_SIZE] = {2, 4};
+
+    PARAMETRIZE { change = UNCHANGED; count = 2; }
+    PARAMETRIZE { change = JOINED; count = PARTY_SIZE; }
+    PARAMETRIZE { change = LEFT; count = PARTY_SIZE - 2; }
+
+    MakeParty();
+    // Room for one more
+    ZeroMonData(&gParties[B_TRAINER_PLAYER][5]);
+    CalculatePlayerPartyCount();
+    SavePlayerParty();
+    ReducePlayerPartyToSlots(slots);
+    if (change == JOINED)
+    {
+        CreateMonWithIVs(&gParties[B_TRAINER_PLAYER][2], SPECIES_SHEDINJA, 20, 0, OTID_STRUCT_PRESET(0), 0);
+    }
+    else if (change == LEFT)
+    {
+        ZeroMonData(&gParties[B_TRAINER_PLAYER][0]);
+        CompactPartySlots();
+    }
+    CalculatePlayerPartyCount();
+    RestoreChangedShortPlayerParty();
+
+    EXPECT_EQ(IsPlayerPartyShort(), change == UNCHANGED);
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], count);
+    if (change == JOINED)
+    {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][5], MON_DATA_SPECIES), SPECIES_SHEDINJA);
+    }
+    if (change == LEFT)
+    {
+        // The one that stayed went to the first slot, and there is still only one of it
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_WOBBUFFET);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_SPECIES), SPECIES_WOBBUFFET + 3);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_SPECIES), SPECIES_WOBBUFFET + 2);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][3], MON_DATA_SPECIES), SPECIES_WOBBUFFET + 4);
+    }
+}
+
+TEST("Saving or loading the party ends a short one")
+{
+    const u8 slots[PARTY_SIZE] = {3, 5};
+
+    MakeParty();
+    SavePlayerParty();
+    ReducePlayerPartyToSlots(slots);
+    EXPECT(IsPlayerPartyShort());
+    LoadPlayerParty();
+    EXPECT(!IsPlayerPartyShort());
+    EXPECT_EQ(gSelectedOrderFromParty[0], 0);
+    ReducePlayerPartyToSlots(slots);
+    EXPECT(IsPlayerPartyShort());
+    SavePlayerParty();
+    EXPECT(!IsPlayerPartyShort());
 }
 
 TEST("Only a partner battle with chosen Pokémon has a party that is already reduced")

@@ -17,6 +17,7 @@
 #include "regions.h"
 #include "safari_zone.h"
 #include "save.h"
+#include "script_pokemon_util.h"
 #include "constants/battle_pyramid.h"
 #include "constants/coins.h"
 
@@ -278,6 +279,8 @@ ADMG_Word ADMG_SetBelongingsAside(ADMG_Word region)
     if (set == NULL)
         return ADMG_BELONGINGS_NO_ROOM;
 
+    // A Sky Battle that never started leaves the party short
+    RestoreShortPlayerParty();
     ClearUnheldMail();
     sNeverSavedSets = FALSE;
     set->region = region;

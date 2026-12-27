@@ -62,6 +62,7 @@
 #include "safari_zone.h"
 #include "scanline_effect.h"
 #include "script.h"
+#include "script_pokemon_util.h"
 #include "sound.h"
 #include "sprite.h"
 #include "start_menu.h"
@@ -7332,6 +7333,7 @@ static void TryGiveMailToSelectedMon(u8 taskId)
 
 void InitChoosePartyForBattle(u8 unused)
 {
+    RestoreChangedShortPlayerParty();
     ClearSelectedPartyOrder();
     InitPartyMenu(PARTY_MENU_TYPE_CHOOSE_NUMBER, PARTY_LAYOUT_SINGLE, PARTY_ACTION_CHOOSE_MON, FALSE, PARTY_MSG_CHOOSE_MON, Task_HandleChooseMonInput, gMain.savedCallback);
     gPartyMenu.task = Task_ValidateChosenParty;
