@@ -3995,7 +3995,7 @@ static bool32 SetUpScrollSceneForCredits(u8 *state, u8 unused)
         (*state)++;
         return FALSE;
     case 1:
-        warp.mapId = MAP_ID(sCreditsOverworld_Script[sCreditsOverworld_CmdIndex].unk_2, sCreditsOverworld_Script[sCreditsOverworld_CmdIndex].unk_4);
+        warp.mapId = sCreditsOverworld_Script[sCreditsOverworld_CmdIndex].unk_2;
         warp.warpId = -1;
         sCreditsOverworld_CmdIndex++;
         warp.x = sCreditsOverworld_Script[sCreditsOverworld_CmdIndex].unk_0;
