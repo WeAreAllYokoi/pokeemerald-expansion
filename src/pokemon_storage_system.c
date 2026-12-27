@@ -5204,9 +5204,10 @@ static u16 TryLoadMonIconTiles(enum Species species, enum SpeciesIconType iconTy
     u32 i, offset;
     u32 iconId = MakeIconIdFromSpeciesAndIconType(species, iconType);
 
+    // Skip free spots, which no icon uses. They hold SPECIES_NONE, and so does the spot of the "?" icon
     for (i = 0; i < MAX_MON_ICONS; i++)
     {
-        if (sStorage->iconSpeciesList[i] == iconId)
+        if (sStorage->numIconsPerSpecies[i] != 0 && sStorage->iconSpeciesList[i] == iconId)
             break;
     }
 
@@ -5216,7 +5217,7 @@ static u16 TryLoadMonIconTiles(enum Species species, enum SpeciesIconType iconTy
         // Find first empty spot in the list to put it
         for (i = 0; i < MAX_MON_ICONS; i++)
         {
-            if (sStorage->iconSpeciesList[i] == 0)
+            if (sStorage->numIconsPerSpecies[i] == 0)
                 break;
         }
 
@@ -5241,7 +5242,7 @@ static void RemoveSpeciesFromIconList(enum Species species, enum SpeciesIconType
 
     for (u32 i = 0; i < MAX_MON_ICONS; i++)
     {
-        if (sStorage->iconSpeciesList[i] == iconId)
+        if (sStorage->numIconsPerSpecies[i] != 0 && sStorage->iconSpeciesList[i] == iconId)
         {
             if (--sStorage->numIconsPerSpecies[i] == 0)
                 sStorage->iconSpeciesList[i] = SPECIES_NONE;
