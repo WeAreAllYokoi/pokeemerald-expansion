@@ -13001,9 +13001,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("TM51"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Restores the user's\n"
-            "HP by half of its\n"
-            "max HP."),
+            "Restores the\n"
+            "user's HP by half\n"
+            "of its max HP."),
         .importance = ADMG_DEFAULT_I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -13016,7 +13016,7 @@ const struct ItemInfo gItemsInfo[] =
         .price = 3000,
         .description = COMPOUND_STRING(
             "Attacks, then\n"
-            "switches places with\n"
+            "switches with\n"
             "another POKéMON."),
         .importance = ADMG_DEFAULT_I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
