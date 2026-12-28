@@ -2219,7 +2219,7 @@ BattleScript_PerishSongTakesLife::
 
 BattleScript_PerishBodyActivates::
 	call BattleScript_AbilityPopUp
-	printstring STRINGID_PKMNSWILLPERISHIN3TURNS
+	printfromtable gPerishBodyStringIds
 	waitmessage B_WAIT_TIME_LONG
 	return
 

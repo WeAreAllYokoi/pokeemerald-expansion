@@ -3,6 +3,21 @@
 
 TO_DO_BATTLE_TEST("TODO: Write Perish Song (Move Effect) test titles")
 
+SINGLE_BATTLE_TEST("Perish Song says when the Pokémon that heard it faint")
+{
+    ASSUME(B_PERISH_SONG_TIMER == 3);
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_PERISH_SONG); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_PERISH_SONG, player);
+        MESSAGE("All Pokémon that heard the song will faint in three turns!");
+        MESSAGE("Wobbuffet's perish count fell to 3!");
+    }
+}
+
 DOUBLE_BATTLE_TEST("Perish Song can be absorbed and will not affect those that absorbed it")
 {
     GIVEN {

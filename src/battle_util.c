@@ -4186,6 +4186,22 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 }
                 gBattleMons[gBattlerAttacker].volatiles.perishSong = TRUE;
                 gBattleMons[gBattlerAttacker].volatiles.perishSongTimer = B_PERISH_SONG_TIMER; // Start the countdown from the current B_PERISH_SONG_TIMER setting
+                switch (B_PERISH_SONG_TIMER)
+                {
+                case 0:
+                    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_PERISH_THIS_TURN;
+                    break;
+                case 1:
+                    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_PERISH_IN_1_TURN;
+                    break;
+                case 3:
+                    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_PERISH_IN_3_TURNS;
+                    break;
+                default:
+                    PREPARE_BYTE_NUMBER_BUFFER(gBattleTextBuff1, 2, B_PERISH_SONG_TIMER);
+                    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_PERISH_IN_TURNS;
+                    break;
+                }
                 BattleScriptCall(BattleScript_PerishBodyActivates);
                 effect++;
             }

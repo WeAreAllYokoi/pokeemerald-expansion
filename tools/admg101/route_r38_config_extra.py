@@ -147,8 +147,7 @@ OPTIONS = [
     ('NUM_FRAMES_AUTO_SCROLL_DELAY', '255'), ('TEXT_SPEED_INSTANT', '1'), ('TEXT_SPEED_SLOW_MODIFIER', '31'),
     ('UNITS', 'UNITS_METRIC'),
     # Battle volatile timers (the mixed backlog): each volatile field holds 15 (4 bits); Disable adds up to 3 random turns and
-    # a rampage keeps its count plus one, so those two stop lower. B_PERISH_SONG_TIMER stays fixed: Expansion sets the
-    # Perish Song count to a literal 3 and the option only sizes the field.
+    # a rampage keeps its count plus one, so those two stop lower.
     ('B_DISABLE_TIMER', '12'), ('B_EMBARGO_TIMER', '15'), ('B_ENCORE_TIMER', '15'), ('B_HEAL_BLOCK_TIMER', '15'),
     ('B_LASER_FOCUS_TIMER', '15'), ('B_MAGNET_RISE_TIMER', '15'), ('B_RAMPAGE_TURNS', '14'), ('B_SLOW_START_TIMER', '15'),
     ('B_SYRUP_BOMB_TIMER', '15'), ('B_TAUNT_TIMER', '15'), ('B_TELEKINESIS_TIMER', '15'), ('B_THROAT_CHOP_TIMER', '15'),

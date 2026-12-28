@@ -420,6 +420,9 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_SHAREDPAIN]                           = COMPOUND_STRING("The battlers shared their pain!"),
     [STRINGID_BELLCHIMED]                           = COMPOUND_STRING("A bell chimed!"),
     [STRINGID_FAINTINTHREE]                         = COMPOUND_STRING("All Pokémon that heard the song will faint in three turns!"),
+    [STRINGID_FAINTINTURNS]                         = COMPOUND_STRING("All Pokémon that heard the song will faint in {B_BUFF1} turns!"),
+    [STRINGID_FAINTINONE]                           = COMPOUND_STRING("All Pokémon that heard the song will faint in 1 turn!"),
+    [STRINGID_FAINTTHISTURN]                        = COMPOUND_STRING("All Pokémon that heard the song will faint at the end of this turn!"),
     [STRINGID_NOPPLEFT]                             = COMPOUND_STRING("There's no PP left for this move!\p"), //not in gen 5+
     [STRINGID_BUTNOPPLEFT]                          = COMPOUND_STRING("But there was no PP left for the move!"),
     [STRINGID_PLAYERUSEDITEM]                       = COMPOUND_STRING("You used {B_LAST_ITEM}!"),
@@ -691,6 +694,9 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_FETCHEDPOKEBALL]                      = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} found a {B_LAST_ITEM}!"),
     [STRINGID_ASANDSTORMKICKEDUP]                   = COMPOUND_STRING("A sandstorm kicked up!"),
     [STRINGID_PKMNSWILLPERISHIN3TURNS]              = COMPOUND_STRING("Both Pokémon will faint in three turns!"),
+    [STRINGID_PKMNSWILLPERISHINTURNS]               = COMPOUND_STRING("Both Pokémon will faint in {B_BUFF1} turns!"),
+    [STRINGID_PKMNSWILLPERISHIN1TURN]               = COMPOUND_STRING("Both Pokémon will faint in 1 turn!"),
+    [STRINGID_PKMNSWILLPERISHTHISTURN]              = COMPOUND_STRING("Both Pokémon will faint at the end of this turn!"),
     [STRINGID_AURAFLAREDTOLIFE]                     = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}'s aura flared to life!"),
     [STRINGID_ASONEENTERS]                          = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} has two Abilities!"),
     [STRINGID_CURIOUSMEDICINEENTERS]                = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX}'s stat changes were removed!"),
@@ -1471,6 +1477,14 @@ const u16 gPartyCureStatusStringIds[] =
     [B_MSG_CURED_CONFUSION] = STRINGID_SCRCUREDCONFUSION,
     [B_MSG_CURED_INFATUATION] = STRINGID_PKMNGOTOVERITSINFATUATION,
     [B_MSG_CURED_TAUNT] = STRINGID_PKMNSHOOKOFFTHETAUNT,
+};
+
+const u16 gPerishBodyStringIds[] =
+{
+    [B_MSG_PERISH_IN_3_TURNS] = STRINGID_PKMNSWILLPERISHIN3TURNS,
+    [B_MSG_PERISH_IN_TURNS] = STRINGID_PKMNSWILLPERISHINTURNS,
+    [B_MSG_PERISH_IN_1_TURN] = STRINGID_PKMNSWILLPERISHIN1TURN,
+    [B_MSG_PERISH_THIS_TURN] = STRINGID_PKMNSWILLPERISHTHISTURN,
 };
 
 const u16 gHurtByStringIds[] =

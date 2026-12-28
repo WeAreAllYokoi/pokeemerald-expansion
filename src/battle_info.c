@@ -245,6 +245,7 @@ static void Detail_RefreshEffectsScrollbar(void);
 static void Detail_DestroyIconSprite(void);
 static void Detail_UpdateScrollbarLane(bool32 hasScrollbar);
 static void Detail_SetDescriptionPlaceholder(enum BattleInfoLabels  label);
+static void Detail_BuildTurnCountText(u8 *dest, u32 turns);
 static void Detail_ClampTextLines(u8 *text, u32 maxLines);
 static void Detail_ResetWithTransparentTextColor(u32 windowId);
 static const u8 *GetSideTrainerName(enum BattleSide side);
@@ -557,7 +558,7 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
     [INFO_PERISHING] =
     {
         COMPOUND_STRING("Perishing"),
-        COMPOUND_STRING("The Pokémon will faint 3 turns after gaining the Perishing status.")
+        COMPOUND_STRING("The Pokémon will faint {STR_VAR_1} after gaining the Perishing status.")
     },
     [INFO_SPIKES] =
     {
@@ -2281,7 +2282,7 @@ static void Detail_BuildActiveEffectsForBattler(void)
     TryAddActiveStatusTimer(INFO_SLOW_START, vol->slowStartTimer, B_SLOW_START_TIMER, side);
     TryAddActiveStatusTimer(INFO_SYRUPY, vol->syrupBombTimer, B_SYRUP_BOMB_TIMER, side);
     TryAddActiveStatusTimer(INFO_WISH, gBattleStruct->wish[battler].counter, 2, side);
-    TryAddActiveStatusTimer(INFO_PERISHING, vol->perishSongTimer, 3, side);
+    TryAddActiveStatusTimer(INFO_PERISHING, vol->perishSongTimer, B_PERISH_SONG_TIMER, side);
     TryAddActiveStatusTimer(INFO_STOCKPILING, vol->stockpileCounter, 3, side);
 
     TryAddActiveThirdType(battler, side);
@@ -2678,8 +2679,7 @@ static void Detail_DisplayRow(u32 windowId, u32 row, u32 index, u32 fractionYOff
         switch (entry->label)
         {
         case INFO_PERISHING:
-            str = ConvertIntToDecimalStringN(str, duration.remaining, STR_CONV_MODE_LEFT_ALIGN, 1);
-            StringCopy(str, COMPOUND_STRING(" turns"));
+            Detail_BuildTurnCountText(str, duration.remaining);
             break;
         case INFO_STOCKPILING:
         case INFO_TOXIC_SPIKES:
@@ -2854,6 +2854,12 @@ static void Detail_UpdateScrollbarLane(bool32 hasScrollbar)
     CopyBgTilemapBufferToVram(B_INFO_BACKDROP_BG);
 }
 
+static void Detail_BuildTurnCountText(u8 *dest, u32 turns)
+{
+    dest = ConvertIntToDecimalStringN(dest, turns, STR_CONV_MODE_LEFT_ALIGN, 2);
+    StringCopy(dest, turns == 1 ? COMPOUND_STRING(" turn") : COMPOUND_STRING(" turns"));
+}
+
 static void Detail_SetDescriptionPlaceholder(enum BattleInfoLabels label)
 {
     gStringVar1[0] = EOS;
@@ -2864,6 +2870,9 @@ static void Detail_SetDescriptionPlaceholder(enum BattleInfoLabels label)
         break;
     case INFO_MOVE_DISABLED:
         StringCopy(gStringVar1, COMPOUND_STRING("A move"));
+        break;
+    case INFO_PERISHING:
+        Detail_BuildTurnCountText(gStringVar1, B_PERISH_SONG_TIMER);
         break;
     case INFO_G_MAX_WILDFIRE:
         StringCopy(gStringVar1, COMPOUND_STRING("Fire"));

@@ -1013,7 +1013,7 @@ static bool32 HandleEndTurnPerishSong(struct BattleCalcValues *cv, enum BattlerI
     if (gBattleMons[battler].volatiles.perishSong
      && IsBattlerPresent(battler))
     {
-        PREPARE_BYTE_NUMBER_BUFFER(gBattleTextBuff1, 1, gBattleMons[battler].volatiles.perishSongTimer);
+        PREPARE_BYTE_NUMBER_BUFFER(gBattleTextBuff1, 2, gBattleMons[battler].volatiles.perishSongTimer);
         if (gBattleMons[battler].volatiles.perishSongTimer == 0)
         {
             gBattleMons[battler].volatiles.perishSong = FALSE;
