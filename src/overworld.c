@@ -2248,7 +2248,7 @@ static void FieldCB_FadeTryShowMapPopup(void)
 
 // A saved warp to a map that can't be loaded, because its mod was removed or the build leaves it out, goes to the last
 // heal location instead, or to the player's house if that can't be loaded either. Saved objects on such maps are dropped.
-static void FallBackFromUnloadableMaps(void)
+void FallBackFromUnloadableMaps(void)
 {
     struct WarpData *warps[] = {
         &gSaveBlock1Ptr->location, &gSaveBlock1Ptr->continueGameWarp, &gSaveBlock1Ptr->dynamicWarp,
@@ -2274,6 +2274,8 @@ static void FallBackFromUnloadableMaps(void)
             (unsigned long)gSaveBlock1Ptr->location.mapId, (unsigned long)fallback.mapId);
         gSaveBlock1Ptr->continueGameWarp = fallback;
         SetContinueGameWarpStatus();
+        // The saved layout belongs to the missing map, and its own mod can be gone too
+        gSaveBlock1Ptr->mapLayoutId = GetMapHeader(fallback.mapId)->mapLayoutId;
     }
     for (i = 0; i < ARRAY_COUNT(warps); i++)
     {

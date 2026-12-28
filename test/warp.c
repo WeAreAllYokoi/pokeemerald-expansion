@@ -1,7 +1,11 @@
 #include "global.h"
+#include "admg_registry.h"
 #include "admg_state.h"
+#include "load_save.h"
+#include "overworld.h"
 #include "script.h"
 #include "test/test.h"
+#include "constants/layouts.h"
 #include "constants/maps.h"
 #include "constants/script_commands.h"
 
@@ -62,4 +66,24 @@ TEST("A map number past the end of its group or of the groups can't be loaded")
     EXPECT(ADMG_IsMapLoadable(MAP_OLDALE_TOWN));
     EXPECT(!ADMG_IsMapLoadable(MAP_OLDALE_TOWN | 0xFF)); // more maps than its group has
     EXPECT(!ADMG_IsMapLoadable(MAP_GROUPS_COUNT << 8));
+}
+
+TEST("A save on a removed mod's map continues at the last heal location with that map's layout")
+{
+    u32 map = 0, layout = 0, expectedMap = 0, expectedLayout = 0;
+
+    PARAMETRIZE { map = FIRST_ADDED_MAP; layout = FIRST_ADDED_LAYOUT; expectedMap = MAP_OLDALE_TOWN; expectedLayout = LAYOUT_OLDALE_TOWN; }
+    // A map can have another layout than its own for a while, and keeps it in the save
+    PARAMETRIZE { map = MAP_ROUTE119; layout = LAYOUT_ROUTE111; expectedMap = MAP_ROUTE119; expectedLayout = LAYOUT_ROUTE111; }
+
+    ClearContinueGameWarpStatus();
+    gSaveBlock1Ptr->lastHealLocation = (struct WarpData){.mapId = MAP_OLDALE_TOWN, .warpId = WARP_ID_NONE, .x = 6, .y = 17};
+    gSaveBlock1Ptr->location = (struct WarpData){.mapId = map, .warpId = WARP_ID_NONE, .x = 1, .y = 1};
+    gSaveBlock1Ptr->mapLayoutId = layout;
+    FallBackFromUnloadableMaps();
+
+    EXPECT_EQ(gSaveBlock1Ptr->location.mapId, expectedMap);
+    EXPECT_EQ(gSaveBlock1Ptr->mapLayoutId, expectedLayout);
+    EXPECT_EQ(UseContinueGameWarp(), map == FIRST_ADDED_MAP);
+    ClearContinueGameWarpStatus();
 }
