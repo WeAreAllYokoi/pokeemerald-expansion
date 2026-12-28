@@ -5190,6 +5190,9 @@ static void SpriteCB_HeldMon(struct Sprite *sprite)
     sprite->y = sStorage->cursorSprite->y + sStorage->cursorSprite->y2 + 4;
 }
 
+// The movements of a box or party icon use data[1] to data[6], so its type goes behind them
+#define sIconType data[7]
+
 static u32 MakeIconIdFromSpeciesAndIconType(enum Species species, enum SpeciesIconType iconType)
 {
     if (iconType == FEMALE_ICON)
@@ -5297,16 +5300,18 @@ static struct Sprite *CreateMonIconSprite(enum Species species, u32 personality,
     gSprites[spriteId].oam.priority = oamPriority;
     gSprites[spriteId].data[0] = (s16)species;  // Low 16 bits; contentId holds the full species ID
     gSprites[spriteId].contentId = species;
-    gSprites[spriteId].data[1] = iconType;
+    gSprites[spriteId].sIconType = iconType;
 
     return &gSprites[spriteId];
 }
 
 static void DestroyBoxMonIcon(struct Sprite *sprite)
 {
-    RemoveSpeciesFromIconList(sprite->contentId, sprite->data[1]);
+    RemoveSpeciesFromIconList(sprite->contentId, sprite->sIconType);
     DestroySprite(sprite);
 }
+
+#undef sIconType
 
 
 //------------------------------------------------------------------------------
