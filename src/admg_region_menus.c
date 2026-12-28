@@ -77,6 +77,25 @@ static bool32 IsInAddedRegionPokedex(u32 slot, enum NationalDexOrder dexNum)
     return FALSE;
 }
 
+bool32 ADMG_IsInRegionalPokedex(enum NationalDexOrder dexNum, bool32 onlyPlayers)
+{
+    if (dexNum == NATIONAL_DEX_NONE)
+        return FALSE;
+    // Without any Pokédex, it's Hoenn's, as on the Pokédex screen
+    if (NationalToHoennOrder(dexNum) != 0 && (!onlyPlayers || FlagGet(FLAG_SYS_POKEDEX_GET) || !ADMG_HasPokedex()))
+        return TRUE;
+    if (!ADMG_MenusShowOtherRegions())
+        return FALSE;
+    if (NationalToKantoOrder(dexNum) != 0 && (!onlyPlayers || HasKantoPokedex()))
+        return TRUE;
+    for (u32 slot = 0; slot < ADMG_REGION_SLOTS; slot++)
+    {
+        if ((!onlyPlayers || HasAddedRegionPokedex(slot)) && IsInAddedRegionPokedex(slot, dexNum))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 // Count the caught Pokémon that are in this region's Pokédex but not in Hoenn's, Kanto's or an earlier slot's, if the
 // player has those
 static u32 CountCaughtOnlyInAddedRegionPokedex(u32 slot)

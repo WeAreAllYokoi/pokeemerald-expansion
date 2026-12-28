@@ -5059,27 +5059,31 @@ u32 SpeciesToPokedexNum(enum Species species)
     }
 }
 
+// In a regional Pokédex the player has, wherever they stand
 bool32 IsSpeciesInRegionalDex(enum Species species)
 {
     if (IS_FRLG)
         return IsSpeciesInKantoDex(species);
-    return IsSpeciesInHoennDex(species);
+    return ADMG_IsInRegionalPokedex(SpeciesToNationalPokedexNum(species), TRUE);
+}
+
+// In any region's Pokédex. A link says only whether a partner has the National one, and not which regions' they have
+bool32 IsSpeciesInAnyRegionalDex(enum Species species)
+{
+    if (IS_FRLG)
+        return IsSpeciesInKantoDex(species);
+    return ADMG_IsInRegionalPokedex(SpeciesToNationalPokedexNum(species), FALSE);
 }
 
 bool32 IsSpeciesInKantoDex(enum Species species)
 {
-    if (SpeciesToKantoPokedexNum(species) > KANTO_DEX_COUNT)
-        return FALSE;
-    else
-        return TRUE;
+    // A species that isn't in the list has the number 0
+    return SpeciesToKantoPokedexNum(species) != 0;
 }
 
 bool32 IsSpeciesInHoennDex(enum Species species)
 {
-    if (SpeciesToHoennPokedexNum(species) > HOENN_DEX_COUNT)
-        return FALSE;
-    else
-        return TRUE;
+    return SpeciesToHoennPokedexNum(species) != 0;
 }
 
 u16 GetBattleBGM(void)

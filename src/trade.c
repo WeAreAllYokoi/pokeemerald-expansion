@@ -2425,7 +2425,8 @@ static enum CanTradeMon CanTradeSelectedMon(struct Pokemon *playerParty, int par
             if (species2[monIdx] == SPECIES_EGG)
                 return CANT_TRADE_PARTNER_EGG_YET;
 
-            if (!IsSpeciesInRegionalDex(species2[monIdx]))
+            // The partner's game checks it against the ones they have
+            if (!IsSpeciesInAnyRegionalDex(species2[monIdx]))
                 return CANT_TRADE_INVALID_MON;
         }
     }
@@ -2549,8 +2550,9 @@ int GetUnionRoomTradeMessageId(struct RfuGameCompatibilityData player, struct Rf
             return UR_TRADE_MSG_PARTNERS_MON_CANT_BE_TRADED;
     }
 
-    // If the partner doesn't have the National Dex then the player's offer has to be a Hoenn Pokémon
-    if (!partnerHasNationalDex && !IsSpeciesInRegionalDex(playerSpecies2))
+    // If the partner doesn't have the National Dex then the player's offer has to be in a regional one
+    // The partner's game doesn't check it, but asks them
+    if (!partnerHasNationalDex && !IsSpeciesInAnyRegionalDex(playerSpecies2))
         return UR_TRADE_MSG_PARTNER_CANT_ACCEPT_MON;
 
     // Trade is allowed
@@ -2622,11 +2624,11 @@ enum CanTradeMon CanSpinTradeMon(struct Pokemon *mon, u16 monIdx)
 
     if (canTradeAnyMon == FALSE)
     {
-        if (!IsSpeciesInRegionalDex(speciesArray[monIdx]))
-            return CANT_TRADE_NATIONAL;
-
         if (speciesArray[monIdx] == SPECIES_NONE)
             return CANT_TRADE_EGG_YET;
+
+        if (!IsSpeciesInRegionalDex(speciesArray[monIdx]))
+            return CANT_TRADE_NATIONAL;
     }
 
     numMonsLeft = 0;

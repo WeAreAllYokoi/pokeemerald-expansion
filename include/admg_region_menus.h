@@ -23,6 +23,9 @@ NOINLINE ADMG_NATIVE_ENTRY u32 ADMG_CountBadges(void);
 // player has, each once, so the number is the same wherever they stand
 NOINLINE ADMG_NATIVE_ENTRY u32 ADMG_CountCaughtForMenus(void);
 
+// Whether a regional Pokédex lists it: only those the player has, or any region's
+bool32 ADMG_IsInRegionalPokedex(enum NationalDexOrder dexNum, bool32 onlyPlayers);
+
 // Whether the regional Pokédex the player sees is Kanto's. It's the one they have, or the region's they are in when they
 // have both, unless they're in an added region whose Pokédex they have
 NOINLINE ADMG_NATIVE_ENTRY bool32 ADMG_ShowsKantoPokedex(void);
