@@ -164,7 +164,7 @@ u8 LoadBgVram(u32 bg, const void *src, u16 size, u16 destOffset, u32 mode, bool8
     u16 offset;
     s8 cursor;
 
-    assertf(frame == 0 || compressedFast == TRUE, "Loading uncompressed data with non-zero frame")
+    assertf(frame == 0 || compressedFast == TRUE, "Loading uncompressed data with non-zero frame");
 
     if (IsInvalidBg(bg) || !sGpuBgConfigs.configs[bg].visible)
         return -1;
