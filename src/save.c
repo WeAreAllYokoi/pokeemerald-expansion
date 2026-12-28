@@ -3,6 +3,7 @@
 #include "admg_native_save.h"
 #include "admg_state.h"
 #include "agb_flash.h"
+#include "item.h"
 #include "gba/flash_internal.h"
 #include "fieldmap.h"
 #include "safari_zone.h"
@@ -857,6 +858,8 @@ u8 LoadGameSave(u8 saveType)
         status = ADMG_NativeSaveRead(regions, GetSaveSlotRegions(regions, TRUE));
         status = ADMG_LoadBelongings(status);
         status = ADMG_LoadSafari(status);
+        if (status == SAVE_STATUS_OK)
+            ClearEmptyBagSlots();
         CopyPartyAndObjectsFromSave();
         gSaveFileStatus = status;
         gGameContinueCallback = NULL;

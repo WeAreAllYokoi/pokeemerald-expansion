@@ -146,6 +146,10 @@ void ApplyNewEncryptionKeyToBagItems(u32 newKey)
     }
 }
 
+// struct BagPocket has 10 bits for the capacity
+STATIC_ASSERT(BAG_ITEMS_COUNT < 1024 && BAG_KEYITEMS_COUNT < 1024 && BAG_POKEBALLS_COUNT < 1024
+           && BAG_TMHM_COUNT < 1024 && BAG_BERRIES_COUNT < 1024, bagPocketsHaveAtMost1023Slots);
+
 void InitializeBagPocket(enum Pocket pocket, enum BagCounts count, struct ItemSlot *slot)
 {
     gBagPockets[pocket].itemSlots = slot;
@@ -188,14 +192,26 @@ u8 *CopyItemNameHandlePlural(enum Item itemId, u8 *dst, u32 quantity)
 
 bool32 IsBagPocketNonEmpty(enum Pocket pocketId)
 {
-    u8 i;
-
-    for (i = 0; i < gBagPockets[pocketId].capacity; i++)
+    for (u32 i = 0; i < gBagPockets[pocketId].capacity; i++)
     {
         if (GetBagItemId(pocketId, i) != ITEM_NONE)
             return TRUE;
     }
     return FALSE;
+}
+
+// A save from before a pocket grew has only zeros in the new slots. Quantities are encrypted, so those read as a random
+// quantity of no item until they are written again.
+void ClearEmptyBagSlots(void)
+{
+    for (enum Pocket pocketId = 0; pocketId < POCKETS_COUNT; pocketId++)
+    {
+        for (u32 i = 0; i < gBagPockets[pocketId].capacity; i++)
+        {
+            if (GetBagItemId(pocketId, i) == ITEM_NONE)
+                BagPocket_SetSlotData(&gBagPockets[pocketId], i, (struct ItemSlot) {0});
+        }
+    }
 }
 
 static bool32 NONNULL BagPocket_CheckHasItem(struct BagPocket *pocket, enum Item itemId, u16 count)
@@ -447,9 +463,9 @@ void RemoveBagItemFromSlot(struct BagPocket *pocket, u16 slotId, u16 count)
     BagPocket_SetSlotItemIdAndCount(pocket, slotId, itemSlot.itemId, itemSlot.quantity - count);
 }
 
-static u8 NONNULL BagPocket_CountUsedItemSlots(struct BagPocket *pocket)
+static u32 NONNULL BagPocket_CountUsedItemSlots(struct BagPocket *pocket)
 {
-    u8 usedSlots = 0;
+    u32 usedSlots = 0;
 
     for (u32 i = 0; i < pocket->capacity; i++)
     {

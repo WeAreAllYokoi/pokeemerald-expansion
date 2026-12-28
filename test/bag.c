@@ -5,6 +5,7 @@
 #include "item_menu.h"
 #include "item_use.h"
 #include "pokemon.h"
+#include "string_util.h"
 #include "test/overworld_script.h"
 #include "test/test.h"
 
@@ -265,4 +266,87 @@ TEST("Items that evolve the Pokémon holding them work from the bag only with I_
 
     EXPECT_EQ(GetItemType(item), I_USE_EVO_HELD_ITEMS_FROM_BAG ? ITEM_USE_PARTY_MENU : ITEM_USE_BAG_MENU);
     EXPECT(GetItemFieldFunc(item) == (I_USE_EVO_HELD_ITEMS_FROM_BAG ? ItemUseOutOfBattle_EvolutionStone : ItemUseOutOfBattle_CannotUse));
+}
+
+TEST("Slots that a bigger pocket adds to an older save read as empty")
+{
+    struct BagPocket *pocket = &gBagPockets[POCKET_ITEMS];
+    u32 last = pocket->capacity - 1;
+
+    ClearBag();
+    gSaveBlock2Ptr->encryptionKey = 0x12345678;
+    ClearEmptyBagSlots();
+    EXPECT(AddBagItem(ITEM_POTION, 5));
+    for (u32 i = 1; i <= last; i++)
+        pocket->itemSlots[i] = (struct ItemSlot) {0};
+    EXPECT_NE(BagPocket_GetSlotData(pocket, last).quantity, 0);
+
+    ClearEmptyBagSlots();
+
+    for (u32 i = 1; i <= last; i++)
+        EXPECT_EQ(BagPocket_GetSlotData(pocket, i).quantity, 0);
+    EXPECT_EQ(BagPocket_GetSlotData(pocket, 0).itemId, ITEM_POTION);
+    EXPECT_EQ(BagPocket_GetSlotData(pocket, 0).quantity, 5);
+
+    ApplyNewEncryptionKeyToBagItems(0x9ABCDEF0);
+    gSaveBlock2Ptr->encryptionKey = 0x9ABCDEF0;
+    EXPECT_EQ(BagPocket_GetSlotData(pocket, 0).quantity, 5);
+    EXPECT_EQ(BagPocket_GetSlotData(pocket, last).quantity, 0);
+}
+
+TEST("An item in a pocket's last slot counts, and an empty pocket is empty")
+{
+    struct BagPocket *pocket = &gBagPockets[POCKET_ITEMS];
+
+    ClearBag();
+    EXPECT(!IsBagPocketNonEmpty(POCKET_ITEMS));
+
+    BagPocket_SetSlotData(pocket, pocket->capacity - 1, (struct ItemSlot) {ITEM_POTION, 1});
+    EXPECT(IsBagPocketNonEmpty(POCKET_ITEMS));
+    EXPECT(CheckBagHasItem(ITEM_POTION, 1));
+}
+
+TEST("The bag holds more than 255 kinds of items, sorts them and gives up the last one")
+{
+    struct BagPocket *pocket = &gBagPockets[POCKET_ITEMS];
+    u32 count = 0;
+    enum Item last;
+
+    ASSUME(BAG_ITEMS_COUNT >= 800); // A hack can choose smaller pockets
+    ClearBag();
+    for (enum Item item = ITEM_NONE + 1; item < ITEMS_COUNT; item++)
+    {
+        if (GetItemPocket(item) != POCKET_ITEMS || gItemsInfo[item].name[0] == EOS)
+            continue;
+        EXPECT(AddBagItem(item, 1));
+        count++;
+    }
+    EXPECT_GT(count, 255);
+
+    SortItemsInBag(pocket, SORT_ALPHABETICALLY);
+
+    for (u32 i = 1; i < count; i++)
+        EXPECT_LE(StringCompare(GetItemName(BagPocket_GetSlotData(pocket, i - 1).itemId), GetItemName(BagPocket_GetSlotData(pocket, i).itemId)), 0);
+    EXPECT_EQ(BagPocket_GetSlotData(pocket, count).itemId, ITEM_NONE);
+    for (enum Item item = ITEM_NONE + 1; item < ITEMS_COUNT; item++)
+    {
+        if (GetItemPocket(item) == POCKET_ITEMS && gItemsInfo[item].name[0] != EOS)
+            EXPECT(CheckBagHasItem(item, 1));
+    }
+
+    last = BagPocket_GetSlotData(pocket, count - 1).itemId;
+    EXPECT_NE(last, ITEM_NONE);
+    EXPECT(RemoveBagItem(last, 1));
+    EXPECT(!CheckBagHasItem(last, 1));
+}
+
+TEST("Every pocket has room for one of everything that goes in it")
+{
+    u32 kinds[POCKETS_COUNT] = {0};
+
+    ASSUME(BAG_ITEMS_COUNT >= 800); // A hack can choose smaller pockets
+    for (enum Item item = ITEM_NONE + 1; item < ITEMS_COUNT; item++)
+        kinds[GetItemPocket(item)]++;
+    for (enum Pocket pocketId = 0; pocketId < POCKETS_COUNT; pocketId++)
+        EXPECT_LE(kinds[pocketId], gBagPockets[pocketId].capacity);
 }

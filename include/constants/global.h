@@ -139,11 +139,14 @@ enum PartyBattleOrder
 
 enum BagCounts
 {
-    BAG_ITEMS_COUNT = 30,
-    BAG_KEYITEMS_COUNT = 30,
-    BAG_POKEBALLS_COUNT = 16,
-    BAG_TMHM_COUNT = 64,
-    BAG_BERRIES_COUNT = 46,
+    // Each pocket can hold one of everything that goes in it, with room for items that mods add.
+    // A hack that has no players yet can set smaller sizes. After that they can only grow, because a save made with a
+    // larger pocket doesn't fit a smaller one. At most 1023 (struct BagPocket).
+    BAG_ITEMS_COUNT = 800,
+    BAG_KEYITEMS_COUNT = 100,
+    BAG_POKEBALLS_COUNT = 40,
+    BAG_TMHM_COUNT = 128,
+    BAG_BERRIES_COUNT = 80,
 };
 
 // Number of facilities for Ranking Hall.

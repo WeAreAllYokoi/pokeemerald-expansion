@@ -24,6 +24,10 @@
 NATIVE_DATA struct ADMG_Belongings gADMG_Belongings[ADMG_BELONGINGS_SETS] = {0};
 // Whether no save of this game has ever had the section, so the next one needn't have it either
 static EWRAM_DATA bool8 sNeverSavedSets = FALSE;
+// Copies of pockets, which are too big for the stack
+static EWRAM_DATA struct ItemSlot sTmsHms[BAG_TMHM_COUNT] = {0};
+static EWRAM_DATA struct ItemSlot sHms[BAG_TMHM_COUNT] = {0};
+static EWRAM_DATA struct ItemSlot sKeptKeyItems[BAG_KEYITEMS_COUNT] = {0};
 
 // Link partners have copies of the party, and a Frontier challenge keeps the whole party elsewhere
 bool32 ADMG_CanChangeBelongings(void)
@@ -204,12 +208,11 @@ static bool32 AddMissingHms(struct ItemSlot *slots, const struct ItemSlot *hms, 
 // Key items and HMs aside
 static bool32 IsPlayerCarryingAnything(void)
 {
-    struct ItemSlot tmsHms[BAG_TMHM_COUNT];
-
-    ReadPocket(POCKET_TM_HM, tmsHms);
-    for (u32 i = 0; i < ARRAY_COUNT(tmsHms); i++)
+    for (u32 i = 0; i < gBagPockets[POCKET_TM_HM].capacity; i++)
     {
-        if (tmsHms[i].itemId != ITEM_NONE && !IsHm(tmsHms[i].itemId))
+        enum Item item = GetBagItemId(POCKET_TM_HM, i);
+
+        if (item != ITEM_NONE && !IsHm(item))
             return TRUE;
     }
     return CalculatePlayerPartyCount() != 0
@@ -306,7 +309,6 @@ ADMG_Word ADMG_SetBelongingsAside(ADMG_Word region)
 ADMG_Word ADMG_TakeBelongingsBack(ADMG_Word region)
 {
     struct ADMG_Belongings *set;
-    struct ItemSlot tmsHms[BAG_TMHM_COUNT], hms[BAG_TMHM_COUNT];
 
     if (!IsRegion(region) || !ADMG_CanChangeBelongings())
         return ADMG_BELONGINGS_REFUSED;
@@ -314,8 +316,8 @@ ADMG_Word ADMG_TakeBelongingsBack(ADMG_Word region)
     if (set == NULL)
         return ADMG_BELONGINGS_NO_SET;
     ClearUnheldMail();
-    memcpy(tmsHms, set->tmsHms, sizeof(tmsHms));
-    if (IsPlayerCarryingAnything() || !AddMissingHms(tmsHms, hms, ReadHms(hms)))
+    memcpy(sTmsHms, set->tmsHms, sizeof(sTmsHms));
+    if (IsPlayerCarryingAnything() || !AddMissingHms(sTmsHms, sHms, ReadHms(sHms)))
         return ADMG_BELONGINGS_CARRYING;
 
     memcpy(gParties[B_TRAINER_PLAYER], set->party, sizeof(set->party));
@@ -329,7 +331,7 @@ ADMG_Word ADMG_TakeBelongingsBack(ADMG_Word region)
     memcpy(gSaveBlock1Ptr->mail, set->mail, sizeof(set->mail));
     WritePocket(POCKET_ITEMS, set->items);
     WritePocket(POCKET_POKE_BALLS, set->pokeBalls);
-    WritePocket(POCKET_TM_HM, tmsHms);
+    WritePocket(POCKET_TM_HM, sTmsHms);
     WritePocket(POCKET_BERRIES, set->berries);
     memcpy(gSaveBlock1Ptr->pcItems, set->pcItems, sizeof(set->pcItems));
     memcpy(gSaveBlock1Ptr->pokeblocks, set->pokeblocks, sizeof(set->pokeblocks));
@@ -482,9 +484,9 @@ ADMG_Word ADMG_JoinBelongings(ADMG_Word region)
 static void KeepListedKeyItems(const struct ItemSlot *listed)
 {
     struct BagPocket *pocket = &gBagPockets[POCKET_KEY_ITEMS];
-    struct ItemSlot kept[BAG_KEYITEMS_COUNT] = {0};
     u32 count = 0;
 
+    memset(sKeptKeyItems, 0, sizeof(sKeptKeyItems));
     for (u32 i = 0; i < pocket->capacity; i++)
     {
         struct ItemSlot slot = BagPocket_GetSlotData(pocket, i);
@@ -493,18 +495,17 @@ static void KeepListedKeyItems(const struct ItemSlot *listed)
         {
             if (listed[j].itemId == slot.itemId)
             {
-                kept[count++] = slot;
+                sKeptKeyItems[count++] = slot;
                 break;
             }
         }
     }
-    WritePocket(POCKET_KEY_ITEMS, kept);
+    WritePocket(POCKET_KEY_ITEMS, sKeptKeyItems);
 }
 
 ADMG_Word ADMG_ClearBelongings(ADMG_Word keyItemsOf)
 {
     struct ADMG_Belongings *set = NULL;
-    struct ItemSlot hms[BAG_TMHM_COUNT] = {0};
 
     if (keyItemsOf >= REGIONS_COUNT || !ADMG_CanChangeBelongings())
         return ADMG_BELONGINGS_REFUSED;
@@ -515,12 +516,13 @@ ADMG_Word ADMG_ClearBelongings(ADMG_Word keyItemsOf)
             return ADMG_BELONGINGS_NO_SET;
     }
 
-    ReadHms(hms);
+    memset(sHms, 0, sizeof(sHms));
+    ReadHms(sHms);
     ClearWhatThePlayerHas();
     // After a partial join the player has gone on with the set's key items, and the list no longer says which are new
     if (set == NULL || set->isPartlyJoined)
     {
-        WritePocket(POCKET_TM_HM, hms);
+        WritePocket(POCKET_TM_HM, sHms);
     }
     else
     {

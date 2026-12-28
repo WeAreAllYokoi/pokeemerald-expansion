@@ -429,3 +429,30 @@ TEST("A save slot that is empty needs no belongings section, and one that can't 
     EXPECT_EQ(ADMG_LoadBelongings(SAVE_STATUS_CORRUPT), SAVE_STATUS_CORRUPT);
     EXPECT(ADMG_GetBelongingsSaveRegion(&region));
 }
+
+TEST("More than 30 kinds of items are set aside, taken back and joined")
+{
+    u32 count = 0;
+
+    ASSUME(BAG_ITEMS_COUNT >= 300); // A hack can choose smaller pockets
+    ClearAll();
+    for (enum Item item = ITEM_NONE + 1; item < ITEMS_COUNT && count < 300; item++)
+    {
+        if (GetItemPocket(item) == POCKET_ITEMS && AddBagItem(item, 2))
+            count++;
+    }
+    EXPECT_EQ(count, 300);
+
+    EXPECT_EQ(ADMG_SetBelongingsAside(REGION_HOENN), ADMG_BELONGINGS_DONE);
+    EXPECT(!IsBagPocketNonEmpty(POCKET_ITEMS));
+    EXPECT_EQ(ADMG_TakeBelongingsBack(REGION_HOENN), ADMG_BELONGINGS_DONE);
+    EXPECT_NE(GetBagItemId(POCKET_ITEMS, count - 1), ITEM_NONE);
+    EXPECT_EQ(GetBagItemId(POCKET_ITEMS, count), ITEM_NONE);
+
+    EXPECT_EQ(ADMG_SetBelongingsAside(REGION_HOENN), ADMG_BELONGINGS_DONE);
+    EXPECT(AddBagItem(ITEM_POTION, 1));
+    EXPECT_EQ(ADMG_JoinBelongings(REGION_HOENN), ADMG_BELONGINGS_DONE);
+    EXPECT(CheckBagHasItem(ITEM_POTION, 3));
+    for (u32 i = 0; i < count; i++)
+        EXPECT_NE(GetBagItemId(POCKET_ITEMS, i), ITEM_NONE);
+}
