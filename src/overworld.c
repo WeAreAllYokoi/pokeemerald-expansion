@@ -129,7 +129,6 @@ extern const struct MapLayout *const gMapLayouts[];
 // Layouts for IDs starting at FIRST_ADDED_LAYOUT, defined in admg_registry_tables.c
 // gADMG_RegistryCounts.addedLayouts gives the row count
 extern const struct MapLayout *const gADMG_AddedLayouts[];
-extern const struct MapHeader *const *const gMapGroups[];
 
 static void Overworld_ResetStateAfterWhiteOut(void);
 static void CB2_ReturnToFieldLocal(void);
@@ -2247,8 +2246,8 @@ static void FieldCB_FadeTryShowMapPopup(void)
     FieldCB_WarpExitFadeFromBlack();
 }
 
-// A saved warp to a map that can't be loaded, which only a removed mod's map can be, goes to the last heal location
-// instead, or to the player's house if that can't be loaded either. Saved objects on such maps are dropped.
+// A saved warp to a map that can't be loaded, because its mod was removed or the build leaves it out, goes to the last
+// heal location instead, or to the player's house if that can't be loaded either. Saved objects on such maps are dropped.
 static void FallBackFromUnloadableMaps(void)
 {
     struct WarpData *warps[] = {
@@ -2271,7 +2270,7 @@ static void FallBackFromUnloadableMaps(void)
 
     if (!ADMG_IsMapLoadable(gSaveBlock1Ptr->location.mapId))
     {
-        DebugPrintfLevel(MGBA_LOG_WARN, "ADMG map 0x%lx can't be loaded (its mod is missing); continuing at 0x%lx",
+        DebugPrintfLevel(MGBA_LOG_WARN, "ADMG map 0x%lx can't be loaded (its mod is missing, or the build leaves it out); continuing at 0x%lx",
             (unsigned long)gSaveBlock1Ptr->location.mapId, (unsigned long)fallback.mapId);
         gSaveBlock1Ptr->continueGameWarp = fallback;
         SetContinueGameWarpStatus();

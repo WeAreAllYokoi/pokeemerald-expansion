@@ -531,19 +531,24 @@ string generate_groups_text(Json groups_data, vector<string> &invalid_maps) {
     vector<string> valid_groups;
     for (auto &key : groups_data["group_order"].array_items()) {
         string group = json_to_string(key);
-        vector<string> valid_maps;
+        // A map left out of the build keeps its place as an empty entry, so the maps after it keep their numbers
+        vector<string> entries;
+        bool has_maps = false;
         auto maps = groups_data[group].array_items();
         for (Json &map_name : maps) {
             string map_name_str = json_to_string(map_name);
             auto it = find(invalid_maps.begin(), invalid_maps.end(), map_name_str);
             if (it == invalid_maps.end()) {
-                valid_maps.push_back(map_name_str);
+                entries.push_back(map_name_str);
+                has_maps = true;
+            } else {
+                entries.push_back("NULL");
             }
         }
 
-        if (valid_maps.size() > 0) {
+        if (has_maps) {
             text << group << "::\n";
-            for (string map : valid_maps)
+            for (string map : entries)
                 text << "\t.4byte " << map << "\n";
             text << "\n";
             valid_groups.push_back(group);

@@ -61,6 +61,7 @@ enum {
 };
 
 // Exported RAM declarations
+extern const struct MapHeader *const *const gMapGroups[]; // an entry is NULL for a group or map left out of the build
 extern struct WarpData gLastUsedWarp;
 extern struct LinkPlayerObjectEvent gLinkPlayerObjectEvents[4];
 

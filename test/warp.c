@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_state.h"
 #include "script.h"
 #include "test/test.h"
 #include "constants/maps.h"
@@ -54,4 +55,11 @@ TEST("Script warps reach every tile of a map longer than 128 tiles")
     EXPECT_EQ(gSaveBlock1Ptr->escapeWarp.warpId, WARP_ID_NONE);
     EXPECT_EQ(gSaveBlock1Ptr->escapeWarp.x, 135);
     EXPECT_EQ(gSaveBlock1Ptr->escapeWarp.y, 10);
+}
+
+TEST("A map number past the end of its group or of the groups can't be loaded")
+{
+    EXPECT(ADMG_IsMapLoadable(MAP_OLDALE_TOWN));
+    EXPECT(!ADMG_IsMapLoadable(MAP_OLDALE_TOWN | 0xFF)); // more maps than its group has
+    EXPECT(!ADMG_IsMapLoadable(MAP_GROUPS_COUNT << 8));
 }

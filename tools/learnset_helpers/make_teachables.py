@@ -124,10 +124,12 @@ def prepare_output(all_learnables: dict[str, set[str]], tms_by_num: list[str], t
             "};\n",
         ])
 
-    variant_rows = []
+    variant_rows = ""
     for species_data in repo_teaching_types:
         if isinstance(species_data, str):
             new += (species_data)
+            # A family that is turned off has no arrays, so its rows need the same #if and #endif
+            variant_rows += species_data.strip() + "\n"
             continue
         species = species_data["name"]
         source_name = f"s{species}TeachableLearnset"
@@ -144,7 +146,7 @@ def prepare_output(all_learnables: dict[str, set[str]], tms_by_num: list[str], t
                 new += array(names[moves], moves)
         row = [names[tuple(variants[key])] for key in sorted(variants)]
         if any(name != source_name for name in row):
-            variant_rows.append((source_name, row))
+            variant_rows += f"    {{ {source_name}, {{ {{ {row[0]}, {row[1]} }}, {{ {row[2]}, {row[3]} }} }} }},\n"
 
     new += dedent("""
     #define ADMG_TEACHABLE_LEARNSET_VARIANTS
@@ -157,9 +159,7 @@ def prepare_output(all_learnables: dict[str, set[str]], tms_by_num: list[str], t
     static const struct TeachableLearnsetVariants sTeachableLearnsetVariants[] =
     {
     """)
-    for source_name, row in variant_rows:
-        new += f"    {{ {source_name}, {{ {{ {row[0]}, {row[1]} }}, {{ {row[2]}, {row[3]} }} }} }},\n"
-    new += "};\n"
+    new += variant_rows + "};\n"
 
     return new
 
