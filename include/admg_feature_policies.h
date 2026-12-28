@@ -40,7 +40,10 @@ struct ScriptContext;
 
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetFeaturePolicy(ADMG_Word policy);
 #if TESTING
+void ADMG_TestTurnOnFeaturePolicy(u32 policy); // One at a time, until the test ends
 void ADMG_TestTurnOffFeaturePolicy(u32 policy); // One at a time, until the test ends
+void ADMG_TestIgnoreRegionTimes(void); // Until the test ends, Johto's wild lists go by OW_TIME_OF_DAY_ENCOUNTERS
+bool32 ADMG_TestAreRegionTimesIgnored(void);
 void ADMG_TestClearFeaturePolicies(void);
 #endif
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetFeaturePolicyDefault(ADMG_Word policy);

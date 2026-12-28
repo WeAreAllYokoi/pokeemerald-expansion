@@ -177,6 +177,10 @@ bool32 ADMG_MapHasTimeEncounters(u32 mapId)
 {
     u32 slot = ADMG_GetRegionSlot(ADMG_GetMapRegion(mapId));
 
+#if TESTING
+    if (ADMG_TestAreRegionTimesIgnored())
+        return FALSE;
+#endif
     if (slot >= ADMG_REGION_SLOTS || !gADMG_Regions[slot].hasTimeEncounters)
         return FALSE;
     return ADMG_GetFeatureSetting(ADMG_SETTING_REGION_TIME_ENCOUNTERS) != REGION_TIME_ENCOUNTERS_FOLLOW

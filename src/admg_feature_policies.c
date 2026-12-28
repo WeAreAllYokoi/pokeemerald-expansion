@@ -20,15 +20,34 @@ _Static_assert(ADMG_SCRIPT_POLICY_BERRY_PESTS == ADMG_POLICY_BERRY_PESTS, "scrip
 _Static_assert(ADMG_SCRIPT_POLICY_BERRY_SIX_STAGES == ADMG_POLICY_BERRY_SIX_STAGES, "script policy ID");
 
 #if TESTING
+static u32 sTestPolicyOn;
 static u32 sTestPolicyOff;
+static bool32 sTestIgnoreRegionTimes;
+
+void ADMG_TestTurnOnFeaturePolicy(u32 policy)
+{
+    sTestPolicyOn = policy;
+}
 
 void ADMG_TestTurnOffFeaturePolicy(u32 policy)
 {
     sTestPolicyOff = policy;
 }
 
+void ADMG_TestIgnoreRegionTimes(void)
+{
+    sTestIgnoreRegionTimes = TRUE;
+}
+
+bool32 ADMG_TestAreRegionTimesIgnored(void)
+{
+    return sTestIgnoreRegionTimes;
+}
+
 void ADMG_TestClearFeaturePolicies(void)
 {
+    sTestIgnoreRegionTimes = FALSE;
+    sTestPolicyOn = 0;
     sTestPolicyOff = 0;
 }
 #endif
@@ -40,6 +59,8 @@ ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetFeaturePolicy(ADMG_Word policy)
 #if TESTING
     if (policy != 0 && policy == sTestPolicyOff)
         return FALSE;
+    if (policy != 0 && policy == sTestPolicyOn)
+        return TRUE;
 #endif
     return ADMG_GetFeaturePolicyDefault(policy);
 }

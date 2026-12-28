@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_feature_policies.h"
 #include "rtc.h"
 #include "wild_encounter.h"
 #include "constants/rtc.h"
@@ -21,8 +22,16 @@ static const struct WildPokemonInfo *ListInRom(u32 headerId, enum TimeOfDay time
 TEST("A wild list for the time of day is used at that time, and other areas keep the fallback's")
 {
     u32 timed = 0;
+    bool32 ignoreRegionTimes;
 
-    ASSUME(OW_TIME_OF_DAY_ENCOUNTERS && !OW_TIME_OF_DAY_DISABLE_FALLBACK);
+    PARAMETRIZE { ignoreRegionTimes = FALSE; } // Johto's lists by the region's rule
+    PARAMETRIZE { ignoreRegionTimes = TRUE; }  // The same lists by the option's, as on any other map
+
+    ASSUME(!OW_TIME_OF_DAY_DISABLE_FALLBACK);
+    ADMG_TestClearFeaturePolicies(); // Set by the last run
+    ADMG_TestTurnOnFeaturePolicy(ADMG_POLICY_TIME_ENCOUNTERS);
+    if (ignoreRegionTimes)
+        ADMG_TestIgnoreRegionTimes();
     for (u32 i = 0; gWildMonHeaders[i].mapId != MAP_UNDEFINED; i++)
     {
         for (enum WildPokemonArea area = WILD_AREA_LAND; area <= WILD_AREA_HIDDEN; area++)
@@ -43,13 +52,22 @@ TEST("GetWildMonInfoAtTime gives the wild list an encounter at that hour uses")
 {
     struct Time offset = gSaveBlock2Ptr->localTimeOffset;
     u32 hour;
+    bool32 ignoreRegionTimes;
 
-    PARAMETRIZE { hour = 7; }
-    PARAMETRIZE { hour = 12; }
-    PARAMETRIZE { hour = 19; }
-    PARAMETRIZE { hour = 23; }
+    PARAMETRIZE { hour = 7; ignoreRegionTimes = FALSE; }
+    PARAMETRIZE { hour = 7; ignoreRegionTimes = TRUE; }
+    PARAMETRIZE { hour = 12; ignoreRegionTimes = FALSE; }
+    PARAMETRIZE { hour = 12; ignoreRegionTimes = TRUE; }
+    PARAMETRIZE { hour = 19; ignoreRegionTimes = FALSE; }
+    PARAMETRIZE { hour = 19; ignoreRegionTimes = TRUE; }
+    PARAMETRIZE { hour = 23; ignoreRegionTimes = FALSE; }
+    PARAMETRIZE { hour = 23; ignoreRegionTimes = TRUE; }
 
-    ASSUME(OW_TIME_OF_DAY_ENCOUNTERS && !OW_TIME_OF_DAY_DISABLE_FALLBACK);
+    ASSUME(!OW_TIME_OF_DAY_DISABLE_FALLBACK);
+    ADMG_TestClearFeaturePolicies(); // Set by the last run
+    ADMG_TestTurnOnFeaturePolicy(ADMG_POLICY_TIME_ENCOUNTERS);
+    if (ignoreRegionTimes)
+        ADMG_TestIgnoreRegionTimes();
     RtcInitLocalTimeOffset(hour, 30);
     enum TimeOfDay time = GetTimeOfDayForDex();
     for (u32 i = 0; gWildMonHeaders[i].mapId != MAP_UNDEFINED; i++)

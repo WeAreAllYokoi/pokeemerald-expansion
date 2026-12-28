@@ -102,8 +102,8 @@ TEST("OW_REGION_TIME_ENCOUNTERS can make Johto follow OW_TIME_OF_DAY_ENCOUNTERS"
     PARAMETRIZE { setting = REGION_TIME_ENCOUNTERS_ALWAYS; whenOff = TRUE;  }
     PARAMETRIZE { setting = REGION_TIME_ENCOUNTERS_FOLLOW; whenOff = FALSE; }
 
-    ASSUME(OW_TIME_OF_DAY_ENCOUNTERS);
     ADMG_TestClearFeaturePolicies(); // Turned off by the last setting's run
+    ADMG_TestTurnOnFeaturePolicy(ADMG_POLICY_TIME_ENCOUNTERS);
     TEST_FEATURE_SETTING(ADMG_SETTING_REGION_TIME_ENCOUNTERS, setting);
     EXPECT(ADMG_MapHasTimeEncounters(MAP_ROUTE29_HNS));
     EXPECT(!ADMG_MapHasTimeEncounters(MAP_ROUTE101));

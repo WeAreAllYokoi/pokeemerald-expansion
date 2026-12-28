@@ -17,9 +17,7 @@ Gen 2 had this feature, and Gen 4 brought it back- for instance, in Sinnoh's Rou
 
 
 ### Sounds rad, how do I add it to my romhack?
-It's already on. There are a couple of ways to give a map its own times! The system is built to handle your unchanged [`wild_encounters.json`](../../src/data/wild_encounters.json) file by default, so the most basic solution is to add an encounter group by editing that (by hand or [with Porymap](https://huderlem.github.io/porymap/manual/editing-wild-encounters.html)), and then add a [supported suffix](#what-are-supported-suffixes) to the end of whatever name you give it.
-
-If your romhack already has its own Pokémon on a map, change or remove that map's `_Day`, `_Evening` and `_Night` groups too. When you merge a newer version of this fork, git can add them next to your own list without a conflict, and their Pokémon would appear at those hours.
+Set `OW_TIME_OF_DAY_ENCOUNTERS` to `TRUE` in [`overworld.h`](../../include/config/overworld.h), then give a map its own times. There are a couple of ways! The system is built to handle your unchanged [`wild_encounters.json`](../../src/data/wild_encounters.json) file by default, so the most basic solution is to add an encounter group by editing that (by hand or [with Porymap](https://huderlem.github.io/porymap/manual/editing-wild-encounters.html)), and then add a [supported suffix](#what-are-supported-suffixes) to the end of whatever name you give it.
 
 
 > **NOTE**: if you haven't specified or added any encounters, or have the option turned off, Expansion puts them into the [`OW_TIME_OF_DAY_FALLBACK`](#so-what-are-the-define-options-in-overworldh) slot, `TIME_MORNING` by default, to keep vanilla behavior. This means any map `"base_label"` without a [supported suffix](#what-are-supported-suffixes) is automatically set to that slot when `OW_TIME_OF_DAY_ENCOUNTERS` is `TRUE`. When `OW_TIME_OF_DAY_ENCOUNTERS` is `FALSE`, only the encounters without a suffix or with the first time slot's (ie `_Morning` for `TIME_MORNING`) are used, and the game reads them from the 0th index of the [`encounterTypes` array](../../include/wild_encounter.h) in `struct WildMonHeader`, except in a region with times of its own, such as Johto. Leave `OW_TIME_OF_DAY_FALLBACK` at `TIME_MORNING` in that case, or that index is empty.
@@ -28,7 +26,7 @@ If your romhack already has its own Pokémon on a map, change or remove that map
 ### I've never added one by hand, but I want to!
 Great attitude bestie! It's very simple- all you need is to find your [`wild_encounters.json`](../../src/data/wild_encounters.json) file and open it up in your text/code editor of choice; I recommend VSCodium, but any will work.
 
-To get started, we'll use Route 101 as an example. This is how it looks in the original game. The file in this fork already has `gRoute101_Evening` and `gRoute101_Night`, so to follow along, pick a map that has only one entry:
+To get started, we'll use Route 101 as an example:
 ```json
 {
   "map": "MAP_ROUTE101",
@@ -437,11 +435,11 @@ Great questie bestie!
 
 Here's a rundown, with more information than what's in the comments at [`overworld.h`](../../include/config/overworld.h) and their default values:
 ```
-OW_TIME_OF_DAY_ENCOUNTERS            TRUE
+OW_TIME_OF_DAY_ENCOUNTERS            FALSE
 ```
   - **Acceptable values**: `TRUE` or `FALSE`
-  - It's `TRUE` by default, because many of the maps in Hoenn and Kanto have different Pokémon at different times. Maps with one list use it at every hour. Set to `FALSE`, every map uses only its morning list, the one without a suffix or with `_Morning`, and Pokémon that come out at another time can't be found, except in a region with times of its own, such as Johto.
-  - this option enables or disables the feature. You'll notice your used ROM space changing when this is enabled or disabled, as the [json->C header conversion file](../../tools/wild_encounters/wild_encounters_to_header.py) will generate the `encounterTypes` array in [`wild_encounter.h`](../../include/wild_encounter.h) with different sizes based on whether this value is `TRUE` or `FALSE`. A region you add can have time-based encounters even with it off: see [Give a region music, day and night Pokémon and berry trees](how_to_add_maps_trainers_regions.md#give-a-region-music-day-and-night-pokémon-and-berry-trees).
+  - Set to `TRUE`, a map with lists for different times uses the one for the hour, and a map with one list uses it at every hour. Set to `FALSE`, every map uses only its morning list, the one without a suffix or with `_Morning`, and Pokémon that come out at another time can't be found, except in a region with times of its own, such as Johto.
+  - this option enables or disables the feature. Every list you add takes ROM space, whether it's `TRUE` or `FALSE`. A region you add can have time-based encounters even with it off: see [Give a region music, day and night Pokémon and berry trees](how_to_add_maps_trainers_regions.md#give-a-region-music-day-and-night-pokémon-and-berry-trees).
 ```
 OW_TIME_OF_DAY_DISABLE_FALLBACK      FALSE
 ```
@@ -452,7 +450,7 @@ OW_TIME_OF_DAY_FALLBACK              TIME_MORNING
 ```
   - **Acceptable values**: any value from the [`TimesOfDay`](../../include/rtc.h) enum, so by default `TIME_MORNING`, `TIME_DAY`, `TIME_EVENING`, and `TIME_NIGHT`.
   - this option controls which time is used when `OW_TIME_OF_DAY_DISABLE_FALLBACK` is `FALSE`. Keep in mind that if you enable `OW_TIME_OF_DAY_ENCOUNTERS` and set this to something other than `TIME_MORNING`, you should make sure that time has encounters, or you won't encounter anything.
-  - an encounter group without a suffix belongs to this time. If the map also has a group for this time, the later one in the file replaces each kind of encounter they both have (land, water and so on). Here, that's the one with the suffix. With `TIME_DAY`, that happens to every map here that has a `_Day` group, so check those maps for Pokémon you want to keep.
+  - an encounter group without a suffix belongs to this time. If the map also has a group for this time, the later one in the file replaces each kind of encounter they both have (land, water and so on). With `TIME_DAY`, a `_Day` group that comes after the one without a suffix replaces it, so check those maps for Pokémon you want to keep.
 
 
 ## Examples
