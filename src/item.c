@@ -919,7 +919,10 @@ enum Pocket GetItemPocket(enum Item itemId)
 
 enum ItemType GetItemType(enum Item itemId)
 {
-    return gItemsInfo[SanitizeItemId(itemId)].type;
+    enum Item item = SanitizeItemId(itemId);
+    if (gItemsInfo[item].fieldUseFunc == ItemUseOutOfBattle_EvolutionHeldItem && !I_USE_EVO_HELD_ITEMS_FROM_BAG)
+        return ITEM_USE_BAG_MENU;
+    return gItemsInfo[item].type;
 }
 
 ItemUseFunc GetItemFieldFunc(enum Item itemId)
@@ -929,6 +932,8 @@ ItemUseFunc GetItemFieldFunc(enum Item itemId)
     if (item == ITEM_VS_SEEKER && use == ItemUseOutOfBattle_CannotUse
      && ADMG_GetFeatureBinding(ADMG_BINDING_I_VS_SEEKER_CHARGING) != 0)
         return FieldUseFunc_VsSeeker;
+    if (use == ItemUseOutOfBattle_EvolutionHeldItem)
+        return I_USE_EVO_HELD_ITEMS_FROM_BAG ? ItemUseOutOfBattle_EvolutionStone : ItemUseOutOfBattle_CannotUse;
     return use;
 }
 

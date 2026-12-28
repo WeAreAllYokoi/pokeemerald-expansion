@@ -504,10 +504,14 @@ def emit_locked(lock, registry, output, source):
     shared_flags, shared_vars = (sorted({r["canonical_target"] for r in lock["entries"]
         if r["kind"] == kind and r["route"] == "canonical_alias" and first <= r["assigned_id"] <= banks[bank]["last"]})
         for kind, bank, first in (("flag", "flag_hoenn", 0x20), ("var", "var_hoenn", 0x4020)))
-    # Hoenn's story sets none of these, so what is in one is a mod's. A hack that takes one gives it a name of its own.
+    # Hoenn's story sets none of these, so what is in one is a mod's. One that also has a name of its own is the game's or
+    # a hack's, and starting Hoenn over clears it.
     # The list has numbers because ADMG-101 offers mods the flags and vars whose names no source file has
-    unused_flags, unused_vars = (sorted(evaluate(macros[name], macros) for name in defined if name.startswith(prefix))
-                                 for prefix in ("FLAG_UNUSED_", "VAR_UNUSED_"))
+    def unused(kind):
+        names = {name for name in defined if name.startswith(kind + "UNUSED_")}
+        named = {number(name) for name in defined if name.startswith(kind) and name not in names}
+        return sorted({evaluate(macros[name], macros) for name in names} - named)
+    unused_flags, unused_vars = unused("FLAG_"), unused("VAR_")
     # Compiler operand classification uses the same approved backing domains
     # and mirror exclusions as runtime routing. It does not allocate identifiers.
     valid_variables = set()

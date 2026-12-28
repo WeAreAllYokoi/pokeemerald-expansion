@@ -63,7 +63,7 @@ DATA_OPTIONS = ['I_GEM_BOOST_POWER', 'I_TYPE_BOOST_POWER', 'B_SKY_BATTLE_STRICT_
                 'I_LAX_INCENSE_BOOST', 'I_PRICE', 'P_UPDATED_ABILITIES', 'P_UPDATED_EGG_GROUPS', 'P_UPDATED_EVS',
                 'P_UPDATED_EXP_YIELDS', 'P_UPDATED_STATS', 'P_UPDATED_TYPES',
                 # mixed backlog batch 2: item data and Castform/Cherrim follower form tables
-                'I_POWER_ITEM_BOOST', 'I_USE_EVO_HELD_ITEMS_FROM_BAG', 'OW_FOLLOWERS_WEATHER_FORMS',
+                'I_POWER_ITEM_BOOST', 'OW_FOLLOWERS_WEATHER_FORMS',
                 # data batch 1: healing amounts (items.h, item_effects.h) and species friendship and perfect IVs
                 'I_HEALTH_RECOVERY', 'I_SITRUS_BERRY_HEAL', 'P_UPDATED_FRIENDSHIP', 'P_LEGENDARY_PERFECT_IVS',
                 # data batch 2: trainer pool rules (battle_pool_rules.h) and contest effects (contest_moves.h, moves_info.h)

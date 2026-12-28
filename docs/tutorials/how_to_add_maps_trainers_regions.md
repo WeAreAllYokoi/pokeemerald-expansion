@@ -292,6 +292,11 @@ Take an unused flag first. In `include/constants/flags.h`, rename a flag called 
 `FLAG_UNUSED_0x91F`. Leave that one alone. The unused flags after it are daily flags, which the game clears every
 day. A hidden item needs a flag from `0x1F4` up.
 
+You can also keep the old name and define yours with the same number. Starting Hoenn over then clears the flag with
+Hoenn's. It leaves a flag with only its `FLAG_UNUSED_0x` name alone, because a mod may use it. So give every flag you
+use its own name, not only the first and last of a range. Don't start the name of a count with `FLAG_`, because its
+value would be taken for a flag's number. The same goes for variables and `VAR_`.
+
 If you need more, add them after the daily flags and raise the count to match:
 
 ```c

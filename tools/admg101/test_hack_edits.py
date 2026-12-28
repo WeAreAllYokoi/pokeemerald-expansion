@@ -510,6 +510,21 @@ class HackEdits(unittest.TestCase):
         self.assertIn(" FLAG_SYS_B_DASH,", shared)
         self.assertNotIn("0x", shared)
 
+    def test_an_unused_flag_or_var_with_a_second_name_is_not_a_mods(self):
+        for header, old, new, table in (
+            ("flags.h", "FLAG_UNUSED_0x021", "FLAG_YOUR_ITEM", "sADMG_UnusedFlags"),
+            ("vars.h", "VAR_UNUSED_0x404E", "VAR_YOUR_STORY", "sADMG_UnusedVars"),
+        ):
+            number = f"0x{int(old[-4:].lstrip('x'), 16):04X}"
+            self.generate_all()
+            before = next(line for line in self.text("src/data/admg_state_routes.h").splitlines() if table in line)
+            self.assertIn(number, before)
+            path = self.tree / "include/constants" / header
+            path.write_text(path.read_text(encoding="utf-8") + f"\n#define {new} {old}\n", encoding="utf-8")
+            self.generate_all()
+            after = next(line for line in self.text("src/data/admg_state_routes.h").splitlines() if table in line)
+            self.assertNotIn(number, after)
+
     def test_a_count_written_as_a_sum_is_accepted(self):
         self.add_trainer(f"{TRAINER_COUNT} + 1")
         self.generate_all()

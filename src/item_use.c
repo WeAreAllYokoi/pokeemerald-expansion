@@ -1131,6 +1131,13 @@ void ItemUseOutOfBattle_EvolutionStone(u8 taskId)
     SetUpItemUseCallback(taskId);
 }
 
+// Marks an item that evolves the Pokémon holding it, such as the Electirizer. GetItemFieldFunc never returns this one:
+// I_USE_EVO_HELD_ITEMS_FROM_BAG decides whether the item works from the bag like an evolution stone.
+void ItemUseOutOfBattle_EvolutionHeldItem(u8 taskId)
+{
+    GetItemFieldFunc(gSpecialVar_ItemId)(taskId);
+}
+
 static u32 GetBallThrowableState(void)
 {
     if (IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT))

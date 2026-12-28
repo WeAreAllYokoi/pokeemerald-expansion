@@ -3,6 +3,7 @@
 #include "event_data.h"
 #include "item.h"
 #include "item_menu.h"
+#include "item_use.h"
 #include "pokemon.h"
 #include "test/overworld_script.h"
 #include "test/test.h"
@@ -253,4 +254,15 @@ TEST("An item in another pocket than its own is found and removed")
     EXPECT_EQ(GetBagItemId(POCKET_ITEMS, 0), other > 0 ? ITEM_ORAN_BERRY : ITEM_PEARL);
     EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_ORAN_BERRY), own + other);
     EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_PEARL), 1);
+}
+
+TEST("Items that evolve the Pokémon holding them work from the bag only with I_USE_EVO_HELD_ITEMS_FROM_BAG")
+{
+    enum Item item = ITEM_NONE;
+
+    PARAMETRIZE { item = ITEM_PROTECTOR; }
+    PARAMETRIZE { item = ITEM_RAZOR_CLAW; }
+
+    EXPECT_EQ(GetItemType(item), I_USE_EVO_HELD_ITEMS_FROM_BAG ? ITEM_USE_PARTY_MENU : ITEM_USE_BAG_MENU);
+    EXPECT(GetItemFieldFunc(item) == (I_USE_EVO_HELD_ITEMS_FROM_BAG ? ItemUseOutOfBattle_EvolutionStone : ItemUseOutOfBattle_CannotUse));
 }

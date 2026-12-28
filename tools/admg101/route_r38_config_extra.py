@@ -241,6 +241,8 @@ OPTIONS = [
     ('OW_ALLOW_SAFARI_SAVING', '1'), ('OW_DISABLE_POKEFEEDERS', '1'),
     ('OW_DROUGHT_DARK_AT_NIGHT', '1'), ('OW_LIGHTNING_SOFT', '1'),
     ('OW_NIGHT_BRIGHTNESS', '100'),
+    # Evolution items that are held in a trade, used from the bag instead
+    ('I_USE_EVO_HELD_ITEMS_FROM_BAG', '1'),
 ]
 HEADER = 'include/constants/admg_config_extra.h'
 FIRST_TAG = 0x1000

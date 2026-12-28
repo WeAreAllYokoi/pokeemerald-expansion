@@ -445,6 +445,7 @@
     F(OW_DROUGHT_DARK_AT_NIGHT, 1) \
     F(OW_LIGHTNING_SOFT, 1) \
     F(OW_NIGHT_BRIGHTNESS, 100) \
+    F(I_USE_EVO_HELD_ITEMS_FROM_BAG, 1) \
 
 #define ADMG_CONFIG_EXTRA_TAG(_name, _maximum) CONFIG_##_name,
 
@@ -899,6 +900,7 @@ enum ADMG_ConfigExtraTag
 #define ADMG_CONFIG_EXTRA_MAX_OW_DROUGHT_DARK_AT_NIGHT (1)
 #define ADMG_CONFIG_EXTRA_MAX_OW_LIGHTNING_SOFT (1)
 #define ADMG_CONFIG_EXTRA_MAX_OW_NIGHT_BRIGHTNESS (100)
+#define ADMG_CONFIG_EXTRA_MAX_I_USE_EVO_HELD_ITEMS_FROM_BAG (1)
 
 // Battle and event scripts need numeric tags because the assembler can't read the enum
 // config_changes.c checks each value against its CONFIG_<name> tag
@@ -1342,5 +1344,6 @@ enum ADMG_ConfigExtraTag
 #define ADMG_CONFIG_TAG_OW_DROUGHT_DARK_AT_NIGHT 0x11B5
 #define ADMG_CONFIG_TAG_OW_LIGHTNING_SOFT 0x11B6
 #define ADMG_CONFIG_TAG_OW_NIGHT_BRIGHTNESS 0x11B7
+#define ADMG_CONFIG_TAG_I_USE_EVO_HELD_ITEMS_FROM_BAG 0x11B8
 
 #endif

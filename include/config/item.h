@@ -15,7 +15,8 @@
 #define I_BERRY_EV_JUMP ADMG_CONFIG_EXTRA(I_BERRY_EV_JUMP)
 #define I_GRISEOUS_ORB_FORM_CHANGE      GEN_LATEST  // In Gen9+, the Griseous Orb no longer changes Giratina's form when held.
 #define I_GEM_BOOST_POWER               GEN_LATEST  // In Gen6+, the power multiplier of Gems is 1.3x instead of 1.5x.
-#define I_USE_EVO_HELD_ITEMS_FROM_BAG   FALSE       // If set to TRUE, items such as the Electirizer can be used from the bag to evolve a Pokémon like in PLA.
+#define ADMG_DEFAULT_I_USE_EVO_HELD_ITEMS_FROM_BAG   FALSE       // If set to TRUE, items such as the Electirizer can be used from the bag to evolve a Pokémon like in PLA. Trading still works.
+#define I_USE_EVO_HELD_ITEMS_FROM_BAG ADMG_CONFIG_EXTRA(I_USE_EVO_HELD_ITEMS_FROM_BAG)
 #define I_TYPE_BOOST_POWER              GEN_LATEST  // In Gen4+, type-enhancing held items increase the power of moves by 1.2x instead of 1.1x (1.05x in the case of Sea Incense).
 #define ADMG_DEFAULT_I_SELL_VALUE_FRACTION           GEN_LATEST  // In Gen9+, items sell for 1/4 of their value instead of 1/2.
 #define I_SELL_VALUE_FRACTION ADMG_CONFIG_EXTRA(I_SELL_VALUE_FRACTION)
