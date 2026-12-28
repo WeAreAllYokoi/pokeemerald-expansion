@@ -25,20 +25,25 @@ Games built from this fork run only on ADMG-101. They won't work in an emulator 
 | **You work in** | C#, with the SDK | This repository, in C, as with upstream |
 | **Good for** | Adding to the game, or running a game server | A new game with its own story, region and rules |
 | **Players get** | Your mod | A patch for their own Pokémon Emerald ROM |
-| **Runs on** | Our numbered builds, such as build 49 | ADMG-101, prepared from your hack's own symbol table |
+| **Runs on** | Our numbered builds, and hacks that describe their build | ADMG-101, prepared from your hack's own symbol table |
 
 ## An SDK for your own hack
 
-Your hack is its own game, so it gets its own SDK. The Emerald Expansion SDK is made for our numbered builds, and mods
-made for it won't load in your hack. You have two choices:
+Mods made with the Emerald Expansion SDK load in your hack once its ROM describes its own build. They read the game's
+structures, constants and functions while it runs, so they need to know where your build keeps them. [Describe the
+build](https://github.com/ADMG-101/romhacking-guide/blob/main/src/hacks/get-your-hack-ready.md#3-describe-the-build)
+has the command, which takes a minute or two.
 
-- **Adapt ours.** It's MIT licensed, so you can copy it and change it to fit your hack. It needs a description of your
-  build: its structures, constants and functions. ADMG-101 has those only for our numbered builds, so your copy has to
-  bring its own. This suits a hack that keeps most of Emerald Expansion's code.
+If your hack no longer has something a mod lists as needed, ADMG-101 names the mod and what's missing, and the game
+starts once the player turns that mod off. A mod that doesn't list what it needs may load and fail later, so try the
+mods you recommend.
+
+Our SDK doesn't know what your hack adds. To give modders the same help with your own features, make an SDK for them:
+
+- **Adapt ours.** It's MIT licensed, so you can copy it and add to it. This suits a hack that keeps most of Emerald
+  Expansion's code.
 - **Build your own.** An SDK is a plugin for ADMG-101, written in C# against its MIT-licensed mod API. Yours can offer
   just what your hack's modders need.
-
-Either way, other people can then make mods for your hack.
 
 ## Build your own hack
 
