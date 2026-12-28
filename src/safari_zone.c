@@ -238,14 +238,9 @@ void GetPokeblockFeederWithinRange(void)
     {
         if (gSaveBlock1Ptr->location.mapId == sPokeblockFeeders[i].mapId)
         {
-            // Get absolute value of x and y distance from Pokeblock feeder on current map.
-            x -= sPokeblockFeeders[i].x;
-            y -= sPokeblockFeeders[i].y;
-            if (x < 0)
-                x *= -1;
-            if (y < 0)
-                y *= -1;
-            if ((x + y) <= 5)
+            u32 distance = abs(x - sPokeblockFeeders[i].x) + abs(y - sPokeblockFeeders[i].y);
+
+            if (distance <= 5)
             {
                 gSpecialVar_Result = i;
                 return;
