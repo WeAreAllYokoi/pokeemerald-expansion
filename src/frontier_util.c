@@ -2898,6 +2898,7 @@ void CreateFrontierBrainPokemon(void)
                 friendship = 0;
         }
         SetMonData(&gParties[target][monPartyId], MON_DATA_FRIENDSHIP, &friendship);
+        BlockAiGimmicks(&gParties[target][monPartyId]);
         CalculateMonStats(&gParties[target][monPartyId]);
         monPartyId++;
     }

@@ -1089,6 +1089,16 @@ void CreateMonWithIVsPersonality(struct Pokemon *mon, enum Species species, u8 l
     GiveMonInitialMoveset(mon);
 }
 
+// Marks a Pokémon that the AI will use, so that it doesn't Dynamax or Terastallize (see ShouldTrainerBattlerUseGimmick)
+void BlockAiGimmicks(struct Pokemon *mon)
+{
+    u32 dynamaxLevel = BLOCK_AI_DYNAMAX;
+    enum Type teraType = TYPE_MYSTERY;
+
+    SetMonData(mon, MON_DATA_DYNAMAX_LEVEL, &dynamaxLevel);
+    SetMonData(mon, MON_DATA_TERA_TYPE, &teraType);
+}
+
 void CreateBattleTowerMon(struct Pokemon *mon, struct BattleTowerPokemon *src)
 {
     s32 i;
@@ -1139,6 +1149,7 @@ void CreateBattleTowerMon(struct Pokemon *mon, struct BattleTowerPokemon *src)
     SetMonData(mon, MON_DATA_SPATK_IV, &value);
     value = src->spDefenseIV;
     SetMonData(mon, MON_DATA_SPDEF_IV, &value);
+    BlockAiGimmicks(mon);
     MonRestorePP(mon);
     CalculateMonStats(mon);
 }
@@ -1201,6 +1212,7 @@ void CreateBattleTowerMon_HandleLevel(struct Pokemon *mon, struct BattleTowerPok
     SetMonData(mon, MON_DATA_SPATK_IV, &value);
     value = src->spDefenseIV;
     SetMonData(mon, MON_DATA_SPDEF_IV, &value);
+    BlockAiGimmicks(mon);
     MonRestorePP(mon);
     CalculateMonStats(mon);
 }
@@ -1231,6 +1243,7 @@ void CreateApprenticeMon(struct Pokemon *mon, const struct Apprentice *src, enum
     language = src->language;
     SetMonData(mon, MON_DATA_LANGUAGE, &language);
     SetMonData(mon, MON_DATA_OT_NAME, GetApprenticeNameInLanguage(src->id, language));
+    BlockAiGimmicks(mon);
     CalculateMonStats(mon);
 }
 
@@ -2357,7 +2370,12 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         case MON_DATA_TERA_TYPE:
             {
                 struct PokemonSubstruct0 *substruct0 = GetSubstruct0(boxMon);
-                if (gSpeciesInfo[substruct0->species].forceTeraType)
+                // The AI's mark (BlockAiGimmicks) comes first, so that it also works on a species with a fixed Tera Type
+                if (substruct0->teraType == TYPE_MYSTERY)
+                {
+                    retVal = TYPE_MYSTERY;
+                }
+                else if (gSpeciesInfo[substruct0->species].forceTeraType)
                 {
                     retVal = gSpeciesInfo[substruct0->species].forceTeraType;
                 }
@@ -3088,6 +3106,7 @@ void CreateSecretBaseEnemyParty(struct SecretBase *secretBaseRecord)
                 u32 pp = GetMovePP(gBattleResources->secretBase->party.moves[i * MAX_MON_MOVES + j]);
                 SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_PP1 + j, &pp);
             }
+            BlockAiGimmicks(&gParties[B_TRAINER_OPPONENT_A][i]);
         }
     }
 }

@@ -2,10 +2,13 @@
 #include "battle.h"
 #include "egg_hatch.h"
 #include "event_data.h"
+#include "frontier_util.h"
+#include "malloc.h"
 #include "new_game.h"
 #include "pokemon.h"
 #include "test/overworld_script.h"
 #include "test/test.h"
+#include "constants/battle_frontier.h"
 #include "constants/characters.h"
 #include "constants/daycare.h"
 #include "constants/move_relearner.h"
@@ -780,4 +783,75 @@ TEST("BoxPokemon encryption works")
     EXPECT_EQ(GetMonData(&mon, MON_DATA_HYPER_TRAINED_SPDEF), 1);
     EXPECT_EQ(GetMonData(&mon, MON_DATA_DYNAMAX_LEVEL), 3);
     EXPECT_EQ(GetMonData(&mon, MON_DATA_OT_GENDER), 0);
+}
+
+TEST("Opponents that aren't meant to Dynamax or Terastallize carry the mark for it")
+{
+    enum { TOWER, TOWER_WITH_LEVEL, APPRENTICE, SECRET_BASE, FRONTIER_BRAIN } maker = TOWER;
+    enum Species species = SPECIES_NONE;
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+
+    // Ogerpon's Tera Type is fixed
+    PARAMETRIZE { maker = TOWER; species = SPECIES_WOBBUFFET; }
+    PARAMETRIZE { maker = TOWER; species = SPECIES_OGERPON; }
+    PARAMETRIZE { maker = TOWER_WITH_LEVEL; species = SPECIES_WOBBUFFET; }
+    PARAMETRIZE { maker = TOWER_WITH_LEVEL; species = SPECIES_OGERPON; }
+    PARAMETRIZE { maker = APPRENTICE; species = SPECIES_WOBBUFFET; }
+    PARAMETRIZE { maker = APPRENTICE; species = SPECIES_OGERPON; }
+    PARAMETRIZE { maker = SECRET_BASE; species = SPECIES_WOBBUFFET; }
+    PARAMETRIZE { maker = SECRET_BASE; species = SPECIES_OGERPON; }
+    PARAMETRIZE { maker = FRONTIER_BRAIN; }
+
+    ZeroEnemyPartyMons();
+    gSaveBlock2Ptr->frontier.lvlMode = FRONTIER_LVL_50;
+    switch (maker)
+    {
+    case TOWER:
+    case TOWER_WITH_LEVEL:
+    {
+        struct BattleTowerPokemon src = { .species = species, .level = 50, .moves = { MOVE_POUND }, .nickname = _("A") };
+
+        if (maker == TOWER)
+            CreateBattleTowerMon(mon, &src);
+        else
+            CreateBattleTowerMon_HandleLevel(mon, &src, FALSE);
+        break;
+    }
+    case APPRENTICE:
+    {
+        struct Apprentice src = { .lvlMode = 1, .language = GAME_LANGUAGE, .party = { { .species = species, .moves = { MOVE_POUND } } } };
+
+        CreateApprenticeMon(mon, &src, 0);
+        break;
+    }
+    case SECRET_BASE:
+    {
+        struct SecretBase src = { .party = { .species = { species }, .levels = { 50 }, .moves = { MOVE_POUND } } };
+
+        gBattleResources = AllocZeroed(sizeof(*gBattleResources));
+        gBattleResources->secretBase = AllocZeroed(sizeof(*gBattleResources->secretBase));
+        CreateSecretBaseEnemyParty(&src);
+        FREE_AND_SET_NULL(gBattleResources->secretBase);
+        FREE_AND_SET_NULL(gBattleResources);
+        break;
+    }
+    case FRONTIER_BRAIN:
+        VarSet(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_TOWER);
+        CreateFrontierBrainPokemon();
+        break;
+    }
+
+    EXPECT_NE(GetMonData(mon, MON_DATA_SPECIES), SPECIES_NONE);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_DYNAMAX_LEVEL), BLOCK_AI_DYNAMAX);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_TERA_TYPE), TYPE_MYSTERY);
+}
+
+TEST("A fixed Tera Type can be marked as not to be used")
+{
+    struct Pokemon mon;
+
+    CreateRandomMon(&mon, SPECIES_OGERPON, 50);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_TERA_TYPE), gSpeciesInfo[SPECIES_OGERPON].forceTeraType);
+    BlockAiGimmicks(&mon);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_TERA_TYPE), TYPE_MYSTERY);
 }
