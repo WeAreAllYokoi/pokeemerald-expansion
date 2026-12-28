@@ -8,6 +8,7 @@
 #include "pokedex.h"
 #include "pokemon.h"
 #include "regions.h"
+#include "strings.h"
 #include "config/overworld.h"
 #include "constants/pokedex.h"
 
@@ -159,7 +160,6 @@ NOINLINE ADMG_NATIVE_ENTRY bool32 ADMG_ShowsKantoPokedex(void)
     if (ADMG_GetShownPokedexRegion() != NULL)
         return FALSE;
     return HasKantoPokedex()
-        && !IsNationalPokedexEnabled()
         && (!FlagGet(FLAG_SYS_POKEDEX_GET) || GetCurrentRegion() == REGION_KANTO);
 }
 
@@ -195,6 +195,15 @@ u32 ADMG_NationalToAddedRegionOrder(const struct ADMG_RegionContent *region, enu
             return i + 1;
     }
     return 0;
+}
+
+const u8 *ADMG_GetShownPokedexName(void)
+{
+    const struct ADMG_RegionContent *region = ADMG_GetShownPokedexRegion();
+
+    if (region != NULL && region->name != NULL)
+        return region->name;
+    return ADMG_ShowsKantoPokedex() ? gText_Kanto : gText_Hoenn;
 }
 
 ADMG_RETAIN_FUNCTION(ADMG_HasPokedex);

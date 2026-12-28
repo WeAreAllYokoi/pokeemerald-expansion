@@ -152,7 +152,7 @@ TEST("Starting Hoenn over leaves Kanto, what they share and the player's career 
     EXPECT(FlagGet(FLAG_SYS_B_DASH));
     EXPECT(FlagGet(FLAG_SYS_CLOCK_SET));
     EXPECT(FlagGet(FLAG_PENDING_DAYCARE_EGG));
-    EXPECT(IsNationalPokedexEnabled());
+    EXPECT(HasNationalPokedexUpgrade());
     EXPECT_EQ(VarGet(VAR_DAYS), 40);
     EXPECT_EQ(VarGet(VAR_REPEL_STEP_COUNT), 30);
     EXPECT(FlagGet(FLAG_SYS_TOWER_GOLD));

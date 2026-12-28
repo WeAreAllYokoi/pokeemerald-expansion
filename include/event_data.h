@@ -9,6 +9,8 @@ void ClearDailyFlags(void);
 void DisableNationalPokedex(void);
 void EnableNationalPokedex(void);
 bool32 IsNationalPokedexEnabled(void);
+bool32 IsNationalPokedexFromStart(void);
+bool32 HasNationalPokedexUpgrade(void);
 bool32 IsMysteryEventEnabled(void);
 bool32 IsMysteryGiftEnabled(void);
 void ClearMysteryGiftFlags(void);

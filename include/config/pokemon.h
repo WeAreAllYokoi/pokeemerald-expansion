@@ -113,5 +113,7 @@
 #define SKIP_ALL_GAPS                    3              // Skips all gaps in the Pokédex.
 #define ADMG_DEFAULT_P_SKIP_POKEDEX_GAPS              DONT_SKIP_GAPS // Pokémon SV skip large gaps in the Pokédex.
 #define P_SKIP_POKEDEX_GAPS ADMG_CONFIG_EXTRA(P_SKIP_POKEDEX_GAPS)
+#define ADMG_DEFAULT_P_NATIONAL_DEX_FROM_START        FALSE          // If TRUE, the National Pokédex can be used, and Eggs traded, from the first Pokédex on. It leaves out unseen Pokémon until a professor upgrades it. If FALSE, it comes with the upgrade.
+#define P_NATIONAL_DEX_FROM_START ADMG_CONFIG_EXTRA(P_NATIONAL_DEX_FROM_START)
 
 #endif // GUARD_CONFIG_POKEMON_H

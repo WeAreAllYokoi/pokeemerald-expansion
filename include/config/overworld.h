@@ -70,7 +70,7 @@
 #define OW_KANTO_ROAMER KANTO_ROAMER_KANTO
 
 // Whose Pokédex and badges the START menu, the save window, the title menu and the Trainer Card go by, and whether the
-// Pokédex can list Kanto's or an added region's Pokémon before the National Pokédex.
+// Pokédex has a list of Kanto's or an added region's Pokémon.
 #define MENU_REGIONS_BOTH  0   // Hoenn's, Kanto's and those of the regions a hack adds.
 #define MENU_REGIONS_HOENN 1   // Hoenn's only.
 #define OW_MENU_REGIONS MENU_REGIONS_BOTH

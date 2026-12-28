@@ -254,6 +254,10 @@ next one no longer waits for it.
 `run` takes the test files to run, such as `test/battle/weather/rain.c`, or runs them all. It lists each file that
 didn't finish cleanly and where its output is.
 
+Tests can't change the options in `include/constants/admg_config_extra.h` while they run. To test
+`P_NATIONAL_DEX_FROM_START` or `I_USE_EVO_HELD_ITEMS_FROM_BAG` turned on, set its `ADMG_DEFAULT_` line to `TRUE`, build the
+test ELF, and run `test/bag.c`, `test/region.c` and `test/kanto/menus.c`.
+
 If a file stops with "the recompiled code can't follow it there", the function it names has a jump table the recipe
 doesn't list. Prepare again with `--add-thumb <function>` (`--add` for ARM code). `test/test_test_runner.c` always
 stops at its crash test (see [UPSTREAM-MERGE.md](UPSTREAM-MERGE.md), "Known limitation: crash recovery"). A test stuck

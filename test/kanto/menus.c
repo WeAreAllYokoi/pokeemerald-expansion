@@ -3,8 +3,10 @@
 #include "admg_region_menus.h"
 #include "admg_state.h"
 #include "event_data.h"
+#include "malloc.h"
 #include "menu.h"
 #include "pokedex.h"
+#include "pokedex_common.h"
 #include "pokemon.h"
 #include "string_util.h"
 #include "config/overworld.h"
@@ -13,6 +15,8 @@
 #include "constants/pokedex.h"
 #include "test/kanto.h"
 #include "test/test.h"
+
+extern struct PokedexView *sPokedexView;
 
 static void Catch(enum NationalDexOrder dexNum)
 {
@@ -73,12 +77,13 @@ TEST("The menus count the caught Pokémon of each Pokédex the player has, where
     TEST_STAND_ON_MAP(map);
     CatchSome();
 
+    // With the National Pokédex from the start, it's always all five
     FlagSet(FLAG_SYS_POKEDEX_GET);
-    EXPECT_EQ(ADMG_CountCaughtForMenus(), 2);
+    EXPECT_EQ(ADMG_CountCaughtForMenus(), P_NATIONAL_DEX_FROM_START ? 5 : 2);
     FlagSet(ADMG_KANTO_FLAG_SYS_POKEDEX_GET);
-    EXPECT_EQ(ADMG_CountCaughtForMenus(), 4);
+    EXPECT_EQ(ADMG_CountCaughtForMenus(), P_NATIONAL_DEX_FROM_START ? 5 : 4);
     FlagClear(FLAG_SYS_POKEDEX_GET);
-    EXPECT_EQ(ADMG_CountCaughtForMenus(), 3);
+    EXPECT_EQ(ADMG_CountCaughtForMenus(), P_NATIONAL_DEX_FROM_START ? 5 : 3);
     EnableNationalPokedex();
     EXPECT_EQ(ADMG_CountCaughtForMenus(), 5);
 }
@@ -104,9 +109,9 @@ TEST("The regional Pokédex is the one the player has, or the region's they are 
     FlagClear(FLAG_SYS_POKEDEX_GET);
     EXPECT(ADMG_ShowsKantoPokedex());
 
-    // The screen names Hoenn's beside the National Pokédex
+    // Kanto's stays beside the National Pokédex
     EnableNationalPokedex();
-    EXPECT(!ADMG_ShowsKantoPokedex());
+    EXPECT(ADMG_ShowsKantoPokedex());
 }
 
 TEST("With the menus set to Hoenn, Kanto's Pokédex and badges don't count")
@@ -122,5 +127,35 @@ TEST("With the menus set to Hoenn, Kanto's Pokédex and badges don't count")
     EXPECT(!ADMG_HasPokedex());
     EXPECT(!ADMG_ShowsKantoPokedex());
     EXPECT_EQ(ADMG_CountBadges(), 1);
-    EXPECT_EQ(ADMG_CountCaughtForMenus(), 2);
+    EXPECT_EQ(ADMG_CountCaughtForMenus(), P_NATIONAL_DEX_FROM_START ? 5 : 2);
+}
+
+TEST("The National Pokédex has blanks for unseen Pokémon only after a professor's upgrade")
+{
+    ASSUME(P_NATIONAL_DEX_FROM_START && P_SKIP_POKEDEX_GAPS == DONT_SKIP_GAPS);
+    TEST_INIT_KANTO();
+    TEST_STAND_ON_MAP(MAP_LITTLEROOT_TOWN);
+    CatchSome();
+    FlagSet(FLAG_SYS_POKEDEX_GET);
+    EXPECT(IsNationalPokedexEnabled());
+    EXPECT(!HasNationalPokedexUpgrade());
+    EXPECT_EQ(gSaveBlock2Ptr->pokedex.mode, DEX_MODE_NATIONAL);
+
+    sPokedexView = AllocZeroed(sizeof(struct PokedexView));
+    CreatePokedexList(DEX_MODE_NATIONAL, ORDER_NUMERICAL);
+    EXPECT_EQ(sPokedexView->pokemonListCount, 5);
+    EXPECT_EQ(sPokedexView->pokedexList[0].dexNum, NATIONAL_DEX_BULBASAUR);
+    EXPECT_EQ(sPokedexView->pokedexList[4].dexNum, NATIONAL_DEX_TREECKO);
+
+    // The region's own list has its blanks from the start
+    CreatePokedexList(DEX_MODE_HOENN, ORDER_NUMERICAL);
+    EXPECT_EQ(sPokedexView->pokemonListCount, NationalToRegionalOrder(NATIONAL_DEX_PIKACHU));
+    EXPECT(!sPokedexView->pokedexList[1].seen);
+
+    EnableNationalPokedex();
+    EXPECT(HasNationalPokedexUpgrade());
+    CreatePokedexList(DEX_MODE_NATIONAL, ORDER_NUMERICAL);
+    EXPECT_EQ(sPokedexView->pokemonListCount, NATIONAL_DEX_TREECKO);
+    EXPECT(!sPokedexView->pokedexList[1].seen);
+    FREE_AND_SET_NULL(sPokedexView);
 }

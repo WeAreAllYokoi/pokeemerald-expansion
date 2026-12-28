@@ -241,6 +241,7 @@ OPTIONS = [
     ('OW_ALLOW_SAFARI_SAVING', '1'), ('OW_DISABLE_POKEFEEDERS', '1'),
     ('OW_DROUGHT_DARK_AT_NIGHT', '1'), ('OW_LIGHTNING_SOFT', '1'),
     ('OW_NIGHT_BRIGHTNESS', '100'),
+    ('P_NATIONAL_DEX_FROM_START', '1'),
     # Evolution items that are held in a trade, used from the bag instead
     ('I_USE_EVO_HELD_ITEMS_FROM_BAG', '1'),
 ]

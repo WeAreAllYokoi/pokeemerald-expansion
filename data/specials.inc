@@ -1,11 +1,12 @@
-.macro def_special, ptr:req, requests_effects=0, waitstate=0
+@ target: the C function to call, if it isn't the one with the special's name
+.macro def_special, ptr:req, requests_effects=0, waitstate=0, target
 .if ALLOCATE_SPECIAL_TABLE
 	.global SPECIAL_\ptr
 	.set SPECIAL_\ptr, __special__
-	.if \requests_effects == 0
-		.4byte \ptr
+	.ifb \target
+		.4byte \ptr + (\requests_effects) * ROM_SIZE
 	.else
-		.4byte \ptr + ROM_SIZE
+		.4byte \target + (\requests_effects) * ROM_SIZE
 	.endif
 .endif
 .set SPECIAL_WAITSTATE_\ptr, \waitstate
@@ -617,7 +618,8 @@ gSpecials::
 	def_special Script_SetPlayerGotFirstFans
 	def_special Script_UpdateTrainerFanClubGameClear
 	def_special Script_TryGainNewFanFromCounterFrlg
-	def_special IsNationalPokedexEnabled
+	@ Scripts ask it whether the professor has given the upgrade. C code asks whether the player may use the list
+	def_special IsNationalPokedexEnabled, target=HasNationalPokedexUpgrade
 	def_special SetPostgameFlags
 	def_special IsPlayerNotInTrainerTowerLobby
 	def_special BrailleCursorToggle
@@ -668,6 +670,8 @@ gSpecials::
 	def_special RemoveSportBalls
 	def_special ShowBugContestChosenMon
 	def_special ADMG_ScriptIsGameClear
+	def_special HasNationalPokedexUpgrade
+	def_special IsNationalPokedexFromStart
 
 .if ALLOCATE_SPECIAL_TABLE
 gSpecialsEnd::

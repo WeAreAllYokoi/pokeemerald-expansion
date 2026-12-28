@@ -65,9 +65,6 @@ struct ADMG_RegionContent
     u16 pokedexFlag; // Set when the player gets the region's Pokédex
     const enum NationalDexOrder *pokedexOrder;
     u32 pokedexCount;
-    // The region's name beside the National Pokédex's, 32x16 pixels, or NULL to show HOENN. Colour 1 is the letters and
-    // 15 their shadow, and the bottom 4 rows are empty: the HGSS Pokédex recolours those two and draws a line there
-    const u32 *pokedexLabel;
 
     // Without regionMap, the region shows Hoenn's map. With it, it needs regionMapSections and flyPlaces too, or its map
     // has no places and Fly nowhere to go

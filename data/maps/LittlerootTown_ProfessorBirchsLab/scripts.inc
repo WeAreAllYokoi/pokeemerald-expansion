@@ -161,7 +161,9 @@ LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterLabForPokedex:
 LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex::
 	lockall
 	delay 30
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, IsNationalPokedexFromStart
+	call_if_eq VAR_RESULT, TRUE, LittlerootTown_ProfessorBirchsLab_EventScript_BirchUpgradesNationalMode
+	call_if_eq VAR_RESULT, FALSE, LittlerootTown_ProfessorBirchsLab_EventScript_BirchUpgradesToNationalMode
 	closemessage
 	applymovement LOCALID_BIRCHS_LAB_BIRCH, LittlerootTown_ProfessorBirchsLab_Movement_BirchRetrievePokedexes
 	waitmovement 0
@@ -190,7 +192,9 @@ LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex::
 	waitmovement 0
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_OkayAllDone, MSGBOX_DEFAULT
 	playfanfare MUS_OBTAIN_ITEM
-	message LittlerootTown_ProfessorBirchsLab_Text_PokedexUpgradedToNational
+	specialvar VAR_RESULT, IsNationalPokedexFromStart
+	call_if_eq VAR_RESULT, TRUE, LittlerootTown_ProfessorBirchsLab_EventScript_NationalModeUpgradedMessage
+	call_if_eq VAR_RESULT, FALSE, LittlerootTown_ProfessorBirchsLab_EventScript_UpgradedToNationalModeMessage
 	waitmessage
 	waitfanfare
 	setflag FLAG_SYS_NATIONAL_DEX
@@ -211,8 +215,35 @@ LittlerootTown_ProfessorBirchsLab_EventScript_MayUpgradeComment::
 	return
 
 LittlerootTown_ProfessorBirchsLab_EventScript_BrendanUpgradeComment::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanYouCanThankMe, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, IsNationalPokedexFromStart
+	call_if_eq VAR_RESULT, TRUE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanNationalModeUpgraded
+	call_if_eq VAR_RESULT, FALSE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanNationalModePokedex
 	closemessage
+	return
+
+@ With the National Pokédex from the start, Birch upgrades a list the player already has
+LittlerootTown_ProfessorBirchsLab_EventScript_BirchUpgradesNationalMode::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeNationalMode, MSGBOX_DEFAULT
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_BirchUpgradesToNationalMode::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational, MSGBOX_DEFAULT
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_BrendanNationalModeUpgraded::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanThankMeForUpgrade, MSGBOX_DEFAULT
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_BrendanNationalModePokedex::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanYouCanThankMe, MSGBOX_DEFAULT
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_NationalModeUpgradedMessage::
+	message LittlerootTown_ProfessorBirchsLab_Text_NationalModeHasEveryPage
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_UpgradedToNationalModeMessage::
+	message LittlerootTown_ProfessorBirchsLab_Text_PokedexUpgradedToNational
 	return
 
 LittlerootTown_ProfessorBirchsLab_Movement_BirchRetrievePokedexes:
@@ -832,6 +863,23 @@ LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational:
 	.string "the NATIONAL Mode.\p"
 	.string "Here, let me see your POKéDEX units.$"
 
+LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeNationalMode:
+	.string "PROF. BIRCH: Now…\p"
+	.string "{PLAYER}{KUN} and {RIVAL}, I've had the two\n"
+	.string "of you help me study POKéMON.\p"
+	.string "Thanks to your help, new facts\n"
+	.string "are coming to light.\p"
+	.string "It appears that in the HOENN region,\n"
+	.string "there are also POKéMON from other\l"
+	.string "regions.\p"
+	.string "It goes to show how rich and varied\n"
+	.string "the natural environments of HOENN\l"
+	.string "happen to be.\p"
+	.string "That's why I think it's necessary for\n"
+	.string "me to upgrade the NATIONAL Mode of\l"
+	.string "your POKéDEX.\p"
+	.string "Here, let me see your POKéDEX units.$"
+
 LittlerootTown_ProfessorBirchsLab_Text_MayUpgradeSoCool:
 	.string "MAY: Eheheh!\p"
 	.string "It's so cool that even my POKéDEX\n"
@@ -846,12 +894,23 @@ LittlerootTown_ProfessorBirchsLab_Text_BrendanYouCanThankMe:
 	.string "the NATIONAL Mode POKéDEX.\p"
 	.string "Yep, you're lucky, {PLAYER}!$"
 
+LittlerootTown_ProfessorBirchsLab_Text_BrendanThankMeForUpgrade:
+	.string "BRENDAN: I went out all over HOENN\n"
+	.string "and checked out POKéMON.\p"
+	.string "You can thank me for getting\n"
+	.string "the NATIONAL Mode upgraded.\p"
+	.string "Yep, you're lucky, {PLAYER}!$"
+
 LittlerootTown_ProfessorBirchsLab_Text_OkayAllDone:
 	.string "PROF. BIRCH: Okay, all done!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_PokedexUpgradedToNational:
 	.string "{PLAYER}'s POKéDEX was upgraded\n"
 	.string "to the NATIONAL Mode!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_NationalModeHasEveryPage:
+	.string "{PLAYER}'s NATIONAL Mode now has\n"
+	.string "a page for every POKéMON!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting2:
 	.string "PROF. BIRCH: But listen.\n"

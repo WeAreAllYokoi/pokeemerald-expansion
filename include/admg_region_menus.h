@@ -23,8 +23,8 @@ NOINLINE ADMG_NATIVE_ENTRY u32 ADMG_CountBadges(void);
 // player has, each once, so the number is the same wherever they stand
 NOINLINE ADMG_NATIVE_ENTRY u32 ADMG_CountCaughtForMenus(void);
 
-// Whether the regional Pokédex the player sees is Kanto's. Before the National Pokédex, it's the one they have, or the
-// region's they are in when they have both. With the National Pokédex, it's Hoenn's, whose name the screen has
+// Whether the regional Pokédex the player sees is Kanto's. It's the one they have, or the region's they are in when they
+// have both, unless they're in an added region whose Pokédex they have
 NOINLINE ADMG_NATIVE_ENTRY bool32 ADMG_ShowsKantoPokedex(void);
 
 // How many Pokémon of that regional Pokédex the player has seen or caught (FLAG_GET_SEEN, FLAG_GET_CAUGHT)
@@ -39,5 +39,8 @@ u32 ADMG_GetShownPokedexSize(void);
 
 // A Pokémon's place in an added region's Pokédex, from 1, or 0
 u32 ADMG_NationalToAddedRegionOrder(const struct ADMG_RegionContent *region, enum NationalDexOrder nationalNum);
+
+// The name, in capitals, of the region whose Pokédex the player sees. HOENN for an added region without a name
+const u8 *ADMG_GetShownPokedexName(void);
 
 #endif // GUARD_ADMG_REGION_MENUS_H

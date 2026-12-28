@@ -84,7 +84,6 @@ static const u32 sJohtoRegionMap_Gfx[] = INCGFX_U32("graphics/regions/johto/regi
 static const u32 sJohtoRegionMap_Tilemap[] = INCGFX_U32("graphics/regions/johto/region_map.bin", ".smolTM");
 static const u32 sJohtoRegionMapHeader_Gfx[] = INCGFX_U32("graphics/regions/johto/pokenav_map_header.png", ".4bpp.smol");
 static const u32 sJohtoRegionMapOption_Gfx[] = INCGFX_U32("graphics/regions/johto/pokenav_map_option.png", ".4bpp");
-static const u32 sJohtoPokedexLabel_Gfx[] = INCGFX_U32("graphics/regions/johto/pokedex_label.png", ".4bpp");
 
 static const struct RegionMapInfo sJohtoRegionMap =
 {

@@ -9,7 +9,9 @@ OlivineCity_PortInside_EventScript_Oak::
 	delay 55
 	waitmovement LOCALID_OLIVINEPORT_OAK
 	turnobject LOCALID_OLIVINEPORT_OAK, DIR_NORTH
-	msgbox OlivineCity_PortInside_Text_Nationaldex1, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, IsNationalPokedexFromStart
+	call_if_eq VAR_RESULT, FALSE, OlivineCity_PortInside_EventScript_OakAddsNationalMode
+	call_if_eq VAR_RESULT, TRUE, OlivineCity_PortInside_EventScript_OakUpgradesNationalMode
 	closemessage
 	applymovement LOCALID_OLIVINEPORT_OAK, OlivineCity_PortInside_Movement_OakFixDex
 	waitmovement 0
@@ -17,7 +19,9 @@ OlivineCity_PortInside_EventScript_Oak::
 	setflag FLAG_SYS_NATIONAL_DEX
 	special EnableNationalPokedex
 	playfanfare MUS_OBTAIN_ITEM
-	message OlivineCity_PortInside_Text_Nationaldex2
+	specialvar VAR_RESULT, IsNationalPokedexFromStart
+	call_if_eq VAR_RESULT, FALSE, OlivineCity_PortInside_EventScript_NationalModeAdded
+	call_if_eq VAR_RESULT, TRUE, OlivineCity_PortInside_EventScript_NationalModeUpgraded
 	waitfanfare
 	delay 50
 	msgbox OlivineCity_PortInside_Text_Nationaldex3, MSGBOX_DEFAULT
@@ -39,6 +43,23 @@ OlivineCity_PortInside_EventScript_Oak::
 	waitse
 	release
 	end
+
+OlivineCity_PortInside_EventScript_OakAddsNationalMode::
+	msgbox OlivineCity_PortInside_Text_Nationaldex1, MSGBOX_DEFAULT
+	return
+
+@ With the National Pokédex from the start, Oak upgrades a list the player already has
+OlivineCity_PortInside_EventScript_OakUpgradesNationalMode::
+	msgbox OlivineCity_PortInside_Text_UpgradeNationalMode, MSGBOX_DEFAULT
+	return
+
+OlivineCity_PortInside_EventScript_NationalModeAdded::
+	message OlivineCity_PortInside_Text_Nationaldex2
+	return
+
+OlivineCity_PortInside_EventScript_NationalModeUpgraded::
+	message OlivineCity_PortInside_Text_NationalModeUpgraded
+	return
 
 OlivineCity_PortInside_Movement_OakFixDex:
 	walk_in_place_up
@@ -71,9 +92,22 @@ OlivineCity_PortInside_Text_Nationaldex1:
 	.string "second.\p"
 	.string "I'll upgrade your POKéDEX with the\n"
 	.string "NATIONAL MODE.$"
+OlivineCity_PortInside_Text_UpgradeNationalMode:
+	.string "PROF.OAK: Hello!\n"
+	.string "You are starting to have the\l"
+	.string "attitude of a CHAMPION, {PLAYER}!\p"
+	.string "It's time for your POKéDEX to\n"
+	.string "match who you are.\p"
+	.string "Let me see your POKéDEX for a\n"
+	.string "second.\p"
+	.string "I'll upgrade the NATIONAL MODE of\n"
+	.string "your POKéDEX.$"
 OlivineCity_PortInside_Text_Nationaldex2:
 	.string "{PLAYER}'s POKéDEX was upgraded\n"
 	.string "with the NATIONAL MODE!$"
+OlivineCity_PortInside_Text_NationalModeUpgraded:
+	.string "{PLAYER}'s NATIONAL MODE now has\n"
+	.string "a page for every POKéMON!$"
 OlivineCity_PortInside_Text_Nationaldex3:
 	.string "PROF.OAK: It won't be easy to\n"
 	.string "complete the NATIONAL POKéDEX...\p"

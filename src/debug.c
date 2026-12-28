@@ -1601,7 +1601,7 @@ static u32 Debug_CheckToggleFlags(u8 id)
         result = FlagGet(FLAG_SYS_POKEDEX_GET);
         break;
     case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_NATDEX:
-        result = IsNationalPokedexEnabled();
+        result = HasNationalPokedexUpgrade();
         break;
     case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_POKENAV:
         result = FlagGet(FLAG_SYS_POKENAV_GET);
@@ -3108,7 +3108,7 @@ static void DebugAction_FlagsVars_SwitchDex(u8 taskId)
 
 static void DebugAction_FlagsVars_SwitchNatDex(u8 taskId)
 {
-    if (IsNationalPokedexEnabled())
+    if (HasNationalPokedexUpgrade())
     {
         DisableNationalPokedex();
         PlaySE(SE_PC_OFF);

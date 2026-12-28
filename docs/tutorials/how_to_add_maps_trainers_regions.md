@@ -166,7 +166,7 @@ uses Hoenn's for any you leave out. `src/data/admg_region_johto.h` has all of Jo
 
 | Field | What it's for |
 |---|---|
-| `.name` | The region's name in capitals, for the PokéNav's menu, the Town Map, the Pokédex's search and `{REGION}` in text |
+| `.name` | The region's name in capitals, for the PokéNav's menu, the Town Map, the Pokédex's search and the label beside its counts, and `{REGION}` in text. The label has room for 32 pixels: a longer name gets narrower letters, and what still doesn't fit is cut off |
 | `.pcOwner` | Whose PC it is: `ADMG_PC_OWNER_SOMEONE`, `ADMG_PC_OWNER_LANETTE` or `ADMG_PC_OWNER_BILL`. Without it, it's SOMEONE'S PC |
 
 **Badges.** Give the eight badges flags that follow each other, and set each one when its Gym Leader loses. Badges decide
@@ -190,7 +190,6 @@ Hoenn's should allow them too.
 |---|---|
 | `.pokedexFlag` | The flag that says the player has this Pokédex |
 | `.pokedexOrder`, `.pokedexCount` | The Pokémon in order, by National Pokédex number, and how many there are |
-| `.pokedexLabel` | The region's name as a 32x16 picture, shown beside the National Pokédex's in place of HOENN. Use colour 1 for the letters and 15 for their shadow, and leave the bottom 4 rows empty |
 
 **Map.** The PokéNav, the Town Map, Fly and the Pokédex's area page all show it. Fill in the first two fields and the Fly
 places together: without them the map has no places on it, or Fly has nowhere to go.

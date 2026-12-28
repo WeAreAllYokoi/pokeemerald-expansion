@@ -317,6 +317,7 @@ TEST("Johto's Pokédex shows in Johto once the player has it")
     EXPECT(ADMG_GetShownPokedexRegion() == NULL);
     FlagSet(FLAG_JOHTO_POKEDEX_GET);
     EXPECT(ADMG_GetShownPokedexRegion() == &gADMG_Regions[ADMG_REGION_SLOT_JOHTO]);
+    EXPECT(ADMG_GetShownPokedexName() == gADMG_Regions[ADMG_REGION_SLOT_JOHTO].name);
     EXPECT_EQ(SpeciesToRegionalPokedexNum(SPECIES_CHIKORITA), 1);
     EXPECT_EQ(RegionalToNationalOrder(1), NATIONAL_DEX_CHIKORITA);
     EXPECT_EQ(RegionalToNationalOrder(ADMG_GetShownPokedexSize() + 1), NATIONAL_DEX_NONE);
@@ -490,8 +491,9 @@ TEST("A Pokémon that Johto's Pokédex leaves out has no number there")
     ADMG_InitRegionalEventData();
     PutPlayerIn(REGION_JOHTO);
     FlagSet(FLAG_JOHTO_POKEDEX_GET);
-    EXPECT_EQ(SpeciesToPokedexNum(SPECIES_CHIKORITA), 1);
-    EXPECT_EQ(SpeciesToPokedexNum(SPECIES_TORCHIC), 0xFFFF);
+    EXPECT_EQ(SpeciesToPokedexNum(SPECIES_CHIKORITA), P_NATIONAL_DEX_FROM_START ? NATIONAL_DEX_CHIKORITA : 1);
+    EXPECT_EQ(SpeciesToRegionalPokedexNum(SPECIES_TORCHIC), 0);
+    EXPECT_EQ(SpeciesToPokedexNum(SPECIES_TORCHIC), P_NATIONAL_DEX_FROM_START ? NATIONAL_DEX_TORCHIC : 0xFFFF);
 }
 
 TEST("An added region's map has every place it can be flown to")

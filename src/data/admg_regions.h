@@ -35,7 +35,6 @@ const struct ADMG_RegionContent gADMG_Regions[ADMG_REGION_SLOTS] =
         .pokedexFlag = FLAG_JOHTO_POKEDEX_GET,
         .pokedexOrder = sJohtoPokedexOrder,
         .pokedexCount = ARRAY_COUNT(sJohtoPokedexOrder),
-        .pokedexLabel = sJohtoPokedexLabel_Gfx,
         .regionMap = &sJohtoRegionMap,
         .regionMapSections = &sJohtoRegionMapSections[0][0],
         .regionMapHeader = sJohtoRegionMapHeader_Gfx,

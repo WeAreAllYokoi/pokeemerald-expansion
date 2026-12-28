@@ -85,6 +85,7 @@ void DisableNationalPokedex(void)
     gSaveBlock2Ptr->pokedex.nationalMagic = 0;
     *nationalDexVar = 0;
     FlagClear(FLAG_SYS_NATIONAL_DEX);
+    ResetPokedexScrollPositions();
 }
 
 void EnableNationalPokedex(void)
@@ -100,7 +101,22 @@ void EnableNationalPokedex(void)
     ResetPokedexScrollPositions();
 }
 
+// Whether the player may use the National Pokédex. A script that wants to know whether a professor has given the upgrade
+// asks HasNationalPokedexUpgrade instead
 bool32 IsNationalPokedexEnabled(void)
+{
+    return P_NATIONAL_DEX_FROM_START || HasNationalPokedexUpgrade();
+}
+
+// Special for scripts whose words depend on the option
+bool32 IsNationalPokedexFromStart(void)
+{
+    return P_NATIONAL_DEX_FROM_START;
+}
+
+// Whether a professor has upgraded the Pokédex, whichever region it was in. Oak's scene in Kanto goes by
+// VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, since Birch may have given the upgrade before
+bool32 HasNationalPokedexUpgrade(void)
 {
     if (gSaveBlock2Ptr->pokedex.nationalMagic == 0xDA && VarGet(VAR_NATIONAL_DEX) == 0x302 && FlagGet(FLAG_SYS_NATIONAL_DEX))
         return TRUE;
