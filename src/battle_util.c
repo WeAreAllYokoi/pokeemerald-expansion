@@ -5774,24 +5774,24 @@ enum Obedience GetAttackerObedienceForAction(void)
         return OBEYS;
     if (GetConfig(B_OBEDIENCE_MECHANICS) < GEN_8 && !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
         return OBEYS;
-    if (FlagGet(ADMG_GetLocalBadgeFlag(FLAG_BADGE08_GET))) // Rain Badge, ignore obedience altogether
+    if (ADMG_IsBadgeCounted(FLAG_BADGE08_GET)) // Rain Badge, ignore obedience altogether
         return OBEYS;
 
     obedienceLevel = 10;
 
-    if (FlagGet(ADMG_GetLocalBadgeFlag(FLAG_BADGE01_GET))) // Stone Badge
+    if (ADMG_IsBadgeCounted(FLAG_BADGE01_GET)) // Stone Badge
         obedienceLevel = 20;
-    if (FlagGet(ADMG_GetLocalBadgeFlag(FLAG_BADGE02_GET))) // Knuckle Badge
+    if (ADMG_IsBadgeCounted(FLAG_BADGE02_GET)) // Knuckle Badge
         obedienceLevel = 30;
-    if (FlagGet(ADMG_GetLocalBadgeFlag(FLAG_BADGE03_GET))) // Dynamo Badge
+    if (ADMG_IsBadgeCounted(FLAG_BADGE03_GET)) // Dynamo Badge
         obedienceLevel = 40;
-    if (FlagGet(ADMG_GetLocalBadgeFlag(FLAG_BADGE04_GET))) // Heat Badge
+    if (ADMG_IsBadgeCounted(FLAG_BADGE04_GET)) // Heat Badge
         obedienceLevel = 50;
-    if (FlagGet(ADMG_GetLocalBadgeFlag(FLAG_BADGE05_GET))) // Balance Badge
+    if (ADMG_IsBadgeCounted(FLAG_BADGE05_GET)) // Balance Badge
         obedienceLevel = 60;
-    if (FlagGet(ADMG_GetLocalBadgeFlag(FLAG_BADGE06_GET))) // Feather Badge
+    if (ADMG_IsBadgeCounted(FLAG_BADGE06_GET)) // Feather Badge
         obedienceLevel = 70;
-    if (FlagGet(ADMG_GetLocalBadgeFlag(FLAG_BADGE07_GET))) // Mind Badge
+    if (ADMG_IsBadgeCounted(FLAG_BADGE07_GET)) // Mind Badge
         obedienceLevel = 80;
 
     if (GetConfig(B_OBEDIENCE_MECHANICS) >= GEN_8
@@ -9250,7 +9250,7 @@ bool32 ShouldGetStatBadgeBoost(u16 badgeFlag, enum BattlerId battler)
             return FALSE;
         else if (IsTrainerBattle() && TRAINER_BATTLE_PARAM.opponentA == TRAINER_SECRET_BASE)
             return FALSE;
-        else if (FlagGet(ADMG_GetLocalBadgeFlag(badgeFlag)))
+        else if (ADMG_IsBadgeCounted(badgeFlag))
             return TRUE;
     }
     return FALSE;

@@ -124,6 +124,13 @@ const struct ADMG_RegionContent *ADMG_GetCurrentAddedRegion(void);
 // in Hoenn, in Kanto and in a region without badges
 u32 ADMG_GetLocalBadgeFlag(u32 flag);
 
+// Whether the player has the badge that one of Hoenn's flags stands for, by the badges that OW_BADGE_REGIONS counts. With
+// badges from several regions, the third one counts as soon as they add up to three. Other flags are read as they are.
+ADMG_NATIVE_ENTRY bool32 ADMG_IsBadgeCounted(u32 flag);
+
+// How many badges OW_BADGE_REGIONS counts, up to NUM_BADGES
+ADMG_NATIVE_ENTRY u32 ADMG_GetCountedBadges(void);
+
 // Whose storage system the PCs name where the player is (ADMG_PC_OWNER_*)
 u32 ADMG_GetPcOwner(void);
 u16 ADMG_ScriptGetPcOwner(void);

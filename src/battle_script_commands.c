@@ -3770,8 +3770,7 @@ static void Cmd_getmoneyreward(void)
         }
         else
         {
-            s32 i, count;
-            for (i = 0; i < PARTY_SIZE; i++)
+            for (u32 i = 0; i < PARTY_SIZE; i++)
             {
                 if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG) != SPECIES_NONE
                 && GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG) != SPECIES_EGG)
@@ -3780,12 +3779,7 @@ static void Cmd_getmoneyreward(void)
                         sPartyLevel = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_LEVEL);
                 }
             }
-            for (count = 0, i = 0; i < ARRAY_COUNT(gBadgeFlags); i++)
-            {
-                if (FlagGet(ADMG_GetLocalBadgeFlag(gBadgeFlags[i])) == TRUE)
-                    ++count;
-            }
-            money = sWhiteOutBadgeMoney[count] * sPartyLevel;
+            money = sWhiteOutBadgeMoney[ADMG_GetCountedBadges()] * sPartyLevel;
         }
         if (!IsEnoughMoney(&gSaveBlock1Ptr->money, money))
             money = GetMoney(&gSaveBlock1Ptr->money);
@@ -5923,12 +5917,7 @@ static u32 ComputeCaptureOdds(u32 wildMonBattler, u32 playerBattler)
     if (GetSafariZoneFlag())
         odds = odds * GetSafariZoneBallMultiplier() / 100;
 
-    u8 badgeCount = 0;
-    for (u32 i = FLAG_BADGE01_GET; i < FLAG_BADGE01_GET + NUM_BADGES; i++)
-    {
-        if (FlagGet(ADMG_GetLocalBadgeFlag(i)))
-            badgeCount++;
-    }
+    u32 badgeCount = ADMG_GetCountedBadges();
     if (GetConfig(B_MISSING_BADGE_CATCH_MALUS) == GEN_8 && badgeCount < NUM_BADGES && gBattleMons[playerBattler].level < battleMon->level)
         odds = odds * 410 / 4096;
     if (GetConfig(B_MISSING_BADGE_CATCH_MALUS) == GEN_9 && badgeCount < NUM_BADGES)

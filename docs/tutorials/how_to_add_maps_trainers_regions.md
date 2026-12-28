@@ -169,12 +169,14 @@ uses Hoenn's for any you leave out. `src/data/admg_region_johto.h` has all of Jo
 | `.name` | The region's name in capitals, for the PokéNav's menu, the Town Map, the Pokédex's search and `{REGION}` in text |
 | `.pcOwner` | Whose PC it is: `ADMG_PC_OWNER_SOMEONE`, `ADMG_PC_OWNER_LANETTE` or `ADMG_PC_OWNER_BILL`. Without it, it's SOMEONE'S PC |
 
-**Badges.** Give the eight badges flags that follow each other, and set each one when its Gym Leader loses. In the
-region, they decide which Pokémon obey, which moves work outside battle, how hard Pokémon are to catch and how much money
-the player loses with their last Pokémon. Level and EV caps, badge boosts and `ShopCriteriaByBadgeCount` follow them too,
-if your game uses those. Hoenn's badges do nothing there, unless you set `OW_REGION_HM_BADGES` in
-`include/config/overworld.h` so that they allow HM moves. The caps' last step still comes from Hoenn's
-`FLAG_IS_CHAMPION`.
+**Badges.** Give the eight badges flags that follow each other, and set each one when its Gym Leader loses. Badges decide
+which Pokémon obey, how hard Pokémon are to catch and how much money the player loses with their last Pokémon. Level and
+EV caps, badge boosts and `ShopCriteriaByBadgeCount` follow them too, if your game uses those. Every region's badges
+count together for all of these. If only your region's should count there, set `OW_BADGE_REGIONS` in
+`include/config/overworld.h` to `BADGE_REGIONS_LOCAL`. The caps' last step still comes from Hoenn's `FLAG_IS_CHAMPION`.
+
+Which moves work outside battle in the region depends on its own badges. Set `OW_REGION_HM_BADGES` in the same file if
+Hoenn's should allow them too.
 
 | Field | What it's for |
 |---|---|

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_feature_settings.h"
 #include "admg_region.h"
 #include "admg_region_menus.h"
 #include "admg_state.h"
@@ -263,6 +264,45 @@ TEST("Johto's badges stand for Hoenn's only in Johto")
     EXPECT_EQ(ADMG_GetLocalBadgeFlag(FLAG_BADGE01_GET), FLAG_BADGE01_GET);
     PutPlayerIn(REGION_HOENN);
     EXPECT_EQ(ADMG_GetLocalBadgeFlag(FLAG_BADGE01_GET), FLAG_BADGE01_GET);
+}
+
+TEST("Badges count together, by where the player is, or only Hoenn's")
+{
+    // A bit for each badge
+    u32 hoenn = 0, kanto = 0, johto = 0, setting = 0, map = MAP_LITTLEROOT_TOWN, region = REGION_HOENN, counted = 0, number = 0;
+
+    PARAMETRIZE { setting = BADGE_REGIONS_ALL; }
+    PARAMETRIZE { setting = BADGE_REGIONS_ALL; hoenn = 0x07; counted = 0x07; number = 3; }
+    PARAMETRIZE { setting = BADGE_REGIONS_ALL; hoenn = 0x90; counted = 0x90; number = 2; } // out of order
+    PARAMETRIZE { setting = BADGE_REGIONS_ALL; kanto = 0x0F; counted = 0x0F; number = 4; }
+    PARAMETRIZE { setting = BADGE_REGIONS_ALL; johto = 0xFF; counted = 0xFF; number = 8; }
+    PARAMETRIZE { setting = BADGE_REGIONS_ALL; hoenn = 0x03; kanto = 0x01; counted = 0x07; number = 3; }
+    PARAMETRIZE { setting = BADGE_REGIONS_ALL; hoenn = 0x80; johto = 0x01; counted = 0x83; number = 2; }
+    PARAMETRIZE { setting = BADGE_REGIONS_ALL; hoenn = 0xFF; kanto = 0xFF; johto = 0x01; map = MAP_NEW_BARK_TOWN_HNS; region = REGION_JOHTO; counted = 0xFF; number = 8; }
+    PARAMETRIZE { setting = BADGE_REGIONS_LOCAL; hoenn = 0x07; kanto = 0x01; johto = 0x03; region = REGION_HOENN; counted = 0x07; number = 3; }
+    PARAMETRIZE { setting = BADGE_REGIONS_LOCAL; hoenn = 0x07; kanto = 0x01; johto = 0x03; map = MAP_PALLET_TOWN; region = REGION_KANTO; counted = 0x01; number = 1; }
+    PARAMETRIZE { setting = BADGE_REGIONS_LOCAL; hoenn = 0x07; kanto = 0x01; johto = 0x03; map = MAP_NEW_BARK_TOWN_HNS; region = REGION_JOHTO; counted = 0x03; number = 2; }
+    // An added region's map can have Kanto's kind of layout
+    PARAMETRIZE { setting = BADGE_REGIONS_LOCAL; hoenn = 0x07; kanto = 0x01; johto = 0x03; map = MAP_PALLET_TOWN; region = REGION_JOHTO; counted = 0x03; number = 2; }
+    PARAMETRIZE { setting = BADGE_REGIONS_HOENN; hoenn = 0x07; kanto = 0x0F; map = MAP_PALLET_TOWN; region = REGION_KANTO; counted = 0x07; number = 3; }
+
+    ADMG_InitRegionalEventData();
+    TEST_STAND_ON_MAP(map);
+    PutPlayerIn(region);
+    EXPECT_EQ(GetCurrentRegion(), region);
+    TEST_FEATURE_SETTING(ADMG_SETTING_BADGE_REGIONS, setting);
+    for (u32 i = 0; i < NUM_BADGES; i++)
+    {
+        // Cleared too, because the last case's badges are still there
+        ((hoenn & (1 << i)) ? FlagSet : FlagClear)(FLAG_BADGE01_GET + i);
+        ((kanto & (1 << i)) ? FlagSet : FlagClear)(ADMG_KANTO_FLAG_BADGE01_GET + i);
+        ((johto & (1 << i)) ? FlagSet : FlagClear)(FLAG_JOHTO_BADGE01_GET + i);
+    }
+
+    for (u32 i = 0; i < NUM_BADGES; i++)
+        EXPECT_EQ(ADMG_IsBadgeCounted(FLAG_BADGE01_GET + i), (counted >> i) & 1);
+    EXPECT_EQ(ADMG_GetCountedBadges(), number);
+    EXPECT(!ADMG_IsBadgeCounted(FLAG_IS_CHAMPION));
 }
 
 TEST("Johto's Pokédex shows in Johto once the player has it")
