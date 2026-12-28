@@ -934,6 +934,23 @@ static bool32 DoOverworldMapScrollScene(u8 whichMon)
     }
 }
 
+// The dark band has room for five lines of FONT_NORMAL, or six when each is two pixels closer to the one before.
+// Text printers keep the spacing and their position in a u8, where adding -2 wraps around to two pixels less.
+s32 GetCreditsLineSpacing(const u8 *names)
+{
+    u32 i, line = 1, lastLine = 1;
+
+    for (i = 0; names[i] != EOS; i++)
+    {
+        if (names[i] == CHAR_NEWLINE)
+            line++;
+        else
+            lastLine = line;
+    }
+
+    return lastLine > 5 ? -2 : 0;
+}
+
 static s32 RollCredits(void)
 {
     u16 win0v[8];
@@ -1044,12 +1061,12 @@ static s32 RollCredits(void)
         if (gPaletteFade.active)
             return sCreditsMgr->canSpeedThrough;
         win0v[0] = sCreditsTexts[sCreditsScript[sCreditsMgr->scrcmdidx].param].unused;
-        AddTextPrinterParameterized4(sCreditsMgr->windowId, FONT_NORMAL, 2, 6, 0, 0, sTextColor_Header, -1, sCreditsTexts[sCreditsScript[sCreditsMgr->scrcmdidx].param].title);
+        AddTextPrinterParameterized4(sCreditsMgr->windowId, FONT_NORMAL, 2, 6, 0, GetCreditsLineSpacing(sCreditsTexts[sCreditsScript[sCreditsMgr->scrcmdidx].param].names), sTextColor_Header, -1, sCreditsTexts[sCreditsScript[sCreditsMgr->scrcmdidx].param].title);
         sCreditsMgr->mainseqno = CREDITSSCENE_PRINT_ADDPRINTER2;
         return sCreditsMgr->canSpeedThrough;
     case CREDITSSCENE_PRINT_ADDPRINTER2:
         win0v[0] = sCreditsTexts[sCreditsScript[sCreditsMgr->scrcmdidx].param].unused;
-        AddTextPrinterParameterized4(sCreditsMgr->windowId, FONT_NORMAL, 8, 6, 0, 0, sTextColor_Regular, -1, sCreditsTexts[sCreditsScript[sCreditsMgr->scrcmdidx].param].names);
+        AddTextPrinterParameterized4(sCreditsMgr->windowId, FONT_NORMAL, 8, 6, 0, GetCreditsLineSpacing(sCreditsTexts[sCreditsScript[sCreditsMgr->scrcmdidx].param].names), sTextColor_Regular, -1, sCreditsTexts[sCreditsScript[sCreditsMgr->scrcmdidx].param].names);
         sCreditsMgr->mainseqno = CREDITSSCENE_PRINT_DELAY;
         return sCreditsMgr->canSpeedThrough;
     case CREDITSSCENE_PRINT_DELAY:

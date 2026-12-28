@@ -48,7 +48,7 @@ void SetTextModeAndHideBgs(void);
 bool32 IsInvalidBg(u32 bg);
 int BgTileAllocOp(int bg, int offset, int count, int mode);
 int BgTileAllocOpUnchecked(int bg, int offset, int count, int mode);
-void ResetBgsAndClearDma3BusyFlags(u32 leftoverFireRedLeafGreenVariable);
+void ResetBgsAndClearDma3BusyFlags(u32 enableWindowTileAutoAlloc);
 void InitBgsFromTemplates(u32 bgMode, const struct BgTemplate *templates, u8 numTemplates);
 void InitBgFromTemplate(const struct BgTemplate *template);
 void SetBgMode(u32 bgMode);

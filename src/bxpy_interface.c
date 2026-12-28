@@ -15,6 +15,7 @@
 #include "event_data.h"
 #include "pokemon_icon.h"
 #include "scanline_effect.h"
+#include "script_pokemon_util.h"
 #include "sound.h"
 #include "item.h"
 #include "string_util.h"
@@ -261,28 +262,15 @@ static void BXPY_RemoveIndexFromSelected(u32 currentIndex)
 
 static void BXPY_ChangePosition(s32 delta)
 {
-    u32 current = BXPY_GetPosition();
-    s32 new = delta + current;
-    u32 max = (PARTY_SIZE * 2) - 1;
+    u32 columnStart = BXPY_IsCursorOnEnemy() ? PARTY_SIZE : 0;
+    u32 slot = BXPY_GetPosition() - columnStart;
 
-    if (delta == 6)
-    {
-        if (new > max)
-            new = current - 6;
-    }
-    else if (delta == -6)
-    {
-        if (new < 0)
-            new = current + 6;
-    }
+    if (delta == PARTY_SIZE || delta == -PARTY_SIZE)
+        columnStart = PARTY_SIZE - columnStart;
+    else
+        slot = (slot + PARTY_SIZE + delta) % PARTY_SIZE;
 
-    if (new < 0)
-        new = max;
-
-    if (new > max)
-        new = 0;
-
-    BXPY_SetPosition(new);
+    BXPY_SetPosition(columnStart + slot);
 }
 
 static void BXPY_SetPosition(u32 position)
@@ -1119,7 +1107,7 @@ static void SpriteCB_BXPYCursor(struct Sprite *sprite)
 
     if (BXPY_IsCursorOnEnemy())
     {
-        u32 enemyPos = position - BXPY_GetBringSize();
+        u32 enemyPos = position - PARTY_SIZE;
         sprite->y = BXPY_Y_POSITION_INITAL_ENEMY + (enemyPos * BXPY_Y_POSITION_OFFSET_ENEMY);
         sprite->x2 = (gSineTable[(u8)sprite->data[0]] / 128) + BXPY_X_POSITION_OFFSET_ENEMY;
         sprite->data[0] += 8;
@@ -2003,6 +1991,7 @@ void BXPY_InitializeAndSaveCallback(u32 bringSize, u32 pickSize, u32 battleFlags
 {
     if (BXPY_AllocateStructs())
     {
+        RestoreShortPlayerParty();
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         return;
     }

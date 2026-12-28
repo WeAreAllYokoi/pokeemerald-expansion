@@ -50,7 +50,7 @@ struct LinkPlayerObjectEvent
 struct CreditsOverworldCmd
 {
     s16 unk_0;
-    s16 unk_2;
+    s32 unk_2; // The whole MapId in a CREDITSOVWLDCMD_LOADMAP command
     s16 unk_4;
 };
 
@@ -169,6 +169,7 @@ bool32 MapHasNaturalLight(enum MapType mapType);
 bool32 CurrentMapHasShadows(void);
 void UpdateAltBgPalettes(u16 palettes);
 void UpdatePalettesWithTime(u32);
+void BlendFadedPalettesWithTime(u32 palettes);
 void CB2_Overworld(void);
 void SetMainCallback1(void (*cb)(void));
 void CB2_NewGame(void);

@@ -22,5 +22,6 @@ extern bool8 gHasHallOfFameRecords;
     
 void CB2_StartCreditsSequence(void);
 void CB2_StartCreditsSequenceFrlg(void);
+s32 GetCreditsLineSpacing(const u8 *names);
 
 #endif //GUARD_CREDITS_FRLG_H

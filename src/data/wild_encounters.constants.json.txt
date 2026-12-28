@@ -25,7 +25,10 @@
 {% endif %}
 ## endfor
 
-#define NUM_HIDDEN_MONS_ENCOUNTER_SLOTS   3
+// For a wild_encounters.json without the hidden_mons field
+#ifndef NUM_HIDDEN_MONS_ENCOUNTER_SLOTS
+#define NUM_HIDDEN_MONS_ENCOUNTER_SLOTS 3
+#endif
 
 #define WILD_CHECK_REPEL    (1 << 0)
 #define WILD_CHECK_KEEN_EYE (1 << 1)

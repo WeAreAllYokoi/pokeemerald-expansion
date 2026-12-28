@@ -7,6 +7,7 @@
 #include "admg_state.h"
 #include "admg_native.h"
 #include "script.h"
+#include "script_pokemon_util.h"
 #include "admg_trainer.h"
 #include "malloc.h"
 #include "apprentice.h"
@@ -1434,7 +1435,15 @@ void BoxMonToMon(const struct BoxPokemon *src, struct Pokemon *dest)
     SetMonData(dest, MON_DATA_MAIL, &value);
     value = GetBoxMonData(&dest->box, MON_DATA_HP_LOST);
     CalculateMonStats(dest);
-    value = GetMonData(dest, MON_DATA_MAX_HP) - value;
+    if (value >= dest->maxHP)
+    {
+        // Its max HP can be lower than when it was stored. The loss is kept for when it is higher again
+        dest->hp = 0;
+        SetBoxMonData(&dest->box, MON_DATA_HP_LOST, &value);
+        return;
+    }
+
+    value = dest->maxHP - value;
     SetMonData(dest, MON_DATA_HP, &value);
 }
 
@@ -3097,13 +3106,8 @@ enum TrainerClassID GetSecretBaseTrainerClass(void)
 
 bool8 IsPlayerPartyAndPokemonStorageFull(void)
 {
-    s32 i;
-
-    for (i = 0; i < PARTY_SIZE; i++)
-        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) == SPECIES_NONE)
-            return FALSE;
-
-    return IsPokemonStorageFull();
+    // Counts the Pokémon that a battle has left out of a short party, because they come back before a caught one is given
+    return CalculateWholePlayerPartyCount() >= PARTY_SIZE && IsPokemonStorageFull();
 }
 
 bool8 IsPokemonStorageFull(void)
@@ -6441,6 +6445,10 @@ enum Species SanitizeSpeciesId(enum Species species)
     {
         return SPECIES_NONE;
     }
+
+    // While the game still knows a removed mod's species, its ID is valid but its row is the same as SPECIES_NONE's
+    if (species >= FIRST_ADDED_SPECIES && !IsSpeciesEnabled(species))
+        return SPECIES_NONE;
 
     assertf(species == SPECIES_NONE || IsSpeciesEnabled(species), "disabled species: %d", species)
     {

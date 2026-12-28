@@ -13,10 +13,12 @@ ViridianCity_Mart_EventScript_HideQuestionnaire::
 	end
 
 ViridianCity_Mart_OnFrame::
-	map_script_2 VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 0, ViridianCity_Mart_EventScript_ParcelScene
+	@ Waits for the battle in Oak's lab: this scene sets the lab's variable to 5, which is past the choice of a starter
+	map_script_2 VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 4, ViridianCity_Mart_EventScript_ParcelScene
 	.2byte 0
 
 ViridianCity_Mart_EventScript_ParcelScene::
+	goto_if_ge VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 1, ViridianCity_Mart_EventScript_ParcelAlreadyGiven
 	lockall
 	textcolor NPC_TEXT_COLOR_MALE
 	applymovement LOCALID_VIRIDIAN_MART_CLERK, Common_Movement_WalkInPlaceFasterDown
@@ -31,6 +33,11 @@ ViridianCity_Mart_EventScript_ParcelScene::
 	giveitem_msg ViridianCity_Mart_Text_ReceivedOaksParcelFromClerk, ITEM_OAKS_PARCEL, 1, MUS_RG_OBTAIN_KEY_ITEM
 	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 5
 	releaseall
+	end
+
+@ Older saves can have the parcel from before the lab. Without the setvar this would run again every frame
+ViridianCity_Mart_EventScript_ParcelAlreadyGiven::
+	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 5
 	end
 
 ViridianCity_Mart_Movement_ApproachCounter::

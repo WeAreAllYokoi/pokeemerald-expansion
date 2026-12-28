@@ -1,22 +1,17 @@
-CC ?= gcc
-.PHONY: all clean
+# `make` builds admgsym, and `make clean` removes it
 
-SRCS = admgsym.c miniz.c
+tool := admgsym$(if $(filter Windows_NT,$(OS)),.exe)
 
-# miniz's zlib-style compression and CRC-32 only: no ZIP archives, file times or stdio.
-CFLAGS += -O2 -DMINIZ_NO_ARCHIVE_APIS -DMINIZ_NO_TIME -DMINIZ_NO_STDIO -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES
+# Prints nothing when the tool is already built
+build: $(tool)
+	@true
 
-ifeq ($(OS),Windows_NT)
-EXE := .exe
-else
-EXE :=
-endif
+# admgsym uses miniz for compression and CRC-32 only, so the rest of miniz is left out
+miniz_options := $(addprefix -DMINIZ_NO_,ARCHIVE_APIS TIME STDIO ZLIB_COMPATIBLE_NAMES)
 
-all: admgsym$(EXE)
-	@:
+$(tool): admgsym.c miniz.c miniz.h elf.h
+	$(CC) $(CFLAGS) -O2 $(miniz_options) $(filter %.c,$^) -o $@ $(LDFLAGS)
 
-admgsym$(EXE): $(SRCS) miniz.h elf.h
-	$(CC) $(CFLAGS) $(SRCS) -o $@ $(LDFLAGS)
-
+.PHONY: build clean
 clean:
-	$(RM) admgsym admgsym.exe
+	rm -f admgsym admgsym.exe

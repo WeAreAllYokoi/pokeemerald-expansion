@@ -42,7 +42,7 @@ Follow these steps to build `pokeemerald-expansion`.
 2. Download `pokeemerald-expansion` with `git`
 
     ```console
-    git clone https://github.com/rh-hideout/pokeemerald-expansion
+    git clone https://github.com/WeAreAllYokoi/pokeemerald-expansion
     ```
 3. Navigate to the newly downloaded project.
 
@@ -107,6 +107,11 @@ make debug
 ```
 
 # Choosing a branch
+
+> **In this fork,** stay on the `admg-101` branch, which `git clone` gives you. For updates, follow
+> [Keep your hack up to date](README.md#keep-your-hack-up-to-date) instead of the sections on branches, migrating and
+> updating here.
+
 **pokeemerald-expansion** has different branches that users can decide to use.
 
 ## Latest Patch

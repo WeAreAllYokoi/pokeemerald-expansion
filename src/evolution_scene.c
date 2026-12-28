@@ -3,6 +3,7 @@
 #include "malloc.h"
 #include "battle.h"
 #include "battle_message.h"
+#include "battle_setup.h"
 #include "bg.h"
 #include "data.h"
 #include "decompress.h"
@@ -22,6 +23,7 @@
 #include "pokemon.h"
 #include "pokemon_summary_screen.h"
 #include "scanline_effect.h"
+#include "script_pokemon_util.h"
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
@@ -563,7 +565,8 @@ static void CreateShedinja(enum Species preEvoSpecies, enum Species postEvoSpeci
     {
         if (evolutions[i].method == EVO_SPLIT_FROM_EVO
          && evolutions[i].param == postEvoSpecies
-         && gPartiesCount[B_TRAINER_PLAYER] < PARTY_SIZE
+         && CalculateWholePlayerPartyCount() < PARTY_SIZE
+         && !IsPartyUndoneAfterBattle()
          && DoesMonMeetAdditionalConditions(mon, evolutions[i].params, NULL, PARTY_SLOT_NONE, NULL, CHECK_EVO))
         {
             s32 j;

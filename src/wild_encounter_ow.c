@@ -543,7 +543,7 @@ static bool32 CreateEnemyPartyOWE(struct InfoOWE *info, s32 x, s32 y)
         }
         else if (ADMG_GetFeatureSetting(ADMG_SETTING_OWE_FEEBAS_SPOTS) && MetatileBehavior_IsWaterWildEncounter(metatileBehavior) && CheckFeebasAtCoords(x, y))
         {
-            CreateWildMon(gWildFeebas.species, ChooseWildMonLevel(&gWildFeebas, 0, WILD_AREA_FISHING));
+            CreateWildMon(gWildFeebas.species, ChooseWildMonLevel(&gWildFeebasInfo, 0, WILD_AREA_FISHING));
             info->category = OWE_CATEGORY_FEEBAS;
             if (ADMG_GetFeatureSetting(ADMG_SETTING_OWE_PREVENT_FEEBAS_DESPAWN))
                 info->noDespawn = TRUE;

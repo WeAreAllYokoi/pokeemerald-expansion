@@ -180,9 +180,9 @@
 #define OW_USE_FAKE_RTC                 FALSE        // When TRUE, seconds on the in-game clock will only advance once every 60 playTimeVBlanks (every 60 frames).
 #define ADMG_DEFAULT_OW_ALTERED_TIME_RATIO           GEN_LATEST   // In GEN_8_PLA, the time in game moves forward 60 seconds for every second in the RTC. In GEN_9, it is 20 seconds. TIME_DEBUG is 1:1, and meant for debugging purposes. This has no effect if OW_USE_FAKE_RTC is FALSE.
 #define OW_ALTERED_TIME_RATIO ADMG_CONFIG_EXTRA(OW_ALTERED_TIME_RATIO)
-#define OW_TIME_OF_DAY_ENCOUNTERS       FALSE        // If TRUE, will allow the user to define and use different encounter tables based on the time of day.
+#define OW_TIME_OF_DAY_ENCOUNTERS       TRUE         // If TRUE, a map can have different encounter tables for each time of day. If FALSE, only its morning tables are used, except in a region with hasTimeEncounters.
 #define OW_TIME_OF_DAY_DISABLE_FALLBACK FALSE        // If TRUE, if the encounter table for a specific map and time is empty, the area will have no encounters instead of falling back to the vanilla map and time.
-#define OW_TIME_OF_DAY_FALLBACK         TIME_MORNING // The time of day that encounter tables fall back to. If you set OW_TIMES_OF_DAY to GEN_3, change this to TIME_DAY or you won't have any encounters!
+#define OW_TIME_OF_DAY_FALLBACK         TIME_MORNING // The time of day that encounter tables fall back to. If you set OW_TIMES_OF_DAY to GEN_3, change this to TIME_DAY or you won't have any encounters! Tables without a suffix belong to this time, and are replaced where the map also has a table for it.
 
 // Lighting
 #define ADMG_DEFAULT_OW_SHADOW_INTENSITY             4       // Ranges from 0 to 16, where 0 is fully transparent and 16 is black.
@@ -191,6 +191,12 @@
 #define OW_OBJECT_SUBPRIORITY ADMG_CONFIG_EXTRA(OW_OBJECT_SUBPRIORITY)
 #define ADMG_DEFAULT_OW_ENABLE_DNS                   TRUE    // If set to TRUE, the overworld will be tinted depending on time of day.
 #define OW_ENABLE_DNS ADMG_CONFIG_EXTRA(OW_ENABLE_DNS)
+#define ADMG_DEFAULT_OW_NIGHT_BRIGHTNESS             85      // How bright night is, in percent of TINT_NIGHT in src/overworld.c. 100 is TINT_NIGHT itself, 0 is black except for what is lit.
+#define OW_NIGHT_BRIGHTNESS ADMG_CONFIG_EXTRA(OW_NIGHT_BRIGHTNESS)
+#define ADMG_DEFAULT_OW_DROUGHT_DARK_AT_NIGHT        TRUE    // If TRUE, drought keeps the tint of the time of day. If FALSE, a map with drought looks like day at any hour.
+#define OW_DROUGHT_DARK_AT_NIGHT ADMG_CONFIG_EXTRA(OW_DROUGHT_DARK_AT_NIGHT)
+#define ADMG_DEFAULT_OW_LIGHTNING_SOFT               TRUE    // If TRUE, lightning lightens the map and keeps its colors. If FALSE, it flashes in the original game's strong contrast.
+#define OW_LIGHTNING_SOFT ADMG_CONFIG_EXTRA(OW_LIGHTNING_SOFT)
 
 // Object Event Shadows
 #define ADMG_DEFAULT_OW_OBJECT_VANILLA_SHADOWS      FALSE    // When FALSE, every object in the overworld has a shadow. WARNING: This means every object will take up two sprites instead of one. When TRUE, an object's shadow is only shown when jumping.

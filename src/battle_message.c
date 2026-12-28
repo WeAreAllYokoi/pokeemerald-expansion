@@ -2917,12 +2917,14 @@ static bool8 ADMG_BattleTextPut(u8 *dst, u32 size, u32 *length, u8 value)
     return TRUE;
 }
 
-static bool8 ADMG_BattleTextAppend(u8 *dst, u32 size, u32 *length, const u8 *src)
+// BattleStringExpandPlaceholders puts every text in through here, so that a mod that translates the game can hook it. A line
+// can break at an ordinary space, but not at a non-breaking one.
+static bool8 ADMG_BattleTextInsert(u8 *dst, u32 size, u32 *length, const u8 *src, bool32 canBreakLine)
 {
     if (src == NULL) return FALSE;
     while (*src != EOS)
     {
-        if (!ADMG_BattleTextPut(dst, size, length, *src == CHAR_SPACE ? CHAR_NBSP : *src)) return FALSE;
+        if (!ADMG_BattleTextPut(dst, size, length, *src == CHAR_SPACE && !canBreakLine ? CHAR_NBSP : *src)) return FALSE;
         src++;
     }
     return TRUE;
@@ -2955,11 +2957,8 @@ static bool8 ADMG_BattleTextBattler(u32 battler)
             toCpy = sText_FoePkmnPrefix;                                \
         else                                                            \
             toCpy = sText_WildPkmnPrefix;                               \
-        while (*toCpy != EOS)                                           \
-        {                                                               \
-            ADMG_BATTLE_TEXT_PUT(*toCpy);                                                    \
-            toCpy++;                                                    \
-        }                                                               \
+        if (!ADMG_BattleTextInsert(dst, dstSize, &dstID, toCpy, TRUE))  \
+            goto ADMG_reject;                                           \
     }                                                                   \
     GetBattlerNick(battler, text);                                      \
     toCpy = text;
@@ -2971,11 +2970,8 @@ static bool8 ADMG_BattleTextBattler(u32 battler)
             toCpy = sText_FoePkmnPrefixLower;                           \
         else                                                            \
             toCpy = sText_WildPkmnPrefixLower;                          \
-        while (*toCpy != EOS)                                           \
-        {                                                               \
-            ADMG_BATTLE_TEXT_PUT(*toCpy);                                                    \
-            toCpy++;                                                    \
-        }                                                               \
+        if (!ADMG_BattleTextInsert(dst, dstSize, &dstID, toCpy, TRUE))  \
+            goto ADMG_reject;                                           \
     }                                                                   \
     GetBattlerNick(battler, text);                                      \
     toCpy = text;
@@ -3499,7 +3495,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 break;
             case B_TXT_TRAINER1_NAME_WITH_CLASS: // trainer1 name with trainer class
                 classString = BattleStringGetOpponentClassByTrainerId(TRAINER_BATTLE_PARAM.opponentA);
-                if (!ADMG_BattleTextAppend(dst, dstSize, &dstID, classString)) goto ADMG_reject;
+                if (!ADMG_BattleTextInsert(dst, dstSize, &dstID, classString, FALSE)) goto ADMG_reject;
                 ADMG_BATTLE_TEXT_PUT(CHAR_NBSP);
                 toCpy = BattleStringGetOpponentNameByTrainerId(TRAINER_BATTLE_PARAM.opponentA, text, multiplayerId, GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT));
                 break;
@@ -3579,11 +3575,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                         toCpy = sText_FoePkmnPrefix;
                     else
                         toCpy = sText_WildPkmnPrefix;
-                    while (*toCpy != EOS)
-                    {
-                        ADMG_BATTLE_TEXT_PUT(*toCpy);
-                        toCpy++;
-                    }
+                    if (!ADMG_BattleTextInsert(dst, dstSize, &dstID, toCpy, TRUE)) goto ADMG_reject;
                 }
                 if (gBattleStruct == NULL || gBattleStruct->scriptPartyIdx >= PARTY_SIZE) goto ADMG_reject;
                 GetMonData(&GetBattlerParty(gBattleScripting.battler)[gBattleStruct->scriptPartyIdx], MON_DATA_NICKNAME, text);
@@ -3648,7 +3640,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 break;
             case B_TXT_TRAINER2_NAME_WITH_CLASS:
                 classString = BattleStringGetOpponentClassByTrainerId(TRAINER_BATTLE_PARAM.opponentB);
-                if (!ADMG_BattleTextAppend(dst, dstSize, &dstID, classString)) goto ADMG_reject;
+                if (!ADMG_BattleTextInsert(dst, dstSize, &dstID, classString, FALSE)) goto ADMG_reject;
                 ADMG_BATTLE_TEXT_PUT(CHAR_NBSP);
                 toCpy = BattleStringGetOpponentNameByTrainerId(TRAINER_BATTLE_PARAM.opponentB, text, multiplayerId, GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT));
                 break;
@@ -3698,7 +3690,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 break;
             case B_TXT_PARTNER_NAME_WITH_CLASS:
                 classString = ADMG_BATTLE_CLASS_NAME(GetPartnerClass(gPartnerTrainerId));
-                if (!ADMG_BattleTextAppend(dst, dstSize, &dstID, classString)) goto ADMG_reject;
+                if (!ADMG_BattleTextInsert(dst, dstSize, &dstID, classString, FALSE)) goto ADMG_reject;
                 ADMG_BATTLE_TEXT_PUT(CHAR_NBSP);
                 toCpy = BattleStringGetPlayerName(text, GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT));
                 break;
@@ -3762,7 +3754,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                     default:
                         break;
                     }
-                    if (!ADMG_BattleTextAppend(dst, dstSize, &dstID, classString)) goto ADMG_reject;
+                    if (!ADMG_BattleTextInsert(dst, dstSize, &dstID, classString, FALSE)) goto ADMG_reject;
                     ADMG_BATTLE_TEXT_PUT(CHAR_NBSP);
                     toCpy = BattleStringGetTrainerName(text, multiplayerId, gBattlerAttacker);
                 }
@@ -3830,14 +3822,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
             if (!ADMG_EndStateAccessCheck(generation)
                 || !ADMG_BattleTrainerActorsCurrent(&actors, gBattleTypeFlags, TRAINER_BATTLE_PARAM.opponentA,
                     TRAINER_BATTLE_PARAM.opponentB, gPartnerTrainerId)) goto ADMG_reject;
-            if (toCpy != NULL)
-            {
-                while (*toCpy != EOS)
-                {
-                    ADMG_BATTLE_TEXT_PUT(*toCpy == CHAR_SPACE ? CHAR_NBSP : *toCpy);
-                    toCpy++;
-                }
-            }
+            if (toCpy != NULL && !ADMG_BattleTextInsert(dst, dstSize, &dstID, toCpy, FALSE)) goto ADMG_reject;
 
             if (*src == B_TXT_TRAINER1_LOSE_TEXT || *src == B_TXT_TRAINER2_LOSE_TEXT
                 || *src == B_TXT_TRAINER1_WIN_TEXT || *src == B_TXT_TRAINER2_WIN_TEXT)

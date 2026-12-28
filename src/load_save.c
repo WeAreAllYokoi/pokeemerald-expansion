@@ -170,6 +170,9 @@ void ClearContinueGameWarpStatus2(void)
 void SavePlayerParty(void)
 {
     int i;
+
+    // Saving a short party would lose the Pokémon left out of it
+    RestoreShortPlayerParty();
     *GetSavedPlayerPartyCount() = gPartiesCount[B_TRAINER_PLAYER];
 
     for (i = 0; i < PARTY_SIZE; i++)
@@ -194,6 +197,7 @@ void LoadPlayerParty(void)
         data = gParties[B_TRAINER_PLAYER][i].status;
         SetBoxMonData(&gParties[B_TRAINER_PLAYER][i].box, MON_DATA_STATUS, &data);
     }
+    ForgetShortPlayerParty();
 }
 
 void SaveObjectEvents(void)
@@ -243,7 +247,7 @@ void LoadObjectEvents(void)
 
 void CopyPartyAndObjectsToSave(void)
 {
-    SavePlayerParty();
+    SaveWholePlayerParty();
     SaveObjectEvents();
 }
 

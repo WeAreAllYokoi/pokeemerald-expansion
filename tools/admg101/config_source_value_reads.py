@@ -42,8 +42,8 @@ SOURCE_VALUE_READS = {
     ('src/berry.c', 'OW_BERRY_COLORS'): 'default field; the colour accessor reads colorXY/colorORAS',
     ('src/data/items.h', 'I_VS_SEEKER_CHARGING'): "Vs. Seeker field function; GetItemFieldFunc reads the binding",
     ('src/map_name_popup.c', 'ADMG_DEFAULT_OW_POPUP_GENERATION'): 'test builds only (!TESTING is always true in the game)',
-    # The generator places the untimed JSON tables at the source fallback time; the shipped JSON has no timed tables,
-    # so its OW_TIME_OF_DAY_ENCOUNTERS filter drops nothing. The run-time fallback and policies choose among the slots.
+    # The generator places the untimed JSON tables at the source fallback time, and the timed ones at their own,
+    # whatever OW_TIME_OF_DAY_ENCOUNTERS is in the source. The run-time fallback and policies choose among the slots.
     ('tools/wild_encounters/wild_encounters_to_header.py', 'OW_TIME_OF_DAY_ENCOUNTERS'): 'encounter table placement',
     ('tools/wild_encounters/wild_encounters_to_header.py', 'OW_TIME_OF_DAY_DISABLE_FALLBACK'): 'encounter table placement',
     ('tools/wild_encounters/wild_encounters_to_header.py', 'OW_TIME_OF_DAY_FALLBACK'): 'encounter table placement',

@@ -123,9 +123,9 @@ static void BuildAreaGlowTilemap(void);
 static void SetAreaHasMon(MapId);
 static void SetSpecialMapHasMon(MapId);
 static mapsec_u16_t GetRegionMapSectionId(MapId);
-static bool8 MapHasSpecies(const struct WildEncounterTypes *, u32, enum Species);
-static bool8 MonListHasSpecies(const struct WildPokemonInfo *, enum Species, u16);
-static bool32 HeaderHasSpecies(u32 headerId, u16 headerSectionId, enum Species species);
+static bool8 MapHasSpecies(u32, u32, enum TimeOfDay, enum Species);
+static bool8 MonListHasSpecies(const struct WildPokemonInfo *, enum Species, enum WildPokemonArea);
+static bool32 HeaderHasSpecies(u32 headerId, u32 headerSectionId, enum Species species);
 static void DoAreaGlow(void);
 static void Task_ShowPokedexAreaScreen(u8 taskId);
 static void Task_UpdatePokedexAreaScreen(u8 taskId);
@@ -468,7 +468,7 @@ static mapsec_u16_t GetRegionMapSectionId(MapId mapId)
     return GetMapHeader(mapId)->regionMapSectionId;
 }
 
-static bool8 MapHasSpecies(const struct WildEncounterTypes *info, u32 headerSectionId, enum Species species)
+static bool8 MapHasSpecies(u32 headerId, u32 headerSectionId, enum TimeOfDay timeOfDay, enum Species species)
 {
     // If this is a header for Altering Cave, skip it if it's not the current Altering Cave encounter set
     if (headerSectionId == MAPSEC_ALTERING_CAVE)
@@ -478,63 +478,39 @@ static bool8 MapHasSpecies(const struct WildEncounterTypes *info, u32 headerSect
             return FALSE;
     }
 
-    if (MonListHasSpecies(info->landMonsInfo, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
+    if (MonListHasSpecies(GetWildMonInfoAtTime(headerId, timeOfDay, WILD_AREA_LAND), species, WILD_AREA_LAND))
         return TRUE;
-    if (MonListHasSpecies(info->waterMonsInfo, species, NUM_WATER_MONS_ENCOUNTER_SLOTS))
+    if (MonListHasSpecies(GetWildMonInfoAtTime(headerId, timeOfDay, WILD_AREA_WATER), species, WILD_AREA_WATER))
         return TRUE;
-// When searching the fishing encounters, this incorrectly uses the size of the land encounters.
-// As a result it's reading out of bounds of the fishing encounters tables.
-#ifdef BUGFIX
-    if (MonListHasSpecies(info->fishingMonsInfo, species, NUM_FISHING_MONS_ENCOUNTER_SLOTS))
-#else
-    if (MonListHasSpecies(info->fishingMonsInfo, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
-#endif
+    if (MonListHasSpecies(GetWildMonInfoAtTime(headerId, timeOfDay, WILD_AREA_FISHING), species, WILD_AREA_FISHING))
         return TRUE;
-    if (MonListHasSpecies(info->rockSmashMonsInfo, species, NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS))
+    if (MonListHasSpecies(GetWildMonInfoAtTime(headerId, timeOfDay, WILD_AREA_ROCKS), species, WILD_AREA_ROCKS))
         return TRUE;
     return FALSE;
 }
 
-// In a region whose wild Pokémon follow the time of day, the page shows every time's together. With
-// OW_TIME_OF_DAY_ENCOUNTERS on, it shows one time's, as it does everywhere else
-static bool32 HeaderHasSpecies(u32 headerId, u16 headerSectionId, enum Species species)
+// In a region whose wild Pokémon follow the time of day even with OW_TIME_OF_DAY_ENCOUNTERS off, the page then shows
+// every time's together. With the option on, it shows one time's, as it does everywhere else
+static bool32 HeaderHasSpecies(u32 headerId, u32 headerSectionId, enum Species species)
 {
-    const struct WildEncounterTypes *types = gWildMonHeaders[headerId].encounterTypes;
+    if (ADMG_GetFeaturePolicy(ADMG_POLICY_TIME_ENCOUNTERS)
+     || !ADMG_MapHasTimeEncounters(gWildMonHeaders[headerId].mapId))
+        return MapHasSpecies(headerId, headerSectionId, gAreaTimeOfDay, species);
 
-    if (!ADMG_MapHasTimeEncounters(gWildMonHeaders[headerId].mapId))
-        return MapHasSpecies(&types[gAreaTimeOfDay], headerSectionId, species);
-
-    if (ADMG_GetFeaturePolicy(ADMG_POLICY_TIME_ENCOUNTERS))
+    for (enum TimeOfDay time = 0; time < TIMES_OF_DAY_COUNT; time++)
     {
-        // A kind of encounter with no list for this time has the default time's, as in GetTimeOfDayForEncounters
-        const struct WildEncounterTypes *byDefault = &types[TIME_OF_DAY_DEFAULT];
-        struct WildEncounterTypes shown = types[gAreaTimeOfDay];
-
-        if (shown.landMonsInfo == NULL)
-            shown.landMonsInfo = byDefault->landMonsInfo;
-        if (shown.waterMonsInfo == NULL)
-            shown.waterMonsInfo = byDefault->waterMonsInfo;
-        if (shown.fishingMonsInfo == NULL)
-            shown.fishingMonsInfo = byDefault->fishingMonsInfo;
-        if (shown.rockSmashMonsInfo == NULL)
-            shown.rockSmashMonsInfo = byDefault->rockSmashMonsInfo;
-        return MapHasSpecies(&shown, headerSectionId, species);
-    }
-
-    for (u32 time = 0; time < TIMES_OF_DAY_COUNT; time++)
-    {
-        if (MapHasSpecies(&types[time], headerSectionId, species))
+        if (MapHasSpecies(headerId, headerSectionId, time, species))
             return TRUE;
     }
     return FALSE;
 }
 
-static bool8 MonListHasSpecies(const struct WildPokemonInfo *info, enum Species species, u16 size)
+static bool8 MonListHasSpecies(const struct WildPokemonInfo *info, enum Species species, enum WildPokemonArea area)
 {
-    u16 i;
     if (info != NULL)
     {
-        for (i = 0; i < size; i++)
+        u32 size = GetWildMonSlotCount(info, area);
+        for (u32 i = 0; i < size; i++)
         {
             if (info->wildPokemon[i].species == species)
                 return TRUE;

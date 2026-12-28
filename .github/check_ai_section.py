@@ -7,7 +7,7 @@ Reads the pull request's description from the PR_BODY environment variable.
 import os
 import re
 
-FIELDS = ("Written by", "Reviewed by", "Art, music or sound made with")
+FIELDS = ("Written by", "Reviewed by")
 
 
 def empty_fields(body: str) -> list[str]:

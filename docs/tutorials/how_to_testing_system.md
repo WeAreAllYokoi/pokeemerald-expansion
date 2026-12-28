@@ -1,5 +1,8 @@
 # How to use the Testing System
 
+> **In this fork,** `make check` and mGBA can't run the tests. Follow
+> [Running upstream's tests](../../tools/admg101/BUILDING.md#running-upstreams-tests) instead.
+
 ## Running Tests
 To run all the tests use:
 `make check -j`

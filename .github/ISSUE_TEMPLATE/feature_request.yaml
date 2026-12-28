@@ -1,11 +1,12 @@
-name: Feature request
-description: Something you'd like this fork to do.
+name: Support this
+description: Something a mod or a hack can't do yet. New content and features belong in a mod.
 labels: ["enhancement"]
 body:
   - type: textarea
     id: want
     attributes:
-      label: What you want
+      label: What your mod or hack can't do
+      description: If you want something new in the game, say what stops a mod from adding it. Not sure whether a mod can do it? Say what you're trying to do. If RHH already has it, link their change.
     validations:
       required: true
   - type: textarea

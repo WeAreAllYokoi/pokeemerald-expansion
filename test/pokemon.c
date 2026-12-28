@@ -174,6 +174,21 @@ TEST("Status1 round-trips through BoxPokemon")
     EXPECT_EQ(GetMonData(&mon2, MON_DATA_STATUS), status1);
 }
 
+TEST("A boxed Pokémon that lost its max HP or more comes out fainted and keeps the loss")
+{
+    s32 overMax;
+    struct Pokemon mon1, mon2;
+    PARAMETRIZE { overMax = -1; }
+    PARAMETRIZE { overMax = 0; }
+    PARAMETRIZE { overMax = 500; }
+    CreateRandomMonWithIVs(&mon1, SPECIES_WOBBUFFET, 100, 0);
+    u32 lost = GetMonData(&mon1, MON_DATA_MAX_HP) + overMax;
+    SetBoxMonData(&mon1.box, MON_DATA_HP_LOST, &lost);
+    BoxMonToMon(&mon1.box, &mon2);
+    EXPECT_EQ(GetMonData(&mon2, MON_DATA_HP), overMax < 0 ? 1 : 0);
+    EXPECT_EQ(GetMonData(&mon2, MON_DATA_HP_LOST), lost);
+}
+
 TEST("canhypertrain/hypertrain affect MON_DATA_HYPER_TRAINED_* and recalculate stats")
 {
     u32 atk, friendship = 0;

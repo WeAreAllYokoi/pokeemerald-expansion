@@ -8,6 +8,8 @@ what you build yours on.
 
 - **Room past 32 MiB.** Move graphics, sound, maps and Pokémon data out of the cartridge, and your hack gets 255 MiB more
   space. [How to make a hack bigger than 32 MiB](docs/tutorials/how_to_extended_rom.md) has the steps.
+- **Saves that carry over.** Players keep their progress when they install your next version, and you can add your own data to
+  the save. [How to add your own data to the native save](docs/tutorials/how_to_native_saves.md) has the steps.
 - **Options that change without a rebuild.** Upstream's settings are fixed when you compile. Here a mod, or a game server
   through its mods, can choose most of them each time the game starts.
 - **Mods in C#.** With the [Emerald Expansion SDK](https://github.com/WeAreAllYokoi/eesdk), a mod can add Pokémon, moves,
@@ -23,7 +25,7 @@ Games built from this fork run only on ADMG-101. They won't work in an emulator 
 | **You work in** | C#, with the SDK | This repository, in C, as with upstream |
 | **Good for** | Adding to the game, or running a game server | A new game with its own story, region and rules |
 | **Players get** | Your mod | A patch for their own Pokémon Emerald ROM |
-| **Runs on** | Our numbered builds, such as build 47 | ADMG-101, prepared from your hack's own symbol table |
+| **Runs on** | Our numbered builds, such as build 49 | ADMG-101, prepared from your hack's own symbol table |
 
 ## An SDK for your own hack
 
@@ -53,6 +55,15 @@ data. [Building for ADMG-101](tools/admg101/BUILDING.md) covers the rest.
 
 Already have a hack on `pokeemerald-expansion`? [The same tutorial](docs/tutorials/how_to_extended_rom.md) shows how to
 merge this fork into it.
+
+## Work with a coding agent
+
+This repository has a skill, a set of instructions that teaches coding agents to build a hack from it. Claude Code and
+Codex find it when you open your hack's folder. Describe the change you want, then play it yourself to check what the
+agent made.
+
+On Windows, with ADMG-101 installed, the agent can also run your hack in a hidden window, press buttons and take
+pictures. It uses a temporary copy, so your ADMG-101 library and saves stay as they are.
 
 ## Working examples
 
@@ -95,15 +106,15 @@ our latest changes, commit your work, then run this in your hack:
 git pull --no-rebase https://github.com/WeAreAllYokoi/pokeemerald-expansion admg-101
 ```
 
-To move to a numbered build instead, use its tag in place of `admg-101`, such as `build-47`.
+To move to a numbered build instead, use its tag in place of `admg-101`, such as `build-49`.
 
 Take RHH's updates from here, not straight from their repository. We fit each one to the options that change without a
 rebuild, and you'd have to do that work again.
 
 ## Contributing
 
-Fixes, features, documentation and art are welcome, made with AI or without. [CONTRIBUTING.md](CONTRIBUTING.md) says what
-we ask of you.
+Ask us to fix something or to support something, not to add something to the game. New Pokémon, maps, art, music and
+features belong in a mod or in your own hack. [CONTRIBUTING.md](CONTRIBUTING.md) says why, and what we ask of you.
 
 Found a problem? Report it [here](https://github.com/WeAreAllYokoi/pokeemerald-expansion/issues), not to RHH. They don't
 maintain this fork.

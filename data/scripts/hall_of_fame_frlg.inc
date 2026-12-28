@@ -1,9 +1,9 @@
+@ From 8 on in the lab's scene, Oak has given the National Pokédex. The Pokédex itself can have come from another region
 EventScript_SetDefeatedEliteFourFlagsVars::
 	clearflag FLAG_HIDE_POSTGAME_GOSSIPERS
 	call EventScript_ResetEliteFour
 	special Script_UpdateTrainerFanClubGameClear
-	specialvar VAR_RESULT, IsNationalPokedexEnabled
-	call_if_eq VAR_RESULT, FALSE, EventScript_SetReadyTryGiveNationalDexScene
+	call_if_lt VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 8, EventScript_SetReadyTryGiveNationalDexScene
 	call EventScript_ResetLegendaries
 	return
 

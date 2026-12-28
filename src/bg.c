@@ -40,9 +40,7 @@ struct BgConfig2
 static struct BgControl sGpuBgConfigs;
 static struct BgConfig2 sGpuBgConfigs2[NUM_BACKGROUNDS];
 static u32 sDmaBusyBitfield[NUM_BACKGROUNDS];
-#if IS_FRLG
-static u8 gpu_tile_allocation_map_bg[0x100];
-#endif
+static EWRAM_DATA u8 gpu_tile_allocation_map_bg[0x100] = {0};
 
 COMMON_DATA u32 gWindowTileAutoAllocEnabled = 0;
 
@@ -283,26 +281,34 @@ bool32 IsInvalidBg(u32 bg)
         return FALSE;
 }
 
+// The same as BgTileAllocOpUnchecked, but running out of tiles is a fatal error.
 int BgTileAllocOp(int bg, int offset, int count, int mode)
 {
     int result = BgTileAllocOpUnchecked(bg, offset, count, mode);
-    fatal_assertf(result > 0);
+    fatal_assertf(result >= 0);
     return result;
 }
 
-// From FRLG. Dummied out.
+// Tiles are 32 bytes here. Mode 0 finds the first run of count free tiles. It returns the run's first tile, counted
+// from the background's own tiles, or -1 when there is no such run. Mode 1 marks tiles as used and mode 2 marks them as
+// free; both return 0. Tilemaps aren't marked as used, so a run can cover a tilemap that lies among the background's
+// tiles.
 int BgTileAllocOpUnchecked(int bg, int offset, int count, int mode)
 {
-#if IS_FRLG
+    int base = GetBgControlAttribute(bg, BG_CTRL_ATTR_CHARBASEINDEX);
     int start, end;
     int blockSize;
     int blockStart;
     int i;
 
+    // A window can be removed after its background was reset. The background has no tiles to mark then.
+    if (base == 0xFF)
+        return mode == 0 ? -1 : 0;
+
     switch (mode)
     {
     case 0:
-        start = GetBgControlAttribute(bg, BG_CTRL_ATTR_CHARBASEINDEX) * (BG_CHAR_SIZE / TILE_SIZE_4BPP);
+        start = base * (BG_CHAR_SIZE / TILE_SIZE_4BPP);
         end = start + 0x400;
         if (end > 0x800)
             end = 0x800;
@@ -312,17 +318,11 @@ int BgTileAllocOpUnchecked(int bg, int offset, int count, int mode)
         {
             if (!((gpu_tile_allocation_map_bg[i / 8] >> (i % 8)) & 1))
             {
-                if (blockSize)
-                {
-                    blockSize++;
-                    if (blockSize == count)
-                        return blockStart;
-                }
-                else
-                {
+                if (blockSize == 0)
                     blockStart = offset;
-                    blockSize = 1;
-                }
+                blockSize++;
+                if (blockSize == count)
+                    return blockStart;
             }
             else
             {
@@ -331,19 +331,18 @@ int BgTileAllocOpUnchecked(int bg, int offset, int count, int mode)
         }
         return -1;
     case 1:
-        start = GetBgControlAttribute(bg, BG_CTRL_ATTR_CHARBASEINDEX) * (BG_CHAR_SIZE / TILE_SIZE_4BPP) + offset;
+        start = base * (BG_CHAR_SIZE / TILE_SIZE_4BPP) + offset;
         end = start + count;
         for (i = start; i < end; i++)
             gpu_tile_allocation_map_bg[i / 8] |= 1 << (i % 8);
         break;
     case 2:
-        start = GetBgControlAttribute(bg, BG_CTRL_ATTR_CHARBASEINDEX) * (BG_CHAR_SIZE / TILE_SIZE_4BPP) + offset;
+        start = base * (BG_CHAR_SIZE / TILE_SIZE_4BPP) + offset;
         end = start + count;
         for (i = start; i < end; i++)
             gpu_tile_allocation_map_bg[i / 8] &= ~(1 << (i % 8));
         break;
     }
-#endif
     return 0;
 }
 
@@ -359,12 +358,10 @@ void ResetBgsAndClearDma3BusyFlags(u32 enableWindowTileAutoAlloc)
 
     gWindowTileAutoAllocEnabled = enableWindowTileAutoAlloc;
 
-#if IS_FRLG
     for (i = 0; i < ARRAY_COUNT(gpu_tile_allocation_map_bg); i++)
     {
         gpu_tile_allocation_map_bg[i] = 0;
     }
-#endif
 }
 
 void InitBgsFromTemplates(u32 bgMode, const struct BgTemplate *templates, u8 numTemplates)
@@ -395,9 +392,7 @@ void InitBgsFromTemplates(u32 bgMode, const struct BgTemplate *templates, u8 num
             sGpuBgConfigs2[bg].tilemap = NULL;
             sGpuBgConfigs2[bg].bg_x = 0;
             sGpuBgConfigs2[bg].bg_y = 0;
-#if IS_FRLG
             gpu_tile_allocation_map_bg[(templates[i].charBaseIndex * (BG_CHAR_SIZE / TILE_SIZE_4BPP)) / 8] = 1;
-#endif
         }
     }
 }
@@ -423,9 +418,7 @@ void InitBgFromTemplate(const struct BgTemplate *template)
         sGpuBgConfigs2[bg].tilemap = NULL;
         sGpuBgConfigs2[bg].bg_x = 0;
         sGpuBgConfigs2[bg].bg_y = 0;
-#if IS_FRLG
         gpu_tile_allocation_map_bg[(template->charBaseIndex * (BG_CHAR_SIZE / TILE_SIZE_4BPP)) / 8] = 1;
-#endif
     }
 }
 

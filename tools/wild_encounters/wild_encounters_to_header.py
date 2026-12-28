@@ -1,5 +1,61 @@
+import io
 import json
+import math
 import re
+import sys
+
+MAX_SLOTS = 64
+CHANCE_TOTAL = 10000  # 100%, in hundredths
+RODS = ["old_rod", "good_rod", "super_rod"]
+
+
+class EncounterError(Exception):
+    pass
+
+
+def OwnChances(where, mon_type, mons):
+    """The Pokémon and chances of a table that has its own, or None for a table with the standard ones."""
+    if not any("chance" in mon or "rod" in mon for mon in mons):
+        return None
+
+    # Porymap fills short tables up with these
+    mons = [mon for mon in mons if mon["species"] != "SPECIES_NONE" or "chance" in mon]
+    if len(mons) > MAX_SLOTS:
+        raise EncounterError(f"{where} has {len(mons)} Pokémon. A list holds at most {MAX_SLOTS}.")
+
+    is_fishing = mon_type == "fishing_mons"
+    chances = []
+    for mon in mons:
+        species = mon["species"]
+        chance = mon.get("chance")
+        if species == "SPECIES_NONE":
+            raise EncounterError(f"{where}: SPECIES_NONE has a \"chance\". Give it a Pokémon, or take it out.")
+        if chance is None:
+            raise EncounterError(f"{where}: {species} has no \"chance\". When one Pokémon in a list has one, they all need one.")
+        if isinstance(chance, bool) or not isinstance(chance, (int, float)) or not math.isfinite(chance):
+            raise EncounterError(f"{where}: the chance of {species} is {json.dumps(chance)}, which isn't a number.")
+        # Porymap saves 0.05 as 0.050000000000000003
+        hundredths = round(chance * 100)
+        if abs(chance * 100 - hundredths) > 1e-6:
+            raise EncounterError(f"{where}: the chance of {species} is {chance}. Chances have at most two decimals.")
+        if hundredths < 1:
+            raise EncounterError(f"{where}: the chance of {species} is {chance}. The lowest is 0.01.")
+        if is_fishing and mon.get("rod") not in RODS:
+            raise EncounterError(f"{where}: {species} needs a \"rod\": \"old_rod\", \"good_rod\" or \"super_rod\".")
+        if not is_fishing and "rod" in mon:
+            raise EncounterError(f"{where}: {species} has a \"rod\", which only fishing_mons use.")
+        chances.append(hundredths)
+
+    slots = []
+    for rod in RODS if is_fishing else [None]:
+        part = [(mon, chance) for mon, chance in zip(mons, chances) if mon.get("rod") == rod]
+        total = sum(chance for _, chance in part)
+        if total != CHANCE_TOTAL:
+            name = f"{where}, {rod}," if rod else where
+            raise EncounterError(f"{name} has chances that add up to {total / 100:g}. They have to add up to 100.")
+        # Common to rare, which is the order a Lure expects
+        slots += sorted(part, key=lambda slot: -slot[1])
+    return slots
 
 class Config:
     def __init__(self, config_file_name, rtc_constants_file_name, encounters_json_data):
@@ -120,8 +176,10 @@ class WildEncounterAssembler:
                     macro_total_name = macro_base + group_name_mapping[-1] + "_TOTAL"
                     self.WriteLine()
     
-    def WriteMonInfos(self, name, mons, encounter_rate):
+    def WriteMonInfos(self, name, mons, encounter_rate, own_chances):
         info_name = name + "Info"
+        if own_chances:
+            mons = [mon for mon, _ in own_chances]
         self.WriteLine(f"const struct WildPokemon {name}[] =")
         self.WriteLine("{")
         for mon in mons:
@@ -132,7 +190,13 @@ class WildEncounterAssembler:
 
         self.WriteLine("};")
         self.WriteLine()
-        self.WriteLine(f"const struct WildPokemonInfo {info_name} = {{ {encounter_rate}, {name} }};")
+        fields = f".encounterRate = {encounter_rate}, .wildPokemon = {name}"
+        if own_chances:
+            chances = ", ".join(str(chance) for _, chance in own_chances)
+            self.WriteLine(f"const u16 {name}Chances[] = {{ {chances} }};")
+            self.WriteLine()
+            fields += f", .numSlots = {len(own_chances)}, .chances = {name}Chances"
+        self.WriteLine(f"const struct WildPokemonInfo {info_name} = {{ {fields} }};")
         self.WriteLine(f"ADMG_RETAIN_DATA({info_name});")
         self.WriteLine()
     
@@ -281,25 +345,32 @@ class WildEncounterAssembler:
                     mons = mons_entry["mons"]
 
                     mon_array_name = base_label + "_" + mon_type.title().replace("_", "")
-                    self.WriteMonInfos(mon_array_name, mons, encounter_rate)
+                    where = f"{map_encounters.get('map', base_label)} ({base_label}), {mon_type}"
+                    self.WriteMonInfos(mon_array_name, mons, encounter_rate, OwnChances(where, mon_type, mons))
                     headers["data"][shared_label][time][mon_type] = mon_array_name + "Info"
 
             self.WritePokemonHeaders(headers)
 
 
 def ConvertToHeaderFile(json_data):
+    config = Config('include/config/overworld.h', 'include/constants/rtc.h', json_data)
+    output = io.StringIO()
+    assembler = WildEncounterAssembler(output, json_data, config)
+    assembler.WriteHeader()
+    assembler.WriteMacros()
+    assembler.WriteEncounters()
+    # Written last, so a mistake in the tables leaves no half-made file that looks up to date
     with open('src/data/wild_encounters.h', 'w') as output_file:
-        config = Config('include/config/overworld.h', 'include/constants/rtc.h', json_data)
-        assembler = WildEncounterAssembler(output_file, json_data, config)
-        assembler.WriteHeader()
-        assembler.WriteMacros()
-        assembler.WriteEncounters()
+        output_file.write(output.getvalue())
 
 def main():
     with open('src/data/wild_encounters.json', 'r') as json_file:
         json_data = json.load(json_file)
-        ConvertToHeaderFile(json_data)
-        
+        try:
+            ConvertToHeaderFile(json_data)
+        except EncounterError as error:
+            sys.exit(f"src/data/wild_encounters.json: {error}")
+
 
 if __name__ == '__main__':
     main()

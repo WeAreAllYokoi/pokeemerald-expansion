@@ -1660,6 +1660,8 @@ static void Task_StartActivity(u8 taskId)
     case ACTIVITY_ACCEPT | IN_UNION_ROOM:
         CleanupOverworldWindowsAndTilemaps();
         gMain.savedCallback = CB2_UnionRoomBattle;
+        // The battle saves the party after the choice, and bringing a short one back then would clear the choice
+        RestoreShortPlayerParty();
         InitChoosePartyForBattle(3);
         break;
     case ACTIVITY_BATTLE_SINGLE:

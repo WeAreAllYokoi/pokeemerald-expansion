@@ -1772,6 +1772,23 @@ const struct BlendSettings gTimeOfDayBlend[] =
 
 #define MORNING_HOUR_MIDDLE (MORNING_HOUR_BEGIN + ((MORNING_HOUR_END - MORNING_HOUR_BEGIN) / 2))
 
+// The night's tint at the brightness OW_NIGHT_BRIGHTNESS asks for.
+// A night that blends toward a color instead has 5 bits per channel, and stays as it is.
+static struct BlendSettings GetNightBlend(void)
+{
+    struct BlendSettings blend = gTimeOfDayBlend[TIME_NIGHT];
+    u32 brightness = OW_NIGHT_BRIGHTNESS;
+    u32 color = blend.blendColor;
+    u32 r = (color & 0xFF) * brightness / 100;
+    u32 g = ((color >> 8) & 0xFF) * brightness / 100;
+    u32 b = ((color >> 16) & 0xFF) * brightness / 100;
+
+    if (!blend.isTint)
+        return blend;
+    blend.blendColor = r | (g << 8) | (b << 16);
+    return blend;
+}
+
 void UpdateTimeOfDay(bool32 updateBlend)
 {
     s32 hours, minutes;
@@ -1783,7 +1800,7 @@ void UpdateTimeOfDay(bool32 updateBlend)
     {
         if (updateBlend)
         {
-            gTimeBlend.startBlend = gTimeOfDayBlend[TIME_NIGHT];
+            gTimeBlend.startBlend = GetNightBlend();
             gTimeBlend.endBlend = gTimeOfDayBlend[TIME_MORNING];
             gTimeBlend.weight = TIME_BLEND_WEIGHT(MORNING_HOUR_BEGIN, MORNING_HOUR_MIDDLE);
             gTimeBlend.altWeight = (DEFAULT_WEIGHT - gTimeBlend.weight) / 2;
@@ -1817,7 +1834,7 @@ void UpdateTimeOfDay(bool32 updateBlend)
         if (updateBlend)
         {
             gTimeBlend.startBlend = gTimeOfDayBlend[TIME_EVENING];
-            gTimeBlend.endBlend = gTimeOfDayBlend[TIME_NIGHT];
+            gTimeBlend.endBlend = GetNightBlend();
             gTimeBlend.weight = TIME_BLEND_WEIGHT(NIGHT_HOUR_BEGIN, NIGHT_HOUR_BEGIN + 1);
             gTimeBlend.altWeight = gTimeBlend.weight / 2;
         }
@@ -1829,7 +1846,7 @@ void UpdateTimeOfDay(bool32 updateBlend)
         {
             gTimeBlend.weight = DEFAULT_WEIGHT;
             gTimeBlend.altWeight = 0;
-            gTimeBlend.startBlend = gTimeBlend.endBlend = gTimeOfDayBlend[TIME_NIGHT];
+            gTimeBlend.startBlend = gTimeBlend.endBlend = GetNightBlend();
         }
         gTimeOfDay = TIME_NIGHT;
     }
@@ -1893,7 +1910,7 @@ void UpdateAltBgPalettes(u16 palettes)
     }
 }
 
-void UpdatePalettesWithTime(u32 palettes)
+static void MixPalettesWithTime(u32 palettes, u16 *src)
 {
     if (!MapHasNaturalLight(gMapHeader.mapType))
         return;
@@ -1909,7 +1926,18 @@ void UpdatePalettesWithTime(u32 palettes)
     palettes &= PALETTES_MAP | PALETTES_OBJECTS; // Don't blend UI pals
     if (!palettes)
         return;
-    TimeMixPalettes(palettes, gPlttBufferUnfaded, gPlttBufferFaded, &gTimeBlend.startBlend, &gTimeBlend.endBlend, gTimeBlend.weight);
+    TimeMixPalettes(palettes, src, gPlttBufferFaded, &gTimeBlend.startBlend, &gTimeBlend.endBlend, gTimeBlend.weight);
+}
+
+void UpdatePalettesWithTime(u32 palettes)
+{
+    MixPalettesWithTime(palettes, gPlttBufferUnfaded);
+}
+
+// For palettes that already hold a weather's colors.
+void BlendFadedPalettesWithTime(u32 palettes)
+{
+    MixPalettesWithTime(palettes, gPlttBufferFaded);
 }
 
 u8 UpdateSpritePaletteWithTime(u8 paletteNum)
@@ -4021,7 +4049,7 @@ static bool32 SetUpScrollSceneForCredits(u8 *state, u8 unused)
         (*state)++;
         return FALSE;
     case 1:
-        warp.mapId = MAP_ID(sCreditsOverworld_Script[sCreditsOverworld_CmdIndex].unk_2, sCreditsOverworld_Script[sCreditsOverworld_CmdIndex].unk_4);
+        warp.mapId = sCreditsOverworld_Script[sCreditsOverworld_CmdIndex].unk_2;
         warp.warpId = -1;
         sCreditsOverworld_CmdIndex++;
         warp.x = sCreditsOverworld_Script[sCreditsOverworld_CmdIndex].unk_0;

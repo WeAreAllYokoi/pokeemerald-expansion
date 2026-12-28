@@ -182,14 +182,19 @@
 	.4byte \value
 	.endm
 
-	@ Changes the value of destination by adding value to it. Overflow is not prevented (0xFFFF + 1 = 0x0000).
+	@ Changes the value of destination by adding value to it, or subtracting it if it's negative (-0x8000 to 0x7FFF).
+	@ Variables are 32-bit: 0xFFFF + 1 = 0x10000, and 0 + -1 = 0xFFFFFFFF.
 	.macro addvar destination:req, value:req
+	.if (\value) > 0x7FFF || (\value) < -0x8000
+	.error "addvar adds a number from -0x8000 to 0x7FFF. To add more, use it twice."
+	.endif
 	.byte SCR_OP_ADDVAR
 	.2byte \destination
 	.2byte \value
 	.endm
 
-	@ Changes the value of destination by subtracting value to it. Overflow is not prevented (0x0000 - 1 = 0xFFFF).
+	@ Changes the value of destination by subtracting value from it. value can be a variable.
+	@ Variables are 32-bit: 0 - 1 = 0xFFFFFFFF.
 	.macro subvar destination:req, value:req
 	.byte SCR_OP_SUBVAR
 	.2byte \destination

@@ -1253,12 +1253,10 @@ void SetFollowerNPCSprite(u32 spriteIndex)
     }
 }
 
-static void ChooseFirstEligibleMons(void)
+static void ChooseFirstEligibleMons(u8 *slots)
 {
     u32 i;
     u32 count = 0;
-
-    ClearSelectedPartyOrder();
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
@@ -1266,7 +1264,7 @@ static void ChooseFirstEligibleMons(void)
          && GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG) == FALSE
          && GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE)
         {
-            gSelectedOrderFromParty[count] = (i + 1);
+            slots[count] = (i + 1);
             count++;
         }
 
@@ -1771,14 +1769,30 @@ void PrepareForFollowerNPCBattle(void)
     // Load the partner party if the NPC follower should participate.
     if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER) && FollowerNPCIsBattlePartner())
     {
-        if (AreMultiPartiesHalfTeams())
+        // Saving a party that a multi battle has already reduced would lose the Pokémon left out of it
+        if (!IsPartyReducedForMultiBattle())
         {
-            SavePlayerParty();
-            ChooseFirstEligibleMons();
-            ReducePlayerPartyToSelectedMons();
-            VarSet(VAR_0x8004, FRONTIER_UTIL_FUNC_SET_DATA);
-            VarSet(VAR_0x8005, FRONTIER_DATA_SELECTED_MON_ORDER);
-            CallFrontierUtilFunc();
+            RestoreChangedShortPlayerParty();
+
+            // A Sky Battle or Bring X Pick Y has saved the party too, but can leave more Pokémon in it than half a team
+            bool32 isReduced = IsPlayerPartyShort();
+
+            // An order left from an earlier choice would misplace the party after the battle
+            if (!isReduced)
+            {
+                ClearSelectedPartyOrder();
+            }
+            if (AreMultiPartiesHalfTeams())
+            {
+                u8 slots[PARTY_SIZE] = {0};
+
+                if (!isReduced)
+                {
+                    SavePlayerParty();
+                }
+                ChooseFirstEligibleMons(slots);
+                ReducePlayerPartyToSlots(slots);
+            }
         }
         gPartnerTrainerId = TRAINER_PARTNER(GetFollowerNPCData(FNPC_DATA_BATTLE_PARTNER));
         FillPartnerParty(gPartnerTrainerId);
@@ -1787,11 +1801,10 @@ void PrepareForFollowerNPCBattle(void)
 
 void RestorePartyAfterFollowerNPCBattle(void)
 {
-    if (!IsPlayerMultiPartyFullTeam())
+    // A caught Pokémon has already brought the whole party back
+    if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
     {
-        VarSet(VAR_0x8004, FRONTIER_UTIL_FUNC_SAVE_PARTY);
-        CallFrontierUtilFunc();
-        LoadPlayerParty();
+        RestoreShortPlayerParty();
     }
 }
 

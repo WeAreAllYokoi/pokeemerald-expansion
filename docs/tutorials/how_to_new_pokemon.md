@@ -50,6 +50,9 @@ Our plan is as simple as it is brilliant: clone Mewtwo... and make it even stron
 
 ## 1. Declare a species constant
 
+> **In this fork,** the species are a list that numbers itself (an `enum`). Add yours on the line before
+> `SPECIES_CUSTOM_END`, as `SPECIES_MEWTHREE,` with no number, and don't change `SPECIES_EGG`.
+
 Our first step towards creating a new digital lifeform is to define its own species constant.
 
 Edit [include/constants/species.h](https://github.com/rh-hideout/pokeemerald-expansion/blob/master/include/constants/species.h):

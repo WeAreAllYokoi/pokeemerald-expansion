@@ -64,6 +64,7 @@ enum EncounterType
 #define OWNED_ICON_TAG          0x4003
 #define HIDDEN_SEARCH_TAG       SELECTION_CURSOR_TAG
 #define HIDDEN_MON_ICON_TAG     0x4006
+#define SCROLL_ARROWS_TAG       0x4020 // and the two after it, one for each list
 #define LIT_STAR_TILE_TAG       0x4010
 #define HELD_ITEM_TAG           0xd750
 

@@ -7,6 +7,8 @@
 #include "wild_encounter_ow.h"
 
 #define HEADER_NONE 0xFFFFFFFF
+#define MAX_WILD_MON_SLOTS 64
+#define WILD_CHANCE_TOTAL 10000
 
 enum WildPokemonArea {
     WILD_AREA_LAND,
@@ -23,10 +25,14 @@ struct WildPokemon
     enum Species species;
 };
 
+// A table of its own length has numSlots and chances. In the others numSlots is 0, and the area's NUM_*_ENCOUNTER_SLOTS and
+// ENCOUNTER_CHANCE_* apply; read chances only when numSlots isn't 0.
 struct WildPokemonInfo
 {
     u8 encounterRate;
+    u8 numSlots; // at most MAX_WILD_MON_SLOTS
     const struct WildPokemon *wildPokemon;
+    const u16 *chances; // One for each slot, in hundredths of a percent. For fishing, each rod's slots follow the last one's and add up to WILD_CHANCE_TOTAL
 };
 
 struct WildEncounterTypes
@@ -50,11 +56,14 @@ extern const u8 gWildMonHeaderVersions[];
 extern const struct WildPokemonHeader gBattlePikeWildMonHeaders[];
 extern const struct WildPokemonHeader gBattlePyramidWildMonHeaders[];
 extern const struct WildPokemon gWildFeebas;
+extern const struct WildPokemonInfo gWildFeebasInfo;
 extern bool8 gIsFishingEncounter;
 extern bool8 gIsSurfingEncounter;
 extern u8 gChainFishingDexNavStreak;
 
-u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area);
+u32 GetWildMonSlotCount(const struct WildPokemonInfo *wildMonInfo, enum WildPokemonArea area);
+u32 ChooseWildMonIndex(const struct WildPokemonInfo *wildMonInfo, enum WildPokemonArea area); // Not for fishing, which needs a rod
+u8 ChooseWildMonLevel(const struct WildPokemonInfo *wildMonInfo, u8 wildMonIndex, enum WildPokemonArea area);
 bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior);
 bool8 SweetScentWildEncounter(void);
 bool8 DoesCurrentMapHaveFishingMons(void);
@@ -85,7 +94,9 @@ u32 ChooseWildMonIndex_Rocks(void);
 u32 ChooseHiddenMonIndex(void);
 bool32 MapHasNoEncounterData(void);
 enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area);
+const struct WildPokemonInfo *GetWildMonInfoAtTime(u32 headerId, enum TimeOfDay timeOfDay, enum WildPokemonArea area);
 
+u32 ChooseWildMonIndexForMatchCall(const struct WildPokemonInfo *wildMonInfo, enum WildPokemonArea area);
 u8 GetLandEncounterSlotForMatchCall(void);
 u8 GetWaterEncounterSlotForMatchCall(void);
 
