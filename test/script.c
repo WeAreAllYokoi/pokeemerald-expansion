@@ -166,3 +166,59 @@ TEST("A script goes on after it moves someone who isn't on the map")
     );
     EXPECT_EQ(VarGet(VAR_RESULT), 1);
 }
+
+TEST("A script compares all of a variable's number")
+{
+    enum { LESS, EQUAL, GREATER } expected = LESS;
+    u32 a = 0, b = 0;
+    const u8 *compareVars = OVERWORLD_SCRIPT(
+        compare_var_to_var VAR_TEMP_0, VAR_TEMP_1;
+        goto_if_lt Less;
+        goto_if_eq Equal;
+        setvar VAR_RESULT, 2;
+        end;
+      Less:
+        setvar VAR_RESULT, 0;
+        end;
+      Equal:
+        setvar VAR_RESULT, 1;
+        end;
+    );
+
+    PARAMETRIZE { a = 65535; b = 65535; expected = EQUAL; }
+    PARAMETRIZE { a = 65536; b = 0; expected = GREATER; }
+    PARAMETRIZE { a = 0; b = 65536; expected = LESS; }
+    PARAMETRIZE { a = 70000; b = 4464; expected = GREATER; } // 70000 is 4464 in 16 bits
+    PARAMETRIZE { a = 70000; b = 70000; expected = EQUAL; }
+    PARAMETRIZE { a = 65535; b = 65536; expected = LESS; }
+    PARAMETRIZE { a = -1; b = 0xFFFF; expected = EQUAL; }
+    PARAMETRIZE { a = -10; b = 0xFFFF; expected = LESS; }
+    PARAMETRIZE { a = -10; b = 0xFFF6; expected = EQUAL; }
+
+    VarSet(VAR_TEMP_0, a);
+    VarSet(VAR_TEMP_1, b);
+    RunScriptImmediately(compareVars);
+    EXPECT_EQ(VarGet(VAR_RESULT), expected);
+}
+
+TEST("A script compares all of a variable's number with a number it names")
+{
+    u32 value = 0, expected = 0;
+    const u8 *compareNumber = OVERWORLD_SCRIPT(
+        compare_var_to_value VAR_TEMP_0, 0xFFFF;
+        goto_if_eq Same;
+        setvar VAR_RESULT, FALSE;
+        end;
+      Same:
+        setvar VAR_RESULT, TRUE;
+        end;
+    );
+
+    PARAMETRIZE { value = 0xFFFF; expected = TRUE; }
+    PARAMETRIZE { value = -1; expected = TRUE; }
+    PARAMETRIZE { value = 0x1FFFF; expected = FALSE; }
+
+    VarSet(VAR_TEMP_0, value);
+    RunScriptImmediately(compareNumber);
+    EXPECT_EQ(VarGet(VAR_RESULT), expected);
+}
