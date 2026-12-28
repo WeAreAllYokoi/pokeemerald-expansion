@@ -84,16 +84,10 @@ static bool8 BXPY_ShouldHealBeforeBattle(void)
     return (mode == BXPY_HEAL_BEFORE_BATTLE || mode == BXPY_HEAL_ALWAYS);
 }
 
-// Without this, the rules would be checked on a party that a Sky Battle that never started left short
-static void BXPY_EndUnfoughtSkyBattle(void)
-{
-    RestoreShortPlayerParty();
-    FlagClear(ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_SKY_BATTLE));
-}
-
 void BXPY_TryHealBeforeBattle(void)
 {
-    BXPY_EndUnfoughtSkyBattle();
+    // The rules would be checked on the short party otherwise
+    EndUnfoughtSkyBattle();
     if (BXPY_ShouldHealBeforeBattle())
         HealPlayerParty();
 }
@@ -377,7 +371,7 @@ static void BXPY_PrepareParty(bool32 isFirstTime)
     if (isFirstTime)
     {
         // A mod can start here, without BXPY_TryHealBeforeBattle
-        BXPY_EndUnfoughtSkyBattle();
+        EndUnfoughtSkyBattle();
         SavePlayerParty();
         ClearSelectedPartyOrder();
         BXPY_DeleteNonAliveMons();

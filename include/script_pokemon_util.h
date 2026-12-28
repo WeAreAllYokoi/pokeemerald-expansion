@@ -13,6 +13,7 @@ bool32 IsPlayerPartyShort(void);
 u32 CalculateWholePlayerPartyCount(void);
 void ForgetShortPlayerParty(void);
 void RestoreShortPlayerParty(void);
+void EndUnfoughtSkyBattle(void);
 void RestoreChangedShortPlayerParty(void);
 void PrepareShortPlayerPartyForBattle(void);
 void SaveWholePlayerParty(void);

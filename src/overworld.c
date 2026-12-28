@@ -411,6 +411,7 @@ void DoWhiteOut(void)
         RunScriptImmediately(EventScript_ResetEliteFourEnd);
     else if (!ADMG_IsInAddedRegion())
         RunScriptImmediately(EventScript_WhiteOut);
+    RestoreShortPlayerParty();
     HealPlayerParty();
     Overworld_ResetStateAfterWhiteOut();
     SetWarpDestinationToLastHealLocation();
