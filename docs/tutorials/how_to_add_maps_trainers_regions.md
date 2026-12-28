@@ -184,6 +184,16 @@ Hoenn's should allow them too.
 | `.fieldMoveBadges` | The badge from 1 to 8 that each move needs, by `enum FieldMove` |
 | `.badgeGfx`, `.badgePalette` | The badges on the Trainer Card, laid out like `graphics/trainer_card/badges.png` |
 
+In the region, the Trainer Card shows its badges in place of Hoenn's. If you bind `OW_FLAG_CLUSTER_TRAINER_CARD` to a
+flag and set it, the card has a row for each region with badges, up to three, wherever the player is. The region they're
+in always has one. With `OW_MENU_REGIONS` on `MENU_REGIONS_HOENN`, the card leaves your region's badges out.
+
+Two functions in `src/admg_trainer_card.c` decide what the card shows. `ADMG_TrainerCardHomeRegion` says whose badges come
+first: `ADMG_TRAINER_CARD_REGION_ADDED(slot)` for your region, with its slot in `gADMG_Regions`.
+`ADMG_TrainerCardBadgeRegions` says which regions to show: `ADMG_TRAINER_CARD_BADGES(region)` for each, joined with `|`.
+Give your badges the 16 colours of `graphics/trainer_card/badges.png` if mods let players choose a look, because a third row
+has the first row's colours while they choose.
+
 **Pokédex.** The player sees the region's list while they're there, once a script sets its flag.
 
 | Field | What it's for |

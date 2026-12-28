@@ -1,5 +1,7 @@
 #include "global.h"
 #include "admg_feature_bindings.h"
+#include "admg_region.h"
+#include "admg_region_menus.h"
 #include "admg_retention.h"
 #include "admg_trainer_card.h"
 #include "bg.h"
@@ -19,6 +21,7 @@ EWRAM_DATA u8 gADMG_TrainerCardTilePalMap[ADMG_TRAINER_CARD_TILEMAP_SIZE] = {0};
 EWRAM_DATA u8 gADMG_TrainerCardLookPalCount = 0;
 
 static EWRAM_DATA const u16 *sActiveFrontTilemap = NULL;
+static EWRAM_DATA bool8 sFrontHasThirdRow = FALSE;
 
 NOINLINE ADMG_NATIVE_ENTRY bool32 ADMG_IsClusterTrainerCardOn(void)
 {
@@ -27,9 +30,56 @@ NOINLINE ADMG_NATIVE_ENTRY bool32 ADMG_IsClusterTrainerCardOn(void)
     return flag != 0 && FlagGet(flag);
 }
 
+NOINLINE ADMG_NATIVE_ENTRY u32 ADMG_TrainerCardRegionsWithBadges(void)
+{
+    u32 regions = ADMG_TRAINER_CARD_BADGES_BOTH;
+
+    for (u32 slot = 0; slot < ADMG_REGION_SLOTS; slot++)
+    {
+        if (gADMG_Regions[slot].region != REGION_NONE && gADMG_Regions[slot].badgeFlag != 0)
+            regions |= ADMG_TRAINER_CARD_BADGES(ADMG_TRAINER_CARD_REGION_ADDED(slot));
+    }
+    return regions;
+}
+
+u32 ADMG_ChooseTrainerCardRows(u32 regions, u32 home, u32 current, u8 *rows)
+{
+    u32 count = 0;
+    bool32 isInAddedRegion = current < ADMG_TRAINER_CARD_REGIONS_COUNT;
+
+    // One region's badges give way to those of the added region the player is in
+    if (isInAddedRegion && (regions & (regions - 1)) == 0)
+        regions = 0;
+    if (isInAddedRegion)
+        regions |= ADMG_TRAINER_CARD_BADGES(current);
+    if (home < ADMG_TRAINER_CARD_REGIONS_COUNT && regions & ADMG_TRAINER_CARD_BADGES(home))
+    {
+        rows[count++] = home;
+        regions &= ~ADMG_TRAINER_CARD_BADGES(home);
+    }
+    for (u32 region = 0; region < ADMG_TRAINER_CARD_REGIONS_COUNT && count < ADMG_TRAINER_CARD_MAX_ROWS; region++)
+    {
+        if (regions & ADMG_TRAINER_CARD_BADGES(region))
+        {
+            rows[count++] = region;
+            regions &= ~ADMG_TRAINER_CARD_BADGES(region);
+        }
+    }
+    // With more regions than rows, the one the player is in takes the last
+    if (isInAddedRegion && regions & ADMG_TRAINER_CARD_BADGES(current))
+        rows[ADMG_TRAINER_CARD_MAX_ROWS - 1] = current;
+    return count;
+}
+
+u32 ADMG_GetDefaultTrainerCardRegions(void)
+{
+    // OW_MENU_REGIONS keeps added regions off the card, as it does in the other menus
+    return ADMG_MenusShowOtherRegions() ? ADMG_TrainerCardRegionsWithBadges() : ADMG_TRAINER_CARD_BADGES_BOTH;
+}
+
 NOINLINE ADMG_NATIVE_ENTRY u32 ADMG_TrainerCardBadgeRegions(void)
 {
-    return ADMG_TRAINER_CARD_BADGES_BOTH;
+    return ADMG_GetDefaultTrainerCardRegions();
 }
 
 NOINLINE ADMG_NATIVE_ENTRY u32 ADMG_TrainerCardHomeRegion(void)
@@ -133,12 +183,13 @@ NOINLINE ADMG_NATIVE_ENTRY void ADMG_TrainerCardSetTilePaletteMap(const u8 *map)
         memcpy(gADMG_TrainerCardTilePalMap, map, sizeof(gADMG_TrainerCardTilePalMap));
 }
 
-void ADMG_TrainerCardSetActiveFrontTilemap(const u16 *tilemap)
+void ADMG_TrainerCardSetActiveFrontTilemap(const u16 *tilemap, bool32 hasThirdRow)
 {
     sActiveFrontTilemap = tilemap;
+    sFrontHasThirdRow = hasThirdRow;
 }
 
-void ADMG_TrainerCardApplyTilePalettesToBuffer(u16 *dst, const u16 *src)
+void ADMG_TrainerCardApplyTilePalettesToBuffer(u16 *dst, const u16 *src, bool32 hasThirdRow)
 {
     u32 row, col;
 
@@ -162,6 +213,10 @@ void ADMG_TrainerCardApplyTilePalettesToBuffer(u16 *dst, const u16 *src)
             }
         }
     }
+    // The third row has the second one's boxes. Without a third row these lines stay blank, because a lower card shows them
+    // below itself while it flips
+    if (hasThirdRow)
+        memcpy(&dst[32 * ADMG_TRAINER_CARD_THIRD_ROW_Y], &dst[32 * 16], 2 * 32 * sizeof(*dst));
 }
 
 NOINLINE ADMG_NATIVE_ENTRY void ADMG_TrainerCardApplyTilePalettes(void)
@@ -171,7 +226,7 @@ NOINLINE ADMG_NATIVE_ENTRY void ADMG_TrainerCardApplyTilePalettes(void)
     if (dst == NULL || sActiveFrontTilemap == NULL)
         return;
 
-    ADMG_TrainerCardApplyTilePalettesToBuffer(dst, sActiveFrontTilemap);
+    ADMG_TrainerCardApplyTilePalettesToBuffer(dst, sActiveFrontTilemap, sFrontHasThirdRow);
     CopyBgTilemapBufferToVram(0);
 }
 
@@ -187,6 +242,7 @@ ADMG_RETAIN_DATA(gADMG_TrainerCardTilePalMap);
 ADMG_RETAIN_DATA(gADMG_TrainerCardLookPalCount);
 
 ADMG_RETAIN_FUNCTION(ADMG_IsClusterTrainerCardOn);
+ADMG_RETAIN_FUNCTION(ADMG_TrainerCardRegionsWithBadges);
 ADMG_RETAIN_FUNCTION(ADMG_TrainerCardBadgeRegions);
 ADMG_RETAIN_FUNCTION(ADMG_TrainerCardHomeRegion);
 ADMG_RETAIN_FUNCTION(ADMG_TrainerCardAfterPalettes);

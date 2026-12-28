@@ -334,6 +334,6 @@
 #define OW_CHARACTER_CREATION ADMG_CONFIG_EXTRA(OW_CHARACTER_CREATION)
 
 // Cluster Trainer Card
-#define OW_FLAG_CLUSTER_TRAINER_CARD 0 // If bound to a set flag, the player's Emerald Trainer Card shows Hoenn's badges, Kanto's or both, and takes looks from mods. Link cards don't change.
+#define OW_FLAG_CLUSTER_TRAINER_CARD 0 // If bound to a set flag, the player's Emerald Trainer Card shows the badges of up to three regions, a row for each, and takes looks from mods. Link cards don't change.
 
 #endif // GUARD_CONFIG_OVERWORLD_H

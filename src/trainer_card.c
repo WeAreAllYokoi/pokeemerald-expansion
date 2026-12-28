@@ -4,6 +4,7 @@
 #include "admg_region_menus.h"
 #include "admg_retention.h"
 #include "admg_trainer_card.h"
+#include "regions.h"
 #include "scanline_effect.h"
 #include "palette.h"
 #include "task.h"
@@ -67,7 +68,6 @@ struct TrainerCardData
     bool8 unused_E;
     bool8 unused_F;
     bool8 hasTrades;
-    u8 badgeCount[NUM_BADGES];
     u8 easyChatProfile[TRAINER_CARD_PROFILE_LENGTH][13];
     u8 textPlayersCard[70];
     u8 textHofTime[70];
@@ -91,15 +91,17 @@ struct TrainerCardData
     u16 frontTilemap[600];
     u16 backTilemap[600];
     u16 bgTilemap[600];
-    u8 badgeTiles[0x80 * NUM_BADGES];
     u8 stickerTiles[0x200];
     u8 cardTiles[0x2300];
     u16 cardTilemapBuffer[0x1000];
     u16 bgTilemapBuffer[0x1000];
     u16 cardTop;
     u8 language;
-    u8 badgeRegions; // ADMG_TRAINER_CARD_BADGES_*, or 0 for the game's own card
+    u8 badgeRegions; // ADMG_TRAINER_CARD_BADGES, or 0 for the game's own card
     bool8 isCluster; // a badge row for each region
+    bool8 isTall; // the cluster card with a third row
+    u8 rowRegions[ADMG_TRAINER_CARD_MAX_ROWS]; // ADMG_TRAINER_CARD_REGION_* of each badge row, top to bottom
+    u8 rowsCount;
     bool8 isFlipping;
     bool8 isChooseLook;
     u8 swatchWindowId;
@@ -109,9 +111,9 @@ struct TrainerCardData
     u8 swatchColourIndex;
     u16 swatchDesignIndex;
     u16 swatchDesignScroll;
-    u8 kantoBadgeCount[NUM_BADGES];
-    const struct ADMG_RegionContent *addedRegion; // Whose badges the card shows, or NULL for Hoenn's and Kanto's
-    u8 kantoBadgeTiles[0x80 * NUM_BADGES];
+    u8 badgeCount[ADMG_TRAINER_CARD_MAX_ROWS][NUM_BADGES];
+    u8 badgeTiles[ADMG_TRAINER_CARD_MAX_ROWS][0x80 * NUM_BADGES];
+    u8 tallLines[2][DISPLAY_HEIGHT]; // For the front and the back, the tilemap's line that each line of the screen shows
 };
 
 // EWRAM
@@ -396,16 +398,100 @@ static u16 GetClusterCardVOffset(u16 line)
     return 0;
 }
 
+// The tall card has the cluster card's tilemaps, and each line of the screen shows one of their lines. That makes room for
+// a third row of badges, 2 px between the rows and the same white above the banner, and leaves out lines that only repeat
+// a stripe. The third row is in the tilemap below the screen.
+#define TALL_CARD_TEXT_SHIFT   8 // How far the text of the front is above the cluster card's
+#define TALL_CARD_TITLE_SHIFT  6 // The same for the ID on the banner
+#define TALL_CARD_BACK_SHIFT   5 // The same for the name on the back's banner
+
+struct TallCardPart
+{
+    u8 line;   // The screen's line it begins on. It ends where the next begins
+    u8 source; // The tilemap's line shown there
+};
+
+static const struct TallCardPart sTallCardFront[] =
+{
+    {0,   0},
+    {1,   6},   // border, and the white above the banner
+    {10,  16},  // banner
+    {25,  33},  // name to time, and the picture
+    {95,  104}, // band
+    {98,  112}, // first row
+    {114, 107},
+    {116, 128}, // second row
+    {132, 107},
+    {134, ADMG_TRAINER_CARD_THIRD_ROW_Y * 8},
+    {150, 105},
+    {152, 147}, // white below the band, and border
+    {159, 159},
+};
+
+// The rows of the back stay where they are, and blank lines around them make up the height
+static const struct TallCardPart sTallCardBack[] =
+{
+    {0,   0},
+    {1,   6},   // border and banner
+    {34,  139}, // below the corners of the white part
+    {39,  39},  // rows
+    {144, 136},
+    {149, 144}, // border
+    {159, 159},
+};
+
+static void SetTallCardLines(u8 *lines, const struct TallCardPart *parts, u32 count)
+{
+    u32 part = 0;
+
+    for (u32 line = 0; line < DISPLAY_HEIGHT; line++)
+    {
+        if (part + 1 < count && line == parts[part + 1].line)
+            part++;
+        lines[line] = parts[part].source + line - parts[part].line;
+    }
+}
+
+// The offset that shows the tilemap's line for a line of the screen. While the card flips, fold is the flip's own offset:
+// line 1 above the card, and lines from below the screen under it. Line 0 is shown instead, which is always blank.
+static u16 GetTallCardVOffset(u32 line, u16 fold)
+{
+    u32 source = (line + fold) & 0x1FF;
+
+    if (line >= DISPLAY_HEIGHT)
+        return 0;
+    if ((sData->isFlipping && source <= 1) || source >= DISPLAY_HEIGHT)
+        source = 0;
+    return (sData->tallLines[sData->onBack][source] - line) & 0x1FF;
+}
+
+static void SetTallCardScroll(u32 vcount)
+{
+    u32 line = (vcount + 1) & 0xFF;
+    u16 fold = sData->isFlipping ? gScanlineEffectRegBuffers[1][vcount] : 0;
+    u16 offset = GetTallCardVOffset(line, fold);
+
+    REG_BG0VOFS = offset;
+    REG_BG3VOFS = sData->isFlipping ? 0 : offset;
+}
+
 static void HblankCb_TrainerCard(void)
 {
+    u32 vcount = REG_VCOUNT & 0xFF; // Read before anything else, because the next line can begin while this runs
     u16 backup;
     u16 bgVOffset;
     u16 clusterVOffset;
 
     backup = REG_IME;
     REG_IME = 0;
-    bgVOffset = gScanlineEffectRegBuffers[1][REG_VCOUNT & 0xFF];
-    clusterVOffset = (sData->isCluster && !sData->onBack) ? GetClusterCardVOffset((REG_VCOUNT + 1) & 0xFF) : 0;
+    if (sData->isTall)
+    {
+        SetTallCardScroll(vcount);
+        REG_IME = backup;
+        return;
+    }
+    bgVOffset = gScanlineEffectRegBuffers[1][vcount];
+    clusterVOffset = (sData->isCluster && !sData->onBack) ? GetClusterCardVOffset((vcount + 1) & 0xFF) : 0;
     if (!sData->isCluster)
         REG_BG0VOFS = bgVOffset;
     else if (sData->isFlipping)
@@ -454,7 +540,7 @@ static void CloseTrainerCard(u8 taskId)
     }
     if (UseLookHooks())
     {
-        ADMG_TrainerCardSetActiveFrontTilemap(NULL);
+        ADMG_TrainerCardSetActiveFrontTilemap(NULL, FALSE);
         ADMG_TrainerCardResetLook();
     }
     SetMainCallback2(sData->callback2);
@@ -639,6 +725,39 @@ static void Task_TrainerCard(u8 taskId)
    }
 }
 
+static const struct ADMG_RegionContent *GetAddedRegionOfRow(u32 region)
+{
+    return region >= ADMG_TRAINER_CARD_REGION_ADDED(0) ? &gADMG_Regions[region - ADMG_TRAINER_CARD_REGION_ADDED(0)] : NULL;
+}
+
+static const u32 *GetBadgeGfx(u32 region)
+{
+    const struct ADMG_RegionContent *added = GetAddedRegionOfRow(region);
+
+    if (added != NULL && added->badgeGfx != NULL)
+        return added->badgeGfx;
+    return region == ADMG_TRAINER_CARD_REGION_KANTO ? sKantoTrainerCardBadges_Gfx : sHoennTrainerCardBadges_Gfx;
+}
+
+static const u16 *GetBadgePalette(u32 region)
+{
+    const struct ADMG_RegionContent *added = GetAddedRegionOfRow(region);
+
+    if (added != NULL && added->badgePalette != NULL)
+        return added->badgePalette;
+    return region == ADMG_TRAINER_CARD_REGION_KANTO ? sKantoTrainerCardBadges_Pal : sHoennTrainerCardBadges_Pal;
+}
+
+static u32 GetFirstBadgeFlag(u32 region)
+{
+    const struct ADMG_RegionContent *added = GetAddedRegionOfRow(region);
+
+    if (added != NULL)
+        return added->badgeFlag;
+    // A FireRed or LeafGreen card reads the flags of the game it's in
+    return region == ADMG_TRAINER_CARD_REGION_KANTO && sData->badgeRegions != 0 ? ADMG_KANTO_FLAG_BADGE01_GET : FLAG_BADGE01_GET;
+}
+
 static bool8 LoadCardGfx(void)
 {
     switch (sData->gfxLoadState)
@@ -676,14 +795,8 @@ static bool8 LoadCardGfx(void)
         }
         break;
     case 3:
-        if (sData->addedRegion != NULL && sData->addedRegion->badgeGfx != NULL)
-            DecompressDataWithHeaderWram(sData->addedRegion->badgeGfx, sData->badgeTiles);
-        else if (sData->cardType != CARD_TYPE_FRLG && sData->badgeRegions != ADMG_TRAINER_CARD_BADGES_KANTO)
-            DecompressDataWithHeaderWram(sHoennTrainerCardBadges_Gfx, sData->badgeTiles);
-        else
-            DecompressDataWithHeaderWram(sKantoTrainerCardBadges_Gfx, sData->badgeTiles);
-        if (sData->isCluster)
-            DecompressDataWithHeaderWram(sKantoTrainerCardBadges_Gfx, sData->kantoBadgeTiles);
+        for (u32 row = 0; row < sData->rowsCount; row++)
+            DecompressDataWithHeaderWram(GetBadgeGfx(sData->rowRegions[row]), sData->badgeTiles[row]);
         break;
     case 4:
         if (sData->cardType != CARD_TYPE_FRLG)
@@ -958,9 +1071,6 @@ static void SetDataFromTrainerCard(void)
     ADMG_REQUIRE_FLAG_RANGE(FLAG_BADGE01_GET, NUM_BADGES, 1);
     ADMG_REQUIRE_FLAG_RANGE(ADMG_KANTO_FLAG_BADGE01_GET, NUM_BADGES, 1);
 
-    u8 i;
-    u32 badgeFlag;
-
     sData->hasPokedex = FALSE;
     sData->hasHofResult = FALSE;
     sData->hasLinkResults = FALSE;
@@ -984,23 +1094,12 @@ static void SetDataFromTrainerCard(void)
     if (sData->trainerCard.battleTowerWins || sData->trainerCard.battleTowerStraightWins)
         sData->hasBattleTowerWins++;
 
-    badgeFlag = sData->badgeRegions == ADMG_TRAINER_CARD_BADGES_KANTO ? ADMG_KANTO_FLAG_BADGE01_GET : FLAG_BADGE01_GET;
-    if (sData->addedRegion != NULL)
-        badgeFlag = sData->addedRegion->badgeFlag;
-    for (i = 0; i < NUM_BADGES; badgeFlag++, i++)
+    for (u32 row = 0; row < sData->rowsCount; row++)
     {
-        if (FlagGet(badgeFlag))
-            sData->badgeCount[i]++;
-    }
+        u32 firstFlag = GetFirstBadgeFlag(sData->rowRegions[row]);
 
-    if (sData->isCluster)
-    {
-        memset(sData->kantoBadgeCount, 0, sizeof(sData->kantoBadgeCount));
-        for (i = 0, badgeFlag = ADMG_KANTO_FLAG_BADGE01_GET; badgeFlag < ADMG_KANTO_FLAG_BADGE01_GET + NUM_BADGES; badgeFlag++, i++)
-        {
-            if (FlagGet(badgeFlag))
-                sData->kantoBadgeCount[i]++;
-        }
+        for (u32 i = 0; i < NUM_BADGES; i++)
+            sData->badgeCount[row][i] = FlagGet(firstFlag + i);
     }
 }
 
@@ -1064,7 +1163,7 @@ static void InitBgsAndWindows(void)
         memcpy(templates, sTrainerCardWindowTemplates, sizeof(templates));
         if (sData->isCluster)
         {
-            templates[WIN_TRAINER_PIC].tilemapTop = 4;
+            templates[WIN_TRAINER_PIC].tilemapTop = 4; // The tall card's lines move it up with the front
             templates[WIN_TRAINER_PIC].height = 8;
         }
         if (sData->isChooseLook)
@@ -1177,6 +1276,14 @@ static void BufferTextsVarsForCardPage2(void)
     BufferBattleFacilityStats();
 }
 
+// Where a line of the front's text goes: plainY on the game's own card, clusterY on the cluster card
+static u32 GetFrontTextY(u32 plainY, u32 clusterY)
+{
+    if (sData->isTall)
+        return clusterY - TALL_CARD_TEXT_SHIFT;
+    return sData->isCluster ? clusterY : plainY;
+}
+
 static void PrintNameOnCardFront(void)
 {
     u8 buffer[32];
@@ -1187,7 +1294,7 @@ static void PrintNameOnCardFront(void)
     if (sData->cardType == CARD_TYPE_FRLG)
         AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 20, 28, sTrainerCardTextColors, TEXT_SKIP_DRAW, buffer);
     else
-        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, sData->isCluster ? 24 : 33, sTrainerCardTextColors, TEXT_SKIP_DRAW, buffer);
+        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, GetFrontTextY(33, 24), sTrainerCardTextColors, TEXT_SKIP_DRAW, buffer);
 }
 
 static void PrintIdOnCard(void)
@@ -1206,7 +1313,7 @@ static void PrintIdOnCard(void)
     else
     {
         xPos = GetStringCenterAlignXOffset(FONT_NORMAL, buffer, 96) + 120;
-        top = 9;
+        top = sData->isTall ? 9 - TALL_CARD_TITLE_SHIFT : 9;
     }
 
     AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, xPos, top, sTrainerCardTextColors, TEXT_SKIP_DRAW, buffer);
@@ -1220,7 +1327,7 @@ static void PrintMoneyOnCard(void)
     if (!sData->isHoenn)
         AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 20, 56, sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardMoney);
     else
-        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, sData->isCluster ? 48 : 57, sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardMoney);
+        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, GetFrontTextY(57, 48), sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardMoney);
 
     ConvertIntToDecimalStringN(gStringVar1, sData->trainerCard.money, STR_CONV_MODE_LEFT_ALIGN, MAX_MONEY_DIGITS);
     StringExpandPlaceholders(gStringVar4, gText_PokedollarVar1);
@@ -1232,7 +1339,7 @@ static void PrintMoneyOnCard(void)
     else
     {
         xOffset = GetStringRightAlignXOffset(FONT_NORMAL, gStringVar4, 128);
-        top = sData->isCluster ? 48 : 57;
+        top = GetFrontTextY(57, 48);
     }
     AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, xOffset, top, sTrainerCardTextColors, TEXT_SKIP_DRAW, gStringVar4);
 }
@@ -1251,7 +1358,7 @@ static void PrintPokedexOnCard(void)
         if (!sData->isHoenn)
             AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 20, 72, sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardPokedex);
         else
-            AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, sData->isCluster ? 64 : 73, sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardPokedex);
+            AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, GetFrontTextY(73, 64), sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardPokedex);
         StringCopy(ConvertIntToDecimalStringN(gStringVar4, sData->trainerCard.caughtMonsCount, STR_CONV_MODE_LEFT_ALIGN, 4), gText_EmptyString6);
         if (!sData->isHoenn)
         {
@@ -1261,7 +1368,7 @@ static void PrintPokedexOnCard(void)
         else
         {
             xOffset = GetStringRightAlignXOffset(FONT_NORMAL, gStringVar4, 128);
-            top = sData->isCluster ? 64 : 73;
+            top = GetFrontTextY(73, 64);
         }
         AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, xOffset, top, sTrainerCardTextColors, TEXT_SKIP_DRAW, gStringVar4);
     }
@@ -1279,7 +1386,7 @@ static void PrintTimeOnCard(void)
     if (!sData->isHoenn)
         AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 20, 88, sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardTime);
     else
-        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, sData->isCluster ? 80 : 89, sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardTime);
+        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 16, GetFrontTextY(89, 80), sTrainerCardTextColors, TEXT_SKIP_DRAW, gText_TrainerCardTime);
 
     if (sData->isLink)
     {
@@ -1306,7 +1413,7 @@ static void PrintTimeOnCard(void)
     else
     {
         x = 128;
-        y = sData->isCluster ? 80 : 89;
+        y = GetFrontTextY(89, 80);
     }
     totalWidth = width + 30;
     x -= totalWidth;
@@ -1351,7 +1458,7 @@ static void PrintNameOnCardBack(void)
     if (!sData->isHoenn)
         AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 136, 9, sTrainerCardTextColors, TEXT_SKIP_DRAW, sData->textPlayersCard);
     else
-        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, GetStringRightAlignXOffset(FONT_NORMAL, sData->textPlayersCard, 216), 9, sTrainerCardTextColors, TEXT_SKIP_DRAW, sData->textPlayersCard);
+        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, GetStringRightAlignXOffset(FONT_NORMAL, sData->textPlayersCard, 216), sData->isTall ? 9 - TALL_CARD_BACK_SHIFT : 9, sTrainerCardTextColors, TEXT_SKIP_DRAW, sData->textPlayersCard);
 }
 
 static const u8 sText_HofTime[] = _("{STR_VAR_1}:{STR_VAR_2}:{STR_VAR_3}");
@@ -1604,6 +1711,21 @@ static bool32 UseLookHooks(void)
     return sData != NULL && (sData->badgeRegions != 0 || sData->isChooseLook);
 }
 
+#define BADGE_ROW_TILES 32
+
+static u32 GetBadgeRowPalette(u32 row)
+{
+    static const u8 palettes[ADMG_TRAINER_CARD_MAX_ROWS] =
+    {
+        ADMG_TRAINER_CARD_PAL_FIRST_ROW, ADMG_TRAINER_CARD_PAL_SECOND_ROW, ADMG_TRAINER_CARD_PAL_THIRD_ROW,
+    };
+
+    // The look chooser's windows have the third one
+    if (sData->isChooseLook && palettes[row] == ADMG_TRAINER_CARD_PAL_SWATCH_FRAME)
+        return ADMG_TRAINER_CARD_PAL_FIRST_ROW;
+    return palettes[row];
+}
+
 static void LoadCardBasePalettes(void)
 {
     u32 basePalCount = sData->isChooseLook ? 2 : 3;
@@ -1617,10 +1739,6 @@ static void LoadCardBasePalettes(void)
             : sHoennTrainerCardPals[sData->trainerCard.stars];
 
         LoadPalette(cardPal, BG_PLTT_ID(0), basePalCount * PLTT_SIZE_4BPP);
-        LoadPalette(sData->badgeRegions == ADMG_TRAINER_CARD_BADGES_KANTO ? sKantoTrainerCardBadges_Pal : sHoennTrainerCardBadges_Pal,
-            BG_PLTT_ID(3), PLTT_SIZE_4BPP);
-        if (sData->addedRegion != NULL && sData->addedRegion->badgePalette != NULL)
-            LoadPalette(sData->addedRegion->badgePalette, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
         // A female character keeps Emerald's pink surround in both regions; the
         // Kanto start palette changes only the card body.
         if (sData->trainerCard.gender != MALE)
@@ -1629,13 +1747,13 @@ static void LoadCardBasePalettes(void)
     else
     {
         LoadPalette(sKantoTrainerCardPals[sData->trainerCard.stars], BG_PLTT_ID(0), basePalCount * PLTT_SIZE_4BPP);
-        LoadPalette(sKantoTrainerCardBadges_Pal, BG_PLTT_ID(3), PLTT_SIZE_4BPP);
         if (sData->trainerCard.gender != MALE)
             LoadPalette(sKantoTrainerCardFemaleBg_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
     }
     LoadPalette(sTrainerCardStar_Pal, BG_PLTT_ID(4), PLTT_SIZE_4BPP);
-    if (sData->isCluster)
-        LoadPalette(sKantoTrainerCardBadges_Pal, BG_PLTT_ID(ADMG_TRAINER_CARD_PAL_KANTO_BADGES), PLTT_SIZE_4BPP);
+    // From the last, because a third row that shares the first one's palette leaves it with the first one's colours
+    for (u32 row = sData->rowsCount; row-- > 0;)
+        LoadPalette(GetBadgePalette(sData->rowRegions[row]), BG_PLTT_ID(GetBadgeRowPalette(row)), PLTT_SIZE_4BPP);
     if (UseLookHooks())
         LoadPalette(sTrainerCardRedStar_Pal, BG_PLTT_ID(ADMG_TRAINER_CARD_PAL_RED_STAR), PLTT_SIZE_4BPP);
     if (sData->isChooseLook)
@@ -1647,9 +1765,8 @@ static u8 SetCardBgsAndPals(void)
     switch (sData->bgPalLoadState)
     {
     case 0:
-        LoadBgTiles(3, sData->badgeTiles, ARRAY_COUNT(sData->badgeTiles), 0);
-        if (sData->isCluster)
-            LoadBgTiles(3, sData->kantoBadgeTiles, ARRAY_COUNT(sData->kantoBadgeTiles), 32);
+        for (u32 row = 0; row < sData->rowsCount; row++)
+            LoadBgTiles(3, sData->badgeTiles[row], sizeof(sData->badgeTiles[row]), row * BADGE_ROW_TILES);
         break;
     case 1:
         LoadBgTiles(0, sData->cardTiles, 0x1800, 0);
@@ -1700,13 +1817,13 @@ static void DrawCardFrontOrBack(u16 *ptr)
 
     if (UseLookHooks() && ptr == sData->frontTilemap)
     {
-        ADMG_TrainerCardSetActiveFrontTilemap(ptr);
-        ADMG_TrainerCardApplyTilePalettesToBuffer(dst, ptr);
+        ADMG_TrainerCardSetActiveFrontTilemap(ptr, sData->isTall);
+        ADMG_TrainerCardApplyTilePalettesToBuffer(dst, ptr, sData->isTall);
     }
     else
     {
         if (UseLookHooks())
-            ADMG_TrainerCardSetActiveFrontTilemap(NULL);
+            ADMG_TrainerCardSetActiveFrontTilemap(NULL, FALSE);
         for (i = 0; i < 20; i++)
         {
             for (j = 0; j < 32; j++)
@@ -1749,18 +1866,13 @@ static void DrawStarsAndBadgesOnCard(void)
         FillBgTilemapBufferRect(3, 143, 15, starY, 1, 1, ADMG_TRAINER_CARD_PAL_RED_STAR);
     if (!sData->isLink)
     {
-        if (sData->isCluster)
-        {
-            bool32 kantoFirst = ADMG_TrainerCardHomeRegion() == ADMG_TRAINER_CARD_REGION_KANTO;
-            s16 hoennY = kantoFirst ? 16 : 14;
-            s16 kantoY = kantoFirst ? 14 : 16;
+        static const u8 rowY[ADMG_TRAINER_CARD_MAX_ROWS] = {14, 16, ADMG_TRAINER_CARD_THIRD_ROW_Y};
 
-            DrawBadgeRow(sData->badgeCount, 192, 3, hoennY);
-            DrawBadgeRow(sData->kantoBadgeCount, 224, ADMG_TRAINER_CARD_PAL_KANTO_BADGES, kantoY);
-        }
-        else
+        for (u32 row = 0; row < sData->rowsCount; row++)
         {
-            DrawBadgeRow(sData->badgeCount, 192, 3, IS_FRLG ? 16 : 15);
+            s16 y = sData->isCluster ? rowY[row] : IS_FRLG ? 16 : 15;
+
+            DrawBadgeRow(sData->badgeCount[row], 192 + row * BADGE_ROW_TILES, GetBadgeRowPalette(row), y);
         }
     }
     CopyBgTilemapBufferToVram(3);
@@ -2083,6 +2195,33 @@ void ShowTrainerCardInLink(u8 cardId, void (*callback)(void))
     SetMainCallback2(CB2_InitTrainerCard);
 }
 
+static void SetBadgeRows(void)
+{
+    u32 current = ADMG_TRAINER_CARD_REGIONS_COUNT;
+    u32 slot = sData->isLink || !ADMG_MenusShowOtherRegions() ? ADMG_REGION_SLOTS : ADMG_GetRegionSlot(GetCurrentRegion());
+
+    if (slot < ADMG_REGION_SLOTS && gADMG_Regions[slot].badgeFlag != 0)
+        current = ADMG_TRAINER_CARD_REGION_ADDED(slot);
+    if (sData->badgeRegions != 0)
+    {
+        sData->rowsCount = ADMG_ChooseTrainerCardRows(sData->badgeRegions, ADMG_TrainerCardHomeRegion(), current, sData->rowRegions);
+    }
+    else
+    {
+        sData->rowsCount = 1;
+        sData->rowRegions[0] = current < ADMG_TRAINER_CARD_REGIONS_COUNT ? current
+            : sData->cardType == CARD_TYPE_FRLG ? ADMG_TRAINER_CARD_REGION_KANTO
+            : ADMG_TRAINER_CARD_REGION_HOENN;
+    }
+    sData->isCluster = sData->rowsCount > 1;
+    sData->isTall = sData->rowsCount > 2;
+    if (sData->isTall)
+    {
+        SetTallCardLines(sData->tallLines[FALSE], sTallCardFront, ARRAY_COUNT(sTallCardFront));
+        SetTallCardLines(sData->tallLines[TRUE], sTallCardBack, ARRAY_COUNT(sTallCardBack));
+    }
+}
+
 static void InitTrainerCardData(void)
 {
     u8 i;
@@ -2096,22 +2235,18 @@ static void InitTrainerCardData(void)
     sData->badgeRegions = 0;
     if (!sData->isLink && sData->cardType != CARD_TYPE_FRLG && ADMG_IsClusterTrainerCardOn())
     {
-        sData->badgeRegions = ADMG_TrainerCardBadgeRegions() & ADMG_TRAINER_CARD_BADGES_BOTH;
+        sData->badgeRegions = ADMG_TrainerCardBadgeRegions() & ADMG_TrainerCardRegionsWithBadges();
         if (sData->badgeRegions == 0)
-            sData->badgeRegions = ADMG_TRAINER_CARD_BADGES_BOTH;
+            sData->badgeRegions = ADMG_GetDefaultTrainerCardRegions();
     }
-    // In an added region with badges of its own, the player's card shows those
-    sData->addedRegion = sData->isLink || !ADMG_MenusShowOtherRegions() ? NULL : ADMG_GetCurrentAddedRegion();
-    if (sData->addedRegion != NULL && sData->addedRegion->badgeFlag == 0)
-        sData->addedRegion = NULL;
-    sData->isCluster = sData->badgeRegions == ADMG_TRAINER_CARD_BADGES_BOTH && sData->addedRegion == NULL;
+    SetBadgeRows();
     sData->isFlipping = FALSE;
     sData->swatchWindowId = WINDOW_NONE;
     sData->yesNoWindowId = WINDOW_NONE;
     sData->swatchNeedsPreview = FALSE;
     if (UseLookHooks())
     {
-        ADMG_TrainerCardSetActiveFrontTilemap(NULL);
+        ADMG_TrainerCardSetActiveFrontTilemap(NULL, FALSE);
         ADMG_TrainerCardResetLook();
     }
     for (i = 0; i < TRAINER_CARD_PROFILE_LENGTH; i++)
