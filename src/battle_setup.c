@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_region.h"
 #include "admg_feature_bindings.h"
 #include "admg_script.h"
 #include "admg_trainer_actor.h"
@@ -949,11 +950,13 @@ void BattleSetup_StartLatiBattle(void)
 
 void BattleSetup_StartLegendaryBattle(void)
 {
+    enum Species species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
+
     LockPlayerFieldControls();
     gMain.savedCallback = CB2_EndScriptedWildBattle;
     gBattleTypeFlags = BATTLE_TYPE_LEGENDARY;
 
-    switch (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES))
+    switch (species)
     {
     case SPECIES_GROUDON:
     case SPECIES_GROUDON_PRIMAL:
@@ -976,7 +979,7 @@ void BattleSetup_StartLegendaryBattle(void)
     case SPECIES_LUGIA:
     case SPECIES_HO_OH:
     default:
-        { u64 queued = ADMG_BeginStateAccessCheck(); CreateBattleStartTask(B_TRANSITION_BLUR, MUS_RG_VS_LEGEND); if (!ADMG_EndStateAccessCheck(queued)) return; }
+        { u64 queued = ADMG_BeginStateAccessCheck(); CreateBattleStartTask(B_TRANSITION_BLUR, ADMG_GetRegionLegendarySong(species, MUS_RG_VS_LEGEND)); if (!ADMG_EndStateAccessCheck(queued)) return; }
         break;
     case SPECIES_MEW:
         { u64 queued = ADMG_BeginStateAccessCheck(); CreateBattleStartTask(B_TRANSITION_GRID_SQUARES, MUS_VS_MEW); if (!ADMG_EndStateAccessCheck(queued)) return; }

@@ -500,6 +500,18 @@ static const struct EasyChatScreenTemplate sEasyChatScreenTemplates[] = {
         .confirmText2 = gText_IsAsShownOkay,
     },
     {
+        .type = EASY_CHAT_TYPE_ODD_EGG,
+        .numColumns = 2,
+        .numRows = 2,
+        .frameId = FRAMEID_INTERVIEW,
+        .fourFooterOptions = FALSE,
+        .titleText = gText_Interview,
+        .instructionsText1 = gText_CombineFourWordsOrPhrases,
+        .instructionsText2 = gText_LetsReplyToTheInterview,
+        .confirmText1 = gText_TheAnswer,
+        .confirmText2 = gText_IsAsShownOkay,
+    },
+    {
         .type = EASY_CHAT_TYPE_BARD_SONG,
         .numColumns = 2,
         .numRows = 3,
@@ -704,6 +716,22 @@ static const u16 sBerryMasterWifePhrases[][2] = {
     [PHRASE_OVERWHELMING_LATIAS - 1] = {EC_WORD_OVERWHELMING, EC_POKEMON(LATIAS)},
     [PHRASE_COOL_LATIOS - 1]         = {EC_WORD_COOL, EC_POKEMON(LATIOS)},
     [PHRASE_SUPER_HUSTLE - 1]        = {EC_WORD_SUPER, EC_WORD_HUSTLE},
+};
+
+// The answers to the question about Johto's Odd Egg, in the order of the cases in Route34_DayCare_EventScript_Clerk
+static const u16 sOddEggAnswers[][4] =
+{
+    {EC_WORD_STATIC, EC_WORD_ELECTRIC, EC_WORD_WAAAH, EC_WORD_PLAY},          // Pichu
+    {EC_WORD_CUTE_CHARM, EC_WORD_NORMAL, EC_WORD_EEK, EC_WORD_LOOKS},         // Cleffa
+    {EC_WORD_CUTE_CHARM, EC_WORD_NORMAL, EC_WORD_LALALA, EC_WORD_SLEEP},      // Igglybuff
+    {EC_WORD_GUTS, EC_WORD_FIGHTING, EC_WORD_HIYAH, EC_WORD_TRAINS},          // Tyrogue
+    {EC_WORD_OBLIVIOUS, EC_WORD_ICE, EC_WORD_EHEHE, EC_WORD_SHOW},            // Smoochum
+    {EC_WORD_STATIC, EC_WORD_ELECTRIC, EC_WORD_OI_OI_OI, EC_WORD_STORES},     // Elekid
+    {EC_WORD_FLAME_BODY, EC_WORD_FIRE, EC_WORD_TCH, EC_WORD_ANGERS},          // Magby
+    {EC_WORD_SWIFT_SWIM, EC_WORD_WATER, EC_WORD_WAAAH, EC_WORD_SINK},         // Mantyke
+    {EC_WORD_STURDY, EC_WORD_ROCK, EC_WORD_URGH, EC_WORD_PRETEND},            // Bonsly
+    {EC_WORD_NATURAL_CURE, EC_WORD_NORMAL, EC_WORD_SIGH, EC_WORD_TRUST},      // Happiny
+    {EC_WORD_SOUNDPROOF, EC_WORD_PSYCHIC, EC_WORD_HMM, EC_WORD_WORRY},        // Mime Jr.
 };
 
 static const u16 sTriangleCursor_Pal[] = INCGFX_U16("graphics/easy_chat/triangle_cursor.png", ".gbapal");
@@ -1475,6 +1503,10 @@ void ShowEasyChatScreen(void)
         words = (u16 *)gStringVar3;
         InitializeEasyChatWordArray(words, 2);
         break;
+    case EASY_CHAT_TYPE_ODD_EGG:
+        words = (u16 *)gStringVar3;
+        InitializeEasyChatWordArray(words, ARRAY_COUNT(sOddEggAnswers[0]));
+        break;
     case EASY_CHAT_TYPE_FAN_QUESTION:
         words = gSaveBlock1Ptr->tvShows[gSpecialVar_0x8005].fanClubSpecial.words;
         words[0] = EC_EMPTY_WORD;
@@ -1950,7 +1982,10 @@ static u16 HandleEasyChatInput_ConfirmWordsYesNo(void)
         return ECFUNC_CLOSE_PROMPT;
     case 0: // Yes
         SetSpecialEasyChatResult();
-        gSpecialVar_Result = GetEasyChatCompleted();
+        if (sEasyChatScreen->type == EASY_CHAT_TYPE_ODD_EGG)
+            gSpecialVar_Result = GetOddEggAnswer(sEasyChatScreen->currentPhrase);
+        else
+            gSpecialVar_Result = GetEasyChatCompleted();
         SaveCurrentPhrase();
         return ECFUNC_EXIT;
     default:
@@ -2952,6 +2987,17 @@ static u16 DidPlayerInputABerryMasterWifePhrase(void)
             return i + 1;
     }
 
+    return 0;
+}
+
+// Which baby Pokémon the four words describe, from 1, or 0 for any others
+u16 GetOddEggAnswer(const u16 *words)
+{
+    for (u32 answer = 0; answer < ARRAY_COUNT(sOddEggAnswers); answer++)
+    {
+        if (memcmp(words, sOddEggAnswers[answer], sizeof(sOddEggAnswers[answer])) == 0)
+            return answer + 1;
+    }
     return 0;
 }
 

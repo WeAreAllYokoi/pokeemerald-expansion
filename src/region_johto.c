@@ -324,6 +324,21 @@ u16 IsCelebiLeading(void)
     return GetMonData(mon, MON_DATA_SPECIES_OR_EGG) == SPECIES_CELEBI && GetMonData(mon, MON_DATA_HP) == GetMonData(mon, MON_DATA_MAX_HP);
 }
 
+u32 GetJohtoLegendarySong(enum Species species)
+{
+    switch (species)
+    {
+    case SPECIES_HO_OH:
+        return MUS_HG_VS_HO_OH;
+    case SPECIES_LUGIA:
+        return MUS_HG_VS_LUGIA;
+    case SPECIES_CELEBI:
+        return MUS_VS_MEW;
+    default:
+        return 0;
+    }
+}
+
 // Team Rocket's song, while they hold the Radio Tower
 u32 GetJohtoStorySong(u32 mapId)
 {

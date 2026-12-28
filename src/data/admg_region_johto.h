@@ -37,7 +37,9 @@ static const u16 sJohtoSongs[ADMG_REGION_SONGS_COUNT] =
 static const u32 sJohtoBadges_Gfx[] = INCGFX_U32("graphics/regions/johto/badges.png", ".4bpp.smol");
 static const u16 sJohtoBadges_Pal[] = INCGFX_U16("graphics/regions/johto/badges.png", ".gbapal");
 
-u32 GetJohtoStorySong(u32 mapId); // In region_johto.c
+// In region_johto.c
+u32 GetJohtoStorySong(u32 mapId);
+u32 GetJohtoLegendarySong(enum Species species);
 
 // Raikou's and Entei's
 static const MapId sJohtoRoamerRoutes[][ADMG_ROAMER_ROUTE_MAPS] =

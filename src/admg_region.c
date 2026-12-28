@@ -148,6 +148,14 @@ u32 ADMG_GetRegionSong(enum ADMG_RegionSong song, u32 hoennSong)
     return region->songs[song];
 }
 
+u32 ADMG_GetRegionLegendarySong(enum Species species, u32 defaultSong)
+{
+    const struct ADMG_RegionContent *region = ADMG_GetCurrentAddedRegion();
+    u32 song = region != NULL && region->getLegendarySong != NULL ? region->getLegendarySong(species) : 0;
+
+    return song != 0 ? song : defaultSong;
+}
+
 static bool32 HasEmeraldCredits(void)
 {
     return ADMG_IsInAddedRegion() && ADMG_GetFeatureSetting(ADMG_SETTING_REGION_CREDITS) == REGION_CREDITS_EMERALD;

@@ -55,8 +55,7 @@ Route34_DayCare_EventScript_Clerk::
 	goto_if_eq VAR_RESULT, VAR_0x8004, Route34_DayCare_EventScript_ClerkPartyFull
 	msgbox Route34_DayCare_Text_ClerkQuestion, MSGBOX_DEFAULT
 	closemessage
-	setvar VAR_0x8004, EASY_CHAT_TYPE_INTERVIEW
-	setvar VAR_0x8005, 0
+	setvar VAR_0x8004, EASY_CHAT_TYPE_ODD_EGG
 	call Common_ShowEasyChatScreen
 	lock
 	faceplayer

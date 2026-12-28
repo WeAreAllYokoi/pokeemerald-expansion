@@ -49,6 +49,7 @@ const struct ADMG_RegionContent gADMG_Regions[ADMG_REGION_SLOTS] =
         .roamerRoutes = sJohtoRoamerRoutes,
         .roamerRoutesCount = ARRAY_COUNT(sJohtoRoamerRoutes),
         .getStorySong = GetJohtoStorySong,
+        .getLegendarySong = GetJohtoLegendarySong,
         .gameClearFlag = FLAG_JOHTO_IS_CHAMPION,
         .homeHealLocation = HEAL_LOCATION_NEW_BARK_TOWN_HNS,
         .creditsPages = gJohtoCreditsPages,

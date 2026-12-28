@@ -226,6 +226,12 @@ time of day at a time. To have the region follow `OW_TIME_OF_DAY_ENCOUNTERS`, so
 `include/constants/regions/johto.h`, and put the first and how many in `.firstBerryTree` and `.berryTreesCount`. Plant
 them in the region's reset script with `setberrytree`. Starting Hoenn's story over then leaves them alone.
 
+**Legendary battles.** `.getLegendarySong` is a function that gets a species and returns the song for a battle that
+`BattleSetup_StartLegendaryBattle` starts in the region, or 0 for the game's own. It's asked only about Pokémon without
+music of their own in that function, so not about Groudon, Kyogre, Rayquaza, Deoxys or Mew. Declare it above your region's
+row, such as `u32 GetSinnohLegendarySong(enum Species species);`. Johto's `GetJohtoLegendarySong` gives Ho-Oh, Lugia and
+Celebi theirs.
+
 **Music the story changes.** `.getStorySong` is a function that gets a map and returns the song it should have right now,
 or 0 for the map's own. Johto's plays Team Rocket's song in Goldenrod City while they hold the Radio Tower.
 

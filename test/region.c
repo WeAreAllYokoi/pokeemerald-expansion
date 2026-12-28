@@ -4,8 +4,10 @@
 #include "admg_state.h"
 #include "admg_trainer.h"
 #include "battle_setup.h"
+#include "battle.h"
 #include "berry.h"
 #include "data.h"
+#include "easy_chat.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_move.h"
@@ -14,9 +16,12 @@
 #include "pokemon.h"
 #include "region_map.h"
 #include "regions.h"
+#include "sound.h"
 #include "string_util.h"
+#include "task.h"
 #include "constants/berry.h"
 #include "constants/characters.h"
+#include "constants/easy_chat.h"
 #include "constants/event_objects.h"
 #include "constants/flags.h"
 #include "constants/heal_locations.h"
@@ -335,6 +340,70 @@ TEST("Team Rocket has Johto's own battle music there")
     EXPECT_EQ(ADMG_GetRegionSong(ADMG_REGION_SONG_VS_TEAM, MUS_VS_AQUA_MAGMA), MUS_HG_VS_ROCKET);
     PutPlayerIn(REGION_HOENN);
     EXPECT_EQ(ADMG_GetRegionSong(ADMG_REGION_SONG_VS_TEAM, MUS_VS_AQUA_MAGMA), MUS_VS_AQUA_MAGMA);
+}
+
+TEST("Ho-Oh, Lugia and Celebi battle to Heart & Soul's songs in Johto, and elsewhere to the game's own")
+{
+    enum Region region = REGION_NONE;
+    enum Species species = SPECIES_NONE;
+    u32 song = MUS_NONE;
+
+    PARAMETRIZE { region = REGION_JOHTO; species = SPECIES_HO_OH; song = MUS_HG_VS_HO_OH; }
+    PARAMETRIZE { region = REGION_JOHTO; species = SPECIES_LUGIA; song = MUS_HG_VS_LUGIA; }
+    PARAMETRIZE { region = REGION_JOHTO; species = SPECIES_CELEBI; song = MUS_VS_MEW; }
+    PARAMETRIZE { region = REGION_JOHTO; species = SPECIES_ZAPDOS; song = MUS_RG_VS_LEGEND; }
+    PARAMETRIZE { region = REGION_JOHTO; species = SPECIES_RAYQUAZA; song = MUS_VS_RAYQUAZA; }
+    PARAMETRIZE { region = REGION_KANTO; species = SPECIES_HO_OH; song = MUS_RG_VS_LEGEND; }
+    PARAMETRIZE { region = REGION_KANTO; species = SPECIES_LUGIA; song = MUS_RG_VS_LEGEND; }
+    PARAMETRIZE { region = REGION_HOENN; species = SPECIES_HO_OH; song = MUS_RG_VS_LEGEND; }
+    PARAMETRIZE { region = REGION_HOENN; species = SPECIES_LUGIA; song = MUS_RG_VS_LEGEND; }
+
+    ADMG_InitRegionalEventData();
+    PutPlayerIn(region);
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_WOBBUFFET, 50, 0, OTID_STRUCT_PLAYER_ID);
+    CreateMon(&gParties[B_TRAINER_OPPONENT_A][0], species, 50, 0, OTID_STRUCT_PLAYER_ID);
+    ResetMapMusic();
+    BattleSetup_StartLegendaryBattle();
+    EXPECT_EQ(GetCurrentMapMusic(), song);
+
+    ResetTasks();
+    gBattleTypeFlags = 0;
+    UnlockPlayerFieldControls();
+}
+
+TEST("The Odd Egg's question takes eleven answers, each in its own order")
+{
+    static const u16 sAnswers[][4] =
+    {
+        {EC_WORD_STATIC, EC_WORD_ELECTRIC, EC_WORD_WAAAH, EC_WORD_PLAY},
+        {EC_WORD_CUTE_CHARM, EC_WORD_NORMAL, EC_WORD_EEK, EC_WORD_LOOKS},
+        {EC_WORD_CUTE_CHARM, EC_WORD_NORMAL, EC_WORD_LALALA, EC_WORD_SLEEP},
+        {EC_WORD_GUTS, EC_WORD_FIGHTING, EC_WORD_HIYAH, EC_WORD_TRAINS},
+        {EC_WORD_OBLIVIOUS, EC_WORD_ICE, EC_WORD_EHEHE, EC_WORD_SHOW},
+        {EC_WORD_STATIC, EC_WORD_ELECTRIC, EC_WORD_OI_OI_OI, EC_WORD_STORES},
+        {EC_WORD_FLAME_BODY, EC_WORD_FIRE, EC_WORD_TCH, EC_WORD_ANGERS},
+        {EC_WORD_SWIFT_SWIM, EC_WORD_WATER, EC_WORD_WAAAH, EC_WORD_SINK},
+        {EC_WORD_STURDY, EC_WORD_ROCK, EC_WORD_URGH, EC_WORD_PRETEND},
+        {EC_WORD_NATURAL_CURE, EC_WORD_NORMAL, EC_WORD_SIGH, EC_WORD_TRUST},
+        {EC_WORD_SOUNDPROOF, EC_WORD_PSYCHIC, EC_WORD_HMM, EC_WORD_WORRY},
+    };
+    u16 words[4] = {EC_EMPTY_WORD, EC_EMPTY_WORD, EC_EMPTY_WORD, EC_EMPTY_WORD};
+
+    EXPECT_EQ(GetOddEggAnswer(words), 0);
+    for (u32 i = 0; i < ARRAY_COUNT(sAnswers); i++)
+    {
+        EXPECT_EQ(GetOddEggAnswer(sAnswers[i]), i + 1);
+        for (u32 word = 0; word < ARRAY_COUNT(words); word++)
+        {
+            memcpy(words, sAnswers[i], sizeof(words));
+            words[word] = EC_EMPTY_WORD;
+            EXPECT_EQ(GetOddEggAnswer(words), 0);
+        }
+        memcpy(words, sAnswers[i], sizeof(words));
+        words[0] = sAnswers[i][1];
+        words[1] = sAnswers[i][0];
+        EXPECT_EQ(GetOddEggAnswer(words), 0);
+    }
 }
 
 TEST("Beginning in an added region starts the clock, and beginning in Kanto doesn't")

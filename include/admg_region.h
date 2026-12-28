@@ -81,6 +81,9 @@ struct ADMG_RegionContent
     const u16 *songs; // By enum ADMG_RegionSong. 0, or NULL, is Hoenn's
     // The song the story puts on a map in place of the map's own, or 0. NULL if it never does
     u32 (*getStorySong)(u32 mapId);
+    // The song for a battle that BattleSetup_StartLegendaryBattle starts with a Pokémon it has no song for, or 0 for the
+    // game's own. NULL if the region has none
+    u32 (*getLegendarySong)(enum Species species);
 
     // The wild Pokémon follow the time of day, by default even with OW_TIME_OF_DAY_ENCOUNTERS off (see
     // OW_REGION_TIME_ENCOUNTERS). In wild_encounters.json, a list whose
@@ -134,6 +137,9 @@ u16 ADMG_ScriptIsGameClear(void);
 
 // The song the region the player is in has of its own, or hoennSong
 u32 ADMG_GetRegionSong(enum ADMG_RegionSong song, u32 hoennSong);
+
+// The same for a battle that BattleSetup_StartLegendaryBattle starts with a Pokémon it has no song for
+u32 ADMG_GetRegionLegendarySong(enum Species species, u32 defaultSong);
 
 // Whether a map is in a region a hack adds whose wild Pokémon follow the time of day now, by its row and the options
 bool32 ADMG_MapHasTimeEncounters(u32 mapId);
