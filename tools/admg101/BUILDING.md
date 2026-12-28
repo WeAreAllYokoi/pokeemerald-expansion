@@ -179,7 +179,8 @@ python3 -B tools/admg101/audit_r38_config_reads.py . --emit
 python3 -B tools/admg101/route_r38_config_extra.py .
 ```
 
-The checks' own tests: `test_config_read_detection.py` and `test_config_variants_cache.py`.
+The checks' own tests: `test_config_read_detection.py`, `test_config_variants_cache.py` and
+`test_route_config_extra.py`.
 
 ## When you add an option of your own
 
@@ -203,6 +204,9 @@ before this one don't notice. To let mods change it as the game starts:
    the list that mods choose from by name. Mods read that list through
    [an SDK for your own hack](../../README.md#an-sdk-for-your-own-hack).
 4. Read it in ordinary C code, as in `if (OW_DOUBLE_BERRIES)`. The build stops if you use it in an `#if` or in a table.
+
+Don't add a policy (`ADMG_POLICY_`) or a binding (`ADMG_BINDING_`) for it: the SDK knows those by name and can't see a
+new one. The script stops at it and says so.
 
 ## When you change a map, layout, tileset, trainer or flag generator
 
