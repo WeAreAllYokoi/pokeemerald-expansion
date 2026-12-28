@@ -28,3 +28,9 @@ base-sha1=0123456789abcdef0123456789abcdef01234567
 # whole id at most 48. Choose it once and never change it: mods made for the hack name this id, so with it they keep
 # loading when the version above changes.
 id=sam-example.cinder-hollow
+
+# How friends link in the hack through ADMG-101: wireless when its trades and battles use the Wireless Adapter, hosted
+# when they need a link cable (one player's PC then runs everyone's game), or none when it has neither. Without this
+# line ADMG-101 goes by the game the hack is made from. It's for lobbies, which a hack has only while a server with
+# rooms for it is online, and it doesn't turn dedicated servers on or off.
+multiplayer=wireless

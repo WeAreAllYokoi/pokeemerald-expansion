@@ -69,8 +69,11 @@ it, and so do ADMG-101's recipe tools, so a recipe's symbols can be made without
 top of `tools/admgsym/admgsym.c`.
 
 The build passes `admg-meta.txt` from the repository's root to admgsym when it exists (`ADMG_META` names another file):
-the game's title, version, languages, authors, the SHA-1 of the ROM the hack was made from, and the hack's id. ADMG-101's
-launcher shows the title and version as the game's name. Mods for the hack put its id in their `mod.json` as `game_id`.
+the game's title, version, languages, authors, the SHA-1 of the ROM the hack was made from, the hack's id, and the
+multiplayer it has. ADMG-101's launcher shows the title and version as the game's name. For the hack's lobbies it goes by
+the multiplayer given here before that of the game the hack is made from. A hack has lobbies only while a server with
+rooms for it is online, and this line doesn't turn dedicated servers on or off. Mods for the hack put its id in their
+`mod.json` as `game_id`.
 Without an id, a mod's `game_id` for the hack is `rom-` and the first 16 hexadecimal digits of the ROM's SHA-1, so any
 change to the ROM makes it a different game to mods. Without the file, or with `ADMG_SYMBOLS=0`, the ROM has no metadata.
 The fork ships no `admg-meta.txt`; a hack's author writes one.
