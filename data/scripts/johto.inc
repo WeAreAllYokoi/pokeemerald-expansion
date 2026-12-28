@@ -183,10 +183,10 @@ Johto_Movement_JumpDown:
 	jump_down
 	step_end
 
-@ After GiveJohtoGiftMon, which gives none if the party is full
+@ After GiveJohtoGiftMon. If the party is full it ends the script, so nothing after the call marks the gift as given
 Johto_EventScript_GiftMonNamed::
-	call_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Johto_EventScript_ReceiveGiftMon
-	return
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Johto_EventScript_NoRoomForGiftMon
+	@ Falls through
 
 Johto_EventScript_ReceiveGiftMon::
 	playfanfare MUS_OBTAIN_ITEM
@@ -195,8 +195,18 @@ Johto_EventScript_ReceiveGiftMon::
 	waitfanfare
 	return
 
+Johto_EventScript_NoRoomForGiftMon::
+	msgbox Johto_Text_PartyIsFull, MSGBOX_DEFAULT
+	closemessage
+	release
+	end
+
 Johto_Text_ReceivedMon:
 	.string "{PLAYER} received {STR_VAR_1}!$"
+
+Johto_Text_PartyIsFull:
+	.string "Whoa, wait. You can't carry any\n"
+	.string "more POKéMON.$"
 
 Johto_EventScript_End::
 	end
