@@ -172,7 +172,8 @@ uses Hoenn's for any you leave out. `src/data/admg_region_johto.h` has all of Jo
 **Badges.** Give the eight badges flags that follow each other, and set each one when its Gym Leader loses. In the
 region, they decide which Pokémon obey, which moves work outside battle, how hard Pokémon are to catch and how much money
 the player loses with their last Pokémon. Level and EV caps, badge boosts and `ShopCriteriaByBadgeCount` follow them too,
-if your game uses those. Hoenn's badges do nothing there. The caps' last step still comes from Hoenn's
+if your game uses those. Hoenn's badges do nothing there, unless you set `OW_REGION_HM_BADGES` in
+`include/config/overworld.h` so that they allow HM moves. The caps' last step still comes from Hoenn's
 `FLAG_IS_CHAMPION`.
 
 | Field | What it's for |
@@ -218,7 +219,8 @@ when `OW_TIME_OF_DAY_ENCOUNTERS` is off for the rest of the game. End the names 
 [Time-Based Encounters Tutorial](how_to_time_of_day_encounters.md) shows. `_Morning` is also the list for any time
 that has none of its own, so `_Morning` and `_Night` are enough for a map with a day and a night list. The Pokédex's
 area page then shows a Pokémon wherever it lives, whatever the time. With `OW_TIME_OF_DAY_ENCOUNTERS` on, it shows one
-time of day at a time.
+time of day at a time. To have the region follow `OW_TIME_OF_DAY_ENCOUNTERS`, so that both are on or off together, set
+`OW_REGION_TIME_ENCOUNTERS` to `REGION_TIME_ENCOUNTERS_FOLLOW`.
 
 **Berry trees.** Give the region its own numbers, from 90 to 127 and clear of Johto's in
 `include/constants/regions/johto.h`, and put the first and how many in `.firstBerryTree` and `.berryTreesCount`. Plant
@@ -243,6 +245,7 @@ They stay in the save file, and `ADMG_RemoveRegionRoamers` takes them away.
 
 When the player beats the region's Champion, the script special `GameClear` saves their team in the Hall of Fame and
 rolls the credits. The regions share the Hall of Fame. Without these fields, the region has Hoenn's ending.
+With `OW_REGION_CREDITS` set to `REGION_CREDITS_EMERALD`, every added region has Emerald's credits.
 
 | Field | What it's for |
 |---|---|

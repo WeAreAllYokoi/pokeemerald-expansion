@@ -11944,6 +11944,24 @@
     "ArtisanCave_B1F": {
       "owner": "hoenn"
     },
+    "AzaleaTown_Gym_hns": {
+      "owner": "hoenn"
+    },
+    "AzaleaTown_House1_hns": {
+      "owner": "hoenn"
+    },
+    "AzaleaTown_KurtsHouse_hns": {
+      "owner": "hoenn"
+    },
+    "AzaleaTown_Mart_hns": {
+      "owner": "hoenn"
+    },
+    "AzaleaTown_PokemonCenter_hns": {
+      "owner": "hoenn"
+    },
+    "AzaleaTown_hns": {
+      "owner": "hoenn"
+    },
     "BattleColosseum_2P": {
       "owner": "hoenn"
     },
@@ -12145,6 +12163,9 @@
     "BattlePyramidSquare16": {
       "owner": "hoenn"
     },
+    "BellchimeTrail_hns": {
+      "owner": "hoenn"
+    },
     "BirthIsland_Exterior": {
       "owner": "hoenn"
     },
@@ -12156,6 +12177,33 @@
     },
     "BirthIsland_Harbor_Frlg": {
       "owner": "kanto"
+    },
+    "BlackthornCity_Gym_hns": {
+      "owner": "hoenn"
+    },
+    "BlackthornCity_House1_hns": {
+      "owner": "hoenn"
+    },
+    "BlackthornCity_House2_hns": {
+      "owner": "hoenn"
+    },
+    "BlackthornCity_House3_hns": {
+      "owner": "hoenn"
+    },
+    "BlackthornCity_Mart_hns": {
+      "owner": "hoenn"
+    },
+    "BlackthornCity_PokemonCenter_hns": {
+      "owner": "hoenn"
+    },
+    "BlackthornCity_hns": {
+      "owner": "hoenn"
+    },
+    "BurnedTower_1F_hns": {
+      "owner": "hoenn"
+    },
+    "BurnedTower_B1F_hns": {
+      "owner": "hoenn"
     },
     "CaveOfOrigin_1F": {
       "owner": "hoenn"
@@ -12280,6 +12328,45 @@
     "CeruleanCity_PokemonCenter_2F_Frlg": {
       "owner": "kanto"
     },
+    "CherrygroveCity_House1_hns": {
+      "owner": "hoenn"
+    },
+    "CherrygroveCity_House2_hns": {
+      "owner": "hoenn"
+    },
+    "CherrygroveCity_House3_hns": {
+      "owner": "hoenn"
+    },
+    "CherrygroveCity_Mart_hns": {
+      "owner": "hoenn"
+    },
+    "CherrygroveCity_PokemonCenter_hns": {
+      "owner": "hoenn"
+    },
+    "CherrygroveCity_hns": {
+      "owner": "hoenn"
+    },
+    "CianwoodCity_hns": {
+      "owner": "hoenn"
+    },
+    "CianwoodGym_hns": {
+      "owner": "hoenn"
+    },
+    "CianwoodHouse1_hns": {
+      "owner": "hoenn"
+    },
+    "CianwoodHouse2_hns": {
+      "owner": "hoenn"
+    },
+    "CianwoodHouse3_hns": {
+      "owner": "hoenn"
+    },
+    "CianwoodPokecenter_hns": {
+      "owner": "hoenn"
+    },
+    "CianwoodShop_hns": {
+      "owner": "hoenn"
+    },
     "CinnabarIsland_Frlg": {
       "owner": "kanto"
     },
@@ -12307,6 +12394,12 @@
     "CinnabarIsland_PokemonLab_ResearchRoom_Frlg": {
       "owner": "kanto"
     },
+    "CliffEdgeCave_hns": {
+      "owner": "hoenn"
+    },
+    "CliffEdgeGate_hns": {
+      "owner": "hoenn"
+    },
     "ContestHall": {
       "owner": "hoenn"
     },
@@ -12323,6 +12416,12 @@
       "owner": "hoenn"
     },
     "ContestHallTough": {
+      "owner": "hoenn"
+    },
+    "DarkCave_NorthSide_hns": {
+      "owner": "hoenn"
+    },
+    "DarkCave_SouthSide_hns": {
       "owner": "hoenn"
     },
     "DesertRuins": {
@@ -12360,6 +12459,45 @@
     },
     "DiglettsCave_SouthEntrance_Frlg": {
       "owner": "kanto"
+    },
+    "DragonsDen_Cavern_hns": {
+      "owner": "hoenn"
+    },
+    "DragonsDen_Entrance_hns": {
+      "owner": "hoenn"
+    },
+    "DragonsDen_Shrine_hns": {
+      "owner": "hoenn"
+    },
+    "EcruteakCity_Gym_hns": {
+      "owner": "hoenn"
+    },
+    "EcruteakCity_House1_hns": {
+      "owner": "hoenn"
+    },
+    "EcruteakCity_House2_hns": {
+      "owner": "hoenn"
+    },
+    "EcruteakCity_Mart_hns": {
+      "owner": "hoenn"
+    },
+    "EcruteakCity_PokemonCenter_hns": {
+      "owner": "hoenn"
+    },
+    "EcruteakCity_SageOffice1_hns": {
+      "owner": "hoenn"
+    },
+    "EcruteakCity_SageOffice2_hns": {
+      "owner": "hoenn"
+    },
+    "EcruteakCity_Theater_hns": {
+      "owner": "hoenn"
+    },
+    "EcruteakCity_hns": {
+      "owner": "hoenn"
+    },
+    "EmbeddedTower_hns": {
+      "owner": "hoenn"
     },
     "EverGrandeCity": {
       "owner": "hoenn"
@@ -12631,6 +12769,132 @@
     "FuchsiaCity_WardensHouse_Frlg": {
       "owner": "kanto"
     },
+    "Gate_AzaleaTown_IlexForest_hns": {
+      "owner": "hoenn"
+    },
+    "Gate_EcruteakCity_Route38_hns": {
+      "owner": "hoenn"
+    },
+    "Gate_EcruteakCity_Route42_hns": {
+      "owner": "hoenn"
+    },
+    "Gate_GoldenrodCity_Route35_hns": {
+      "owner": "hoenn"
+    },
+    "Gate_IlexForest_Route34_hns": {
+      "owner": "hoenn"
+    },
+    "Gate_MahoganyTown_Route43_hns": {
+      "owner": "hoenn"
+    },
+    "Gate_NationalPark_hns": {
+      "owner": "hoenn"
+    },
+    "Gate_Route29_Route46_hns": {
+      "owner": "hoenn"
+    },
+    "Gate_Route31_VioletCity_hns": {
+      "owner": "hoenn"
+    },
+    "Gate_Route43_hns": {
+      "owner": "hoenn"
+    },
+    "Gate_RuinsOfAlph_Route32_hns": {
+      "owner": "hoenn"
+    },
+    "Gate_RuinsOfAlph_Route36_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_BikeShop_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_BillsHouse_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_DepartmentStoreBasement_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_DepartmentStoreElevator_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_DepartmentStore_1F_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_DepartmentStore_2F_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_DepartmentStore_3F_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_DepartmentStore_4F_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_DepartmentStore_5F_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_DepartmentStore_6F_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_DepartmentStore_7FNight_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_DepartmentStore_7F_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_FlowerShop_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_GameCorner_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_Gym_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_House1_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_House2_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_House3_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_PokemonCenter_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_RadioTower_1F_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_RadioTower_2F_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_RadioTower_3F_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_RadioTower_4F_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_RadioTower_5F_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_TrainStation_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_UndergroundEntrance_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_UndergroundStorage_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_UndergroundSwitches_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_UndergroundTunnel_hns": {
+      "owner": "hoenn"
+    },
+    "GoldenrodCity_hns": {
+      "owner": "hoenn"
+    },
     "GraniteCave_1F": {
       "owner": "hoenn"
     },
@@ -12643,6 +12907,24 @@
     "GraniteCave_StevensRoom": {
       "owner": "hoenn"
     },
+    "IcePath_1F_hns": {
+      "owner": "hoenn"
+    },
+    "IcePath_B1F_hns": {
+      "owner": "hoenn"
+    },
+    "IcePath_B2F_hns": {
+      "owner": "hoenn"
+    },
+    "IcePath_B3F_hns": {
+      "owner": "hoenn"
+    },
+    "IcePath_B4F_hns": {
+      "owner": "hoenn"
+    },
+    "IlexForest_hns": {
+      "owner": "hoenn"
+    },
     "IndigoPlateau_Exterior_Frlg": {
       "owner": "kanto"
     },
@@ -12652,6 +12934,12 @@
     "IndigoPlateau_PokemonCenter_2F_Frlg": {
       "owner": "kanto"
     },
+    "IndigoPlateau_PokemonCenter_hns": {
+      "owner": "hoenn"
+    },
+    "IndigoPlateau_hns": {
+      "owner": "hoenn"
+    },
     "InsideOfTruck": {
       "owner": "hoenn"
     },
@@ -12659,6 +12947,18 @@
       "owner": "hoenn"
     },
     "JaggedPass": {
+      "owner": "hoenn"
+    },
+    "LakeOfRageLowTide_hns": {
+      "owner": "hoenn"
+    },
+    "LakeOfRage_House1_hns": {
+      "owner": "hoenn"
+    },
+    "LakeOfRage_House2_hns": {
+      "owner": "hoenn"
+    },
+    "LakeOfRage_hns": {
       "owner": "hoenn"
     },
     "LavaridgeTown": {
@@ -12820,6 +13120,21 @@
     "MagmaHideout_4F": {
       "owner": "hoenn"
     },
+    "MahoganyTown_Gym_hns": {
+      "owner": "hoenn"
+    },
+    "MahoganyTown_House1_hns": {
+      "owner": "hoenn"
+    },
+    "MahoganyTown_PokemonCenter_hns": {
+      "owner": "hoenn"
+    },
+    "MahoganyTown_Shop_hns": {
+      "owner": "hoenn"
+    },
+    "Mahoganytown_hns": {
+      "owner": "hoenn"
+    },
     "MarineCave_End": {
       "owner": "hoenn"
     },
@@ -12976,6 +13291,18 @@
     "MtMoon_B2F_Frlg": {
       "owner": "kanto"
     },
+    "MtMortar_1F_North_hns": {
+      "owner": "hoenn"
+    },
+    "MtMortar_1F_South_hns": {
+      "owner": "hoenn"
+    },
+    "MtMortar_2F_hns": {
+      "owner": "hoenn"
+    },
+    "MtMortar_B1F_hns": {
+      "owner": "hoenn"
+    },
     "MtPyre_1F": {
       "owner": "hoenn"
     },
@@ -12998,6 +13325,12 @@
       "owner": "hoenn"
     },
     "MtPyre_Summit": {
+      "owner": "hoenn"
+    },
+    "NationalPark_BugContest_hns": {
+      "owner": "hoenn"
+    },
+    "NationalPark_Normal_hns": {
       "owner": "hoenn"
     },
     "NavelRock_1F_Frlg": {
@@ -13132,6 +13465,24 @@
     "NavelRock_Up4": {
       "owner": "hoenn"
     },
+    "NewBarkTown_House1_hns": {
+      "owner": "hoenn"
+    },
+    "NewBarkTown_House2_hns": {
+      "owner": "hoenn"
+    },
+    "NewBarkTown_Lab_hns": {
+      "owner": "hoenn"
+    },
+    "NewBarkTown_PlayersHouse_1F_hns": {
+      "owner": "hoenn"
+    },
+    "NewBarkTown_PlayersHouse_2F_hns": {
+      "owner": "hoenn"
+    },
+    "NewBarkTown_hns": {
+      "owner": "hoenn"
+    },
     "NewMauville_Entrance": {
       "owner": "hoenn"
     },
@@ -13154,6 +13505,39 @@
       "owner": "hoenn"
     },
     "OldaleTown_PokemonCenter_2F": {
+      "owner": "hoenn"
+    },
+    "OlivineCity_Cafe_hns": {
+      "owner": "hoenn"
+    },
+    "OlivineCity_Gym_hns": {
+      "owner": "hoenn"
+    },
+    "OlivineCity_House1_hns": {
+      "owner": "hoenn"
+    },
+    "OlivineCity_House2_hns": {
+      "owner": "hoenn"
+    },
+    "OlivineCity_House3_hns": {
+      "owner": "hoenn"
+    },
+    "OlivineCity_Lighthouse_hns": {
+      "owner": "hoenn"
+    },
+    "OlivineCity_Mart_hns": {
+      "owner": "hoenn"
+    },
+    "OlivineCity_PokemonCenter_hns": {
+      "owner": "hoenn"
+    },
+    "OlivineCity_PortInside_hns": {
+      "owner": "hoenn"
+    },
+    "OlivineCity_PortOutside_hns": {
+      "owner": "hoenn"
+    },
+    "OlivineCity_hns": {
       "owner": "hoenn"
     },
     "OneIsland_Frlg": {
@@ -13282,17 +13666,35 @@
     "PokemonLeague_BrunosRoom_Frlg": {
       "owner": "kanto"
     },
+    "PokemonLeague_BrunosRoom_hns": {
+      "owner": "hoenn"
+    },
     "PokemonLeague_ChampionsRoom_Frlg": {
       "owner": "kanto"
     },
+    "PokemonLeague_ChampionsRoom_hns": {
+      "owner": "hoenn"
+    },
     "PokemonLeague_HallOfFame_Frlg": {
       "owner": "kanto"
+    },
+    "PokemonLeague_HallOfFame_hns": {
+      "owner": "hoenn"
+    },
+    "PokemonLeague_KarensRoom_hns": {
+      "owner": "hoenn"
+    },
+    "PokemonLeague_KogasRoom_hns": {
+      "owner": "hoenn"
     },
     "PokemonLeague_LancesRoom_Frlg": {
       "owner": "kanto"
     },
     "PokemonLeague_LoreleisRoom_Frlg": {
       "owner": "kanto"
+    },
+    "PokemonLeague_WillsRoom_hns": {
+      "owner": "hoenn"
     },
     "PokemonMansion_1F_Frlg": {
       "owner": "kanto"
@@ -13330,6 +13732,9 @@
     "PowerPlant_Frlg": {
       "owner": "kanto"
     },
+    "ReceptionGate_hns": {
+      "owner": "hoenn"
+    },
     "RecordCorner": {
       "owner": "hoenn"
     },
@@ -13345,11 +13750,20 @@
     "RocketHideout_B1F_Frlg": {
       "owner": "kanto"
     },
+    "RocketHideout_B1F_hns": {
+      "owner": "hoenn"
+    },
     "RocketHideout_B2F_Frlg": {
       "owner": "kanto"
     },
+    "RocketHideout_B2F_hns": {
+      "owner": "hoenn"
+    },
     "RocketHideout_B3F_Frlg": {
       "owner": "kanto"
+    },
+    "RocketHideout_B3F_hns": {
+      "owner": "hoenn"
     },
     "RocketHideout_B4F_Frlg": {
       "owner": "kanto"
@@ -13657,6 +14071,9 @@
     "Route23_UnusedHouse": {
       "owner": "kanto"
     },
+    "Route23_hns": {
+      "owner": "hoenn"
+    },
     "Route24_Frlg": {
       "owner": "kanto"
     },
@@ -13665,6 +14082,27 @@
     },
     "Route25_SeaCottage_Frlg": {
       "owner": "kanto"
+    },
+    "Route26North_hns": {
+      "owner": "hoenn"
+    },
+    "Route26_House1_hns": {
+      "owner": "hoenn"
+    },
+    "Route26_House2_hns": {
+      "owner": "hoenn"
+    },
+    "Route26_hns": {
+      "owner": "hoenn"
+    },
+    "Route27_House_hns": {
+      "owner": "hoenn"
+    },
+    "Route27_hns": {
+      "owner": "hoenn"
+    },
+    "Route29_hns": {
+      "owner": "hoenn"
     },
     "Route2_EastBuilding_Frlg": {
       "owner": "kanto"
@@ -13681,8 +14119,83 @@
     "Route2_ViridianForest_SouthEntrance_Frlg": {
       "owner": "kanto"
     },
+    "Route30_House_hns": {
+      "owner": "hoenn"
+    },
+    "Route30_MrPokemonsHouse_hns": {
+      "owner": "hoenn"
+    },
+    "Route30_hns": {
+      "owner": "hoenn"
+    },
+    "Route31_hns": {
+      "owner": "hoenn"
+    },
+    "Route32_PokemonCenter_hns": {
+      "owner": "hoenn"
+    },
+    "Route32_hns": {
+      "owner": "hoenn"
+    },
+    "Route33_hns": {
+      "owner": "hoenn"
+    },
+    "Route34_DayCare_hns": {
+      "owner": "hoenn"
+    },
+    "Route34_hns": {
+      "owner": "hoenn"
+    },
+    "Route35_hns": {
+      "owner": "hoenn"
+    },
+    "Route36_hns": {
+      "owner": "hoenn"
+    },
+    "Route37_hns": {
+      "owner": "hoenn"
+    },
+    "Route38_hns": {
+      "owner": "hoenn"
+    },
+    "Route39_Barn_hns": {
+      "owner": "hoenn"
+    },
+    "Route39_FarmHouse_hns": {
+      "owner": "hoenn"
+    },
+    "Route39_hns": {
+      "owner": "hoenn"
+    },
     "Route3_Frlg": {
       "owner": "kanto"
+    },
+    "Route40_hns": {
+      "owner": "hoenn"
+    },
+    "Route41_hns": {
+      "owner": "hoenn"
+    },
+    "Route42_hns": {
+      "owner": "hoenn"
+    },
+    "Route43_hns": {
+      "owner": "hoenn"
+    },
+    "Route44_hns": {
+      "owner": "hoenn"
+    },
+    "Route45_hns": {
+      "owner": "hoenn"
+    },
+    "Route46_hns": {
+      "owner": "hoenn"
+    },
+    "Route47_hns": {
+      "owner": "hoenn"
+    },
+    "Route48_hns": {
+      "owner": "hoenn"
     },
     "Route4_Frlg": {
       "owner": "kanto"
@@ -13725,6 +14238,30 @@
     },
     "Route9_Frlg": {
       "owner": "kanto"
+    },
+    "RuinsOfAlph_B1F_hns": {
+      "owner": "hoenn"
+    },
+    "RuinsOfAlph_Lab_hns": {
+      "owner": "hoenn"
+    },
+    "RuinsOfAlph_Outside_hns": {
+      "owner": "hoenn"
+    },
+    "RuinsOfAlph_PuzzleAndRewardChambers_hns": {
+      "owner": "hoenn"
+    },
+    "RuinsOfAlph_WordsRoom1_hns": {
+      "owner": "hoenn"
+    },
+    "RuinsOfAlph_WordsRoom2_hns": {
+      "owner": "hoenn"
+    },
+    "RuinsOfAlph_WordsRoom3_hns": {
+      "owner": "hoenn"
+    },
+    "RuinsOfAlph_WordsRoom4_hns": {
+      "owner": "hoenn"
     },
     "RustboroCity": {
       "owner": "hoenn"
@@ -13870,6 +14407,15 @@
     "SSTidalRooms": {
       "owner": "hoenn"
     },
+    "SafariZoneGate_PokemonCenter_hns": {
+      "owner": "hoenn"
+    },
+    "SafariZoneGate_SafariZoneEntrance_hns": {
+      "owner": "hoenn"
+    },
+    "SafariZoneGate_hns": {
+      "owner": "hoenn"
+    },
     "SafariZone_Center_Frlg": {
       "owner": "kanto"
     },
@@ -13881,6 +14427,18 @@
     },
     "SafariZone_East_RestHouse_Frlg": {
       "owner": "kanto"
+    },
+    "SafariZone_Enterance_hns": {
+      "owner": "hoenn"
+    },
+    "SafariZone_Low_Left_hns": {
+      "owner": "hoenn"
+    },
+    "SafariZone_Low_Mid_hns": {
+      "owner": "hoenn"
+    },
+    "SafariZone_Low_Right_hns": {
+      "owner": "hoenn"
     },
     "SafariZone_North": {
       "owner": "hoenn"
@@ -13910,6 +14468,15 @@
       "owner": "hoenn"
     },
     "SafariZone_Southwest": {
+      "owner": "hoenn"
+    },
+    "SafariZone_Top_Left_hns": {
+      "owner": "hoenn"
+    },
+    "SafariZone_Top_Mid_hns": {
+      "owner": "hoenn"
+    },
+    "SafariZone_Top_Right_hns": {
       "owner": "hoenn"
     },
     "SafariZone_West_Frlg": {
@@ -14329,6 +14896,12 @@
     "SlateportCity_SternsShipyard_2F": {
       "owner": "hoenn"
     },
+    "SlowpokeWell_B1F_hns": {
+      "owner": "hoenn"
+    },
+    "SlowpokeWell_B2F_hns": {
+      "owner": "hoenn"
+    },
     "SootopolisCity": {
       "owner": "hoenn"
     },
@@ -14383,6 +14956,15 @@
     "SouthernIsland_Interior": {
       "owner": "hoenn"
     },
+    "SproutTower_1F_hns": {
+      "owner": "hoenn"
+    },
+    "SproutTower_2F_hns": {
+      "owner": "hoenn"
+    },
+    "SproutTower_3F_hns": {
+      "owner": "hoenn"
+    },
     "TerraCave_End": {
       "owner": "hoenn"
     },
@@ -14430,6 +15012,45 @@
     },
     "ThreeIsland_Port_Frlg": {
       "owner": "kanto"
+    },
+    "TinTower_1F_hns": {
+      "owner": "hoenn"
+    },
+    "TinTower_2F_hns": {
+      "owner": "hoenn"
+    },
+    "TinTower_3F_hns": {
+      "owner": "hoenn"
+    },
+    "TinTower_4F_hns": {
+      "owner": "hoenn"
+    },
+    "TinTower_5F_hns": {
+      "owner": "hoenn"
+    },
+    "TinTower_6F_hns": {
+      "owner": "hoenn"
+    },
+    "TinTower_7F_hns": {
+      "owner": "hoenn"
+    },
+    "TinTower_8F_hns": {
+      "owner": "hoenn"
+    },
+    "TinTower_9F_hns": {
+      "owner": "hoenn"
+    },
+    "TinTower_RoofDay_hns": {
+      "owner": "hoenn"
+    },
+    "TinTower_RoofNight_hns": {
+      "owner": "hoenn"
+    },
+    "TohjoFalls_Cavern_hns": {
+      "owner": "hoenn"
+    },
+    "TohjoFalls_GiovanniRoom_hns": {
+      "owner": "hoenn"
     },
     "TradeCenter": {
       "owner": "hoenn"
@@ -14569,6 +15190,15 @@
     "Underwater_SootopolisCity": {
       "owner": "hoenn"
     },
+    "UnionCave_1F_hns": {
+      "owner": "hoenn"
+    },
+    "UnionCave_B1F_hns": {
+      "owner": "hoenn"
+    },
+    "UnionCave_B2F_hns": {
+      "owner": "hoenn"
+    },
     "UnionRoom": {
       "owner": "hoenn"
     },
@@ -14650,6 +15280,15 @@
     "VermilionCity_PokemonFanClub_Frlg": {
       "owner": "kanto"
     },
+    "VictoryRoadKanto_1F_hns": {
+      "owner": "hoenn"
+    },
+    "VictoryRoadKanto_B1F_hns": {
+      "owner": "hoenn"
+    },
+    "VictoryRoadKanto_B2F_hns": {
+      "owner": "hoenn"
+    },
     "VictoryRoad_1F": {
       "owner": "hoenn"
     },
@@ -14666,6 +15305,27 @@
       "owner": "hoenn"
     },
     "VictoryRoad_B2F": {
+      "owner": "hoenn"
+    },
+    "VioletCity_Gym_hns": {
+      "owner": "hoenn"
+    },
+    "VioletCity_House1_hns": {
+      "owner": "hoenn"
+    },
+    "VioletCity_House2_hns": {
+      "owner": "hoenn"
+    },
+    "VioletCity_Mart_hns": {
+      "owner": "hoenn"
+    },
+    "VioletCity_PokemonCenter_hns": {
+      "owner": "hoenn"
+    },
+    "VioletCity_TrainerSchool_hns": {
+      "owner": "hoenn"
+    },
+    "VioletCity_hns": {
       "owner": "hoenn"
     },
     "ViridianCity_Frlg": {
@@ -14691,6 +15351,27 @@
     },
     "ViridianForest_Frlg": {
       "owner": "kanto"
+    },
+    "WhirlIslands_1F_hns": {
+      "owner": "hoenn"
+    },
+    "WhirlIslands_B1F_Inner_hns": {
+      "owner": "hoenn"
+    },
+    "WhirlIslands_B1F_hns": {
+      "owner": "hoenn"
+    },
+    "WhirlIslands_B2F_hns": {
+      "owner": "hoenn"
+    },
+    "WhirlIslands_B3F_hns": {
+      "owner": "hoenn"
+    },
+    "WhirlIslands_Descent_hns": {
+      "owner": "hoenn"
+    },
+    "WhirlIslands_LugiaChamber_hns": {
+      "owner": "hoenn"
     }
   },
   "reserved_flag_mirrors": [

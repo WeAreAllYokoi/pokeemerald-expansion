@@ -68,6 +68,42 @@
 #define MENU_REGIONS_HOENN 1   // Hoenn's only.
 #define OW_MENU_REGIONS MENU_REGIONS_BOTH
 
+// Which badges let the player use HM moves outside battle in Johto or another region a hack adds. Hoenn and Kanto don't
+// change, and neither does a region without badges of its own, where Hoenn's always count.
+#define REGION_HM_BADGES_REGION 0   // That region's badges.
+#define REGION_HM_BADGES_EITHER 1   // Either that region's or Hoenn's.
+#define REGION_HM_BADGES_HOENN  2   // Only Hoenn's.
+#define OW_REGION_HM_BADGES REGION_HM_BADGES_REGION
+
+// Whether a region a hack adds, if it has hasTimeEncounters, has different wild Pokémon in the morning, day, evening and
+// night.
+#define REGION_TIME_ENCOUNTERS_ALWAYS 0   // Also when OW_TIME_OF_DAY_ENCOUNTERS is off.
+#define REGION_TIME_ENCOUNTERS_FOLLOW 1   // Only when OW_TIME_OF_DAY_ENCOUNTERS is on.
+#define OW_REGION_TIME_ENCOUNTERS REGION_TIME_ENCOUNTERS_ALWAYS
+
+// Which credits roll after the League in a region a hack adds.
+#define REGION_CREDITS_REGION  0   // The region's own, if it has any.
+#define REGION_CREDITS_EMERALD 1   // Emerald's, with Emerald's music.
+#define OW_REGION_CREDITS REGION_CREDITS_REGION
+
+// Where the PokéNav's radio works, once FLAG_ENABLE_RADIO is set. A station that belongs to one place, such as the
+// Unown's, can only be heard there.
+#define RADIO_REGIONS_JOHTO 0
+#define RADIO_REGIONS_ALL   1
+#define OW_RADIO_REGIONS RADIO_REGIONS_JOHTO
+
+// Where MB_HEADBUTT_TREE trees can be headbutted. In Johto the player has to have learned how first; elsewhere it's
+// enough to have a Pokémon that knows Headbutt.
+#define HEADBUTT_TREES_JOHTO 0
+#define HEADBUTT_TREES_ALL   1
+#define OW_HEADBUTT_TREES HEADBUTT_TREES_JOHTO
+
+// In which Safari Zones a wild Pokémon drawn by a Pokéblock in a feeder has its Hidden Ability and some perfect IVs.
+#define SAFARI_FEEDER_BONUS_JOHTO 0
+#define SAFARI_FEEDER_BONUS_ALL   1
+#define SAFARI_FEEDER_BONUS_NONE  2
+#define OW_SAFARI_FEEDER_BONUS SAFARI_FEEDER_BONUS_JOHTO
+
 // Item Obtain Description Box
 #define OW_ITEM_DESCRIPTIONS_OFF        0   // never show descriptions
 #define OW_ITEM_DESCRIPTIONS_FIRST_TIME 1   // show first time (** SAVE-BREAKING - see struct SaveBlock3 **)

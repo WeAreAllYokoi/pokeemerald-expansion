@@ -1,6 +1,8 @@
 #include "global.h"
 #include "event_data.h"
 #include "lottery_corner.h"
+#include "admg_region.h"
+#include "region_johto.h"
 #include "regions.h"
 #include "pokenav.h"
 #include "window.h"
@@ -381,7 +383,7 @@ static u16 PickWildSpeciesFromRoute(MapId mapId)
             enum TimeOfDay tod = Random() % TIMES_OF_DAY_COUNT;
             const struct WildPokemonInfo *info;
 
-            info = gWildMonHeaders[i].encounterTypes[tod].landMonsInfo;
+            info = GetWildMonInfoAtTime(i, tod, WILD_AREA_LAND);
             if (info != NULL && info->wildPokemon != NULL)
             {
                 // Pick from the middle slots (2-4) like Crystal
@@ -391,7 +393,7 @@ static u16 PickWildSpeciesFromRoute(MapId mapId)
             // Fallback: try any time of day with land mons
             for (tod = TIME_MORNING; tod < TIMES_OF_DAY_COUNT; tod++)
             {
-                info = gWildMonHeaders[i].encounterTypes[tod].landMonsInfo;
+                info = GetWildMonInfoAtTime(i, tod, WILD_AREA_LAND);
                 if (info != NULL && info->wildPokemon != NULL)
                     return info->wildPokemon[2 + (Random() % 3)].species;
             }
@@ -819,7 +821,7 @@ void FreeRadioSubstruct1(void)
     if (radio->currentStation == RADIO_STATION_NONE)
     {
         VarSet(VAR_RADIO_MUSIC, 0);
-        PlayNewMapMusic(GetCurrLocationDefaultMusic());
+        Overworld_PlaySpecialMapMusic(); // The surfing or cycling music too, if it was playing
     }
     else
     {
@@ -836,10 +838,8 @@ static bool8 IsStationAvailable(u8 station)
     case RADIO_STATION_POKEDEX_SHOW:
     case RADIO_STATION_POKEMON_MUSIC:
     case RADIO_STATION_LUCKY_CHANNEL:
-        return GetCurrentRegion() == REGION_JOHTO;
-
     case RADIO_STATION_BUENAS_PASSWORD:
-        return GetCurrentRegion() == REGION_JOHTO;
+        return IsRadioInRange();
 
     case RADIO_STATION_UNOWN:
         return gMapHeader.regionMapSectionId == MAPSEC_RUINS_OF_ALPH;
@@ -875,8 +875,10 @@ static u8 FindStation(s32 tuningPos)
                 return RADIO_STATION_NONE;
 
             // Rocket takeover overrides normal Johto stations
-            // but not location-locked ones (Unown, Poke Flute, Evolution)
-            if (!FlagGet(FLAG_HIDE_GOLDENROD_ROCKETS)
+            // but not location-locked ones (Unown, Poke Flute, Evolution). In a game where Johto was never set up, the
+            // flag is off too, and nobody took anything over
+            if (ADMG_IsRegionInitialized(REGION_JOHTO)
+                && !FlagGet(FLAG_HIDE_GOLDENROD_ROCKETS)
                 && station != RADIO_STATION_UNOWN
                 && station != RADIO_STATION_EVOLUTION)
             {

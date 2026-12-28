@@ -1,7 +1,7 @@
 #include "global.h"
 #include "pokenav.h"
 #include "event_data.h"
-#include "regions.h"
+#include "region_johto.h"
 #include "main.h"
 #include "sound.h"
 #include "constants/songs.h"
@@ -154,8 +154,7 @@ static u8 GetPokenavMainMenuType(void)
         menuType = POKENAV_MENU_TYPE_UNLOCK_RIBBONS;
     }
 
-    // The Radio Card only works in Johto
-    if (GetCurrentRegion() == REGION_JOHTO && FlagGet(FLAG_ENABLE_RADIO))
+    if (IsRadioInRange() && FlagGet(FLAG_ENABLE_RADIO))
         menuType += POKENAV_MENU_TYPE_RADIO - POKENAV_MENU_TYPE_DEFAULT;
 
     return menuType;

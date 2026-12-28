@@ -322,24 +322,16 @@ static const struct SpriteTemplate sSpriteTemplate_CreditsMonBg =
     .callback = SpriteCB_CreditsMonBg,
 };
 
-// The region's own credits, or NULL for Emerald's
-static const struct ADMG_RegionContent *GetRegionWithCredits(void)
-{
-    const struct ADMG_RegionContent *region = ADMG_GetCurrentAddedRegion();
-
-    return region != NULL && region->creditsPages != NULL ? region : NULL;
-}
-
 static u32 GetCreditsPageCount(void)
 {
-    const struct ADMG_RegionContent *region = GetRegionWithCredits();
+    const struct ADMG_RegionContent *region = ADMG_GetRegionWithCredits();
 
     return region != NULL ? region->creditsPagesCount : PAGE_COUNT;
 }
 
 static const struct CreditsEntry *GetCreditsEntry(u32 page, u32 entry)
 {
-    const struct ADMG_RegionContent *region = GetRegionWithCredits();
+    const struct ADMG_RegionContent *region = ADMG_GetRegionWithCredits();
 
     return region != NULL ? region->creditsPages[page][entry] : sCreditsEntryPointerTable[page][entry];
 }
@@ -427,7 +419,8 @@ void CB2_StartCreditsSequence(void)
     if (kanto)
         gDisableMapMusicChangeOnMapLoad = MUSIC_DISABLE_OFF;
 
-    if (kanto
+    // A region a hack adds can have Kanto's kind of map layouts, but not its credits
+    if (kanto && !ADMG_IsInAddedRegion()
      && ADMG_GetFeatureSetting(ADMG_SETTING_KANTO_CREDITS) != KANTO_CREDITS_EMERALD)
         CB2_StartCreditsSequenceFrlg();
     else
@@ -473,7 +466,7 @@ static void CB2_StartCreditsSequenceEmerald(void)
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     EnableInterrupts(INTR_FLAG_VBLANK);
     SetVBlankCallback(VBlankCB_Credits);
-    m4aSongNumStart(ADMG_GetRegionSong(ADMG_REGION_SONG_CREDITS, MUS_CREDITS));
+    m4aSongNumStart(ADMG_GetCreditsSong(ADMG_REGION_SONG_CREDITS, MUS_CREDITS));
     SetMainCallback2(CB2_Credits);
     sCreditsData = AllocZeroed(sizeof(struct CreditsData));
 
@@ -716,7 +709,7 @@ static void Task_CreditsTheEnd6(u8 taskId)
             FadeOutBGM(8);
 
         if (gTasks[taskId].tDelay == 6840)
-            m4aSongNumStart(ADMG_GetRegionSong(ADMG_REGION_SONG_THE_END, MUS_END));
+            m4aSongNumStart(ADMG_GetCreditsSong(ADMG_REGION_SONG_THE_END, MUS_END));
 
         gTasks[taskId].tDelay--;
     }

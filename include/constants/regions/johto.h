@@ -660,7 +660,7 @@
 #define VAR_ROUTE27_STATE                                ADMG_REGION_VAR(ADMG_REGION_SLOT_JOHTO, 63)
 #define VAR_JOSE_ITEM_HNS                                ADMG_REGION_VAR(ADMG_REGION_SLOT_JOHTO, 64)
 #define VAR_TOHJO_FALLS_GIOVANNI_STATE                   ADMG_REGION_VAR(ADMG_REGION_SLOT_JOHTO, 65)
-#define VAR_RADIO_MUSIC VAR_TEMP_F // The radio plays on until the player leaves the map
+#define VAR_RADIO_MUSIC                                  ADMG_REGION_VAR(ADMG_REGION_SLOT_JOHTO, 66) // The radio plays on until the player leaves the map
 
 #define TRAINER_JOHTO_JOEY                               ADMG_REGION_TRAINER(ADMG_REGION_SLOT_JOHTO, 0)
 #define TRAINER_JOHTO_MIKEY                              ADMG_REGION_TRAINER(ADMG_REGION_SLOT_JOHTO, 1)

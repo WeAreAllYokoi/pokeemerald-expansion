@@ -214,7 +214,6 @@ Johto_EventScript_HasHM::
 @ A tree that Pokémon can be shaken out of
 Johto_EventScript_Headbutt::
 	lockall
-	goto_if_unset FLAG_JOHTO_LEARNED_HEADBUTT, Johto_EventScript_CantHeadbutt
 	specialvar VAR_RESULT, GetHeadbuttUser
 	goto_if_eq VAR_RESULT, PARTY_SIZE, Johto_EventScript_CantHeadbutt
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
@@ -271,10 +270,11 @@ Johto_EventScript_LockedDoor::
 Johto_Text_LockedDoor:
 	.string "It's locked…$"
 
-@ Whirlpools: the seventh badge lets the player cross them
+@ Whirlpools: the seventh badge lets the player cross them. OW_REGION_HM_BADGES picks whose
 Johto_EventScript_Whirlpool::
 	lockall
-	goto_if_unset FLAG_JOHTO_BADGE07_GET, Johto_EventScript_CantWhirlpool
+	specialvar VAR_RESULT, HasWhirlpoolBadge
+	goto_if_eq VAR_RESULT, FALSE, Johto_EventScript_CantWhirlpool
 	playse SE_M_WATERFALL
 	call_if_eq VAR_FACING, DIR_NORTH, Johto_EventScript_WhirlpoolNorth
 	call_if_eq VAR_FACING, DIR_SOUTH, Johto_EventScript_WhirlpoolSouth

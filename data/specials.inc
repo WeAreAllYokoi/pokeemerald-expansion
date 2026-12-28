@@ -647,6 +647,7 @@ gSpecials::
 	def_special GiveJohtoGiftMon
 	def_special ReleaseJohtoBeasts
 	def_special GetHeadbuttUser
+	def_special HasWhirlpoolBadge
 	def_special GiveAwayMagikarp
 	def_special ReturnShuckie
 	def_special DeliverKenya

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "region_johto.h"
 #include "regions.h"
 #include "admg_region.h"
 #include "admg_feature_bindings.h"
@@ -638,9 +639,9 @@ static nature_t PickWildMonNature(enum Species species)
     return GetSynchronizedNature(WILDMON_ORIGIN, species);
 }
 
-// In Johto's Safari Zone, the color of the Pokéblock in a feeder picks the stats in which the Pokémon it lures have
-// perfect IVs: three, or five for a Gold block. How strong the block is doesn't count, since that depends on how well
-// the player used the blender.
+// Where OW_SAFARI_FEEDER_BONUS allows it, the color of the Pokéblock in a feeder picks the stats in which the Pokémon it
+// lures have perfect IVs: three, or five for a Gold block. How strong the block is doesn't count, since that depends on
+// how well the player used the blender.
 #define POKEBLOCK_PERFECT_IVS      3
 #define POKEBLOCK_GOLD_PERFECT_IVS 5
 
@@ -704,7 +705,7 @@ static void TryApplyPokeblockBonus(struct Pokemon *mon, enum Species species)
     const u8 *ivs;
     struct Pokeblock *pokeblock;
 
-    if (!GetSafariZoneFlag() || GetCurrentRegion() != REGION_JOHTO)
+    if (!GetSafariZoneFlag() || !HasSafariFeederBonus())
         return;
 
     pokeblock = SafariZoneGetActivePokeblock();

@@ -1,5 +1,7 @@
 #include "global.h"
 #include "admg_belongings.h"
+#include "admg_feature_policies.h"
+#include "admg_feature_settings.h"
 #include "admg_region.h"
 #include "admg_retention.h"
 #include "admg_state.h"
@@ -146,10 +148,31 @@ u32 ADMG_GetRegionSong(enum ADMG_RegionSong song, u32 hoennSong)
     return region->songs[song];
 }
 
+static bool32 HasEmeraldCredits(void)
+{
+    return ADMG_IsInAddedRegion() && ADMG_GetFeatureSetting(ADMG_SETTING_REGION_CREDITS) == REGION_CREDITS_EMERALD;
+}
+
+const struct ADMG_RegionContent *ADMG_GetRegionWithCredits(void)
+{
+    const struct ADMG_RegionContent *region = ADMG_GetCurrentAddedRegion();
+
+    return region != NULL && region->creditsPages != NULL && !HasEmeraldCredits() ? region : NULL;
+}
+
+u32 ADMG_GetCreditsSong(enum ADMG_RegionSong song, u32 emeraldSong)
+{
+    return HasEmeraldCredits() ? emeraldSong : ADMG_GetRegionSong(song, emeraldSong);
+}
+
 bool32 ADMG_MapHasTimeEncounters(u32 mapId)
 {
     u32 slot = ADMG_GetRegionSlot(ADMG_GetMapRegion(mapId));
-    return slot < ADMG_REGION_SLOTS && gADMG_Regions[slot].hasTimeEncounters;
+
+    if (slot >= ADMG_REGION_SLOTS || !gADMG_Regions[slot].hasTimeEncounters)
+        return FALSE;
+    return ADMG_GetFeatureSetting(ADMG_SETTING_REGION_TIME_ENCOUNTERS) != REGION_TIME_ENCOUNTERS_FOLLOW
+        || ADMG_GetFeaturePolicy(ADMG_POLICY_TIME_ENCOUNTERS);
 }
 
 u16 ADMG_ScriptHasBeatenFirstLeader(void)

@@ -39,6 +39,10 @@ enum ADMG_FeaturePolicyId
 struct ScriptContext;
 
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetFeaturePolicy(ADMG_Word policy);
+#if TESTING
+void ADMG_TestTurnOffFeaturePolicy(u32 policy); // One at a time, until the test ends
+void ADMG_TestClearFeaturePolicies(void);
+#endif
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetFeaturePolicyDefault(ADMG_Word policy);
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_IsFeaturePolicyKnown(ADMG_Word policy);
 // Script command: callnative ADMG_ScriptTestFeaturePolicy, requests_effects=1 followed by .4byte <policy>; the comparison

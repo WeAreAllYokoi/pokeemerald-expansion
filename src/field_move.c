@@ -52,22 +52,43 @@ static u32 GetKantoBadgeIndex(enum FieldMove fieldMove)
     }
 }
 
+static bool32 HasBadge(u32 firstFlag, u32 index)
+{
+    u16 flagId;
+    bool8 unlocked;
+
+    return ADMG_TryGetIndexedFlagId(firstFlag, index, NUM_BADGES, 1, &flagId)
+        && ADMG_TryReadFlag(flagId, &unlocked) && unlocked;
+}
+
+// By OW_REGION_HM_BADGES, in an added region with badges of its own. Anywhere else, by Hoenn's. Badges count from 0
+bool32 HasBadgeForRegionHm(u32 regionBadge, u32 hoennBadge)
+{
+    const struct ADMG_RegionContent *region = ADMG_GetCurrentAddedRegion();
+    u32 setting = REGION_HM_BADGES_HOENN;
+
+    if (region != NULL && region->badgeFlag != 0)
+    {
+        setting = ADMG_GetFeatureSetting(ADMG_SETTING_REGION_HM_BADGES);
+        if (setting != REGION_HM_BADGES_HOENN && HasBadge(region->badgeFlag, regionBadge))
+            return TRUE;
+    }
+    return (setting == REGION_HM_BADGES_HOENN || setting == REGION_HM_BADGES_EITHER)
+        && HasBadge(FLAG_BADGE01_GET, hoennBadge);
+}
+
 static bool32 HasBadgeForFieldMove(enum FieldMove fieldMove)
 {
     const struct FieldMoveInfo *info = FieldMove_GetInfo(fieldMove);
     const struct ADMG_RegionContent *region;
-    u16 flagId;
-    bool8 unlocked;
     if (info == NULL)
         return FALSE;
 
     region = ADMG_GetCurrentAddedRegion();
-    if (region != NULL && region->badgeFlag != 0)
+    if (region != NULL)
     {
         u32 badge = region->fieldMoveBadges != NULL ? region->fieldMoveBadges[fieldMove] : 0;
-
-        return ADMG_TryGetIndexedFlagId(region->badgeFlag, badge != 0 ? badge - 1 : info->arg, NUM_BADGES, 1, &flagId)
-            && ADMG_TryReadFlag(flagId, &unlocked) && unlocked;
+        return HasBadgeForRegionHm(badge != 0 ? badge - 1 : info->arg, info->arg);
     }
 
     if (ADMG_IsFrlgContext())
@@ -80,18 +101,14 @@ static bool32 HasBadgeForFieldMove(enum FieldMove fieldMove)
             u32 kantoIndex = GetKantoBadgeIndex(fieldMove);
             if (kantoIndex == NO_BADGE_INDEX)
                 kantoIndex = info->arg;
-            if (ADMG_TryGetIndexedFlagId(ADMG_KANTO_FLAG_BADGE01_GET, kantoIndex, NUM_BADGES, 1, &flagId)
-             && ADMG_TryReadFlag(flagId, &unlocked) && unlocked)
+            if (HasBadge(ADMG_KANTO_FLAG_BADGE01_GET, kantoIndex))
                 return TRUE;
             if (setting == KANTO_HM_BADGES_KANTO)
                 return FALSE;
         }
     }
 
-    if (!ADMG_TryGetIndexedFlagId(FLAG_BADGE01_GET, info->arg, NUM_BADGES, 1, &flagId)
-     || !ADMG_TryReadFlag(flagId, &unlocked))
-        return FALSE;
-    return unlocked;
+    return HasBadge(FLAG_BADGE01_GET, info->arg);
 }
 
 const struct FieldMoveUnlock gFieldMoveUnlocks[FIELD_MOVE_UNLOCK_COUNT] =

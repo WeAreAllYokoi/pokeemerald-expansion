@@ -13,6 +13,7 @@
 #include "test_runner.h"
 #include "test/test.h"
 #include "test/battle.h"
+#include "admg_feature_policies.h"
 #include "admg_feature_settings.h"
 #include "admg_state.h"
 
@@ -204,6 +205,7 @@ static void ClearSaveBlocks(void)
     gSaveBlock2Ptr->playerName[0] = EOS;
     ADMG_InitRegionalEventData();
     ADMG_TestClearFeatureSettings();
+    ADMG_TestClearFeaturePolicies();
     memset(&gMapHeader, 0, sizeof(gMapHeader));
 }
 

@@ -88,4 +88,6 @@ SHARED_INLINE bool32 FieldMove_IsVisible(enum FieldMove fieldMove)
     return info != NULL && (!info->hideIfLocked || IsFieldMoveUnlocked(fieldMove));
 }
 
+bool32 HasBadgeForRegionHm(u32 regionBadge, u32 hoennBadge);
+
 #endif //GUARD_FIELD_MOVE_H

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "region_johto.h"
 #include "regions.h"
 #include "admg_character.h"
 #include "admg_developer_tools.h"
@@ -497,7 +498,7 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
     }
     if (MetatileBehavior_IsPC(metatileBehavior) == TRUE)
         return EventScript_PC;
-    if (MetatileBehavior_IsHeadbuttTree(metatileBehavior) && GetCurrentRegion() == REGION_JOHTO)
+    if (MetatileBehavior_IsHeadbuttTree(metatileBehavior) && AreHeadbuttTreesHere())
         return Johto_EventScript_Headbutt;
     if (MetatileBehavior_IsClosedSootopolisDoor(metatileBehavior) == TRUE)
         return EventScript_ClosedSootopolisDoor;

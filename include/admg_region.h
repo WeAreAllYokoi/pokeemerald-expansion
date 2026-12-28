@@ -82,7 +82,8 @@ struct ADMG_RegionContent
     // The song the story puts on a map in place of the map's own, or 0. NULL if it never does
     u32 (*getStorySong)(u32 mapId);
 
-    // The wild Pokémon follow the time of day, without OW_TIME_OF_DAY_ENCOUNTERS. In wild_encounters.json, a list whose
+    // The wild Pokémon follow the time of day, by default even with OW_TIME_OF_DAY_ENCOUNTERS off (see
+    // OW_REGION_TIME_ENCOUNTERS). In wild_encounters.json, a list whose
     // base_label ends in _Morning is for any time that has no list of its own
     bool32 hasTimeEncounters;
 
@@ -134,8 +135,11 @@ u16 ADMG_ScriptIsGameClear(void);
 // The song the region the player is in has of its own, or hoennSong
 u32 ADMG_GetRegionSong(enum ADMG_RegionSong song, u32 hoennSong);
 
-// Whether a map is in a region whose wild Pokémon follow the time of day
+// Whether a map is in a region a hack adds whose wild Pokémon follow the time of day now, by its row and the options
 bool32 ADMG_MapHasTimeEncounters(u32 mapId);
+
+const struct ADMG_RegionContent *ADMG_GetRegionWithCredits(void); // NULL for Emerald's credits
+u32 ADMG_GetCreditsSong(enum ADMG_RegionSong song, u32 emeraldSong); // For the credits that roll in the region
 
 // For the nurse after the player loses: whether they've beaten the first Gym Leader where they are
 u16 ADMG_ScriptHasBeatenFirstLeader(void);

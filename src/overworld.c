@@ -1,4 +1,5 @@
 #include "global.h"
+#include "region_johto.h"
 #include "regions.h"
 #include "admg_developer_tools.h"
 #include "admg_region.h"
@@ -1375,7 +1376,7 @@ void Overworld_PlaySpecialMapMusic(void)
     if (gDisableMapMusicChangeOnMapLoad == MUSIC_DISABLE_KEEP)
         return;
 
-    if (GetCurrentRegion() == REGION_JOHTO && VarGet(VAR_RADIO_MUSIC) != 0)
+    if (IsRadioInRange() && VarGet(VAR_RADIO_MUSIC) != 0)
     {
         music = VarGet(VAR_RADIO_MUSIC);
     }

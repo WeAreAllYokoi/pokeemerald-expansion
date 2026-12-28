@@ -19,10 +19,28 @@ _Static_assert(ADMG_SCRIPT_POLICY_BERRY_WEEDS == ADMG_POLICY_BERRY_WEEDS, "scrip
 _Static_assert(ADMG_SCRIPT_POLICY_BERRY_PESTS == ADMG_POLICY_BERRY_PESTS, "script policy ID");
 _Static_assert(ADMG_SCRIPT_POLICY_BERRY_SIX_STAGES == ADMG_POLICY_BERRY_SIX_STAGES, "script policy ID");
 
+#if TESTING
+static u32 sTestPolicyOff;
+
+void ADMG_TestTurnOffFeaturePolicy(u32 policy)
+{
+    sTestPolicyOff = policy;
+}
+
+void ADMG_TestClearFeaturePolicies(void)
+{
+    sTestPolicyOff = 0;
+}
+#endif
+
 /* Keep this a real call (never inlined) so mods can override feature policies at runtime.
  * Without an override, it returns the corresponding configuration macro's value. */
 ADMG_NATIVE_ENTRY ADMG_Word ADMG_GetFeaturePolicy(ADMG_Word policy)
 {
+#if TESTING
+    if (policy != 0 && policy == sTestPolicyOff)
+        return FALSE;
+#endif
     return ADMG_GetFeaturePolicyDefault(policy);
 }
 

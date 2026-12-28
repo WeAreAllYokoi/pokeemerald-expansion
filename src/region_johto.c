@@ -1,8 +1,10 @@
 #include "global.h"
+#include "admg_feature_settings.h"
 #include "admg_region.h"
 #include "berry.h"
 #include "easy_chat.h"
 #include "event_data.h"
+#include "field_move.h"
 #include "item.h"
 #include "mail.h"
 #include "main.h"
@@ -12,6 +14,8 @@
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "random.h"
+#include "region_johto.h"
+#include "regions.h"
 #include "roamer.h"
 #include "rtc.h"
 #include "script.h"
@@ -77,7 +81,7 @@ static void UpdateBerryTrees(void)
         PlantBerryTree(sBerryTrees[i][0], sBerryTrees[i][1], BERRY_STAGE_BERRIES, FALSE);
 }
 
-// Some of the Pokémon that stand around in Johto are only there by day, or only at night, like the wild ones
+// Some of the Pokémon that stand around in Johto are only there by day, or only at night
 static void UpdateTimeOfDayPokemon(void)
 {
     bool32 isNight = GenConfigTimeOfDay(GetTimeOfDay()) == TIME_NIGHT;
@@ -341,9 +345,37 @@ u32 GetJohtoStorySong(u32 mapId)
     }
 }
 
-// The first Pokémon in the party that knows Headbutt, or PARTY_SIZE
+bool32 IsRadioInRange(void)
+{
+    return GetCurrentRegion() == REGION_JOHTO || ADMG_GetFeatureSetting(ADMG_SETTING_RADIO_REGIONS) == RADIO_REGIONS_ALL;
+}
+
+bool32 AreHeadbuttTreesHere(void)
+{
+    return GetCurrentRegion() == REGION_JOHTO || ADMG_GetFeatureSetting(ADMG_SETTING_HEADBUTT_TREES) == HEADBUTT_TREES_ALL;
+}
+
+bool32 HasSafariFeederBonus(void)
+{
+    switch (ADMG_GetFeatureSetting(ADMG_SETTING_SAFARI_FEEDER_BONUS))
+    {
+    case SAFARI_FEEDER_BONUS_ALL:  return TRUE;
+    case SAFARI_FEEDER_BONUS_NONE: return FALSE;
+    default:                       return GetCurrentRegion() == REGION_JOHTO;
+    }
+}
+
+u16 HasWhirlpoolBadge(void)
+{
+    return HasBadgeForRegionHm(6, 6); // The seventh badge
+}
+
+// The first Pokémon in the party that knows Headbutt, or PARTY_SIZE if there is none or the player has yet to learn in
+// Johto how it's done there
 u16 GetHeadbuttUser(void)
 {
+    if (GetCurrentRegion() == REGION_JOHTO && !FlagGet(FLAG_JOHTO_LEARNED_HEADBUTT))
+        return PARTY_SIZE;
     for (u32 i = 0; i < PARTY_SIZE; i++)
     {
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
