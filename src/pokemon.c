@@ -1089,6 +1089,17 @@ void CreateMonWithIVsPersonality(struct Pokemon *mon, enum Species species, u8 l
     GiveMonInitialMoveset(mon);
 }
 
+// The number a save uses for a species that can be an egg
+enum Species SpeciesToSavedSpecies(enum Species species)
+{
+    return species == SPECIES_EGG ? SPECIES_EGG_IN_SAVES : species;
+}
+
+enum Species SavedSpeciesToSpecies(enum Species savedSpecies)
+{
+    return savedSpecies == SPECIES_EGG_IN_SAVES ? SPECIES_EGG : savedSpecies;
+}
+
 // Marks a Pokémon that the AI will use, so that it doesn't Dynamax or Terastallize (see ShouldTrainerBattlerUseGimmick)
 void BlockAiGimmicks(struct Pokemon *mon)
 {

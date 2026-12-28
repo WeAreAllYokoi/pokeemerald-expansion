@@ -51,6 +51,15 @@ are room for yours. Players' saves keep working with the mods they use when you 
 last one. Trainer pictures have room up to 512, because their back pictures take the sprite tags from there to the
 start.
 
+Species 1573 (`SPECIES_EGG_IN_SAVES`) stays empty, because saves write an egg as that number. If you released a
+version with species of your own before `SPECIES_EGG_IN_SAVES` existed, keep their numbers:
+
+1. Set `SPECIES_EGG_IN_SAVES` to the number `SPECIES_EGG` had in that version, and change it in `test/save.c` too.
+2. Give your first species the number it had, such as `= 1573`.
+3. Give the next species you add `= SPECIES_EGG_IN_SAVES + 1`. The egg's number stays empty.
+
+Do this once. Later releases leave `SPECIES_EGG_IN_SAVES` alone.
+
 A save records the IDs of mods' content, so once your hack is released, never change where they start. If your rows run
 out of room, the build stops with an error in `src/admg_registry.c` that names the kind, such as
 `builtInMovesReachFirstAddedMove`. Before the first release you can raise the start, which leaves mods fewer IDs: the
