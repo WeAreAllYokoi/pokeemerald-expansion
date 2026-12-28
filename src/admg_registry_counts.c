@@ -22,6 +22,7 @@ const struct ADMG_RegistryCounts gADMG_RegistryCounts =
     .addedObjectEventPalettes = 0,
     .addedBalls = 0,
     .addedSongs = 0,
+    .addedWeathers = 0,
 };
 
 // Here, away from the loops that read it, so that the compiler can't put the numbers into them

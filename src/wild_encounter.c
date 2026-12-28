@@ -7,6 +7,7 @@
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "event_data.h"
+#include "field_weather.h"
 #include "admg_state.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
@@ -879,9 +880,9 @@ static u32 WildEncounterOdds(u32 encounterRate, bool8 ignoreAbility)
             encounterRate /= 2;
         else if (ability == ABILITY_ARENA_TRAP)
             encounterRate *= 2;
-        else if (ability == ABILITY_SAND_VEIL && gSaveBlock1Ptr->weather == WEATHER_SANDSTORM)
+        else if (ability == ABILITY_SAND_VEIL && ADMG_GetWeatherRules(gSaveBlock1Ptr->weather) == WEATHER_SANDSTORM)
             encounterRate /= 2;
-        else if (ability == ABILITY_SNOW_CLOAK && gSaveBlock1Ptr->weather == WEATHER_SNOW)
+        else if (ability == ABILITY_SNOW_CLOAK && ADMG_GetWeatherRules(gSaveBlock1Ptr->weather) == WEATHER_SNOW)
             encounterRate /= 2;
         else if (ability == ABILITY_QUICK_FEET)
             encounterRate /= 2;

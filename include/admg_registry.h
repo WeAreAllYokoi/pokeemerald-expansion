@@ -16,6 +16,7 @@
 #include "constants/trainers.h"
 #include "constants/pokedex.h"
 #include "constants/pokeball.h"
+#include "constants/weather.h"
 #include "constants/battle_move_effects.h"
 
 struct ADMG_RegistryCounts
@@ -39,6 +40,7 @@ struct ADMG_RegistryCounts
     u32 addedObjectEventPalettes; // Rows of gADMG_AddedObjectEventPalettes, tags from FIRST_ADDED_OBJ_EVENT_PAL_TAG
     u32 addedBalls; // Rows of gADMG_AddedBalls, from FIRST_ADDED_BALL
     u32 addedSongs; // Numbers given to added songs, from FIRST_ADDED_SONG. gSongTable has no rows for them
+    u32 addedWeathers; // Rows of gADMG_AddedWeathers, from FIRST_ADDED_WEATHER
 };
 
 // Keep the defaults in a separate source file so callers read the counts from ROM
@@ -74,6 +76,7 @@ extern const struct ADMG_FirstAddedIds gADMG_FirstAddedIds;
 #define RUNTIME_ADDED_OBJ_EVENT_GFX_COUNT  (gADMG_RegistryCounts.addedObjectEventGraphics)
 #define RUNTIME_ADDED_OBJ_EVENT_PALS_COUNT (gADMG_RegistryCounts.addedObjectEventPalettes)
 #define RUNTIME_ADDED_BALLS_COUNT          (gADMG_RegistryCounts.addedBalls)
+#define RUNTIME_ADDED_WEATHERS_COUNT       (gADMG_RegistryCounts.addedWeathers)
 
 // src/admg_registry.c checks at build time that the built-in rows end below each start
 // A LAST_ADDED_ value with no reason beside it is a chosen limit
@@ -124,6 +127,8 @@ extern const struct ADMG_FirstAddedIds gADMG_FirstAddedIds;
 #define ADMG_BALL_PARTICLES_TAG_BASE  0xF040
 #define ADMG_BALL_GFX_TAG(ball)       (ADMG_BALL_GFX_TAG_BASE + (ball))
 #define ADMG_BALL_PARTICLES_TAG(ball) (ADMG_BALL_PARTICLES_TAG_BASE + (ball))
+#define FIRST_ADDED_WEATHER           128
+#define LAST_ADDED_WEATHER            255 // A save and a map header keep a weather in 8 bits
 
 // Songs that mods add. gSongTable has no rows for these numbers or for the gap before them, so none may reach
 // m4aSongNumStart, m4aSongNumStartOrChange or m4aSongNumStop: what adds songs has to pass a built-in one instead, also for

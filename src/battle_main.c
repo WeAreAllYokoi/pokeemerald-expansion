@@ -5714,7 +5714,7 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
         {
             if (ability == ABILITY_MEGA_SOL)
                 return TYPE_FIRE;
-            switch (gWeatherPtr->currWeather)
+            switch (GetCurrentWeather())
             {
             case WEATHER_DROUGHT:
                 if (holdEffect != HOLD_EFFECT_UTILITY_UMBRELLA)
@@ -5834,7 +5834,7 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
         }
         else
         {
-            switch (gWeatherPtr->currWeather)
+            switch (GetCurrentWeather())
             {
             case WEATHER_RAIN_THUNDERSTORM:
                 if (B_THUNDERSTORM_TERRAIN)

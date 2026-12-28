@@ -21,7 +21,8 @@ static void EndDefogTask(u8 taskId);
 
 bool32 SetUpFieldMove_Defog(void)
 {
-    if (gWeather.currWeather != WEATHER_FOG_HORIZONTAL && gWeather.currWeather != WEATHER_FOG_DIAGONAL)
+    u32 weather = GetCurrentWeather();
+    if (weather != WEATHER_FOG_HORIZONTAL && weather != WEATHER_FOG_DIAGONAL)
         return FALSE;
 
     gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
@@ -66,7 +67,7 @@ static void EndDefogTask(u8 taskId)
     if (gTasks[taskId].tFrameCount != 120)
         return;
 
-    gWeatherPtr->currWeather = WEATHER_NONE;
+    ClearFinishedWeather();
     DestroyTask(taskId);
     ScriptContext_Enable();
 }

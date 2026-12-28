@@ -17,6 +17,7 @@ STATIC_ASSERT(TRAINER_CLASS_COUNT <= FIRST_ADDED_TRAINER_CLASS, builtInTrainerCl
 STATIC_ASSERT(NATIONAL_DEX_COUNT < FIRST_ADDED_NATIONAL_DEX, builtInDexNumbersReachFirstAddedNationalDex);
 STATIC_ASSERT(NUM_BATTLE_MOVE_EFFECTS <= FIRST_ADDED_MOVE_EFFECT, builtInMoveEffectsReachFirstAddedMoveEffect);
 STATIC_ASSERT(LAST_SONG < FIRST_ADDED_SONG, builtInSongsReachFirstAddedSong);
+STATIC_ASSERT(WEATHER_COUNT <= FIRST_ADDED_WEATHER, builtInWeathersReachFirstAddedWeather);
 // Values just past the built-in rows with a meaning of their own
 STATIC_ASSERT(MOVE_RANDOM_TEACHABLE < FIRST_ADDED_MOVE, randomTeachableMoveIsNoAddedMove);
 STATIC_ASSERT(MOVE_DEFAULT > LAST_ADDED_MOVE, defaultMoveIsNoAddedMove);

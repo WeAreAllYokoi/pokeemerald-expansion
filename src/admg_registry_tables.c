@@ -1,5 +1,6 @@
 #include "global.h"
 #include "event_object_movement.h"
+#include "field_weather.h"
 #include "heal_location.h"
 #include "pokeball.h"
 #include "region_map.h"
@@ -49,3 +50,6 @@ const struct ADMG_AddedHealLocation gADMG_AddedHealLocations[1] =
 
 // Poké Balls for IDs starting at FIRST_ADDED_BALL
 const struct ADMG_AddedBall gADMG_AddedBalls[1] = {0};
+
+// Weathers for IDs starting at FIRST_ADDED_WEATHER
+const struct ADMG_AddedWeather gADMG_AddedWeathers[1] = {0};

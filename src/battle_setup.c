@@ -1189,7 +1189,7 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
     }
     if (gSaveBlock1Ptr->location.mapId == MAP_ROUTE113)
         return BATTLE_ENVIRONMENT_SAND;
-    if (GetSavedWeather() == WEATHER_SANDSTORM)
+    if (ADMG_GetWeatherRules(GetSavedWeather()) == WEATHER_SANDSTORM)
         return BATTLE_ENVIRONMENT_SAND;
 
     return BATTLE_ENVIRONMENT_PLAIN;

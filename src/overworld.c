@@ -1360,7 +1360,7 @@ u16 GetCurrLocationDefaultMusic(void)
 
     // Play the desert music only when the sandstorm is active on Route 111.
     if (gSaveBlock1Ptr->location.mapId == MAP_ROUTE111
-     && GetSavedWeather() == WEATHER_SANDSTORM)
+     && ADMG_GetWeatherRules(GetSavedWeather()) == WEATHER_SANDSTORM)
         return MUS_DESERT;
 
     music = GetLocationMusic(&gSaveBlock1Ptr->location);

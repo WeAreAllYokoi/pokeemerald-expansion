@@ -1,6 +1,7 @@
 #ifndef GUARD_WEATHER_H
 #define GUARD_WEATHER_H
 
+#include "palette.h"
 #include "sprite.h"
 #include "constants/field_weather.h"
 #include "constants/weather.h"
@@ -17,11 +18,15 @@ enum {
     GFXTAG_LEAVES,
     GFXTAG_LEAVES_ORANGE,
     GFXTAG_LEAVES_YELLOW,
+    GFXTAG_ADDED_WEATHER,
 };
 enum {
     PALTAG_WEATHER = TAG_WEATHER_START,
     PALTAG_WEATHER_2
 };
+#define PALTAG_ADDED_WEATHER      GFXTAG_ADDED_WEATHER
+// The time of day and dark weathers leave this one alone, so its colors stay bright at night
+#define PALTAG_ADDED_WEATHER_GLOW (GFXTAG_ADDED_WEATHER | BLEND_IMMUNE_FLAG)
 
 #define NUM_WEATHER_COLOR_MAPS 19
 
@@ -139,12 +144,68 @@ struct Weather
     u8 targetLeafSpriteCount;
     u8 leafVisibleCounter;
     u8 leafSpriteCount;
+    // Weathers added by a row
+    u8 addedWeather;
+    u8 addedPaletteNum;
+    u8 addedSpriteCount;
+    u8 addedTimer;
+    u16 addedScrollX; // In 1/256 pixels
+    u16 addedScrollY;
+};
+
+enum ADMG_AddedWeatherKind
+{
+    ADMG_WEATHER_PIECES, // Small sprites that move over the screen, such as petals
+    ADMG_WEATHER_MIST,   // One see-through picture, repeated over the screen
+};
+
+enum ADMG_WeatherPieceSize
+{
+    ADMG_WEATHER_PIECE_8x8,
+    ADMG_WEATHER_PIECE_16x16,
+    ADMG_WEATHER_PIECE_32x32,
+    ADMG_WEATHER_PIECE_SIZES,
+};
+
+// A weather drawn from a row, with no code of its own
+struct ADMG_AddedWeather
+{
+    const u8 *tiles;     // Uncompressed 4bpp tiles: a piece's frames one after another, or a mist's 64x64 picture
+    const u16 *palette;  // 16 colors
+    u8 kind;             // enum ADMG_AddedWeatherKind
+    u8 countsAs;         // The game weather whose rules it follows in battles, evolutions and forms
+    u8 pieceSize;        // enum ADMG_WeatherPieceSize
+    u8 pieceCount;       // Pieces on the screen, up to MAX_RAIN_SPRITES
+    u8 frameCount;       // Frames of a piece, up to 8
+    u8 frameDelay;       // Game frames each one stays
+    s16 speedX;          // In 1/256 pixels a frame, to the right
+    s16 speedY;          // In 1/256 pixels a frame, downward
+    u8 swayX;            // How many pixels a piece swings to each side, up to 32
+    u8 swayY;            // The same up and down
+    u8 swaySpeed;        // In 1/256 of a full swing a frame
+    u8 strength;         // How thick a mist is, 1 to 16; the game's fog is 12
+    bool8 darkens;       // Darkens the map as rain does
+    bool8 glows;         // Keeps its colors at night and when the weather darkens
 };
 
 // field_weather.c
 extern struct Weather gWeather;
 extern struct Weather *const gWeatherPtr;
 extern const u16 gFogPalette[];
+u32 ADMG_GetLiveWeather(u32 weather);
+
+// admg_weather.c
+extern const struct ADMG_AddedWeather gADMG_AddedWeathers[];
+#if TESTING
+extern const struct ADMG_AddedWeather *gTestAddedWeathers;
+extern u32 gTestAddedWeathersCount;
+#endif
+const struct ADMG_AddedWeather *ADMG_GetAddedWeather(u32 weather);
+u32 ADMG_GetWeatherRules(u32 weather);
+void AddedWeather_InitVars(void);
+void AddedWeather_Main(void);
+void AddedWeather_InitAll(void);
+bool8 AddedWeather_Finish(void);
 
 // field_weather_effect.c
 extern const u8 gWeatherFogHorizontalTiles[];
@@ -174,6 +235,7 @@ void SetRainStrengthFromSoundEffect(u16 soundEffect);
 void PlayRainStoppingSoundEffect(void);
 u8 IsWeatherChangeComplete(void);
 void SetWeatherScreenFadeOut(void);
+void ClearFinishedWeather(void);
 void SetWeatherPalStateIdle(void);
 const u8 *SetPaletteColorMapType(u8 paletteIndex, enum ColorMapType colorMapType);
 void PreservePaletteInWeather(u8 preservedPalIndex);

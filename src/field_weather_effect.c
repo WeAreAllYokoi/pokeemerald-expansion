@@ -2733,13 +2733,17 @@ static enum OverworldWeather TranslateWeatherNum(enum OverworldWeather weather)
     case WEATHER_ROUTE123_CYCLE:     return sWeatherCycleRoute123[gSaveBlock1Ptr->weatherCycleStage];
     case WEATHER_DYNAMIC:            return GetDynamicWeather();
     case WEATHER_LEAVES:             return WEATHER_LEAVES;
+    default:                         break;
     }
+
+    if (ADMG_GetAddedWeather(weather) != NULL)
+        return weather;
 
     // Resolve a mod alias to live weather; an undefined alias or non-live result falls back to WEATHER_NONE
     if (weather > WEATHER_COUNT && weather <= 0xFF)
     {
         ADMG_Word registered = ADMG_TranslateRegisteredWeather(weather, VarGet(VAR_DAYS), DynamicWeatherHash());
-        if (registered <= WEATHER_UNDERWATER_BUBBLES || registered == WEATHER_LEAVES)
+        if (registered == ADMG_GetLiveWeather(registered))
             return registered;
     }
     return WEATHER_NONE;
@@ -2754,11 +2758,11 @@ ADMG_NATIVE_ENTRY ADMG_Word ADMG_TranslateWeather(ADMG_Word weather)
     return TranslateWeatherNum(weather);
 }
 
-// Accept live weather, WEATHER_ABNORMAL, route cycles, WEATHER_DYNAMIC and aliases recognized by the provider
+// Accept live weather, added weathers included, WEATHER_ABNORMAL, route cycles, WEATHER_DYNAMIC and aliases recognized by the provider
 // WEATHER_FOG has no live entry and cannot be requested
 static bool32 ADMG_IsRequestableWeather(ADMG_Word weather)
 {
-    if (weather <= WEATHER_UNDERWATER_BUBBLES)
+    if (weather == ADMG_GetLiveWeather(weather))
         return TRUE;
     switch (weather)
     {
@@ -2766,7 +2770,6 @@ static bool32 ADMG_IsRequestableWeather(ADMG_Word weather)
     case WEATHER_ROUTE119_CYCLE:
     case WEATHER_ROUTE123_CYCLE:
     case WEATHER_DYNAMIC:
-    case WEATHER_LEAVES:
         return TRUE;
     }
     return weather > WEATHER_COUNT && weather <= 0xFF && ADMG_TranslateRegisteredWeather(weather, VarGet(VAR_DAYS), 0) != WEATHER_COUNT;
@@ -2790,7 +2793,7 @@ ADMG_NATIVE_ENTRY ADMG_Word ADMG_RequestFieldWeather(ADMG_Word weather, ADMG_Wor
     else
     {
         enum OverworldWeather live = TranslateWeatherNum(weather);
-        if (live > WEATHER_UNDERWATER_BUBBLES) // WEATHER_ABNORMAL needs the task started by DoCurrentWeather, so it requires PERSIST
+        if (live != ADMG_GetLiveWeather(live)) // WEATHER_ABNORMAL needs the task started by DoCurrentWeather, so it requires PERSIST
             return ADMG_WEATHER_REQUEST_INVALID;
         SetNextWeather(live);
     }
@@ -2808,6 +2811,8 @@ void UpdateWeatherPerDay(u32 increment)
 
 static void UpdateRainCounter(u8 newWeather, u8 oldWeather)
 {
+    newWeather = ADMG_GetWeatherRules(newWeather);
+    oldWeather = ADMG_GetWeatherRules(oldWeather);
     if (newWeather != oldWeather
      && (newWeather == WEATHER_RAIN || newWeather == WEATHER_RAIN_THUNDERSTORM))
         IncrementGameStat(GAME_STAT_GOT_RAINED_ON);
@@ -2820,7 +2825,7 @@ static void UpdateRainCounter(u8 newWeather, u8 oldWeather)
 static void UpdateLeafSprite(struct Sprite *);
 static bool8 UpdateVisibleLeafSprites(void);
 static bool8 CreateLeafSprite(void);
-static bool8 DestroyLeafSprite(void);
+static void DestroyLeafSprite(void);
 static void InitLeafSpriteMovement(struct Sprite *);
 
 static const struct SpriteSheet sLeavesSpriteSheet =
@@ -2853,27 +2858,50 @@ void Leaves_InitVars(void)
 
 void Leaves_InitAll(void)
 {
-    u16 i;
-
     Leaves_InitVars();
-    LoadSpriteSheet(&sLeavesSpriteSheet);
-    for (i = 0; i < NUM_LEAF_COLORS; i++)
-        LoadSpritePalette(&sLeavesSpritePalettes[i]);
-
     while (gWeatherPtr->weatherGfxLoaded == FALSE)
     {
         Leaves_Main();
-        for (i = 0; i < gWeatherPtr->leafSpriteCount; i++)
+        for (u32 i = 0; i < gWeatherPtr->leafSpriteCount; i++)
             UpdateLeafSprite(gWeatherPtr->sprites.s1.rainSprites[i]);
     }
 }
 
+static void LoadLeafGraphics(void)
+{
+    if (GetSpriteTileStartByTag(GFXTAG_LEAVES) == 0xFFFF)
+        LoadSpriteSheet(&sLeavesSpriteSheet);
+
+    for (u32 i = 0; i < NUM_LEAF_COLORS; i++)
+    {
+        u32 index = LoadSpritePalette(&sLeavesSpritePalettes[i]);
+        if (index != 0xFF)
+            UpdateSpritePaletteWithWeather(index, FALSE);
+    }
+}
+
+static void FreeLeafGraphics(void)
+{
+    FreeSpriteTilesByTag(GFXTAG_LEAVES);
+    for (u32 i = 0; i < NUM_LEAF_COLORS; i++)
+        FreeSpritePaletteByTag(sLeavesSpritePalettes[i].tag);
+}
+
 void Leaves_Main(void)
 {
-    if (gWeatherPtr->initStep == 0 && !UpdateVisibleLeafSprites())
+    switch (gWeatherPtr->initStep)
     {
-        gWeatherPtr->weatherGfxLoaded = TRUE;
+    case 0:
+        LoadLeafGraphics();
         gWeatherPtr->initStep++;
+        break;
+    case 1:
+        if (!UpdateVisibleLeafSprites())
+        {
+            gWeatherPtr->weatherGfxLoaded = TRUE;
+            gWeatherPtr->initStep++;
+        }
+        break;
     }
 }
 
@@ -2885,10 +2913,11 @@ bool8 Leaves_Finish(void)
         gWeatherPtr->targetLeafSpriteCount = 0;
         gWeatherPtr->leafVisibleCounter = 0;
         gWeatherPtr->finishStep++;
-        break;
+        [[fallthrough]];
     case 1:
         if (!UpdateVisibleLeafSprites())
         {
+            FreeLeafGraphics();
             gWeatherPtr->finishStep++;
             return FALSE;
         }
@@ -2907,9 +2936,15 @@ static bool8 UpdateVisibleLeafSprites(void)
     {
         gWeatherPtr->leafVisibleCounter = 0;
         if (gWeatherPtr->leafSpriteCount < gWeatherPtr->targetLeafSpriteCount)
-            CreateLeafSprite();
+        {
+            // With no sprite, picture or color for it, waiting for the rest would hang Leaves_InitAll
+            if (!CreateLeafSprite())
+                gWeatherPtr->targetLeafSpriteCount = gWeatherPtr->leafSpriteCount;
+        }
         else
+        {
             DestroyLeafSprite();
+        }
     }
 
     return gWeatherPtr->leafSpriteCount != gWeatherPtr->targetLeafSpriteCount;
@@ -3002,34 +3037,41 @@ static const struct SpriteTemplate sLeafSpriteTemplate =
 #define tFallDuration data[6]
 #define tDeltaX       data[7]
 
+// The color asked for, or another if there was no room for its palette
+static u32 GetLeafPaletteNum(u32 colorIndex)
+{
+    for (u32 i = 0; i < NUM_LEAF_COLORS; i++)
+    {
+        u32 index = IndexOfSpritePaletteTag(sLeavesSpritePalettes[(colorIndex + i) % NUM_LEAF_COLORS].tag);
+        if (index != 0xFF)
+            return index;
+    }
+
+    return 0xFF;
+}
+
 static bool8 CreateLeafSprite(void)
 {
-    u8 spriteId = CreateSpriteAtEnd(&sLeafSpriteTemplate, 0, 0, 78);
+    u16 colorRoll = Random() % 10;
+    u32 paletteNum = GetLeafPaletteNum((colorRoll < 2) ? 0 : (colorRoll < 8) ? 1 : 2);
+    if (paletteNum == 0xFF || GetSpriteTileStartByTag(GFXTAG_LEAVES) == 0xFFFF)
+        return FALSE;
+
+    u8 spriteId = CreateSpriteAtEndUnchecked(&sLeafSpriteTemplate, 0, 0, 78);
     if (spriteId == MAX_SPRITES)
         return FALSE;
 
     gSprites[spriteId].tLeafId = gWeatherPtr->leafSpriteCount;
-    u16 colorRoll = Random() % 10;
-    u8 colorIndex = (colorRoll < 2) ? 0 : (colorRoll < 8) ? 1 : 2;
-    gSprites[spriteId].oam.paletteNum = IndexOfSpritePaletteTag(sLeavesSpritePalettes[colorIndex].tag);
+    gSprites[spriteId].oam.paletteNum = paletteNum;
     InitLeafSpriteMovement(&gSprites[spriteId]);
     gSprites[spriteId].coordOffsetEnabled = TRUE;
     gWeatherPtr->sprites.s1.rainSprites[gWeatherPtr->leafSpriteCount++] = &gSprites[spriteId];
     return TRUE;
 }
 
-static bool8 DestroyLeafSprite(void)
+static void DestroyLeafSprite(void)
 {
-    if (gWeatherPtr->leafSpriteCount)
-    {
-        DestroySprite(gWeatherPtr->sprites.s1.rainSprites[--gWeatherPtr->leafSpriteCount]);
-        return TRUE;
-    }
-
-    FreeSpriteTilesByTag(GFXTAG_LEAVES);
-    for (u32 i = 0; i < NUM_LEAF_COLORS; i++)
-        FreeSpritePaletteByTag(sLeavesSpritePalettes[i].tag);
-    return FALSE;
+    DestroySprite(gWeatherPtr->sprites.s1.rainSprites[--gWeatherPtr->leafSpriteCount]);
 }
 
 static void InitLeafSpriteMovement(struct Sprite *sprite)

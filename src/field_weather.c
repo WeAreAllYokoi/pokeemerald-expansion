@@ -147,6 +147,8 @@ static const struct WeatherCallbacks sWeatherFuncs[] =
     [WEATHER_LEAVES]             = {Leaves_InitVars,        Leaves_Main,        Leaves_InitAll,        Leaves_Finish},
 };
 
+static const struct WeatherCallbacks sAddedWeatherFuncs = {AddedWeather_InitVars, AddedWeather_Main, AddedWeather_InitAll, AddedWeather_Finish};
+
 void (*const gWeatherPalStateFuncs[])(void) =
 {
     [WEATHER_PAL_STATE_CHANGING_WEATHER]  = UpdateWeatherColorMap,
@@ -219,6 +221,7 @@ void StartWeather(void)
         gWeatherPtr->sandstormSwirlSpritesCreated = 0;
         gWeatherPtr->bubblesSpritesCreated = 0;
         gWeatherPtr->leafSpriteCount = 0;
+        gWeatherPtr->addedSpriteCount = 0;
         gWeatherPtr->lightenedFogSpritePalsCount = 0;
         Weather_SetBlendCoeffs(16, 0);
         gWeatherPtr->currWeather = 0;
@@ -229,16 +232,45 @@ void StartWeather(void)
     }
 }
 
-// sWeatherFuncs only covers WEATHER_NONE through WEATHER_UNDERWATER_BUBBLES, and WEATHER_LEAVES
-// Use WEATHER_NONE for higher IDs so they cannot index past the table
-static u8 ADMG_LiveWeather(u8 weather)
+// A weather that can be drawn: one sWeatherFuncs covers (WEATHER_NONE through WEATHER_UNDERWATER_BUBBLES, and
+// WEATHER_LEAVES) or one with a row. WEATHER_NONE for any other ID, so it cannot index past the table
+u32 ADMG_GetLiveWeather(u32 weather)
 {
-    return weather <= WEATHER_UNDERWATER_BUBBLES || weather == WEATHER_LEAVES ? weather : WEATHER_NONE;
+    if (weather <= WEATHER_UNDERWATER_BUBBLES || weather == WEATHER_LEAVES || ADMG_GetAddedWeather(weather) != NULL)
+        return weather;
+
+    return WEATHER_NONE;
+}
+
+static const struct WeatherCallbacks *GetWeatherFuncs(u32 weather)
+{
+    if (ADMG_GetAddedWeather(weather) != NULL)
+        return &sAddedWeatherFuncs;
+
+    return &sWeatherFuncs[weather];
+}
+
+// Call before a weather's initVars or initAll. The functions of a weather with a row learn here which one it is
+static void SetWeatherToInit(u32 weather)
+{
+    if (ADMG_GetAddedWeather(weather) != NULL)
+        gWeatherPtr->addedWeather = weather;
+}
+
+// The game weather whose palettes the screen fades with
+static u32 GetFadeWeather(void)
+{
+    const struct ADMG_AddedWeather *added = ADMG_GetAddedWeather(gWeatherPtr->currWeather);
+
+    if (added == NULL)
+        return gWeatherPtr->currWeather;
+
+    return added->darkens ? WEATHER_SHADE : WEATHER_SUNNY;
 }
 
 void SetNextWeather(u8 weather)
 {
-    weather = ADMG_LiveWeather(weather);
+    weather = ADMG_GetLiveWeather(weather);
     if (weather != WEATHER_RAIN && weather != WEATHER_RAIN_THUNDERSTORM && weather != WEATHER_DOWNPOUR)
     {
         PlayRainStoppingSoundEffect();
@@ -246,7 +278,8 @@ void SetNextWeather(u8 weather)
 
     if (gWeatherPtr->nextWeather != weather && gWeatherPtr->currWeather == weather)
     {
-        sWeatherFuncs[weather].initVars();
+        SetWeatherToInit(weather);
+        GetWeatherFuncs(weather)->initVars();
     }
 
     gWeatherPtr->weatherChangeComplete = FALSE;
@@ -272,7 +305,7 @@ static void UpdateWeatherForms(void)
 
 void SetCurrentAndNextWeather(u8 weather)
 {
-    weather = ADMG_LiveWeather(weather);
+    weather = ADMG_GetLiveWeather(weather);
     PlayRainStoppingSoundEffect();
     gWeatherPtr->currWeather = weather;
     gWeatherPtr->nextWeather = weather;
@@ -281,7 +314,7 @@ void SetCurrentAndNextWeather(u8 weather)
 
 void SetCurrentAndNextWeatherNoDelay(u8 weather)
 {
-    weather = ADMG_LiveWeather(weather);
+    weather = ADMG_GetLiveWeather(weather);
     PlayRainStoppingSoundEffect();
     gWeatherPtr->currWeather = weather;
     gWeatherPtr->nextWeather = weather;
@@ -297,7 +330,8 @@ static void Task_WeatherInit(u8 taskId)
     if (gWeatherPtr->readyForInit)
     {
         UpdateCameraPanning();
-        sWeatherFuncs[gWeatherPtr->currWeather].initAll();
+        SetWeatherToInit(gWeatherPtr->currWeather);
+        GetWeatherFuncs(gWeatherPtr->currWeather)->initAll();
         gTasks[taskId].func = Task_WeatherMain;
     }
 }
@@ -306,11 +340,12 @@ static void Task_WeatherMain(u8 taskId)
 {
     if (gWeatherPtr->currWeather != gWeatherPtr->nextWeather)
     {
-        if (!sWeatherFuncs[gWeatherPtr->currWeather].finish()
+        if (!GetWeatherFuncs(gWeatherPtr->currWeather)->finish()
             && gWeatherPtr->palProcessingState != WEATHER_PAL_STATE_SCREEN_FADING_OUT)
         {
             // Finished cleaning up previous weather. Now transition to next weather.
-            sWeatherFuncs[gWeatherPtr->nextWeather].initVars();
+            SetWeatherToInit(gWeatherPtr->nextWeather);
+            GetWeatherFuncs(gWeatherPtr->nextWeather)->initVars();
             gWeatherPtr->colorMapStepCounter = 0;
             gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_CHANGING_WEATHER;
             gWeatherPtr->currWeather = gWeatherPtr->nextWeather;
@@ -320,7 +355,7 @@ static void Task_WeatherMain(u8 taskId)
     }
     else
     {
-        sWeatherFuncs[gWeatherPtr->currWeather].main();
+        GetWeatherFuncs(gWeatherPtr->currWeather)->main();
     }
 
     gWeatherPalStateFuncs[gWeatherPtr->palProcessingState]();
@@ -374,7 +409,7 @@ static void FadeInScreenWithWeather(void)
     if (++gWeatherPtr->fadeInTimer > 1)
         gWeatherPtr->fadeInFirstFrame = FALSE;
 
-    switch (gWeatherPtr->currWeather)
+    switch (GetFadeWeather())
     {
     case WEATHER_RAIN:
     case WEATHER_RAIN_THUNDERSTORM:
@@ -511,6 +546,9 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
             // don't blend special palettes immune to blending
             if (sPaletteColorMapTypes[curPalIndex] == COLOR_MAP_NONE || IsSpritePalTagBlendImmune(curPalIndex))
             {
+                // The time of day skips an immune one, which would keep the last step of a fade
+                if (IsSpritePalTagBlendImmune(curPalIndex))
+                    CpuFastCopy(&gPlttBufferUnfaded[palOffset], &gPlttBufferFaded[palOffset], PLTT_SIZE_4BPP);
                 // No palette change.
                 palOffset += 16;
             }
@@ -824,7 +862,7 @@ void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes)
         return;
     }
 
-    switch (gWeatherPtr->currWeather)
+    switch (GetFadeWeather())
     {
     case WEATHER_RAIN:
     case WEATHER_RAIN_THUNDERSTORM:
@@ -1155,9 +1193,10 @@ static void UNUSED SetFieldWeather(u8 weather)
     }
 }
 
+// The weather whose rules apply now. gWeatherPtr->currWeather is the one on the screen
 u8 GetCurrentWeather(void)
 {
-    return gWeatherPtr->currWeather;
+    return ADMG_GetWeatherRules(gWeatherPtr->currWeather);
 }
 
 void SetRainStrengthFromSoundEffect(u16 soundEffect)
@@ -1220,6 +1259,17 @@ void SetWeatherScreenFadeOut(void)
     gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_SCREEN_FADING_OUT;
 }
 
+// For Defog, whose SetWeatherScreenFadeOut lets the old weather finish but keeps the next one from starting
+void ClearFinishedWeather(void)
+{
+    gWeatherPtr->currWeather = WEATHER_NONE;
+    if (gWeatherPtr->colorMapIndex != 0)
+    {
+        SetWeatherPalStateIdle();
+        ApplyWeatherColorMapIfIdle_Gradual(gWeatherPtr->colorMapIndex, 0, 20);
+    }
+}
+
 void SetWeatherPalStateIdle(void)
 {
     gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_IDLE;
@@ -1257,6 +1307,11 @@ void ResetPreservedPalettesInWeather(void)
 
 bool32 IsWeatherAlphaBlend(void)
 {
+    const struct ADMG_AddedWeather *added = ADMG_GetAddedWeather(gWeatherPtr->currWeather);
+
+    if (added != NULL)
+        return added->kind == ADMG_WEATHER_MIST;
+
     return (gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL
          || gWeatherPtr->currWeather == WEATHER_FOG_DIAGONAL
          || gWeatherPtr->currWeather == WEATHER_UNDERWATER_BUBBLES
@@ -1289,7 +1344,7 @@ static const u8 sWeatherNames[WEATHER_COUNT][24] = {
 static const u8 sDebugText_WeatherNotDefined[] = _("NOT DEFINED!!!");
 const u8 *GetWeatherName(u32 weatherId)
 {
-    if (sWeatherNames[weatherId][0] != 0)
+    if (weatherId < WEATHER_COUNT && sWeatherNames[weatherId][0] != 0)
         return sWeatherNames[weatherId];
     return sDebugText_WeatherNotDefined;
 }

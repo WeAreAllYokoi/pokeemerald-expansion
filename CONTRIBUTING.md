@@ -40,8 +40,8 @@ to merge it. So there are two kinds of change we take:
 A new feature isn't support, even if it's off until someone turns it on. Tests and documentation for either kind are welcome.
 
 If you want something in the game and a mod can add it, make the mod. If a mod can't, ask for the missing support, not for
-the thing itself. Say you want a weather effect the game doesn't have, and the SDK has no call for adding one. Ask for that,
-and your mod can bring the weather.
+the thing itself. Say you want a storm with a sound of its own, and a weather from a mod can't have one. Ask for that, and
+your mod can bring the storm.
 
 This is only about what goes into this repository. What you put in your own mod or hack is up to you, including art and
 music made with AI.
