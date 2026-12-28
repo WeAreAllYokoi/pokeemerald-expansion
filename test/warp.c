@@ -1,6 +1,10 @@
 #include "global.h"
 #include "admg_registry.h"
 #include "admg_state.h"
+#include "event_object_movement.h"
+#include "field_control_avatar.h"
+#include "field_player_avatar.h"
+#include "fieldmap.h"
 #include "load_save.h"
 #include "overworld.h"
 #include "script.h"
@@ -86,4 +90,38 @@ TEST("A save on a removed mod's map continues at the last heal location with tha
     EXPECT_EQ(gSaveBlock1Ptr->mapLayoutId, expectedLayout);
     EXPECT_EQ(UseContinueGameWarp(), map == FIRST_ADDED_MAP);
     ClearContinueGameWarpStatus();
+}
+
+TEST("A door leads to its own map, whatever that map's number ends in")
+{
+    static struct WarpEvent sDoor;
+    static struct MapEvents sEvents;
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u32 destination = 0, expected = 0, dynamic = MAP_ROUTE119;
+
+    // The 127th to 129th added maps, and the 128th of the next 256. No mod adds maps here, so their headers are
+    // Petalburg City's
+    PARAMETRIZE { destination = FIRST_ADDED_MAP + 126; expected = destination; }
+    PARAMETRIZE { destination = FIRST_ADDED_MAP + 127; expected = destination; }
+    PARAMETRIZE { destination = FIRST_ADDED_MAP + 128; expected = destination; }
+    PARAMETRIZE { destination = FIRST_ADDED_MAP + 256 + 127; expected = destination; }
+    PARAMETRIZE { destination = MAP_DYNAMIC; expected = MAP_ROUTE119; }
+    // The elevator's own door is a dynamic one, so it has to lead back here
+    PARAMETRIZE { destination = MAP_LILYCOVE_CITY_DEPARTMENT_STORE_ELEVATOR; expected = destination; dynamic = MAP_OLDALE_TOWN; }
+
+    gSaveBlock1Ptr->location = (struct WarpData){.mapId = MAP_OLDALE_TOWN, .warpId = WARP_ID_NONE, .x = 6, .y = 7};
+    gSaveBlock1Ptr->dynamicWarp = (struct WarpData){.mapId = MAP_ROUTE119, .warpId = WARP_ID_NONE, .x = 20, .y = 30};
+    sDoor = (struct WarpEvent){.x = 6, .y = 7, .warpId = 0, .mapId = destination};
+    sEvents = (struct MapEvents){.warpCount = 1, .warps = &sDoor};
+    gMapHeader = *GetMapHeader(MAP_OLDALE_TOWN);
+    gMapHeader.mapLayout = GetMapLayout(gMapHeader.mapLayoutId);
+    gMapHeader.events = &sEvents;
+    player->currentCoords.x = sDoor.x + MAP_OFFSET;
+    player->currentCoords.y = sDoor.y + MAP_OFFSET;
+
+    SetCableClubWarp(); // does what every door does, from where the player stands
+    WarpIntoMap();
+
+    EXPECT_EQ(gSaveBlock1Ptr->location.mapId, expected);
+    EXPECT_EQ(gSaveBlock1Ptr->dynamicWarp.mapId, dynamic);
 }

@@ -1097,7 +1097,8 @@ static void SetupWarp(struct MapHeader *unused, s8 warpEventId, struct MapPositi
         warpEvent = &gMapHeader.events->warps[warpEventId];
     }
 
-    if (MAP_NUM(warpEvent->mapId) == MAP_NUM(MAP_DYNAMIC))
+    // The whole number, because the 128th map of a group and the 128th added map also end in 0x7F
+    if (warpEvent->mapId == MAP_DYNAMIC)
     {
         SetWarpDestinationToDynamicWarp(warpEvent->warpId);
     }
@@ -1108,7 +1109,7 @@ static void SetupWarp(struct MapHeader *unused, s8 warpEventId, struct MapPositi
         SetWarpDestinationToMapWarp(warpEvent->mapId, warpEvent->warpId);
         UpdateEscapeWarp(position->x, position->y);
         mapHeader = GetMapHeader(warpEvent->mapId);
-        if (MAP_NUM(mapHeader->events->warps[warpEvent->warpId].mapId) == MAP_NUM(MAP_DYNAMIC))
+        if (mapHeader->events->warps[warpEvent->warpId].mapId == MAP_DYNAMIC)
             SetDynamicWarp(mapHeader->events->warps[warpEventId].warpId, gSaveBlock1Ptr->location.mapId, warpEventId);
     }
 }
