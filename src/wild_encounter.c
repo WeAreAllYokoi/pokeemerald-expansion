@@ -568,25 +568,46 @@ static const struct WildPokemonInfo *ADMG_EncounterInfoAt(u32 headerId, u32 time
     return GetHeaderEncounterInfo(headerId, timeOfDay, area);
 }
 
+// A list whose name has no time is stored under the time that OW_TIME_OF_DAY_FALLBACK names in the source. The setting a
+// mod or host changes only says where to look, so it can't be used to find these lists.
+static enum TimeOfDay GetTimeOfUntimedLists(void)
+{
+    return ADMG_GetFeatureSettingDefault(ADMG_SETTING_TIME_ENCOUNTER_FALLBACK);
+}
+
+// The time whose list an area uses at timeOfDay: its own, then the fallback's, then the one without a time. A region with
+// times of its own, and every map while the policy is off, uses the morning's list in place of the fallback's
+static enum TimeOfDay FindTimeWithList(u32 headerId, enum TimeOfDay timeOfDay, enum WildPokemonArea area)
+{
+    // A region that has times of its own uses them even while the policy is off
+    bool32 hasOwnTimes = ADMG_MapHasTimeEncounters(gWildMonHeaders[headerId].mapId);
+    if (hasOwnTimes && GetHeaderEncounterInfo(headerId, timeOfDay, area) != NULL)
+        return timeOfDay;
+    if (hasOwnTimes || !ADMG_GetFeaturePolicy(ADMG_POLICY_TIME_ENCOUNTERS))
+    {
+        if (GetHeaderEncounterInfo(headerId, TIME_OF_DAY_DEFAULT, area) != NULL)
+            return TIME_OF_DAY_DEFAULT;
+        return GetTimeOfUntimedLists();
+    }
+
+    if (GetHeaderEncounterInfo(headerId, timeOfDay, area) != NULL
+     || ADMG_GetFeaturePolicy(ADMG_POLICY_DISABLE_TIME_ENCOUNTER_FALLBACK))
+        return timeOfDay;
+
+    enum TimeOfDay fallback = ADMG_GetTimeEncounterFallback();
+    if (GetHeaderEncounterInfo(headerId, fallback, area) != NULL)
+        return fallback;
+    return GetTimeOfUntimedLists();
+}
+
 enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area)
 {
-    if (headerId < ADMG_GetWildEncounterHeaderCount() && !InBattlePike()
-     && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE && ADMG_MapHasTimeEncounters(gWildMonHeaders[headerId].mapId))
-    {
-        enum TimeOfDay regionTime = GenConfigTimeOfDay(GetTimeOfDay());
-        return ADMG_EncounterInfoAt(headerId, regionTime, area) != NULL ? regionTime : TIME_OF_DAY_DEFAULT;
-    }
-    if (!ADMG_GetFeaturePolicy(ADMG_POLICY_TIME_ENCOUNTERS))
-        return TIME_OF_DAY_DEFAULT;
-    /* Battle Pike and Battle Pyramid use separate encounter tables and header indices.
-     * Return the configured fallback time before looking up ordinary map encounters. */
+    // Battle Pike and Battle Pyramid have tables and header numbers of their own, and none of their lists has a time
     if (InBattlePike() || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-        return ADMG_GetTimeEncounterFallback();
-    enum TimeOfDay time = GenConfigTimeOfDay(GetTimeOfDay());
-    if (ADMG_EncounterInfoAt(headerId, time, area) == NULL
-     && !ADMG_GetFeaturePolicy(ADMG_POLICY_DISABLE_TIME_ENCOUNTER_FALLBACK))
-        return ADMG_GetTimeEncounterFallback();
-    return time;
+        return GetTimeOfUntimedLists();
+    if (headerId >= ADMG_GetWildEncounterHeaderCount())
+        return TIME_OF_DAY_DEFAULT;
+    return FindTimeWithList(headerId, GenConfigTimeOfDay(GetTimeOfDay()), area);
 }
 
 // The list an area uses at a time of day the caller picks, with the same fallback as an encounter at that hour.
@@ -594,14 +615,7 @@ enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area
 // every map.
 const struct WildPokemonInfo *GetWildMonInfoAtTime(u32 headerId, enum TimeOfDay timeOfDay, enum WildPokemonArea area)
 {
-    const struct WildPokemonInfo *info = GetHeaderEncounterInfo(headerId, timeOfDay, area);
-    if (ADMG_MapHasTimeEncounters(gWildMonHeaders[headerId].mapId))
-        return info != NULL ? info : GetHeaderEncounterInfo(headerId, TIME_OF_DAY_DEFAULT, area);
-    if (!ADMG_GetFeaturePolicy(ADMG_POLICY_TIME_ENCOUNTERS))
-        return GetHeaderEncounterInfo(headerId, TIME_OF_DAY_DEFAULT, area);
-    if (info == NULL && !ADMG_GetFeaturePolicy(ADMG_POLICY_DISABLE_TIME_ENCOUNTER_FALLBACK))
-        return GetHeaderEncounterInfo(headerId, ADMG_GetTimeEncounterFallback(), area);
-    return info;
+    return GetHeaderEncounterInfo(headerId, FindTimeWithList(headerId, timeOfDay, area), area);
 }
 
 ADMG_NATIVE_ENTRY u32 ADMG_GetEffectiveEncounterTime(u32 headerId, u32 area)
