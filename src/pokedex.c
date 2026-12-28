@@ -1407,15 +1407,15 @@ void ResetPokedexView(struct PokedexView *pokedexView)
 {
     u16 i;
 
-    for (i = 0; i < NATIONAL_DEX_COUNT; i++)
+    for (i = 0; i < POKEDEX_LIST_SIZE; i++)
     {
         pokedexView->pokedexList[i].dexNum = 0xFFFF;
         pokedexView->pokedexList[i].seen = FALSE;
         pokedexView->pokedexList[i].owned = FALSE;
     }
-    pokedexView->pokedexList[NATIONAL_DEX_COUNT].dexNum = 0;
-    pokedexView->pokedexList[NATIONAL_DEX_COUNT].seen = FALSE;
-    pokedexView->pokedexList[NATIONAL_DEX_COUNT].owned = FALSE;
+    pokedexView->pokedexList[POKEDEX_LIST_SIZE].dexNum = 0;
+    pokedexView->pokedexList[POKEDEX_LIST_SIZE].seen = FALSE;
+    pokedexView->pokedexList[POKEDEX_LIST_SIZE].owned = FALSE;
     pokedexView->pokemonListCount = 0;
     pokedexView->selectedPokemon = 0;
     pokedexView->selectedPokemonBackup = 0;
@@ -2169,6 +2169,34 @@ void LoadPokedexRegionLabel(bool32 isHgss)
     RemoveWindow(windowId);
 }
 
+// The save keeps the marks of a species whose mod is missing
+static bool32 IsMarkedAndInGame(u32 dexNum, u8 flag)
+{
+    return GetSetPokedexFlag(dexNum, flag)
+        && (dexNum < FIRST_ADDED_NATIONAL_DEX || IsSpeciesEnabled(NationalPokedexNumToSpecies(dexNum)));
+}
+
+// Species that mods add come last in every order. Each save numbers them in the order it met their mods, so a blank for
+// an unseen one would tell the player nothing
+static void AddSpeciesFromModsToPokedexList(u8 order)
+{
+    // As with the game's own species, the lists by weight and height have only caught ones
+    u8 flag = (order == ORDER_NUMERICAL || order == ORDER_ALPHABETICAL) ? FLAG_GET_SEEN : FLAG_GET_CAUGHT;
+
+    for (u32 dexNum = FIRST_ADDED_NATIONAL_DEX; dexNum < RUNTIME_NATIONAL_DEX_COUNT; dexNum++)
+    {
+        if (sPokedexView->pokemonListCount >= POKEDEX_LIST_SIZE)
+            break;
+        if (!IsMarkedAndInGame(dexNum, flag))
+            continue;
+
+        struct PokedexListItem *item = &sPokedexView->pokedexList[sPokedexView->pokemonListCount++];
+        item->dexNum = dexNum;
+        item->seen = TRUE;
+        item->owned = GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT);
+    }
+}
+
 void CreatePokedexList(u8 dexMode, u8 order)
 {
     u32 vars[3]; //I have no idea why three regular variables are stored in an array, but whatever.
@@ -2305,7 +2333,10 @@ void CreatePokedexList(u8 dexMode, u8 order)
         break;
     }
 
-    for (i = sPokedexView->pokemonListCount; i < NATIONAL_DEX_COUNT; i++)
+    if (!temp_isHoennDex)
+        AddSpeciesFromModsToPokedexList(order);
+
+    for (i = sPokedexView->pokemonListCount; i < POKEDEX_LIST_SIZE; i++)
     {
         sPokedexView->pokedexList[i].dexNum = 0xFFFF;
         sPokedexView->pokedexList[i].seen = FALSE;
@@ -2349,7 +2380,7 @@ static void CreateMonListEntry(u8 position, u16 b, u16 ignored)
         entryNum = b - 5;
         for (i = 0; i <= 10; i++)
         {
-            if (entryNum < 0 || entryNum >= NATIONAL_DEX_COUNT || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
+            if (entryNum < 0 || entryNum >= POKEDEX_LIST_SIZE || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
             {
                 ClearMonListEntry(17, i * 2, ignored);
             }
@@ -2374,7 +2405,7 @@ static void CreateMonListEntry(u8 position, u16 b, u16 ignored)
         break;
     case 1: // Up
         entryNum = b - 5;
-        if (entryNum < 0 || entryNum >= NATIONAL_DEX_COUNT || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
+        if (entryNum < 0 || entryNum >= POKEDEX_LIST_SIZE || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
         {
             ClearMonListEntry(17, sPokedexView->listVOffset * 2, ignored);
         }
@@ -2400,7 +2431,7 @@ static void CreateMonListEntry(u8 position, u16 b, u16 ignored)
         vOffset = sPokedexView->listVOffset + 10;
         if (vOffset >= LIST_SCROLL_STEP)
             vOffset -= LIST_SCROLL_STEP;
-        if (entryNum < 0 || entryNum >= NATIONAL_DEX_COUNT || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
+        if (entryNum < 0 || entryNum >= POKEDEX_LIST_SIZE || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
         {
             ClearMonListEntry(17, vOffset * 2, ignored);
         }
@@ -2436,7 +2467,7 @@ void CreateMonDexNum(u16 entryNum, u8 left, u8 top, u16 unused)
     if (sPokedexView->dexMode == DEX_MODE_HOENN)
         dexNum = NationalToRegionalOrder(dexNum);
     memcpy(text, sText_No0000, ARRAY_COUNT(sText_No0000));
-    if (NATIONAL_DEX_COUNT > 999 && sPokedexView->dexMode != DEX_MODE_HOENN)
+    if (NATIONAL_DEX_DIGITS == 4 && sPokedexView->dexMode != DEX_MODE_HOENN)
     {
         text[offset] = CHAR_0 + dexNum / 1000;
         offset++;
@@ -2783,7 +2814,7 @@ static u8 ClearMonSprites(void)
 
 static u16 GetPokemonSpriteToDisplay(u16 index)
 {
-    if (index >= NATIONAL_DEX_COUNT || sPokedexView->pokedexList[index].dexNum == 0xFFFF)
+    if (index >= POKEDEX_LIST_SIZE || sPokedexView->pokedexList[index].dexNum == 0xFFFF)
         return 0xFFFF;
     else if (sPokedexView->pokedexList[index].seen)
         return sPokedexView->pokedexList[index].dexNum;
@@ -4261,7 +4292,7 @@ static void PrintMonInfo(u32 num, u32 value, u32 owned, u32 newEntry)
     const u8 *name;
     const u8 *category;
     const u8 *description;
-    u8 digitCount = (NATIONAL_DEX_COUNT > 999 && IsNationalPokedexEnabled()) ? 4 : 3;
+    u8 digitCount = IsNationalPokedexEnabled() ? NATIONAL_DEX_DIGITS : 3;
 
     if (newEntry)
         PrintInfoScreenText(sText_PokedexRegistration, GetStringCenterAlignXOffset(FONT_NORMAL, sText_PokedexRegistration, DISPLAY_WIDTH), 0);
@@ -4644,11 +4675,11 @@ u16 GetNationalPokedexCount(u8 caseID)
         switch (caseID)
         {
         case FLAG_GET_SEEN:
-            if (GetSetPokedexFlag(i, FLAG_GET_SEEN))
+            if (IsMarkedAndInGame(i, FLAG_GET_SEEN))
                 count++;
             break;
         case FLAG_GET_CAUGHT:
-            if (GetSetPokedexFlag(i, FLAG_GET_CAUGHT))
+            if (IsMarkedAndInGame(i, FLAG_GET_CAUGHT))
                 count++;
             break;
         }
@@ -5026,7 +5057,7 @@ u16 CreateSizeScreenTrainerPic(u32 species, s16 x, s16 y, s8 paletteSlot)
     return CreateTrainerPicSprite(species, TRUE, x, y, paletteSlot, TAG_NONE);
 }
 
-static int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, enum BodyColor bodyColor, enum Type type1, enum Type type2)
+int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, enum BodyColor bodyColor, enum Type type1, enum Type type2)
 {
     enum Species species;
     u16 i;
@@ -5035,7 +5066,7 @@ static int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, enum BodyColor bod
 
     CreatePokedexList(dexMode, order);
 
-    for (i = 0, resultsCount = 0; i < NATIONAL_DEX_COUNT; i++)
+    for (i = 0, resultsCount = 0; i < POKEDEX_LIST_SIZE; i++)
     {
         if (sPokedexView->pokedexList[i].seen)
         {
@@ -5129,7 +5160,7 @@ static int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, enum BodyColor bod
 
     if (sPokedexView->pokemonListCount != 0)
     {
-        for (i = sPokedexView->pokemonListCount; i < NATIONAL_DEX_COUNT; i++)
+        for (i = sPokedexView->pokemonListCount; i < POKEDEX_LIST_SIZE; i++)
         {
             sPokedexView->pokedexList[i].dexNum = 0xFFFF;
             sPokedexView->pokedexList[i].seen = FALSE;

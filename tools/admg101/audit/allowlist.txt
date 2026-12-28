@@ -13,7 +13,8 @@ apprentice-species-index: The apprentice's speciesIds are indices into its own o
 decoration-id: Decoration IDs: decorations are not a content registry (DecorationAdd takes a u8 decoration).
 ball-enum: Poké Ball IDs (enum PokeBall, 28 balls) are not a content registry; the battle result keeps a byte.
 object-event-graphics: Object-event graphics IDs keep their 16-bit width (known limit); a follower's or weather form's overworld species is stored as a graphics ID.
-base-dex-bounded: The Pokédex screens and the credits list base National Pokédex numbers only, bounded by NATIONAL_DEX_COUNT (known limit: added species are counted and flagged but not listed).
+base-dex-bounded: The credits show base National Pokédex numbers only, bounded by NATIONAL_DEX_COUNT.
+dex-number-16-bit: A number in the Pokédex's list. Added ones end at LAST_ADDED_NATIONAL_DEX (0xFFFE), so all fit 16 bits.
 base-count-bounded: The value is clamped below a base-game count before it is narrowed (type icon animation: type < NUMBER_OF_MON_TYPES, else TYPE_MYSTERY).
 wireless-link: Union Room trade-board fields keep the wireless adapter's 384-byte block layout (known limit); the type comes from a list of base types.
 mapheader-widened: struct MapHeader's map section is 32 bits in recipe 35: mapjson emits the header at that width and every generated header checks its size against MAP_HEADER_SIZE (patch series, ADMG-101's wiki: Dynamic content).
@@ -250,10 +251,10 @@ debug-menu | enum | src/debug.c | enum TrainerId -> s16: sDebugMenuListData->dat
 debug-menu | enum | src/debug.c | enum TrainerId -> s16: sDebugMenuListData->data[2] = gTrainerBattleParameter.params.opponentB;
 object-event-graphics | enum | src/event_object_movement.c | enum Species -> u16: objectEvent->graphicsId = GetOverworldWeatherSpecies(((objectEvent)->graphicsId & (~(7u << 12))));
 object-event-graphics | gfx | src/event_object_movement.c | enum Species -> u16: objectEvent->graphicsId = GetOverworldWeatherSpecies(((objectEvent)->graphicsId & (~(7u << 12))));
-base-dex-bounded | enum | src/pokedex.c | enum NationalDexOrder -> u16: dexNum = sPokedexView->pokedexList[entryNum].dexNum;
-base-dex-bounded | enum | src/pokedex.c | enum NationalDexOrder -> u16: return sPokedexView->pokedexList[index].dexNum;
-base-dex-bounded | enum | src/pokedex_plus_hgss.c | enum NationalDexOrder -> u16: sPokedexView->originalSearchSelectionNum = sPokedexListItem->dexNum;
-base-dex-bounded | enum | src/pokedex_plus_hgss.c | enum NationalDexOrder -> u16: sPokedexView->originalSearchSelectionNum = sPokedexListItem->dexNum;
+dex-number-16-bit | enum | src/pokedex.c | enum NationalDexOrder -> u16: dexNum = sPokedexView->pokedexList[entryNum].dexNum;
+dex-number-16-bit | enum | src/pokedex.c | enum NationalDexOrder -> u16: return sPokedexView->pokedexList[index].dexNum;
+dex-number-16-bit | enum | src/pokedex_plus_hgss.c | enum NationalDexOrder -> u16: sPokedexView->originalSearchSelectionNum = sPokedexListItem->dexNum;
+dex-number-16-bit | enum | src/pokedex_plus_hgss.c | enum NationalDexOrder -> u16: sPokedexView->originalSearchSelectionNum = sPokedexListItem->dexNum;
 base-count-bounded | enum | src/type_icons.c | enum Type -> u8: StartSpriteAnim(sprite, type < NUMBER_OF_MON_TYPES ? type : TYPE_MYSTERY);
 mapheader-widened | layout | layout O(MapHeader,battleType) | 27 -> 31
 mapheader-widened | layout | layout O(MapHeader,floorNumber) | 23 -> 26

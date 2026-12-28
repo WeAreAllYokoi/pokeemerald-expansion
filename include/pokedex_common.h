@@ -161,9 +161,12 @@ struct FromScreenData
     u8 arrowSpriteId;
 };
 
+// The game's own species and the most that mods can add
+#define POKEDEX_LIST_SIZE (NATIONAL_DEX_COUNT + LAST_ADDED_SPECIES - FIRST_ADDED_SPECIES + 1)
+
 struct PokedexView
 {
-    struct PokedexListItem pokedexList[NATIONAL_DEX_COUNT + 1];
+    struct PokedexListItem pokedexList[POKEDEX_LIST_SIZE + 1];
     u16 pokemonListCount;
     u16 selectedPokemon;
     u16 selectedPokemonBackup;
@@ -240,6 +243,7 @@ extern const struct BgTemplate sNewEntryInfoScreen_BgTemplate[NUM_NEW_ENTRY_INFO
 void Task_HandlePokedexInput(u8);
 void LoadPokedexBgPalette(bool8);
 void CreatePokedexList(u8, u8);
+int DoPokedexSearch(u8 dexMode, u8 order, u8 abcGroup, enum BodyColor bodyColor, enum Type type1, enum Type type2);
 void LoadPokedexRegionLabel(bool32 isHgss);
 void CreateMonDexNum(u16, u8, u8, u16);
 void CreateCaughtBall(u16, u8, u8, u16);

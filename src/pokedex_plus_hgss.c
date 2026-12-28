@@ -751,7 +751,7 @@ bool32 TryCreateMonListEntry_HGSS(u8 position, u16 b, u16 ignored)
         entryNum = b - 5;
         for (i = 0; i <= 10; i++)
         {
-            if (entryNum < 0 || entryNum >= NATIONAL_DEX_COUNT || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
+            if (entryNum < 0 || entryNum >= POKEDEX_LIST_SIZE || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
             {
                 ClearMonListEntry(MON_LIST_X, i * 2, ignored);
             }
@@ -776,7 +776,7 @@ bool32 TryCreateMonListEntry_HGSS(u8 position, u16 b, u16 ignored)
         break;
     case 1: // Up
         entryNum = b - 5;
-        if (entryNum < 0 || entryNum >= NATIONAL_DEX_COUNT || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
+        if (entryNum < 0 || entryNum >= POKEDEX_LIST_SIZE || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
         {
             ClearMonListEntry(MON_LIST_X, sPokedexView->listVOffset * 2, ignored);
         }
@@ -802,7 +802,7 @@ bool32 TryCreateMonListEntry_HGSS(u8 position, u16 b, u16 ignored)
         vOffset = sPokedexView->listVOffset + 10;
         if (vOffset >= LIST_SCROLL_STEP)
             vOffset -= LIST_SCROLL_STEP;
-        if (entryNum < 0 || entryNum >= NATIONAL_DEX_COUNT || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
+        if (entryNum < 0 || entryNum >= POKEDEX_LIST_SIZE || sPokedexView->pokedexList[entryNum].dexNum == 0xFFFF)
             ClearMonListEntry(MON_LIST_X, vOffset * 2, ignored);
         else
         {
@@ -1761,7 +1761,7 @@ static void PrintMonInfo(u32 num, u32 value, u32 owned, u32 newEntry)
     const u8 *name;
     const u8 *category;
     const u8 *description;
-    u8 digitCount = (NATIONAL_DEX_COUNT > 999 && value != 0) ? 4 : 3;
+    u8 digitCount = value != 0 ? NATIONAL_DEX_DIGITS : 3;
 
     if (value == 0)
         value = NationalToRegionalOrder(num);
@@ -4235,7 +4235,10 @@ static void PrintForms(u8 taskId, enum Species species)
 
     StringCopy(gStringVar1, GetSpeciesName(species));
 
-    for (i=0; i < 30; i++)
+    // A mod's species can be copied from one with forms, and those aren't its own
+    bool32 hasOwnForms = GetFormSpeciesId(species, GetFormIdFromFormSpeciesId(species)) == species;
+
+    for (i=0; hasOwnForms && i < 30; i++)
     {
         speciesForm = GetFormSpeciesId(species, i);
         if (speciesForm == FORM_SPECIES_END)

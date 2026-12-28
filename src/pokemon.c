@@ -4657,7 +4657,9 @@ enum Species NationalPokedexNumToSpecies(enum NationalDexOrder nationalNum)
     if (species >= RUNTIME_SPECIES_COUNT)
         return SPECIES_NONE;
 
-    return GetBaseSpecies(species);
+    // A mod's species can be copied from one with forms, and its form list then begins with that one's first form
+    enum Species baseSpecies = GetBaseSpecies(species);
+    return gSpeciesInfo[baseSpecies].natDexNum == nationalNum ? baseSpecies : species;
 }
 
 u32 NationalToRegionalOrder(enum NationalDexOrder nationalNum)

@@ -64,6 +64,8 @@ extern const struct ADMG_FirstAddedIds gADMG_FirstAddedIds;
 #define RUNTIME_TRAINER_PICS_COUNT     (gADMG_RegistryCounts.trainerPics)
 #define RUNTIME_ADDED_TRAINERS_COUNT   (gADMG_RegistryCounts.addedTrainers)
 #define RUNTIME_NATIONAL_DEX_COUNT     (gADMG_RegistryCounts.nationalDex)
+// How many digits a National Pokédex number needs. Those that mods add have four
+#define NATIONAL_DEX_DIGITS            (RUNTIME_NATIONAL_DEX_COUNT > 1000 ? 4 : 3)
 #define RUNTIME_MOVE_EFFECTS_COUNT     (gADMG_RegistryCounts.moveEffects)
 #define RUNTIME_ADDED_MAPS_COUNT       (gADMG_RegistryCounts.addedMaps)
 #define RUNTIME_ADDED_LAYOUTS_COUNT    (gADMG_RegistryCounts.addedLayouts)

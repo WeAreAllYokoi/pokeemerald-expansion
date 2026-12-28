@@ -4,12 +4,17 @@
 #include "admg_state.h"
 #include "event_data.h"
 #include "link_rfu.h"
+#include "malloc.h"
+#include "pokedex.h"
+#include "pokedex_common.h"
 #include "pokemon.h"
 #include "trade.h"
 #include "test/test.h"
 #include "constants/global.h"
 #include "constants/pokedex.h"
 #include "constants/trade.h"
+
+extern struct PokedexView *sPokedexView;
 
 TEST("Only species in Hoenn's or Kanto's Pokédex count as in it")
 {
@@ -69,4 +74,54 @@ TEST("A partner without the National Pokédex can be offered a species from any 
 
     // A player with only Hoenn's can't answer an offer of a species outside it
     EXPECT_EQ(GetUnionRoomTradeMessageId(partner, player, SPECIES_TREECKO, SPECIES_CHIKORITA, TYPE_GRASS, SPECIES_TREECKO, FALSE), UR_TRADE_MSG_PARTNERS_MON_CANT_BE_TRADED);
+}
+
+TEST("A National Pokédex number gives the first form of its species")
+{
+    for (u32 i = 1; i <= NATIONAL_DEX_COUNT; i++)
+    {
+        enum Species species = NationalPokedexNumToSpecies(i);
+
+        if (species == SPECIES_NONE) // Its family can be left out of the build
+            continue;
+        EXPECT_EQ(gSpeciesInfo[species].natDexNum, i);
+        EXPECT_EQ(GetBaseSpecies(species), species);
+    }
+}
+
+// No mod adds species here, so this covers the game's own
+TEST("The Pokédex lists seen species in each order, and a search finds them")
+{
+    u32 order = 0, count = 0, first = 0;
+
+    PARAMETRIZE { order = ORDER_NUMERICAL;    count = 3; first = NATIONAL_DEX_CHARMELEON; }
+    PARAMETRIZE { order = ORDER_ALPHABETICAL; count = 3; first = NATIONAL_DEX_CHARIZARD; }
+    PARAMETRIZE { order = ORDER_HEAVIEST;     count = 2; first = NATIONAL_DEX_CHARIZARD; } // By weight and height, only caught ones
+    PARAMETRIZE { order = ORDER_LIGHTEST;     count = 2; first = NATIONAL_DEX_CHARMELEON; }
+    PARAMETRIZE { order = ORDER_TALLEST;      count = 2; first = NATIONAL_DEX_CHARIZARD; }
+    PARAMETRIZE { order = ORDER_SMALLEST;     count = 2; first = NATIONAL_DEX_CHARMELEON; }
+
+    ASSUME(IsSpeciesEnabled(SPECIES_CHARMELEON) && IsSpeciesEnabled(SPECIES_SQUIRTLE));
+    memset(gSaveBlock1Ptr->dexSeen, 0, sizeof(gSaveBlock1Ptr->dexSeen));
+    memset(gSaveBlock1Ptr->dexCaught, 0, sizeof(gSaveBlock1Ptr->dexCaught));
+    EnableNationalPokedex();
+    GetSetPokedexFlag(NATIONAL_DEX_CHARMELEON, FLAG_SET_SEEN);
+    GetSetPokedexFlag(NATIONAL_DEX_CHARMELEON, FLAG_SET_CAUGHT);
+    GetSetPokedexFlag(NATIONAL_DEX_CHARIZARD, FLAG_SET_SEEN);
+    GetSetPokedexFlag(NATIONAL_DEX_CHARIZARD, FLAG_SET_CAUGHT);
+    GetSetPokedexFlag(NATIONAL_DEX_SQUIRTLE, FLAG_SET_SEEN);
+    EXPECT_EQ(GetNationalPokedexCount(FLAG_GET_SEEN), 3);
+    EXPECT_EQ(GetNationalPokedexCount(FLAG_GET_CAUGHT), 2);
+    sPokedexView = AllocZeroed(sizeof(*sPokedexView));
+    ResetPokedexView(sPokedexView);
+
+    CreatePokedexList(DEX_MODE_NATIONAL, order);
+    EXPECT_EQ(sPokedexView->pokemonListCount, count);
+    EXPECT_EQ(sPokedexView->pokedexList[0].dexNum, first);
+    for (u32 i = count; i < POKEDEX_LIST_SIZE; i++)
+        EXPECT_EQ(sPokedexView->pokedexList[i].dexNum, 0xFFFF);
+
+    EXPECT_EQ(DoPokedexSearch(DEX_MODE_NATIONAL, order, 0xFF, 0xFF, TYPE_FIRE, TYPE_NONE), 2);
+    EXPECT_EQ(sPokedexView->pokedexList[0].dexNum, first);
+    FREE_AND_SET_NULL(sPokedexView);
 }
