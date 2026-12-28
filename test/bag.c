@@ -217,3 +217,40 @@ TEST("Removing more items than the bag has takes none")
     EXPECT_EQ(pocket->itemSlots[0].quantity, 3);
     EXPECT_EQ(pocket->itemSlots[1].quantity, 90);
 }
+
+TEST("An item in another pocket than its own is found and removed")
+{
+    // A Berry in the Items pocket is like a Berry of a mod that was removed and came back
+    u32 own = 0, other = 0, count = 0;
+    bool32 isEnough = TRUE;
+
+    PARAMETRIZE { own = 0; other = 1; count = 1; }
+    PARAMETRIZE { own = 0; other = 5; count = 2; }
+    PARAMETRIZE { own = 3; other = 5; count = 2; }
+    PARAMETRIZE { own = 3; other = 5; count = 4; }
+    PARAMETRIZE { own = 3; other = 5; count = 8; }
+    PARAMETRIZE { own = 3; other = 5; count = 9; isEnough = FALSE; }
+    PARAMETRIZE { own = 0; other = 0; count = 1; isEnough = FALSE; }
+
+    ASSUME(GetItemPocket(ITEM_ORAN_BERRY) == POCKET_BERRIES);
+    ClearBag();
+    BagPocket_SetSlotItemIdAndCount(&gBagPockets[POCKET_BERRIES], 0, ITEM_ORAN_BERRY, own);
+    BagPocket_SetSlotItemIdAndCount(&gBagPockets[POCKET_ITEMS], 0, ITEM_ORAN_BERRY, other);
+    BagPocket_SetSlotItemIdAndCount(&gBagPockets[POCKET_ITEMS], other > 0 ? 1 : 0, ITEM_PEARL, 1);
+
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_ORAN_BERRY), own + other);
+    EXPECT_EQ(CheckBagHasItem(ITEM_ORAN_BERRY, count), isEnough);
+    EXPECT_EQ(RemoveBagItem(ITEM_ORAN_BERRY, count), isEnough);
+    if (isEnough)
+    {
+        // Its own pocket gives first
+        u32 fromOwn = count <= own ? count : own;
+
+        own -= fromOwn;
+        other -= count - fromOwn;
+    }
+    EXPECT_EQ(GetBagItemQuantity(POCKET_BERRIES, 0), own);
+    EXPECT_EQ(GetBagItemId(POCKET_ITEMS, 0), other > 0 ? ITEM_ORAN_BERRY : ITEM_PEARL);
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_ORAN_BERRY), own + other);
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_PEARL), 1);
+}

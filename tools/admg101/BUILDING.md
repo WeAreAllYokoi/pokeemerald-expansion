@@ -51,6 +51,15 @@ are room for yours. Players' saves keep working with the mods they use when you 
 last one. Trainer pictures have room up to 512, because their back pictures take the sprite tags from there to the
 start.
 
+Species 1573 (`SPECIES_EGG_IN_SAVES`) stays empty, because saves write an egg as that number. If you released a
+version with species of your own before `SPECIES_EGG_IN_SAVES` existed, keep their numbers:
+
+1. Set `SPECIES_EGG_IN_SAVES` to the number `SPECIES_EGG` had in that version, and change it in `test/save.c` too.
+2. Give your first species the number it had, such as `= 1573`.
+3. Give the next species you add `= SPECIES_EGG_IN_SAVES + 1`. The egg's number stays empty.
+
+Do this once. Later releases leave `SPECIES_EGG_IN_SAVES` alone.
+
 A save records the IDs of mods' content, so once your hack is released, never change where they start. If your rows run
 out of room, the build stops with an error in `src/admg_registry.c` that names the kind, such as
 `builtInMovesReachFirstAddedMove`. Before the first release you can raise the start, which leaves mods fewer IDs: the
@@ -69,8 +78,11 @@ it, and so do ADMG-101's recipe tools, so a recipe's symbols can be made without
 top of `tools/admgsym/admgsym.c`.
 
 The build passes `admg-meta.txt` from the repository's root to admgsym when it exists (`ADMG_META` names another file):
-the game's title, version, languages, authors, the SHA-1 of the ROM the hack was made from, and the hack's id. ADMG-101's
-launcher shows the title and version as the game's name. Mods for the hack put its id in their `mod.json` as `game_id`.
+the game's title, version, languages, authors, the SHA-1 of the ROM the hack was made from, the hack's id, and the
+multiplayer it has. ADMG-101's launcher shows the title and version as the game's name. For the hack's lobbies it goes by
+the multiplayer given here before that of the game the hack is made from. A hack has lobbies only while a server with
+rooms for it is online, and this line doesn't turn dedicated servers on or off. Mods for the hack put its id in their
+`mod.json` as `game_id`.
 Without an id, a mod's `game_id` for the hack is `rom-` and the first 16 hexadecimal digits of the ROM's SHA-1, so any
 change to the ROM makes it a different game to mods. Without the file, or with `ADMG_SYMBOLS=0`, the ROM has no metadata.
 The fork ships no `admg-meta.txt`; a hack's author writes one.
@@ -170,7 +182,8 @@ python3 -B tools/admg101/audit_r38_config_reads.py . --emit
 python3 -B tools/admg101/route_r38_config_extra.py .
 ```
 
-The checks' own tests: `test_config_read_detection.py` and `test_config_variants_cache.py`.
+The checks' own tests: `test_config_read_detection.py`, `test_config_variants_cache.py` and
+`test_route_config_extra.py`.
 
 ## When you add an option of your own
 
@@ -194,6 +207,9 @@ before this one don't notice. To let mods change it as the game starts:
    the list that mods choose from by name. Mods read that list through
    [an SDK for your own hack](../../README.md#an-sdk-for-your-own-hack).
 4. Read it in ordinary C code, as in `if (OW_DOUBLE_BERRIES)`. The build stops if you use it in an `#if` or in a table.
+
+Don't add a policy (`ADMG_POLICY_`) or a binding (`ADMG_BINDING_`) for it: the SDK knows those by name and can't see a
+new one. The script stops at it and says so.
 
 ## When you change a map, layout, tileset, trainer or flag generator
 

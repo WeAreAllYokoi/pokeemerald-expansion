@@ -531,8 +531,17 @@ bool8 ScrCmd_setorcopyvar(struct ScriptContext *ctx)
     return FALSE;
 }
 
-u8 Compare(u16 a, u16 b)
+// Variables have 32 bits, but a script writes a number in 16, so -1 can arrive as 0xFFFF or as 0xFFFFFFFF.
+// A small negative number counts as its 16-bit form, which makes the two equal.
+static u32 GetComparableValue(u32 value)
 {
+    return value >= 0xFFFF8000 ? (u16)value : value;
+}
+
+u8 Compare(u32 a, u32 b)
+{
+    a = GetComparableValue(a);
+    b = GetComparableValue(b);
     if (a < b)
         return 0;
     if (a == b)
@@ -608,8 +617,8 @@ bool8 ScrCmd_compare_ptr_to_ptr(struct ScriptContext *ctx)
 
 bool8 ScrCmd_compare_var_to_value(struct ScriptContext *ctx)
 {
-    const u16 value1 = *ADMG_SCRIPT_POINTER(ctx, ScriptReadHalfword(ctx), FALSE);
-    const u16 value2 = ScriptReadHalfword(ctx);
+    const u32 value1 = *ADMG_SCRIPT_POINTER(ctx, ScriptReadHalfword(ctx), FALSE);
+    const u32 value2 = ScriptReadHalfword(ctx);
 
     Script_RequestEffects(SCREFF_V1);
 

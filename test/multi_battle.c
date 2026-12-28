@@ -3,6 +3,7 @@
 #include "battle.h"
 #include "battle_script_commands.h"
 #include "battle_setup.h"
+#include "battle_special.h"
 #include "battle_util.h"
 #include "bxpy.h"
 #include "event_data.h"
@@ -17,6 +18,7 @@
 #include "script.h"
 #include "script_pokemon_util.h"
 #include "task.h"
+#include "constants/battle_frontier.h"
 #include "constants/battle_partner.h"
 #include "constants/battle_special.h"
 #include "constants/bxpy.h"
@@ -649,4 +651,107 @@ TEST("Only a partner battle with chosen Pokémon has a party that is already red
     EndBattle();
     EXPECT(!IsPartyReducedForMultiBattle());
     EXPECT_WHOLE_PARTY;
+}
+
+TEST("A Pokémon that left or joined a short party isn't doubled when a script loads the saved party after a battle")
+{
+    bool32 hasJoined;
+    const u8 slots[PARTY_SIZE] = {1, 2, 4};
+
+    PARAMETRIZE { hasJoined = FALSE; }
+    PARAMETRIZE { hasJoined = TRUE; }
+
+    MakeParty();
+    if (hasJoined)
+    {
+        ZeroMonData(&gParties[B_TRAINER_PLAYER][5]);
+        CalculatePlayerPartyCount();
+    }
+    SavePlayerParty();
+    ReducePlayerPartyToSlots(slots);
+    if (hasJoined)
+    {
+        CreateMonWithIVs(&gParties[B_TRAINER_PLAYER][3], SPECIES_SHEDINJA, 20, 0, OTID_STRUCT_PRESET(0), 0);
+    }
+    else
+    {
+        ZeroMonData(&gParties[B_TRAINER_PLAYER][1]);
+        CompactPartySlots();
+    }
+    CalculatePlayerPartyCount();
+    ClearSelectedPartyOrder();
+    StartMultiBattle(MULTI_BATTLE_2_VS_WILD, TRAINER_NONE, TRAINER_NONE);
+    EXPECT_BATTLE_STARTS;
+    PrepareShortPlayerPartyForBattle();
+    EndBattle();
+    LoadPlayerParty();
+
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], hasJoined ? 6 : 5);
+    EXPECT_EQ(CalculatePlayerPartyCount(), hasJoined ? 6 : 5);
+    for (u32 i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
+    {
+        for (u32 j = 0; j < i; j++)
+            EXPECT_NE(GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES), GetMonData(&gParties[B_TRAINER_PLAYER][j], MON_DATA_SPECIES));
+    }
+}
+
+TEST("A secret base or e-Reader battle and a whiteout give back a party that was left short")
+{
+    enum { SECRET_BASE, EREADER, WHITEOUT };
+    u32 event = SECRET_BASE;
+    bool32 isShort = FALSE;
+    const u8 slots[PARTY_SIZE] = {2, 4};
+
+    PARAMETRIZE { event = SECRET_BASE; isShort = TRUE; }
+    PARAMETRIZE { event = SECRET_BASE; isShort = FALSE; }
+    PARAMETRIZE { event = EREADER; isShort = TRUE; }
+    PARAMETRIZE { event = EREADER; isShort = FALSE; }
+    PARAMETRIZE { event = WHITEOUT; isShort = TRUE; }
+    PARAMETRIZE { event = WHITEOUT; isShort = FALSE; }
+
+    MakeParty();
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        enum Item item = ITEM_POTION + i;
+        u32 hp = 1;
+
+        SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HELD_ITEM, &item);
+        SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HP, &hp);
+    }
+    SavePlayerParty();
+    if (isShort)
+    {
+        ReducePlayerPartyToSlots(slots);
+    }
+
+    if (event == WHITEOUT)
+    {
+        DoWhiteOut();
+    }
+    else
+    {
+        KNOWN_LEAKING; // the transition is cut off
+        // The game's scripts check that there is an e-Reader trainer before the battle. An empty one has names without
+        // an end, which can't be copied
+        for (u32 i = 0; i < ARRAY_COUNT(gSaveBlock2Ptr->frontier.ereaderTrainer.party); i++)
+            ConvertPokemonToBattleTowerPokemon(&gParties[B_TRAINER_PLAYER][0], &gSaveBlock2Ptr->frontier.ereaderTrainer.party[i]);
+        gBattleOutcome = B_OUTCOME_DREW; // the trainer then says nothing
+        gSpecialVar_0x8004 = event == SECRET_BASE ? SPECIAL_BATTLE_SECRET_BASE : SPECIAL_BATTLE_EREADER;
+        DoSpecialTrainerBattle();
+        ResetTasks();
+        CB2_EndSpecialTrainerBattle();
+        SetMainCallback2(sTestCallback2);
+        gBattleOutcome = 0;
+    }
+
+    EXPECT_WHOLE_PARTY;
+    EXPECT(!IsPlayerPartyShort());
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HELD_ITEM), ITEM_POTION + i);
+        if (event == WHITEOUT)
+            EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HP), GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_MAX_HP));
+        else
+            EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HP), 1);
+    }
 }

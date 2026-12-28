@@ -38,6 +38,7 @@ struct ADMG_RegistryCounts
     u32 addedObjectEventGraphics; // Rows of gADMG_AddedObjectEventGraphics, from FIRST_ADDED_OBJ_EVENT_GFX
     u32 addedObjectEventPalettes; // Rows of gADMG_AddedObjectEventPalettes, tags from FIRST_ADDED_OBJ_EVENT_PAL_TAG
     u32 addedBalls; // Rows of gADMG_AddedBalls, from FIRST_ADDED_BALL
+    u32 addedSongs; // Numbers given to added songs, from FIRST_ADDED_SONG. gSongTable has no rows for them
 };
 
 // Keep the defaults in a separate source file so callers read the counts from ROM
@@ -121,6 +122,12 @@ extern const struct ADMG_FirstAddedIds gADMG_FirstAddedIds;
 #define ADMG_BALL_PARTICLES_TAG_BASE  0xF040
 #define ADMG_BALL_GFX_TAG(ball)       (ADMG_BALL_GFX_TAG_BASE + (ball))
 #define ADMG_BALL_PARTICLES_TAG(ball) (ADMG_BALL_PARTICLES_TAG_BASE + (ball))
+
+// Songs that mods add. gSongTable has no rows for these numbers or for the gap before them, so none may reach
+// m4aSongNumStart, m4aSongNumStartOrChange or m4aSongNumStop: what adds songs has to pass a built-in one instead, also for
+// a number that a save kept from a mod that's gone. PlayFanfare plays only the songs in sFanfares
+#define FIRST_ADDED_SONG              0x1000
+#define LAST_ADDED_SONG               0x3FFF // Commands such as setorcopyvar read VARS_START (0x4000) and up as a variable
 
 // How many IDs a kind has been given, from its run-time count and its first added ID
 #define ADDED_ROWS(count, first) ((count) > (first) ? (count) - (first) : 0)

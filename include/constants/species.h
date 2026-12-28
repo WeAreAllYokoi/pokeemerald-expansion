@@ -1690,7 +1690,10 @@ enum Species
     SPECIES_TATSUGIRI_STRETCHY_MEGA = 1571,
     SPECIES_GLIMMORA_MEGA = 1572,
 
-    SPECIES_CUSTOM_START = SPECIES_GLIMMORA_MEGA,
+    // Saves write an egg as this number, because SPECIES_EGG moves when a species is added. No species may use it
+    SPECIES_EGG_IN_SAVES = 1573,
+
+    SPECIES_CUSTOM_START = SPECIES_EGG_IN_SAVES,
     // Add any custom species between here and SPECIES_CUSTOM_END
     SPECIES_CUSTOM_END,
 

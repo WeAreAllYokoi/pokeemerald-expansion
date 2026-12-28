@@ -341,6 +341,10 @@ static void FindMapsWithMon(enum Species species)
     {
         u32 headerSectionId;
 
+        // The build can leave a map out and keep its wild Pokémon
+        if (!ADMG_IsMapLoadable(gWildMonHeaders[i].mapId))
+            continue;
+
         // Version-specific headers only count when the current Kanto version selects them;
         // shared (version 0) headers all count, as several maps (e.g. Altering Cave) use more than one.
         if (gWildMonHeaderVersions[i] != 0 && ADMG_FindWildMonHeaderForMap(gWildMonHeaders[i].mapId) != i)

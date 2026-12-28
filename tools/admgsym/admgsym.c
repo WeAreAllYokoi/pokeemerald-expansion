@@ -8,7 +8,8 @@
  * Options:
  *   --not-covered <symbol>   leave the symbol's bytes out of coverage (any number of times)
  *   --relocatable <file>     the data objects mods can move, one name per line, in the order they are numbered
- *   --meta <file>            the game's metadata (title, version, languages, authors, base SHA-1, id), one field per line
+ *   --meta <file>            the game's metadata (title, version, languages, authors, base SHA-1, id,
+ *                            multiplayer), one field per line
  *
  * The format, little-endian throughout:
  *
@@ -46,11 +47,11 @@
  *   one too. The keys, in this order: title (at most one, 1-128 characters), version (at most one, 1-32), language (at
  *   most 16: a language tag of 2-3 lowercase ASCII letters, then any number of "-" followed by 1-8 ASCII letters or
  *   digits, at most 35 characters: en, es, pt-BR), author (at most 16, 1-64), base-sha1 (at most one: 40 lowercase
- *   hexadecimal digits, the SHA-1 of the ROM the hack was made from) and id (at most one: publisher.name, the same in
+ *   hexadecimal digits, the SHA-1 of the ROM the hack was made from), id (at most one: publisher.name, the same in
  *   every version of the hack; each part starts with a lowercase ASCII letter or digit and goes on with those or "-", the
- *   publisher has at most 32 characters and the whole id at most 48). A value has no control characters (below U+0020,
- *   or U+007F) and no space at either end, and its characters are counted as Unicode code points. A table without
- *   metadata has none.
+ *   publisher has at most 32 characters and the whole id at most 48) and multiplayer (at most one: wireless, hosted or
+ *   none). A value has no control characters (below U+0020, or U+007F) and no space at either end, and its characters are
+ *   counted as Unicode code points. A table without metadata has none.
  *   Footer, embedded only, the last 16 bytes of the ROM:
  *     0   8  magic "ADMGSYMF"
  *     8   4  table offset in the file
@@ -1622,14 +1623,16 @@ enum
     META_AUTHOR,
     META_BASE_SHA1,
     META_ID,
+    META_MULTIPLAYER,
     META_KEY_COUNT,
     META_MAX_FIELDS = 16,
 };
 
-static const char *const META_KEYS[META_KEY_COUNT] = { "title", "version", "language", "author", "base-sha1", "id" };
+static const char *const META_KEYS[META_KEY_COUNT] = { "title", "version", "language", "author", "base-sha1", "id",
+                                                       "multiplayer" };
 /* How many times a key may appear, and the most characters its value takes (Unicode code points). */
-static const size_t META_LIMITS[META_KEY_COUNT] = { 1, 1, 16, 16, 1, 1 };
-static const size_t META_LENGTHS[META_KEY_COUNT] = { 128, 32, 35, 64, 40, 48 };
+static const size_t META_LIMITS[META_KEY_COUNT] = { 1, 1, 16, 16, 1, 1, 1 };
+static const size_t META_LENGTHS[META_KEY_COUNT] = { 128, 32, 35, 64, 40, 48, 8 };
 
 /*
  * Reads the UTF-8 sequence at s, within end, into *out, and returns the bytes it takes, or 0 when the bytes aren't UTF-8:
@@ -1720,6 +1723,18 @@ static int isHackId(const uint8_t *value, size_t length)
     return dot > 0 && dot + 1 < length;
 }
 
+/* Whether value names the multiplayer a hack has. */
+static int isMultiplayer(const uint8_t *value, size_t length)
+{
+    static const char *const kinds[] = { "wireless", "hosted", "none" };
+    for (size_t i = 0; i < sizeof kinds / sizeof *kinds; i++)
+    {
+        if (strlen(kinds[i]) == length && memcmp(kinds[i], value, length) == 0)
+            return 1;
+    }
+    return 0;
+}
+
 /*
  * Reads a --meta file and returns its metadata as the table holds it: key=value lines, each ending in a newline, the keys
  * in the order the format writes them (among language lines and among author lines, the file's order), and *length the
@@ -1773,8 +1788,8 @@ static uint8_t *readMeta(const char *path, uint32_t *length)
                 if (start[i] < 0x21 || start[i] > 0x7E)
                     fail("%s:%zu: the metadata's key has a character outside printable ASCII", path, line);
             }
-            fail("%s:%zu: \"%.*s\" isn't a metadata key (title, version, language, author, base-sha1 or id)", path, line,
-                 (int)keyLength, (const char *)start);
+            fail("%s:%zu: \"%.*s\" isn't a metadata key (title, version, language, author, base-sha1, id or multiplayer)",
+                 path, line, (int)keyLength, (const char *)start);
         }
         if (counts[which] == META_LIMITS[which])
         {
@@ -1797,6 +1812,8 @@ static uint8_t *readMeta(const char *path, uint32_t *length)
             characters++;
             p += bytes;
         }
+        if (which == META_MULTIPLAYER && !isMultiplayer(value, (size_t)(end - value)))
+            fail("%s:%zu: multiplayer has to be wireless, hosted or none", path, line);
         if (characters > META_LENGTHS[which])
             fail("%s:%zu: %s's value is %zu characters; it has at most %zu", path, line, META_KEYS[which],
                  characters, META_LENGTHS[which]);

@@ -13,6 +13,7 @@
 #include "new_game.h"
 #include "overworld.h"
 #include "recorded_battle.h"
+#include "script_pokemon_util.h"
 #include "string_util.h"
 #include "task.h"
 #include "text.h"
@@ -65,6 +66,7 @@ void DoSpecialTrainerBattle(void)
 {
     s32 i;
 
+    EndUnfoughtSkyBattle();
     gBattleScripting.specialTrainerBattleType = gSpecialVar_0x8004;
     switch (gSpecialVar_0x8004)
     {

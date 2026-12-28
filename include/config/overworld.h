@@ -42,6 +42,13 @@
 #define KANTO_HM_BADGES_HOENN  2   // Use Hoenn's badge order.
 #define OW_KANTO_HM_BADGES KANTO_HM_BADGES_KANTO
 
+// Which badges count for obedience, catching, level and EV caps, stat boosts, ShopCriteriaByBadgeCount and the money lost
+// after a defeat. Field moves have rules of their own.
+#define BADGE_REGIONS_ALL   0   // Every region's together, up to eight. Two of Hoenn's and one of Kanto's count as three.
+#define BADGE_REGIONS_LOCAL 1   // Those of the region the player is in, or Hoenn's if it has none.
+#define BADGE_REGIONS_HOENN 2   // Hoenn's only.
+#define OW_BADGE_REGIONS BADGE_REGIONS_ALL
+
 // Whether Saffron's fan club keeps its own fan state or shares Lilycove's.
 #define KANTO_FAN_CLUB_SEPARATE 0   // Saffron tracks its fans in Kanto's own variables.
 #define KANTO_FAN_CLUB_SHARED   1   // Saffron and Lilycove share one fan counter.

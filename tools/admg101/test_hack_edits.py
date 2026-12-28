@@ -67,6 +67,49 @@ TRAINERS = (
 )
 
 
+def grouped_maps():
+    groups = json.loads((ROOT / "data/maps/map_groups.json").read_text(encoding="utf-8"))
+    return [name for group in groups["group_order"] for name in groups[group]]
+
+
+def find_hoenn_maps():
+    """Two maps with people in them that aren't in another region, for the cases to edit, copy and remove."""
+    found = []
+    for name in grouped_maps():
+        data = json.loads((ROOT / "data/maps" / name / "map.json").read_text(encoding="utf-8"))
+        if data.get("region", "REGION_HOENN") == "REGION_HOENN" and data.get("object_events"):
+            found.append(name)
+        if len(found) == 2:
+            break
+    return found
+
+
+def find_unused_map():
+    """A map that is kept in the source but is in no group, or None."""
+    grouped = set(grouped_maps())
+    folders = sorted(path.parent.name for path in (ROOT / "data/maps").glob("*/map.json"))
+    return next((name for name in folders if name not in grouped), None)
+
+
+def names_in(path, pattern):
+    return re.findall(pattern, (ROOT / path).read_text(encoding="utf-8"), re.MULTILINE)
+
+
+# The cases edit what the source has, so they also run on a hack that has replaced the game's own maps and trainers
+TOWN, HOUSE = find_hoenn_maps()
+UNUSED_MAP = find_unused_map()
+TILESET = names_in("src/data/tilesets/headers.h", r"^const struct Tileset (gTileset_\w+)")[0]
+UNUSED_FLAG = next(iter(names_in("include/constants/flags.h", r"^#define (FLAG_UNUSED_\w+) ")), None)
+# The first one is TRAINER_NONE
+TRAINER_NAMES = names_in("include/constants/opponents.h", r"^#define (TRAINER_\w+) +[1-9]\d*\b")
+# A number, or a sum such as 855 + 1
+TRAINER_COUNT_LINE = r"^#define TRAINERS_COUNT_EMERALD +([\d +()]+)"
+TRAINER_COUNT = sum(map(int, re.findall(r"\d+", names_in("include/constants/opponents.h", TRAINER_COUNT_LINE)[0])))
+KANTO_MAP = "PalletTown_Frlg"
+needs_kanto = unittest.skipUnless((ROOT / "data/maps" / KANTO_MAP).is_dir(), "this source has no Kanto")
+needs_unused_map = unittest.skipIf(UNUSED_MAP is None, "every map of this source is in a group")
+
+
 class HackEdits(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -111,17 +154,34 @@ class HackEdits(unittest.TestCase):
         self.assertIn(old, text)
         path.write_text(text.replace(old, new), encoding="utf-8")
 
+    def add_trainer(self, count):
+        """Add a trainer with the first number that is free, and set the count to the given text."""
+        path = self.tree / "include/constants/opponents.h"
+        text = path.read_text(encoding="utf-8")
+        new = f"#define TRAINER_NEW {TRAINER_COUNT}\n#define TRAINERS_COUNT_EMERALD {count}"
+        text, changed = re.subn(TRAINER_COUNT_LINE, new, text, flags=re.MULTILINE)
+        self.assertEqual(changed, 1)
+        path.write_text(text, encoding="utf-8")
+
     def add_flags(self, lines):
+        """Put lines before FLAGS_COUNT and raise it by one. LAST_FLAG in them becomes the source's own last flag."""
         path = self.tree / "include/constants/flags.h"
         text = path.read_text(encoding="utf-8")
-        count = "#define FLAGS_COUNT (DAILY_FLAGS_END + 1)\n"
-        self.assertIn(count, text)
-        path.write_text(text.replace(count, f"{lines}\n#define FLAGS_COUNT (DAILY_FLAGS_END + 2)\n"), encoding="utf-8")
+        count = re.search(r"^#define FLAGS_COUNT \((\w+) \+ 1\)\n", text, re.MULTILINE)
+        self.assertIsNotNone(count, "flags.h has no FLAGS_COUNT of the form (LAST_FLAG + 1)")
+        lines = lines.replace("LAST_FLAG", count[1])
+        text = text.replace(count[0], f"{lines}\n#define FLAGS_COUNT ({count[1]} + 2)\n")
+        path.write_text(text, encoding="utf-8")
 
     def add_map(self, name):
         maps = self.tree / "data/maps"
-        shutil.copytree(maps / "LittlerootTown_BrendansHouse_1F", maps / name)
+        shutil.copytree(maps / HOUSE, maps / name)
         self.edit_json(f"data/maps/{name}/map.json", lambda data: data.update(id="MAP_NEW_HOUSE", name=name))
+
+    def test_every_policy_and_binding_is_one_mods_can_use(self):
+        command = [sys.executable, "-B", "tools/admg101/route_r38_config_extra.py", "--check", "."]
+        result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.stderr, "")
 
     def test_unedited_source_generates_the_committed_files(self):
         for name in OUTPUTS:
@@ -130,12 +190,14 @@ class HackEdits(unittest.TestCase):
         committed = [name for name in OUTPUTS if (ROOT / name).exists()]
         self.assertIn("tools/admg101/state-operands.json", committed)
         for name in committed:
-            self.assertEqual(self.text(name), (ROOT / name).read_text(encoding="utf-8"), name)
+            current = (ROOT / name).read_text(encoding="utf-8")
+            self.assertTrue(self.text(name) == current, f"{name} is out of date: run the generators and commit it")
 
     def test_moving_an_npc_leaves_the_state_catalog_alone(self):
+        self.generate_all()
         catalog = self.tree / "tools/admg101/state-operands.json"
         before = catalog.stat().st_mtime_ns
-        self.edit_json("data/maps/LittlerootTown/map.json", lambda data: data["object_events"][0].update(x=9))
+        self.edit_json(f"data/maps/{TOWN}/map.json", lambda data: data["object_events"][0].update(x=9))
         self.generate_all()
         self.assertEqual(catalog.stat().st_mtime_ns, before)
 
@@ -151,20 +213,20 @@ class HackEdits(unittest.TestCase):
         self.generate_all()
         self.assertNotIn("NewHouse", self.text("data/maps/admg_roots.inc"))
 
+    @needs_unused_map
     def test_putting_a_kept_unused_map_in_a_group(self):
-        self.edit_json(
-            "data/maps/map_groups.json", lambda data: data[data["group_order"][0]].append("Route23_UnusedHouse")
-        )
+        self.edit_json("data/maps/map_groups.json", lambda data: data[data["group_order"][0]].append(UNUSED_MAP))
         self.generate_all()
-        self.assertNotIn("Route23_UnusedHouse", self.text("data/maps/admg_aux_headers.inc"))
+        self.assertNotIn(UNUSED_MAP, self.text("data/maps/admg_aux_headers.inc"))
 
+    @needs_unused_map
     def test_removing_a_kept_unused_map(self):
-        shutil.rmtree(self.tree / "data/maps/Route23_UnusedHouse")
+        shutil.rmtree(self.tree / "data/maps" / UNUSED_MAP)
         self.generate_all()
-        self.assertNotIn("Route23_UnusedHouse", self.text("data/maps/admg_roots.inc"))
+        self.assertNotIn(UNUSED_MAP, self.text("data/maps/admg_roots.inc"))
 
     def test_removing_a_map_in_a_group(self):
-        name = "LittlerootTown_BrendansHouse_1F"
+        name = HOUSE
         shutil.rmtree(self.tree / "data/maps" / name)
 
         def change(data):
@@ -181,12 +243,12 @@ class HackEdits(unittest.TestCase):
 
     def test_a_copied_map_that_kept_its_old_name_is_refused(self):
         self.add_map("NewHouse")
-        self.edit_json("data/maps/NewHouse/map.json", lambda data: data.update(name="LittlerootTown_BrendansHouse_1F"))
+        self.edit_json("data/maps/NewHouse/map.json", lambda data: data.update(name=HOUSE))
         self.assert_refused(ROOTS, "data/maps/NewHouse/map.json", "must be NewHouse")
 
     def test_a_map_in_another_region(self):
-        self.edit_json("data/maps/LittlerootTown/map.json", lambda data: data.update(region="REGION_JOTHO"))
-        self.assert_refused(STATE, "LittlerootTown", "REGION_JOTHO")
+        self.edit_json(f"data/maps/{TOWN}/map.json", lambda data: data.update(region="REGION_JOTHO"))
+        self.assert_refused(STATE, TOWN, "REGION_JOTHO")
         regions = self.tree / "include/constants/regions.h"
         text = regions.read_text(encoding="utf-8")
         regions.write_text(
@@ -194,13 +256,13 @@ class HackEdits(unittest.TestCase):
             encoding="utf-8",
         )
         for region in ("REGION_NEW", "REGION_JOHTO"):
-            self.edit_json("data/maps/LittlerootTown/map.json", lambda data: data.update(region=region))
+            self.edit_json(f"data/maps/{TOWN}/map.json", lambda data: data.update(region=region))
             self.generate_all()
         if not (MAPJSON.exists() and MAP_GROUPS.exists()):
             self.skipTest("the game isn't built, so mapjson is unchecked")
-        result = self.map_events("LittlerootTown", "FLAG_BADGE01_GET")
+        result = self.map_events(TOWN, "FLAG_BADGE01_GET")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn(", FLAG_BADGE01_GET", self.text("data/maps/LittlerootTown/events.inc"))
+        self.assertIn(", FLAG_BADGE01_GET", self.text(f"data/maps/{TOWN}/events.inc"))
 
     @unittest.skipUnless(JSONPROC.exists(), "jsonproc isn't built")
     def test_a_map_section_in_another_region(self):
@@ -218,7 +280,9 @@ class HackEdits(unittest.TestCase):
     @unittest.skipUnless(JSONPROC.exists(), "jsonproc isn't built")
     def test_a_new_map_section_moves_no_other(self):
         before = self.section_lists()
-        added = [{"id": f"MAPSEC_NEW_{number}", "name": f"NEW {number}", "region": "REGION_HOENN"} for number in range(300)]
+        added = [
+            {"id": f"MAPSEC_NEW_{number}", "name": f"NEW {number}", "region": "REGION_HOENN"} for number in range(300)
+        ]
         path = "src/data/region_map/region_map_sections.json"
         # Between two of the game's own sections, where one without a region would move all the sections after it
         self.edit_json(path, lambda data: data["map_sections"].insert(1, added[0]))
@@ -233,7 +297,9 @@ class HackEdits(unittest.TestCase):
     @unittest.skipUnless(JSONPROC.exists(), "jsonproc isn't built")
     def test_the_games_own_map_sections_keep_their_numbers(self):
         base = self.section_lists()[0]
-        self.assertEqual((base[0], base[208], base.index("MAPSEC_NONE")), ("MAPSEC_LITTLEROOT_TOWN", "MAPSEC_TRAINER_HILL", 209))
+        if base[0] != "MAPSEC_LITTLEROOT_TOWN":
+            self.skipTest("this source has replaced the game's own map sections")
+        self.assertEqual((base[208], base.index("MAPSEC_NONE")), ("MAPSEC_TRAINER_HILL", 209))
 
     def section_lists(self):
         """The map sections of the generated header in order: the game's own with MAPSEC_NONE, then the regions'."""
@@ -246,7 +312,7 @@ class HackEdits(unittest.TestCase):
 
     def rewrite_pallet_town(self, line):
         script = "tools/admg101/rewrite_state_operands.py"
-        source = "data/maps/PalletTown_Frlg/scripts.inc"
+        source = f"data/maps/{KANTO_MAP}/scripts.inc"
         return subprocess.run(
             [sys.executable, "-B", script, "--source", source],
             cwd=self.tree,
@@ -266,8 +332,9 @@ class HackEdits(unittest.TestCase):
             text=True,
         )
 
+    @needs_kanto
     def test_a_kanto_map_with_the_hacks_own_flag(self):
-        self.add_flags("#define FLAG_NEW 0x960\n#define FLAG_UNNUMBERED (0)")
+        self.add_flags("#define FLAG_NEW (LAST_FLAG + 1)\n#define FLAG_UNNUMBERED (0)")
         self.generate_all()
         result = self.rewrite_pallet_town("\tsetflag FLAG_NEW\n\tsetflag FLAG_BADGE01_GET\n")
         self.assertEqual(result.stdout, "\tsetflag FLAG_NEW\n\tsetflag ADMG_KANTO_FLAG_BADGE01_GET\n", result.stderr)
@@ -276,15 +343,13 @@ class HackEdits(unittest.TestCase):
         self.assertIn("FLAG_UNNUMBERED, which is 0 in flags.h", result.stderr)
         if not (MAPJSON.exists() and MAP_GROUPS.exists()):
             self.skipTest("the game isn't built, so a flag in map.json is unchecked")
-        result = self.map_events("PalletTown_Frlg", "FLAG_NEW")
+        result = self.map_events(KANTO_MAP, "FLAG_NEW")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("FLAG_NEW", self.text("data/maps/PalletTown_Frlg/events.inc"))
-        self.assertIn(
-            "FLAG_UNNUMBERED, which is 0 in flags.h", self.map_events("PalletTown_Frlg", "FLAG_UNNUMBERED").stderr
-        )
+        self.assertIn("FLAG_NEW", self.text(f"data/maps/{KANTO_MAP}/events.inc"))
+        self.assertIn("FLAG_UNNUMBERED, which is 0 in flags.h", self.map_events(KANTO_MAP, "FLAG_UNNUMBERED").stderr)
 
     def test_a_flag_past_the_count_is_refused_by_name(self):
-        self.add_flags("#define FLAG_NEW 0x961")
+        self.add_flags("#define FLAG_NEW (LAST_FLAG + 2)")
         self.assert_refused(STATE, "FLAG_NEW", "Raise FLAGS_COUNT")
 
     def test_an_added_regions_names(self):
@@ -299,6 +364,10 @@ class HackEdits(unittest.TestCase):
         )
         header.write_text(names, encoding="utf-8")
         self.generate_all()
+        kanto_names = []
+        if (ROOT / "data/maps" / KANTO_MAP).is_dir():
+            name = names_in("include/constants/admg_trainer_ids.h", r"^#define (TRAINER_YOUNGSTER_\w+) ")[0]
+            kanto_names = [(f"{name} ADMG_REGION_TRAINER(2, 1)", (f"{name}, a name Hoenn or Kanto has",))]
         for line, words in (
             ("FLAG_NEW ADMG_REGION_FLAG(2, 960)", ("FLAG_NEW with number 960", "is 959")),
             ("FLAG_NEW ADMG_REGION_DAILY_FLAG(2, 64)", ("FLAG_NEW with number 64", "is 63")),
@@ -312,8 +381,8 @@ class HackEdits(unittest.TestCase):
             ("FLAG_NEW ADMG_REGION_FLAG(2, 0) + (1)", ("FLAG_NEW as", "can't read")),
             ("SINNOH_FLAG(n) ADMG_REGION_FLAG(2, n)", ("SINNOH_FLAG(n)", "can't read")),
             ("FLAG_BADGE01_GET ADMG_REGION_FLAG(2, 0)", ("FLAG_BADGE01_GET, a name Hoenn or Kanto has",)),
-            ("TRAINER_ROXANNE_1 ADMG_REGION_TRAINER(2, 1)", ("TRAINER_ROXANNE_1, a name Hoenn or Kanto has",)),
-            ("TRAINER_YOUNGSTER_BEN ADMG_REGION_TRAINER(2, 1)", ("TRAINER_YOUNGSTER_BEN, a name Hoenn or Kanto has",)),
+            (f"{TRAINER_NAMES[0]} ADMG_REGION_TRAINER(2, 1)", (f"{TRAINER_NAMES[0]}, a name Hoenn or Kanto has",)),
+            *kanto_names,
         ):
             header.write_text(names + f"#define {line}\n", encoding="utf-8")
             self.assert_refused(STATE, *words)
@@ -323,6 +392,7 @@ class HackEdits(unittest.TestCase):
         self.add_flags("#define FLAG_NEWER ADMG_REGION_FLAG(2, 1)")
         self.assert_refused(STATE, "flags.h defines FLAG_NEWER", "include/constants/regions")
 
+    @needs_kanto
     def test_giving_a_kanto_flag_or_variable_a_value_is_refused(self):
         flags = self.tree / "include/constants/flags.h"
         original = flags.read_text(encoding="utf-8")
@@ -331,8 +401,8 @@ class HackEdits(unittest.TestCase):
             self.assert_refused(STATE, name)
         # Renaming an unused flag leaves the 0 that flags.h gives the first two names later
         for name in ("FLAG_HIDE_BULBASAUR_BALL", "FLAG_HIDE_UNION_ROOM_PLAYER_1", "FLAG_SPECIAL_FLAG_UNUSED_0x4002"):
-            text = original.replace("#define FLAG_UNUSED_0x021 ", f"#define {name} ")
-            self.assertNotEqual(text, original)
+            text = original.replace(f"#define {UNUSED_FLAG} ", f"#define {name} ")
+            self.assertNotEqual(text, original, "flags.h has no unused flag to rename")
             flags.write_text(text, encoding="utf-8")
             self.assert_refused(STATE, "belongs to Kanto", name)
         flags.write_text(original, encoding="utf-8")
@@ -342,6 +412,7 @@ class HackEdits(unittest.TestCase):
             variables.write_text(original + f"\n#define VAR_MAP_SCENE_VIRIDIAN_CITY_MART {value}\n", encoding="utf-8")
             self.assert_refused(STATE, "VAR_MAP_SCENE_VIRIDIAN_CITY_MART")
 
+    @needs_kanto
     def test_a_comment_or_a_space_changes_no_kanto_name(self):
         aliases = ("include/constants/admg_frlg_flag_aliases.h", "include/constants/admg_frlg_var_aliases.h")
         self.generate_all()
@@ -377,44 +448,57 @@ class HackEdits(unittest.TestCase):
         self.assertNotIn(f"#define {before[5]['id']} 6\n", constants)
         self.assertIn(f"#define {before[6]['id']} 7\n", constants)
 
+    @unittest.skipUnless(MAPJSON.exists(), "mapjson isn't built")
+    def test_a_map_left_out_of_the_build_keeps_its_place_in_the_group(self):
+        self.edit_json(f"data/maps/{TOWN}/map.json", lambda data: data.update(region="REGION_KANTO"))
+        shutil.copy2(ROOT / "src/data/heal_locations.json", self.tree / "src/data/heal_locations.json")
+        maps = [f"data/maps/{name}/map.json" for name in grouped_maps()]
+        command = [str(MAPJSON), "groups", "emerald", "--content-regions=selected", "--heal-output=heal.json"]
+        command += ["--map-count-output=map_group_count.h", "data/maps/map_groups.json", *maps]
+        subprocess.run([*command, "data/maps", "include/constants"], cwd=self.tree, check=True)
+        groups = json.loads(self.text("data/maps/map_groups.json"))
+        name = next(group for group in groups["group_order"] if TOWN in groups[group])
+        table = self.text("data/maps/groups.inc").split(f"{name}::\n")[1].split("\n\n")[0].split()[1::2]
+        self.assertEqual(len(table), len(groups[name]))
+        self.assertEqual(table[groups[name].index(TOWN)], "NULL")
+
     def test_adding_and_removing_a_tileset(self):
         headers = self.tree / "src/data/tilesets/headers.h"
         text = headers.read_text(encoding="utf-8")
-        removed = text.index("const struct Tileset gTileset_Petalburg")
+        removed = text.index(f"const struct Tileset {TILESET} ")
         end = text.index("};", removed) + 2
         text = text[:removed] + text[end:] + "\nconst struct Tileset gTileset_New =\n{\n};\n"
         headers.write_text(text, encoding="utf-8")
         self.generate_all()
         roots = self.text("src/data/admg_tileset_roots.h")
         self.assertIn("ADMG_RETAIN_DATA(gTileset_New);", roots)
-        self.assertNotIn("ADMG_RETAIN_DATA(gTileset_Petalburg);", roots)
+        self.assertNotIn(f"ADMG_RETAIN_DATA({TILESET});", roots)
 
     def test_adding_renaming_and_removing_trainers_leaves_kanto_ids_alone(self):
         self.generate_all()
         before = self.text("include/constants/admg_trainer_ids.h")
-        self.edit_trainers(
-            "#define TRAINERS_COUNT_EMERALD     855", "#define TRAINER_NEW 855\n#define TRAINERS_COUNT_EMERALD 856"
-        )
-        self.edit_trainers("TRAINER_SAWYER_1 ", "TRAINER_RENAMED ")
-        self.edit_trainers("#define TRAINER_ALVARO ", "// #define TRAINER_ALVARO ")
+        self.add_trainer(str(TRAINER_COUNT + 1))
+        renamed, removed = TRAINER_NAMES[:2]
+        self.edit_trainers(f"#define {renamed} ", "#define TRAINER_RENAMED ")
+        self.edit_trainers(f"#define {removed} ", f"// #define {removed} ")
         self.generate_all()
         self.assertEqual(self.text("include/constants/admg_trainer_ids.h"), before)
 
     def test_a_trainer_past_the_count_is_refused_by_name(self):
-        self.edit_trainers(
-            "#define TRAINERS_COUNT_EMERALD ", "#define TRAINER_NEW 855\n#define TRAINERS_COUNT_EMERALD "
-        )
-        self.assert_refused(TRAINERS, "TRAINER_NEW", "raise it to 856")
+        self.add_trainer(str(TRAINER_COUNT))
+        self.assert_refused(TRAINERS, "TRAINER_NEW", f"raise it to {TRAINER_COUNT + 1}")
 
+    @needs_kanto
     def test_a_trainer_with_a_kanto_name_is_refused_by_name(self):
         path = self.tree / "include/constants/opponents.h"
         original = path.read_text(encoding="utf-8")
-        for value in ("1", "(1)", "TRAINER_SAWYER_1"):
+        for value in ("1", "(1)", TRAINER_NAMES[0]):
             path.write_text(original + f"\n#define TRAINER_LEADER_BROCK {value}\n", encoding="utf-8")
             self.assert_refused(TRAINERS, "TRAINER_LEADER_BROCK")
         path.write_text(original + "\n// #define TRAINER_LEADER_BROCK 1\n", encoding="utf-8")
         self.generate_all()
 
+    @needs_kanto
     def test_flags_shared_with_kanto_go_by_name(self):
         self.generate_all()
         ids = self.text("include/constants/admg_state_ids.h")
@@ -427,10 +511,7 @@ class HackEdits(unittest.TestCase):
         self.assertNotIn("0x", shared)
 
     def test_a_count_written_as_a_sum_is_accepted(self):
-        self.edit_trainers(
-            "#define TRAINERS_COUNT_EMERALD     855",
-            "#define TRAINER_NEW 855\n#define TRAINERS_COUNT_EMERALD 855 + 1",
-        )
+        self.add_trainer(f"{TRAINER_COUNT} + 1")
         self.generate_all()
 
 

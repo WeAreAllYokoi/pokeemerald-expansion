@@ -1,4 +1,5 @@
 #include "global.h"
+#include "admg_feature_bindings.h"
 #include "admg_state.h"
 #include "constants/apprentice.h"
 #include "main.h"
@@ -259,6 +260,8 @@ ADMG_NATIVE_ENTRY void DoFacilityTrainerBattleInternal(u8 facility)
     typeof(gPartnerTrainerId) previousPartner = gPartnerTrainerId;
     typeof(gBattleScripting.specialTrainerBattleType) previousFacility = gBattleScripting.specialTrainerBattleType;
     gBattleScripting.specialTrainerBattleType = facility;
+    // Left by a Sky Battle that never started. The party stays as it is: the Frontier makes it short itself
+    FlagClear(ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_SKY_BATTLE));
 
     switch (facility)
     {

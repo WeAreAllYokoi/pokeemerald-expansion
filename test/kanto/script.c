@@ -8,6 +8,7 @@
 #include "constants/items.h"
 #include "constants/map_scripts.h"
 #include "constants/maps.h"
+#include "constants/script_commands.h"
 #include "constants/vars.h"
 #include "test/kanto.h"
 #include "test/overworld_script.h"
@@ -72,4 +73,66 @@ TEST("The Viridian Mart never gives a second Oak's Parcel")
 
     EXPECT_EQ(VarGet(ADMG_KANTO_VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB), 5);
     EXPECT(!CheckBagHasItem(ITEM_OAKS_PARCEL, 1));
+}
+
+extern ScrCmdFunc gScriptCmdTable[];
+extern ScrCmdFunc gScriptCmdTableEnd[];
+extern const u8 PalletTown_ProfessorOaksLab_EventScript_ProfOak[];
+extern const u8 PalletTown_ProfessorOaksLab_Text_OakWhichOneWillYouChoose[];
+extern const u8 PalletTown_ProfessorOaksLab_Text_OakCanReachNextTownWithMon[];
+extern const u8 PalletTown_ProfessorOaksLab_Text_OakBattleMonForItToGrow[];
+extern const u8 PalletTown_ProfessorOaksLab_Text_OakHaveSomethingForMe[];
+extern const u8 PokedexRating_Text_HowIsPokedexComingAlong[];
+
+static bool8 SkipCommand(struct ScriptContext *ctx)
+{
+    return FALSE;
+}
+
+// msgbox loads its text first
+static bool8 StopAtText(struct ScriptContext *ctx)
+{
+    (void)ScriptReadByte(ctx);
+    ctx->data[0] = ScriptReadWord(ctx);
+    StopScript(ctx);
+    return TRUE;
+}
+
+static const u8 *FindFirstText(const u8 *script)
+{
+    struct ScriptContext ctx;
+    ScrCmdFunc commands[256];
+    u32 count = gScriptCmdTableEnd - gScriptCmdTable;
+
+    memcpy(commands, gScriptCmdTable, count * sizeof(commands[0]));
+    commands[SCR_OP_LOCK] = SkipCommand;
+    commands[SCR_OP_FACEPLAYER] = SkipCommand;
+    commands[SCR_OP_LOAD_WORD] = StopAtText;
+    InitScriptContext(&ctx, commands, &commands[count]);
+    SetupBytecodeScript(&ctx, script);
+    while (RunScriptCommand(&ctx))
+        ;
+    return (const u8 *)ctx.data[0];
+}
+
+TEST("Oak still gives the Pokédex after the rival in Cerulean City has been beaten")
+{
+    u32 state = 0;
+    bool32 hasParcel = FALSE;
+    const u8 *text = NULL;
+
+    PARAMETRIZE { state = 2; hasParcel = TRUE; text = PalletTown_ProfessorOaksLab_Text_OakWhichOneWillYouChoose; }
+    PARAMETRIZE { state = 3; hasParcel = TRUE; text = PalletTown_ProfessorOaksLab_Text_OakCanReachNextTownWithMon; }
+    PARAMETRIZE { state = 4; hasParcel = FALSE; text = PalletTown_ProfessorOaksLab_Text_OakBattleMonForItToGrow; }
+    PARAMETRIZE { state = 4; hasParcel = TRUE; text = PalletTown_ProfessorOaksLab_Text_OakHaveSomethingForMe; }
+    PARAMETRIZE { state = 5; hasParcel = TRUE; text = PalletTown_ProfessorOaksLab_Text_OakHaveSomethingForMe; }
+    PARAMETRIZE { state = 6; hasParcel = TRUE; text = PokedexRating_Text_HowIsPokedexComingAlong; }
+
+    TEST_INIT_KANTO();
+    TEST_STAND_ON_MAP(MAP_PALLET_TOWN_PROFESSOR_OAKS_LAB);
+    VarSet(ADMG_KANTO_VAR_MAP_SCENE_CERULEAN_CITY_RIVAL, 1);
+    VarSet(ADMG_KANTO_VAR_MAP_SCENE_VIRIDIAN_CITY_MART, hasParcel);
+    VarSet(ADMG_KANTO_VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, state);
+
+    EXPECT_EQ((uintptr_t)FindFirstText(PalletTown_ProfessorOaksLab_EventScript_ProfOak), (uintptr_t)text);
 }

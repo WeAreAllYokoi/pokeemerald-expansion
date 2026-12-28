@@ -229,6 +229,9 @@ void BattleTv_SetDataBasedOnString(enum StringID stringId)
         tvPtr->side[atkSide].doomDesireMoveSlot = moveSlot;
         break;
     case STRINGID_FAINTINTHREE:
+    case STRINGID_FAINTINTURNS:
+    case STRINGID_FAINTINONE:
+    case STRINGID_FAINTTHISTURN:
         tvPtr->side[atkSide].perishSongMonId = atkPartyIndex + 1;
         tvPtr->side[atkSide].perishSongMoveSlot = moveSlot;
         tvPtr->side[atkSide].perishSong = 1;

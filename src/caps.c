@@ -28,7 +28,7 @@ u32 GetCurrentLevelCap(void)
     {
         for (i = 0; i < ARRAY_COUNT(sLevelCapFlagMap); i++)
         {
-            if (!FlagGet(ADMG_GetLocalBadgeFlag(sLevelCapFlagMap[i][0])))
+            if (!ADMG_IsBadgeCounted(sLevelCapFlagMap[i][0]))
                 return sLevelCapFlagMap[i][1];
         }
     }
@@ -103,7 +103,7 @@ u32 GetCurrentEVCap(void)
     {
         for (u32 evCap = 0; evCap < ARRAY_COUNT(sEvCapFlagMap); evCap++)
         {
-            if (!FlagGet(ADMG_GetLocalBadgeFlag(sEvCapFlagMap[evCap][0])))
+            if (!ADMG_IsBadgeCounted(sEvCapFlagMap[evCap][0]))
                 return sEvCapFlagMap[evCap][1];
         }
     }

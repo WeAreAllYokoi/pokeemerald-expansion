@@ -39,6 +39,7 @@ static bool32 DoesItemHavePluralName(enum Item);
 static void NONNULL BagPocket_CompactItems(struct BagPocket *pocket);
 static enum Item SanitizeItemId(enum Item itemId);
 static enum Item SanitizeBagItemId(enum Item itemId);
+static inline u16 NONNULL BagPocket_CountTotalItemQuantity(struct BagPocket *pocket, enum Item itemId);
 
 EWRAM_DATA struct BagPocket gBagPockets[POCKETS_COUNT] = {0};
 
@@ -219,7 +220,8 @@ bool32 CheckBagHasItem(enum Item itemId, u16 count)
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || FlagGet(FLAG_STORING_ITEMS_IN_PYRAMID_BAG) == TRUE)
         return CheckPyramidBagHasItem(itemId, count);
 
-    return BagPocket_CheckHasItem(&gBagPockets[GetItemPocket(itemId)], itemId, count);
+    return BagPocket_CheckHasItem(&gBagPockets[GetItemPocket(itemId)], itemId, count)
+        || CountTotalItemQuantityInBag(itemId) >= count;
 }
 
 bool32 HasAtLeastOneBerry(void)
@@ -405,6 +407,16 @@ static bool32 NONNULL BagPocket_RemoveItem(struct BagPocket *pocket, enum Item i
     return totalQuantity >= count;
 }
 
+// Removes what the pocket has of the item, but no more than count, and returns how many that is
+static u32 NONNULL BagPocket_RemoveUpTo(struct BagPocket *pocket, enum Item itemId, u32 count)
+{
+    u32 removed = min(count, BagPocket_CountTotalItemQuantity(pocket, itemId));
+
+    if (removed > 0)
+        BagPocket_RemoveItem(pocket, itemId, removed);
+    return removed;
+}
+
 bool32 RemoveBagItem(enum Item itemId, u16 count)
 {
     itemId = SanitizeBagItemId(itemId);
@@ -415,7 +427,17 @@ bool32 RemoveBagItem(enum Item itemId, u16 count)
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || FlagGet(FLAG_STORING_ITEMS_IN_PYRAMID_BAG) == TRUE)
         return RemovePyramidBagItem(itemId, count);
 
-    return BagPocket_RemoveItem(&gBagPockets[GetItemPocket(itemId)], itemId, count);
+    enum Pocket ownPocket = GetItemPocket(itemId);
+    if (BagPocket_RemoveItem(&gBagPockets[ownPocket], itemId, count))
+        return TRUE;
+    if (CountTotalItemQuantityInBag(itemId) < count)
+        return FALSE;
+
+    // Some of them are in another pocket than the item names, as after its mod was removed
+    count -= BagPocket_RemoveUpTo(&gBagPockets[ownPocket], itemId, count);
+    for (enum Pocket pocket = 0; pocket < POCKETS_COUNT && count > 0; pocket++)
+        count -= BagPocket_RemoveUpTo(&gBagPockets[pocket], itemId, count);
+    return TRUE;
 }
 
 // Unsafe function: Only use with functions that already check the slot and count are valid
@@ -582,7 +604,13 @@ static inline u16 NONNULL BagPocket_CountTotalItemQuantity(struct BagPocket *poc
 
 u16 CountTotalItemQuantityInBag(enum Item itemId)
 {
-    return BagPocket_CountTotalItemQuantity(&gBagPockets[GetItemPocket(itemId)], itemId);
+    u32 total = 0;
+
+    // Without its mod, an item names the Items pocket, but it stays in the pocket it was put in
+    for (enum Pocket pocket = 0; pocket < POCKETS_COUNT; pocket++)
+        total += BagPocket_CountTotalItemQuantity(&gBagPockets[pocket], itemId);
+
+    return total;
 }
 
 static bool32 CheckPyramidBagHasItem(enum Item itemId, u16 count)

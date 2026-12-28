@@ -69,7 +69,8 @@ No conflict is resolved by taking upstream's compile-time form:
   to `RUNTIME_SPECIES_COUNT` and goes on with `NEXT_SPECIES_ID`, and a new check of an ID uses `IsSpeciesIdValid`. Never
   index a table with a `FIRST_ADDED_` constant in the file that defines the table: the compiler knows how long the
   built-in table is and puts zero there instead of reading the row. New upstream content needs nothing: it takes the
-  next built-in IDs, and mods' content keeps its own.
+  next built-in IDs, and mods' content keeps its own. Species are the exception. 1573 (`SPECIES_EGG_IN_SAVES`) stays
+  empty, so a new upstream species starts at 1574 or later.
 - **Keep the AI's savings.** Unfolded calls cost time, and the battle AI makes a great many each turn, so our AI code
   doesn't work out what nothing reads. One saving is `InitializeSwitchinCandidate`'s last argument: a caller
   that reads only the damage to one foe names that foe, and one that reads more passes `MAX_BATTLERS_COUNT`. If a merge

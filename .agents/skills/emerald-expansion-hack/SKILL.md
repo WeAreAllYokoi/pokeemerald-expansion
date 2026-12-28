@@ -105,8 +105,6 @@ Look through `include/config/` first. The option may already exist, and then the
 Where RHH's guides and the source disagree, the source is right.
 
 - `tools/admg101/rom-sha1.txt` is for making a release patch. Leave it alone until then.
-- Adding a trainer makes three tests in `tools/admg101/test_hack_edits.py` fail, because they expect 855. That isn't a
-  fault in the hack.
 
 ## Bugs in the base game
 

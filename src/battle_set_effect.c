@@ -2225,6 +2225,22 @@ static void HandleSetEffectMist(struct BattleCalcValues *cv, struct SetEffect *s
     }
 }
 
+static enum StringID GetPerishSongStringId(void)
+{
+    switch (B_PERISH_SONG_TIMER)
+    {
+    case 0:
+        return STRINGID_FAINTTHISTURN;
+    case 1:
+        return STRINGID_FAINTINONE;
+    case 3:
+        return STRINGID_FAINTINTHREE;
+    default:
+        PREPARE_BYTE_NUMBER_BUFFER(gBattleTextBuff1, 2, B_PERISH_SONG_TIMER);
+        return STRINGID_FAINTINTURNS;
+    }
+}
+
 static void HandleSetEffectPerishSong(struct BattleCalcValues *cv, struct SetEffect *se)
 {
     if (gBattleMons[se->effectBattler].volatiles.perishSong)
@@ -2238,7 +2254,7 @@ static void HandleSetEffectPerishSong(struct BattleCalcValues *cv, struct SetEff
         if (!gBattleStruct->messagePrinted)
         {
             gBattleStruct->messagePrinted = TRUE;
-            PrepareStringBattleWithWait(STRINGID_FAINTINTHREE, se->effectBattler);
+            PrepareStringBattleWithWait(GetPerishSongStringId(), se->effectBattler);
             BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
         }
     }

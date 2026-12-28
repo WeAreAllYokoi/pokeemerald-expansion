@@ -238,6 +238,7 @@ struct DebugSelectionStep
 {
     void (*stepUpdate)(u8 taskId, u8 digits, u32 min, u32 max);
     DebugFunc stepConfirm;
+    bool32 (*canConfirm)(u8 taskId); // NULL if every value can be confirmed
     union {
         u32 minValue;
         u32 (*minFunc)(u8 taskId);
@@ -1243,6 +1244,11 @@ static void DebugAction_Selection_StepUpdate(u8 taskId)
     SelectionStep selectionStep = ((struct DebugSelection *)GetWordTaskArg(taskId, DEBUG_SELECTION_PTR_ARG))->steps[gTasks[taskId].tStep];
     if (JOY_NEW(A_BUTTON))
     {
+        if (selectionStep->canConfirm != NULL && !selectionStep->canConfirm(taskId))
+        {
+            PlaySE(SE_FAILURE);
+            return;
+        }
         selectionStep->stepConfirm(taskId);
         gTasks[taskId].tSubstep++;
         gTasks[taskId].tStepsDataIndex++;
@@ -1823,6 +1829,12 @@ static void DebugSelectionStep_UpdateMapGroup(u8 taskId, u8 digits, u32 min, u32
     DebugNativeStep_PrintWindowSelection(taskId);
 }
 
+// A build can leave out a region's maps, which keep their numbers
+static bool32 DebugSelectionStep_IsMapInBuild(u8 taskId)
+{
+    return ADMG_IsMapLoadable(MAP_ID(DebugSelection_GetData(taskId, gTasks[taskId].tStep - 1), gTasks[taskId].tInput));
+}
+
 static void DebugSelectionStep_UpdateMapNum(u8 taskId, u8 digits, u32 min, u32 max)
 {
     u32 mapGroup = DebugSelection_GetData(taskId, gTasks[taskId].tStep - 1);
@@ -1830,7 +1842,10 @@ static void DebugSelectionStep_UpdateMapNum(u8 taskId, u8 digits, u32 min, u32 m
     ConvertIntToDecimalStringN(gStringVar3, max, STR_CONV_MODE_LEADING_ZEROS, digits);
     StringExpandPlaceholders(gStringVar1, COMPOUND_STRING("Map: {STR_VAR_2} / {STR_VAR_3}"));
     StringCopy(gStringVar2, COMPOUND_STRING("MapSec:"));
-    GetMapName(gStringVar3, Overworld_GetMapHeaderByGroupAndId(mapGroup, gTasks[taskId].tInput)->regionMapSectionId, 0);
+    if (DebugSelectionStep_IsMapInBuild(taskId))
+        GetMapName(gStringVar3, Overworld_GetMapHeaderByGroupAndId(mapGroup, gTasks[taskId].tInput)->regionMapSectionId, 0);
+    else
+        gStringVar3[0] = EOS;
     DebugNativeStep_PrintWindowSelection(taskId);
 }
 
@@ -1857,7 +1872,7 @@ static u32 DebugSelectionStep_GetLastWarp(u8 taskId)
     u32 mapGroup = DebugSelection_GetData(taskId, gTasks[taskId].tStep - 2);
     u32 mapNum = DebugSelection_GetData(taskId, gTasks[taskId].tStep - 1);
     u32 count = GetMapHeader(MAP_ID(mapGroup, mapNum))->events->warpCount;
-    return (count - 1);
+    return count != 0 ? count - 1 : 0;
 }
 
 static bool32 DebugSelection_SetWarp_OnComplete(u8 taskId)
@@ -1882,6 +1897,7 @@ static const struct DebugSelectionStep sMapGroupSelectionStep = {
 static const struct DebugSelectionStep sMapNumSelectionStep = {
     .stepUpdate = DebugSelectionStep_UpdateMapNum,
     .stepConfirm = DebugSelectionStep_GenericInputConfirm,
+    .canConfirm = DebugSelectionStep_IsMapInBuild,
     .minValue = 0,
     .maxFunc = DebugSelectionStep_GetLastMapNum,
     .digits = 3,

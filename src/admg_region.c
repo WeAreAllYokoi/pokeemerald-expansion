@@ -109,6 +109,89 @@ u32 ADMG_GetLocalBadgeFlag(u32 flag)
     return region->badgeFlag + flag - FLAG_BADGE01_GET;
 }
 
+// The first badge of the one region whose badges count, or 0 if every region's do
+static u32 GetFirstCountedBadge(void)
+{
+    switch (ADMG_GetFeatureSetting(ADMG_SETTING_BADGE_REGIONS))
+    {
+    case BADGE_REGIONS_LOCAL:
+        // An added region's maps can have Kanto's kind of layout too
+        if (!ADMG_IsInAddedRegion() && ADMG_IsFrlgContext())
+            return ADMG_KANTO_FLAG_BADGE01_GET;
+        return ADMG_GetLocalBadgeFlag(FLAG_BADGE01_GET);
+    case BADGE_REGIONS_HOENN:
+        return FLAG_BADGE01_GET;
+    default:
+        return 0;
+    }
+}
+
+static u32 CountBadgesFrom(u32 firstBadge)
+{
+    u32 count = 0;
+
+    for (u32 i = 0; i < NUM_BADGES; i++)
+        count += FlagGet(firstBadge + i);
+    return count;
+}
+
+// Adds up every region's badges. regionCount is how many regions the player has any from, and hasBadge whether one of them
+// gave the badge with this index
+static u32 CountBadgesOfAllRegions(u32 index, u32 *regionCount, bool32 *hasBadge)
+{
+    u32 firstBadges[ADMG_REGION_SLOTS + 2] = {FLAG_BADGE01_GET, ADMG_KANTO_FLAG_BADGE01_GET};
+    u32 total = 0;
+
+    for (u32 slot = 0; slot < ADMG_REGION_SLOTS; slot++)
+        firstBadges[slot + 2] = gADMG_Regions[slot].badgeFlag;
+
+    *regionCount = 0;
+    *hasBadge = FALSE;
+    for (u32 i = 0; i < ARRAY_COUNT(firstBadges); i++)
+    {
+        u32 count = firstBadges[i] != 0 ? CountBadgesFrom(firstBadges[i]) : 0;
+
+        if (count == 0)
+            continue;
+        total += count;
+        (*regionCount)++;
+        if (FlagGet(firstBadges[i] + index))
+            *hasBadge = TRUE;
+    }
+    return total;
+}
+
+ADMG_NATIVE_ENTRY bool32 ADMG_IsBadgeCounted(u32 flag)
+{
+    u32 index = flag - FLAG_BADGE01_GET;
+    u32 firstBadge, total, regionCount;
+    bool32 hasBadge;
+
+    if (flag < FLAG_BADGE01_GET || index >= NUM_BADGES)
+        return FlagGet(flag);
+    firstBadge = GetFirstCountedBadge();
+    if (firstBadge != 0)
+        return FlagGet(firstBadge + index);
+
+    // A badge won out of order still counts as itself, so the first badge of another region never takes it away
+    total = CountBadgesOfAllRegions(index, &regionCount, &hasBadge);
+    return hasBadge || (regionCount > 1 && index < total);
+}
+
+ADMG_NATIVE_ENTRY u32 ADMG_GetCountedBadges(void)
+{
+    u32 firstBadge = GetFirstCountedBadge();
+    u32 total, regionCount;
+    bool32 hasBadge;
+
+    if (firstBadge != 0)
+        return CountBadgesFrom(firstBadge);
+    total = CountBadgesOfAllRegions(0, &regionCount, &hasBadge);
+    return min(total, NUM_BADGES);
+}
+ADMG_RETAIN_FUNCTION(ADMG_IsBadgeCounted);
+ADMG_RETAIN_FUNCTION(ADMG_GetCountedBadges);
+
 u32 ADMG_GetPcOwner(void)
 {
     const struct ADMG_RegionContent *region = ADMG_GetCurrentAddedRegion();

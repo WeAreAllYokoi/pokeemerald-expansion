@@ -108,10 +108,22 @@ static u32 GetSaveSlotRegions(struct ADMG_SaveRegion *regions, bool32 withPokemo
     return count;
 }
 
+void ConvertHallOfFameSpecies(enum Species (*convert)(enum Species))
+{
+    for (u32 team = 0; team < HALL_OF_FAME_MAX_TEAMS; team++)
+    {
+        for (u32 i = 0; i < PARTY_SIZE; i++)
+        {
+            gHoFSaveBuffer[team].mon[i].species = convert(gHoFSaveBuffer[team].mon[i].species);
+        }
+    }
+}
+
 static u8 WriteNativeSave(bool32 withPokemonStorage, bool32 withHallOfFame, u32 mode)
 {
     struct ADMG_SaveRegion regions[ADMG_SAVE_MAX_REGIONS];
     u32 count;
+    u8 status;
     CopyPartyAndObjectsToSave();
     // The PC and the belongings set aside from it have to come from the same moment
     withPokemonStorage |= ADMG_BelongingsNeedStorage();
@@ -119,9 +131,18 @@ static u8 WriteNativeSave(bool32 withPokemonStorage, bool32 withHallOfFame, u32 
     if (ADMG_GetBelongingsSaveRegion(&regions[count]))
         count++;
     ADMG_GetSafariSaveRegion(&regions[count++]);
-    if (withHallOfFame && gHoFSaveBuffer != NULL)
+    withHallOfFame = withHallOfFame && gHoFSaveBuffer != NULL;
+    if (withHallOfFame)
+    {
         regions[count++] = (struct ADMG_SaveRegion){ADMG_SAVE_SECTION_HALL_OF_FAME, gHoFSaveBuffer, gHoFSaveBufferSize};
-    if (ADMG_NativeSaveWrite(regions, count, mode) != SAVE_STATUS_OK)
+        ConvertHallOfFameSpecies(SpeciesToSavedSpecies);
+    }
+    status = ADMG_NativeSaveWrite(regions, count, mode);
+    if (withHallOfFame)
+    {
+        ConvertHallOfFameSpecies(SavedSpeciesToSpecies);
+    }
+    if (status != SAVE_STATUS_OK)
     {
         gDamagedSaveSectors = 1;
         return SAVE_STATUS_ERROR;
@@ -845,6 +866,7 @@ u8 LoadGameSave(u8 saveType)
         {
             regions[0] = (struct ADMG_SaveRegion){ADMG_SAVE_SECTION_HALL_OF_FAME, gHoFSaveBuffer, gHoFSaveBufferSize};
             status = ADMG_NativeSaveRead(regions, 1);
+            ConvertHallOfFameSpecies(SavedSpeciesToSpecies);
         }
         else
         {

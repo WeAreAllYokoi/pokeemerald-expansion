@@ -1845,7 +1845,19 @@ static void DexNavFadeAndExit(void)
     SetMainCallback2(DexNav_MainCB);
 }
 
-// The list's species, each once. National Dex numbers are compared, so of several forms the first is listed.
+// Whether two species are one entry in the DexNav's lists. A regional form is an entry of its own. Other forms of one
+// Pokémon, such as Unown's letters, share one
+bool32 IsSameDexNavEntry(enum Species species1, enum Species species2)
+{
+    if (species1 == species2)
+        return TRUE;
+
+    return SpeciesToNationalPokedexNum(species1) == SpeciesToNationalPokedexNum(species2)
+        && !IsSpeciesRegionalForm(species1)
+        && !IsSpeciesRegionalForm(species2);
+}
+
+// The list's species. Of several that are one entry, the first is listed.
 static void LoadDexNavList(u32 headerId, enum DexNavListIds listId, enum WildPokemonArea area)
 {
     struct DexNavList *list = &sDexNavUiDataPtr->lists[listId];
@@ -1859,14 +1871,13 @@ static void LoadDexNavList(u32 headerId, enum DexNavListIds listId, enum WildPok
     for (u32 i = 0; i < slotCount; i++)
     {
         enum Species species = monsInfo->wildPokemon[i].species;
-        enum NationalDexOrder dexNum = SpeciesToNationalPokedexNum(species);
         u32 j;
 
         if (species == SPECIES_NONE)
             continue;
         for (j = 0; j < list->count; j++)
         {
-            if (SpeciesToNationalPokedexNum(list->species[j]) == dexNum)
+            if (IsSameDexNavEntry(list->species[j], species))
                 break;
         }
         if (j == list->count)

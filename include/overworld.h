@@ -61,6 +61,7 @@ enum {
 };
 
 // Exported RAM declarations
+extern const struct MapHeader *const *const gMapGroups[]; // an entry is NULL for a group or map left out of the build
 extern struct WarpData gLastUsedWarp;
 extern struct LinkPlayerObjectEvent gLinkPlayerObjectEvents[4];
 
@@ -83,6 +84,7 @@ extern struct TimeBlendSettings gTimeBlend;
 extern const struct UCoords32 gDirectionToVectors[];
 
 void DoWhiteOut(void);
+void FallBackFromUnloadableMaps(void);
 void Overworld_ResetStateAfterFly(void);
 void Overworld_ResetStateAfterTeleport(void);
 void Overworld_ResetStateAfterDigEscRope(void);

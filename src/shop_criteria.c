@@ -59,18 +59,7 @@ void TryFreeDynamicShopItemList(const u32 **ogItemList)
 
 static UNUSED bool32 ShopCriteriaByBadgeCount(u32 count)
 {
-    u32 badgeCount = 0;
-
-    for (u32 badgeFlag = FLAG_BADGE01_GET; badgeFlag < FLAG_BADGE01_GET + NUM_BADGES; badgeFlag++)
-    {
-        if (FlagGet(ADMG_GetLocalBadgeFlag(badgeFlag)))
-            badgeCount++;
-    }
-
-    if (badgeCount >= count)
-        return TRUE;
-
-    return FALSE;
+    return ADMG_GetCountedBadges() >= count;
 }
 
 // These two below are somewhat identical to ShopCriteriaByBadgeCount

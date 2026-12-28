@@ -328,6 +328,15 @@ void RestoreShortPlayerParty(void)
             CopyMonToPC(&gained[i]);
         }
     }
+    // The saved party still has the empty slots, and the old count
+    SavePlayerParty();
+}
+
+// TrySkyBattle shortens the party and sets the flag, but a script can go on without starting the battle
+void EndUnfoughtSkyBattle(void)
+{
+    RestoreShortPlayerParty();
+    FlagClear(ADMG_GetFeatureBinding(ADMG_BINDING_B_FLAG_SKY_BATTLE));
 }
 
 static bool32 HasShortPartyChanged(void)

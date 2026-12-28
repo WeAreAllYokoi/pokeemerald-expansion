@@ -20,7 +20,7 @@ Gen 2 had this feature, and Gen 4 brought it back- for instance, in Sinnoh's Rou
 Set `OW_TIME_OF_DAY_ENCOUNTERS` to `TRUE` in [`overworld.h`](../../include/config/overworld.h), then give a map its own times. There are a couple of ways! The system is built to handle your unchanged [`wild_encounters.json`](../../src/data/wild_encounters.json) file by default, so the most basic solution is to add an encounter group by editing that (by hand or [with Porymap](https://huderlem.github.io/porymap/manual/editing-wild-encounters.html)), and then add a [supported suffix](#what-are-supported-suffixes) to the end of whatever name you give it.
 
 
-> **NOTE**: if you haven't specified or added any encounters, or have the option turned off, Expansion puts them into the [`OW_TIME_OF_DAY_FALLBACK`](#so-what-are-the-define-options-in-overworldh) slot, `TIME_MORNING` by default, to keep vanilla behavior. This means any map `"base_label"` without a [supported suffix](#what-are-supported-suffixes) is automatically set to that slot when `OW_TIME_OF_DAY_ENCOUNTERS` is `TRUE`. When `OW_TIME_OF_DAY_ENCOUNTERS` is `FALSE`, only the encounters without a suffix or with the first time slot's (ie `_Morning` for `TIME_MORNING`) are used, and the game reads them from the 0th index of the [`encounterTypes` array](../../include/wild_encounter.h) in `struct WildMonHeader`, except in a region with times of its own, such as Johto. Leave `OW_TIME_OF_DAY_FALLBACK` at `TIME_MORNING` in that case, or that index is empty.
+> **NOTE**: if you haven't specified or added any encounters, or have the option turned off, Expansion puts them into the [`OW_TIME_OF_DAY_FALLBACK`](#so-what-are-the-define-options-in-overworldh) slot, `TIME_MORNING` by default, to keep vanilla behavior. This means any map `"base_label"` without a [supported suffix](#what-are-supported-suffixes) is automatically set to that slot when `OW_TIME_OF_DAY_ENCOUNTERS` is `TRUE`. When `OW_TIME_OF_DAY_ENCOUNTERS` is `FALSE`, only the encounters without a suffix or with the first time slot's (ie `_Morning` for `TIME_MORNING`) are used, and the game reads them from the 0th index of the [`encounterTypes` array](../../include/wild_encounter.h) in `struct WildMonHeader`, except in a region with times of its own, such as Johto. If that index is empty, the game uses the map's encounters without a suffix.
 
 
 ### I've never added one by hand, but I want to!
@@ -389,7 +389,7 @@ Yes! By default, a Pokémon's place in the list decides its chance, and every li
 - The order doesn't matter.
 - In `fishing_mons`, each Pokémon also says which rod catches it: `"rod": "old_rod"`, `"good_rod"` or `"super_rod"`. The chances of each rod add up to 100, and the 64 are for all three rods together.
 
-If something doesn't add up, the build stops and names the map and the list. Lists without a `"chance"` work as they always have, and the DexNav scrolls when a list doesn't fit on its screen.
+If something doesn't add up, the build stops and names the map and the list. Lists without a `"chance"` work as they always have, and the DexNav scrolls when a list doesn't fit on its screen. When a list has several forms of one Pokémon, the DexNav shows only the first, except that an Alolan, Galarian, Hisuian or Paldean form is always listed on its own.
 
 > **NOTE**: Porymap 6.3.1 opens these lists and keeps your chances and rods when it saves, but it doesn't show them, so type them in the file. The percentages it shows are the default ones. It also names the rods by row, so put extra fishing Pokémon after the first ten if you want its names for those ten to stay right. When a list is shorter than the default length, Porymap fills it up with `SPECIES_NONE`. The build skips those. Copy and Paste in Porymap keep only the default number of Pokémon, so copy longer lists in the file.
 
@@ -449,7 +449,7 @@ OW_TIME_OF_DAY_DISABLE_FALLBACK      FALSE
 OW_TIME_OF_DAY_FALLBACK              TIME_MORNING
 ```
   - **Acceptable values**: any value from the [`TimesOfDay`](../../include/rtc.h) enum, so by default `TIME_MORNING`, `TIME_DAY`, `TIME_EVENING`, and `TIME_NIGHT`.
-  - this option controls which time is used when `OW_TIME_OF_DAY_DISABLE_FALLBACK` is `FALSE`. Keep in mind that if you enable `OW_TIME_OF_DAY_ENCOUNTERS` and set this to something other than `TIME_MORNING`, you should make sure that time has encounters, or you won't encounter anything.
+  - this option controls which time is used when `OW_TIME_OF_DAY_DISABLE_FALLBACK` is `FALSE`. Keep in mind that if you enable `OW_TIME_OF_DAY_ENCOUNTERS` and set this to something other than `TIME_MORNING`, a map without encounters for that time uses its encounters without a suffix.
   - an encounter group without a suffix belongs to this time. If the map also has a group for this time, the later one in the file replaces each kind of encounter they both have (land, water and so on). With `TIME_DAY`, a `_Day` group that comes after the one without a suffix replaces it, so check those maps for Pokémon you want to keep.
 
 
