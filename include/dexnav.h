@@ -166,6 +166,7 @@ bool32 TryFindHiddenPokemon(void);
 u32 CalculateDexNavShinyRolls(void);
 void IncrementDexNavChain(void);
 bool32 OnStep_DexNavSearch(void);
+bool32 IsSameDexNavEntry(enum Species species1, enum Species species2);
 
 extern enum Species gDexNavSpecies;
 

@@ -391,7 +391,7 @@ Yes! By default, a Pokémon's place in the list decides its chance, and every li
 - The order doesn't matter.
 - In `fishing_mons`, each Pokémon also says which rod catches it: `"rod": "old_rod"`, `"good_rod"` or `"super_rod"`. The chances of each rod add up to 100, and the 64 are for all three rods together.
 
-If something doesn't add up, the build stops and names the map and the list. Lists without a `"chance"` work as they always have, and the DexNav scrolls when a list doesn't fit on its screen.
+If something doesn't add up, the build stops and names the map and the list. Lists without a `"chance"` work as they always have, and the DexNav scrolls when a list doesn't fit on its screen. When a list has several forms of one Pokémon, the DexNav shows only the first, except that an Alolan, Galarian, Hisuian or Paldean form is always listed on its own.
 
 > **NOTE**: Porymap 6.3.1 opens these lists and keeps your chances and rods when it saves, but it doesn't show them, so type them in the file. The percentages it shows are the default ones. It also names the rods by row, so put extra fishing Pokémon after the first ten if you want its names for those ten to stay right. When a list is shorter than the default length, Porymap fills it up with `SPECIES_NONE`. The build skips those. Copy and Paste in Porymap keep only the default number of Pokémon, so copy longer lists in the file.
 
