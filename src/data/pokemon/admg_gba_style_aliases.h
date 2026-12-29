@@ -1967,6 +1967,7 @@
 #endif
 
 // Keep these GBA-style assets even when species data uses the standard versions
+#if P_FAMILY_BULBASAUR
 ADMG_RETAIN_DATA(gMonFrontPic_Bulbasaur_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Bulbasaur_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Bulbasaur_Gba);
@@ -1979,6 +1980,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Venusaur_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Venusaur_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Venusaur_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Venusaur_Gba);
+#endif //P_FAMILY_BULBASAUR
+#if P_FAMILY_CHARMANDER
 ADMG_RETAIN_DATA(gMonFrontPic_Charmander_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Charmander_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Charmander_Gba);
@@ -1991,6 +1994,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Charizard_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Charizard_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Charizard_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Charizard_Gba);
+#endif //P_FAMILY_CHARMANDER
+#if P_FAMILY_SQUIRTLE
 ADMG_RETAIN_DATA(gMonFrontPic_Squirtle_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Squirtle_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Squirtle_Gba);
@@ -2003,6 +2008,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Blastoise_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Blastoise_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Blastoise_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Blastoise_Gba);
+#endif //P_FAMILY_SQUIRTLE
+#if P_FAMILY_CATERPIE
 ADMG_RETAIN_DATA(gMonFrontPic_Caterpie_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Caterpie_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Caterpie_Gba);
@@ -2015,6 +2022,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Butterfree_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Butterfree_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Butterfree_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Butterfree_Gba);
+#endif //P_FAMILY_CATERPIE
+#if P_FAMILY_WEEDLE
 ADMG_RETAIN_DATA(gMonFrontPic_Weedle_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Weedle_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Weedle_Gba);
@@ -2027,6 +2036,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Beedrill_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Beedrill_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Beedrill_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Beedrill_Gba);
+#endif //P_FAMILY_WEEDLE
+#if P_FAMILY_PIDGEY
 ADMG_RETAIN_DATA(gMonFrontPic_Pidgey_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Pidgey_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Pidgey_Gba);
@@ -2039,6 +2050,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Pidgeot_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Pidgeot_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Pidgeot_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Pidgeot_Gba);
+#endif //P_FAMILY_PIDGEY
+#if P_FAMILY_RATTATA
 ADMG_RETAIN_DATA(gMonFrontPic_Rattata_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Rattata_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Rattata_Gba);
@@ -2047,6 +2060,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Raticate_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Raticate_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Raticate_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Raticate_Gba);
+#endif //P_FAMILY_RATTATA
+#if P_FAMILY_SPEAROW
 ADMG_RETAIN_DATA(gMonFrontPic_Spearow_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Spearow_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Spearow_Gba);
@@ -2055,6 +2070,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Fearow_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Fearow_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Fearow_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Fearow_Gba);
+#endif //P_FAMILY_SPEAROW
+#if P_FAMILY_EKANS
 ADMG_RETAIN_DATA(gMonFrontPic_Ekans_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Ekans_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Ekans_Gba);
@@ -2063,10 +2080,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Arbok_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Arbok_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Arbok_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Arbok_Gba);
+#endif //P_FAMILY_EKANS
+#if P_FAMILY_PIKACHU
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Pichu_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Pichu_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Pichu_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Pichu_Gba);
+#endif //P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Pikachu_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Pikachu_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Pikachu_Gba);
@@ -2075,6 +2096,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Raichu_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Raichu_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Raichu_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Raichu_Gba);
+#endif //P_FAMILY_PIKACHU
+#if P_FAMILY_SANDSHREW
 ADMG_RETAIN_DATA(gMonFrontPic_Sandshrew_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Sandshrew_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Sandshrew_Gba);
@@ -2083,6 +2106,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Sandslash_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Sandslash_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Sandslash_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Sandslash_Gba);
+#endif //P_FAMILY_SANDSHREW
+#if P_FAMILY_NIDORAN
 ADMG_RETAIN_DATA(gMonFrontPic_NidoranF_Gba);
 ADMG_RETAIN_DATA(gMonPalette_NidoranF_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_NidoranF_Gba);
@@ -2107,10 +2132,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Nidoking_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Nidoking_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Nidoking_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Nidoking_Gba);
+#endif //P_FAMILY_NIDORAN
+#if P_FAMILY_CLEFAIRY
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Cleffa_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Cleffa_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Cleffa_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Cleffa_Gba);
+#endif //P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Clefairy_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Clefairy_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Clefairy_Gba);
@@ -2119,6 +2148,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Clefable_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Clefable_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Clefable_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Clefable_Gba);
+#endif //P_FAMILY_CLEFAIRY
+#if P_FAMILY_VULPIX
 ADMG_RETAIN_DATA(gMonFrontPic_Vulpix_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Vulpix_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Vulpix_Gba);
@@ -2127,10 +2158,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Ninetales_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Ninetales_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Ninetales_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Ninetales_Gba);
+#endif //P_FAMILY_VULPIX
+#if P_FAMILY_JIGGLYPUFF
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Igglybuff_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Igglybuff_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Igglybuff_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Igglybuff_Gba);
+#endif //P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Jigglypuff_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Jigglypuff_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Jigglypuff_Gba);
@@ -2139,6 +2174,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Wigglytuff_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Wigglytuff_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Wigglytuff_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Wigglytuff_Gba);
+#endif //P_FAMILY_JIGGLYPUFF
+#if P_FAMILY_ZUBAT
 ADMG_RETAIN_DATA(gMonFrontPic_Zubat_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Zubat_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Zubat_Gba);
@@ -2147,10 +2184,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Golbat_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Golbat_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Golbat_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Golbat_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Crobat_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Crobat_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Crobat_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Crobat_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_ZUBAT
+#if P_FAMILY_ODDISH
 ADMG_RETAIN_DATA(gMonFrontPic_Oddish_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Oddish_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Oddish_Gba);
@@ -2163,10 +2204,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Vileplume_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Vileplume_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Vileplume_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Vileplume_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Bellossom_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Bellossom_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Bellossom_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Bellossom_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_ODDISH
+#if P_FAMILY_PARAS
 ADMG_RETAIN_DATA(gMonFrontPic_Paras_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Paras_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Paras_Gba);
@@ -2175,6 +2220,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Parasect_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Parasect_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Parasect_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Parasect_Gba);
+#endif //P_FAMILY_PARAS
+#if P_FAMILY_VENONAT
 ADMG_RETAIN_DATA(gMonFrontPic_Venonat_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Venonat_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Venonat_Gba);
@@ -2183,6 +2230,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Venomoth_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Venomoth_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Venomoth_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Venomoth_Gba);
+#endif //P_FAMILY_VENONAT
+#if P_FAMILY_DIGLETT
 ADMG_RETAIN_DATA(gMonFrontPic_Diglett_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Diglett_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Diglett_Gba);
@@ -2191,6 +2240,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Dugtrio_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Dugtrio_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Dugtrio_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Dugtrio_Gba);
+#endif //P_FAMILY_DIGLETT
+#if P_FAMILY_MEOWTH
 ADMG_RETAIN_DATA(gMonFrontPic_Meowth_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Meowth_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Meowth_Gba);
@@ -2199,6 +2250,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Persian_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Persian_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Persian_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Persian_Gba);
+#endif //P_FAMILY_MEOWTH
+#if P_FAMILY_PSYDUCK
 ADMG_RETAIN_DATA(gMonFrontPic_Psyduck_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Psyduck_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Psyduck_Gba);
@@ -2207,6 +2260,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Golduck_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Golduck_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Golduck_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Golduck_Gba);
+#endif //P_FAMILY_PSYDUCK
+#if P_FAMILY_MANKEY
 ADMG_RETAIN_DATA(gMonFrontPic_Mankey_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Mankey_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Mankey_Gba);
@@ -2215,6 +2270,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Primeape_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Primeape_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Primeape_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Primeape_Gba);
+#endif //P_FAMILY_MANKEY
+#if P_FAMILY_GROWLITHE
 ADMG_RETAIN_DATA(gMonFrontPic_Growlithe_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Growlithe_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Growlithe_Gba);
@@ -2223,6 +2280,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Arcanine_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Arcanine_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Arcanine_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Arcanine_Gba);
+#endif //P_FAMILY_GROWLITHE
+#if P_FAMILY_POLIWAG
 ADMG_RETAIN_DATA(gMonFrontPic_Poliwag_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Poliwag_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Poliwag_Gba);
@@ -2235,10 +2294,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Poliwrath_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Poliwrath_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Poliwrath_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Poliwrath_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Politoed_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Politoed_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Politoed_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Politoed_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_POLIWAG
+#if P_FAMILY_ABRA
 ADMG_RETAIN_DATA(gMonFrontPic_Abra_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Abra_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Abra_Gba);
@@ -2251,6 +2314,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Alakazam_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Alakazam_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Alakazam_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Alakazam_Gba);
+#endif //P_FAMILY_ABRA
+#if P_FAMILY_MACHOP
 ADMG_RETAIN_DATA(gMonFrontPic_Machop_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Machop_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Machop_Gba);
@@ -2263,6 +2328,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Machamp_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Machamp_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Machamp_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Machamp_Gba);
+#endif //P_FAMILY_MACHOP
+#if P_FAMILY_BELLSPROUT
 ADMG_RETAIN_DATA(gMonFrontPic_Bellsprout_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Bellsprout_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Bellsprout_Gba);
@@ -2275,6 +2342,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Victreebel_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Victreebel_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Victreebel_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Victreebel_Gba);
+#endif //P_FAMILY_BELLSPROUT
+#if P_FAMILY_TENTACOOL
 ADMG_RETAIN_DATA(gMonFrontPic_Tentacool_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Tentacool_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Tentacool_Gba);
@@ -2283,6 +2352,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Tentacruel_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Tentacruel_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Tentacruel_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Tentacruel_Gba);
+#endif //P_FAMILY_TENTACOOL
+#if P_FAMILY_GEODUDE
 ADMG_RETAIN_DATA(gMonFrontPic_Geodude_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Geodude_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Geodude_Gba);
@@ -2295,6 +2366,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Golem_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Golem_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Golem_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Golem_Gba);
+#endif //P_FAMILY_GEODUDE
+#if P_FAMILY_PONYTA
 ADMG_RETAIN_DATA(gMonFrontPic_Ponyta_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Ponyta_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Ponyta_Gba);
@@ -2303,6 +2376,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Rapidash_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Rapidash_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Rapidash_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Rapidash_Gba);
+#endif //P_FAMILY_PONYTA
+#if P_FAMILY_SLOWPOKE
 ADMG_RETAIN_DATA(gMonFrontPic_Slowpoke_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Slowpoke_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Slowpoke_Gba);
@@ -2311,10 +2386,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Slowbro_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Slowbro_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Slowbro_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Slowbro_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Slowking_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Slowking_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Slowking_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Slowking_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_SLOWPOKE
+#if P_FAMILY_MAGNEMITE
 ADMG_RETAIN_DATA(gMonFrontPic_Magnemite_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Magnemite_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Magnemite_Gba);
@@ -2323,10 +2402,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Magneton_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Magneton_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Magneton_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Magneton_Gba);
+#endif //P_FAMILY_MAGNEMITE
+#if P_FAMILY_FARFETCHD
 ADMG_RETAIN_DATA(gMonFrontPic_Farfetchd_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Farfetchd_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Farfetchd_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Farfetchd_Gba);
+#endif //P_FAMILY_FARFETCHD
+#if P_FAMILY_DODUO
 ADMG_RETAIN_DATA(gMonFrontPic_Doduo_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Doduo_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Doduo_Gba);
@@ -2335,6 +2418,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Dodrio_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Dodrio_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Dodrio_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Dodrio_Gba);
+#endif //P_FAMILY_DODUO
+#if P_FAMILY_SEEL
 ADMG_RETAIN_DATA(gMonFrontPic_Seel_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Seel_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Seel_Gba);
@@ -2343,6 +2428,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Dewgong_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Dewgong_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Dewgong_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Dewgong_Gba);
+#endif //P_FAMILY_SEEL
+#if P_FAMILY_GRIMER
 ADMG_RETAIN_DATA(gMonFrontPic_Grimer_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Grimer_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Grimer_Gba);
@@ -2351,6 +2438,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Muk_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Muk_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Muk_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Muk_Gba);
+#endif //P_FAMILY_GRIMER
+#if P_FAMILY_SHELLDER
 ADMG_RETAIN_DATA(gMonFrontPic_Shellder_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Shellder_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Shellder_Gba);
@@ -2359,6 +2448,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Cloyster_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Cloyster_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Cloyster_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Cloyster_Gba);
+#endif //P_FAMILY_SHELLDER
+#if P_FAMILY_GASTLY
 ADMG_RETAIN_DATA(gMonFrontPic_Gastly_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Gastly_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Gastly_Gba);
@@ -2371,14 +2462,20 @@ ADMG_RETAIN_DATA(gMonFrontPic_Gengar_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Gengar_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Gengar_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Gengar_Gba);
+#endif //P_FAMILY_GASTLY
+#if P_FAMILY_ONIX
 ADMG_RETAIN_DATA(gMonFrontPic_Onix_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Onix_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Onix_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Onix_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Steelix_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Steelix_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Steelix_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Steelix_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_ONIX
+#if P_FAMILY_DROWZEE
 ADMG_RETAIN_DATA(gMonFrontPic_Drowzee_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Drowzee_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Drowzee_Gba);
@@ -2387,6 +2484,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Hypno_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Hypno_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Hypno_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Hypno_Gba);
+#endif //P_FAMILY_DROWZEE
+#if P_FAMILY_KRABBY
 ADMG_RETAIN_DATA(gMonFrontPic_Krabby_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Krabby_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Krabby_Gba);
@@ -2395,6 +2494,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Kingler_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Kingler_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Kingler_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Kingler_Gba);
+#endif //P_FAMILY_KRABBY
+#if P_FAMILY_VOLTORB
 ADMG_RETAIN_DATA(gMonFrontPic_Voltorb_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Voltorb_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Voltorb_Gba);
@@ -2403,6 +2504,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Electrode_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Electrode_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Electrode_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Electrode_Gba);
+#endif //P_FAMILY_VOLTORB
+#if P_FAMILY_EXEGGCUTE
 ADMG_RETAIN_DATA(gMonFrontPic_Exeggcute_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Exeggcute_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Exeggcute_Gba);
@@ -2411,6 +2514,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Exeggutor_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Exeggutor_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Exeggutor_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Exeggutor_Gba);
+#endif //P_FAMILY_EXEGGCUTE
+#if P_FAMILY_CUBONE
 ADMG_RETAIN_DATA(gMonFrontPic_Cubone_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Cubone_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Cubone_Gba);
@@ -2419,10 +2524,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Marowak_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Marowak_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Marowak_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Marowak_Gba);
+#endif //P_FAMILY_CUBONE
+#if P_FAMILY_HITMONS
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Tyrogue_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Tyrogue_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Tyrogue_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Tyrogue_Gba);
+#endif //P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Hitmonlee_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Hitmonlee_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Hitmonlee_Gba);
@@ -2431,14 +2540,20 @@ ADMG_RETAIN_DATA(gMonFrontPic_Hitmonchan_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Hitmonchan_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Hitmonchan_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Hitmonchan_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Hitmontop_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Hitmontop_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Hitmontop_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Hitmontop_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_HITMONS
+#if P_FAMILY_LICKITUNG
 ADMG_RETAIN_DATA(gMonFrontPic_Lickitung_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Lickitung_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Lickitung_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Lickitung_Gba);
+#endif //P_FAMILY_LICKITUNG
+#if P_FAMILY_KOFFING
 ADMG_RETAIN_DATA(gMonFrontPic_Koffing_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Koffing_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Koffing_Gba);
@@ -2447,6 +2562,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Weezing_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Weezing_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Weezing_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Weezing_Gba);
+#endif //P_FAMILY_KOFFING
+#if P_FAMILY_RHYHORN
 ADMG_RETAIN_DATA(gMonFrontPic_Rhyhorn_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Rhyhorn_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Rhyhorn_Gba);
@@ -2455,22 +2572,32 @@ ADMG_RETAIN_DATA(gMonFrontPic_Rhydon_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Rhydon_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Rhydon_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Rhydon_Gba);
+#endif //P_FAMILY_RHYHORN
+#if P_FAMILY_CHANSEY
 ADMG_RETAIN_DATA(gMonFrontPic_Chansey_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Chansey_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Chansey_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Chansey_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Blissey_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Blissey_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Blissey_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Blissey_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_CHANSEY
+#if P_FAMILY_TANGELA
 ADMG_RETAIN_DATA(gMonFrontPic_Tangela_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Tangela_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Tangela_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Tangela_Gba);
+#endif //P_FAMILY_TANGELA
+#if P_FAMILY_KANGASKHAN
 ADMG_RETAIN_DATA(gMonFrontPic_Kangaskhan_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Kangaskhan_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Kangaskhan_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Kangaskhan_Gba);
+#endif //P_FAMILY_KANGASKHAN
+#if P_FAMILY_HORSEA
 ADMG_RETAIN_DATA(gMonFrontPic_Horsea_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Horsea_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Horsea_Gba);
@@ -2479,10 +2606,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Seadra_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Seadra_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Seadra_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Seadra_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Kingdra_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Kingdra_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Kingdra_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Kingdra_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_HORSEA
+#if P_FAMILY_GOLDEEN
 ADMG_RETAIN_DATA(gMonFrontPic_Goldeen_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Goldeen_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Goldeen_Gba);
@@ -2491,6 +2622,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Seaking_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Seaking_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Seaking_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Seaking_Gba);
+#endif //P_FAMILY_GOLDEEN
+#if P_FAMILY_STARYU
 ADMG_RETAIN_DATA(gMonFrontPic_Staryu_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Staryu_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Staryu_Gba);
@@ -2499,50 +2632,74 @@ ADMG_RETAIN_DATA(gMonFrontPic_Starmie_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Starmie_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Starmie_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Starmie_Gba);
+#endif //P_FAMILY_STARYU
+#if P_FAMILY_MR_MIME
 ADMG_RETAIN_DATA(gMonFrontPic_MrMime_Gba);
 ADMG_RETAIN_DATA(gMonPalette_MrMime_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_MrMime_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_MrMime_Gba);
+#endif //P_FAMILY_MR_MIME
+#if P_FAMILY_SCYTHER
 ADMG_RETAIN_DATA(gMonFrontPic_Scyther_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Scyther_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Scyther_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Scyther_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Scizor_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Scizor_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Scizor_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Scizor_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_SCYTHER
+#if P_FAMILY_JYNX
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Smoochum_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Smoochum_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Smoochum_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Smoochum_Gba);
+#endif //P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Jynx_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Jynx_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Jynx_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Jynx_Gba);
+#endif //P_FAMILY_JYNX
+#if P_FAMILY_ELECTABUZZ
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Elekid_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Elekid_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Elekid_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Elekid_Gba);
+#endif //P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Electabuzz_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Electabuzz_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Electabuzz_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Electabuzz_Gba);
+#endif //P_FAMILY_ELECTABUZZ
+#if P_FAMILY_MAGMAR
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Magby_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Magby_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Magby_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Magby_Gba);
+#endif //P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Magmar_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Magmar_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Magmar_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Magmar_Gba);
+#endif //P_FAMILY_MAGMAR
+#if P_FAMILY_PINSIR
 ADMG_RETAIN_DATA(gMonFrontPic_Pinsir_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Pinsir_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Pinsir_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Pinsir_Gba);
+#endif //P_FAMILY_PINSIR
+#if P_FAMILY_TAUROS
 ADMG_RETAIN_DATA(gMonFrontPic_Tauros_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Tauros_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Tauros_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Tauros_Gba);
+#endif //P_FAMILY_TAUROS
+#if P_FAMILY_MAGIKARP
 ADMG_RETAIN_DATA(gMonFrontPic_Magikarp_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Magikarp_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Magikarp_Gba);
@@ -2551,14 +2708,20 @@ ADMG_RETAIN_DATA(gMonFrontPic_Gyarados_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Gyarados_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Gyarados_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Gyarados_Gba);
+#endif //P_FAMILY_MAGIKARP
+#if P_FAMILY_LAPRAS
 ADMG_RETAIN_DATA(gMonFrontPic_Lapras_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Lapras_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Lapras_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Lapras_Gba);
+#endif //P_FAMILY_LAPRAS
+#if P_FAMILY_DITTO
 ADMG_RETAIN_DATA(gMonFrontPic_Ditto_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Ditto_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Ditto_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Ditto_Gba);
+#endif //P_FAMILY_DITTO
+#if P_FAMILY_EEVEE
 ADMG_RETAIN_DATA(gMonFrontPic_Eevee_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Eevee_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Eevee_Gba);
@@ -2575,6 +2738,7 @@ ADMG_RETAIN_DATA(gMonFrontPic_Flareon_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Flareon_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Flareon_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Flareon_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Espeon_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Espeon_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Espeon_Gba);
@@ -2583,14 +2747,21 @@ ADMG_RETAIN_DATA(gMonFrontPic_Umbreon_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Umbreon_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Umbreon_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Umbreon_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_EEVEE
+#if P_FAMILY_PORYGON
 ADMG_RETAIN_DATA(gMonFrontPic_Porygon_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Porygon_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Porygon_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Porygon_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Porygon2_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Porygon2_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Porygon2_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Porygon2_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_PORYGON
+#if P_FAMILY_OMANYTE
 ADMG_RETAIN_DATA(gMonFrontPic_Omanyte_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Omanyte_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Omanyte_Gba);
@@ -2599,6 +2770,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Omastar_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Omastar_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Omastar_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Omastar_Gba);
+#endif //P_FAMILY_OMANYTE
+#if P_FAMILY_KABUTO
 ADMG_RETAIN_DATA(gMonFrontPic_Kabuto_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Kabuto_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Kabuto_Gba);
@@ -2607,26 +2780,38 @@ ADMG_RETAIN_DATA(gMonFrontPic_Kabutops_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Kabutops_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Kabutops_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Kabutops_Gba);
+#endif //P_FAMILY_KABUTO
+#if P_FAMILY_AERODACTYL
 ADMG_RETAIN_DATA(gMonFrontPic_Aerodactyl_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Aerodactyl_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Aerodactyl_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Aerodactyl_Gba);
+#endif //P_FAMILY_AERODACTYL
+#if P_FAMILY_SNORLAX
 ADMG_RETAIN_DATA(gMonFrontPic_Snorlax_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Snorlax_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Snorlax_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Snorlax_Gba);
+#endif //P_FAMILY_SNORLAX
+#if P_FAMILY_ARTICUNO
 ADMG_RETAIN_DATA(gMonFrontPic_Articuno_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Articuno_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Articuno_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Articuno_Gba);
+#endif //P_FAMILY_ARTICUNO
+#if P_FAMILY_ZAPDOS
 ADMG_RETAIN_DATA(gMonFrontPic_Zapdos_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Zapdos_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Zapdos_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Zapdos_Gba);
+#endif //P_FAMILY_ZAPDOS
+#if P_FAMILY_MOLTRES
 ADMG_RETAIN_DATA(gMonFrontPic_Moltres_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Moltres_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Moltres_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Moltres_Gba);
+#endif //P_FAMILY_MOLTRES
+#if P_FAMILY_DRATINI
 ADMG_RETAIN_DATA(gMonFrontPic_Dratini_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Dratini_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Dratini_Gba);
@@ -2639,14 +2824,20 @@ ADMG_RETAIN_DATA(gMonFrontPic_Dragonite_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Dragonite_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Dragonite_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Dragonite_Gba);
+#endif //P_FAMILY_DRATINI
+#if P_FAMILY_MEWTWO
 ADMG_RETAIN_DATA(gMonFrontPic_Mewtwo_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Mewtwo_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Mewtwo_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Mewtwo_Gba);
+#endif //P_FAMILY_MEWTWO
+#if P_FAMILY_MEW
 ADMG_RETAIN_DATA(gMonFrontPic_Mew_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Mew_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Mew_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Mew_Gba);
+#endif //P_FAMILY_MEW
+#if P_FAMILY_CHIKORITA
 ADMG_RETAIN_DATA(gMonFrontPic_Chikorita_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Chikorita_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Chikorita_Gba);
@@ -2659,6 +2850,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Meganium_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Meganium_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Meganium_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Meganium_Gba);
+#endif //P_FAMILY_CHIKORITA
+#if P_FAMILY_CYNDAQUIL
 ADMG_RETAIN_DATA(gMonFrontPic_Cyndaquil_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Cyndaquil_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Cyndaquil_Gba);
@@ -2671,6 +2864,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Typhlosion_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Typhlosion_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Typhlosion_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Typhlosion_Gba);
+#endif //P_FAMILY_CYNDAQUIL
+#if P_FAMILY_TOTODILE
 ADMG_RETAIN_DATA(gMonFrontPic_Totodile_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Totodile_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Totodile_Gba);
@@ -2683,6 +2878,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Feraligatr_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Feraligatr_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Feraligatr_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Feraligatr_Gba);
+#endif //P_FAMILY_TOTODILE
+#if P_FAMILY_SENTRET
 ADMG_RETAIN_DATA(gMonFrontPic_Sentret_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Sentret_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Sentret_Gba);
@@ -2691,6 +2888,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Furret_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Furret_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Furret_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Furret_Gba);
+#endif //P_FAMILY_SENTRET
+#if P_FAMILY_HOOTHOOT
 ADMG_RETAIN_DATA(gMonFrontPic_Hoothoot_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Hoothoot_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Hoothoot_Gba);
@@ -2699,6 +2898,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Noctowl_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Noctowl_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Noctowl_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Noctowl_Gba);
+#endif //P_FAMILY_HOOTHOOT
+#if P_FAMILY_LEDYBA
 ADMG_RETAIN_DATA(gMonFrontPic_Ledyba_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Ledyba_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Ledyba_Gba);
@@ -2707,6 +2908,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Ledian_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Ledian_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Ledian_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Ledian_Gba);
+#endif //P_FAMILY_LEDYBA
+#if P_FAMILY_SPINARAK
 ADMG_RETAIN_DATA(gMonFrontPic_Spinarak_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Spinarak_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Spinarak_Gba);
@@ -2715,6 +2918,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Ariados_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Ariados_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Ariados_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Ariados_Gba);
+#endif //P_FAMILY_SPINARAK
+#if P_FAMILY_CHINCHOU
 ADMG_RETAIN_DATA(gMonFrontPic_Chinchou_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Chinchou_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Chinchou_Gba);
@@ -2723,6 +2928,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Lanturn_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Lanturn_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Lanturn_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Lanturn_Gba);
+#endif //P_FAMILY_CHINCHOU
+#if P_FAMILY_TOGEPI
 ADMG_RETAIN_DATA(gMonFrontPic_Togepi_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Togepi_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Togepi_Gba);
@@ -2731,6 +2938,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Togetic_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Togetic_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Togetic_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Togetic_Gba);
+#endif //P_FAMILY_TOGEPI
+#if P_FAMILY_NATU
 ADMG_RETAIN_DATA(gMonFrontPic_Natu_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Natu_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Natu_Gba);
@@ -2739,6 +2948,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Xatu_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Xatu_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Xatu_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Xatu_Gba);
+#endif //P_FAMILY_NATU
+#if P_FAMILY_MAREEP
 ADMG_RETAIN_DATA(gMonFrontPic_Mareep_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Mareep_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Mareep_Gba);
@@ -2751,10 +2962,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Ampharos_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Ampharos_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Ampharos_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Ampharos_Gba);
+#endif //P_FAMILY_MAREEP
+#if P_FAMILY_MARILL
+#if P_GEN_3_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Azurill_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Azurill_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Azurill_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Azurill_Gba);
+#endif //P_GEN_3_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Marill_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Marill_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Marill_Gba);
@@ -2763,10 +2978,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Azumarill_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Azumarill_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Azumarill_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Azumarill_Gba);
+#endif //P_FAMILY_MARILL
+#if P_FAMILY_SUDOWOODO
 ADMG_RETAIN_DATA(gMonFrontPic_Sudowoodo_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Sudowoodo_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Sudowoodo_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Sudowoodo_Gba);
+#endif //P_FAMILY_SUDOWOODO
+#if P_FAMILY_HOPPIP
 ADMG_RETAIN_DATA(gMonFrontPic_Hoppip_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Hoppip_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Hoppip_Gba);
@@ -2779,10 +2998,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Jumpluff_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Jumpluff_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Jumpluff_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Jumpluff_Gba);
+#endif //P_FAMILY_HOPPIP
+#if P_FAMILY_AIPOM
 ADMG_RETAIN_DATA(gMonFrontPic_Aipom_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Aipom_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Aipom_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Aipom_Gba);
+#endif //P_FAMILY_AIPOM
+#if P_FAMILY_SUNKERN
 ADMG_RETAIN_DATA(gMonFrontPic_Sunkern_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Sunkern_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Sunkern_Gba);
@@ -2791,10 +3014,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Sunflora_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Sunflora_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Sunflora_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Sunflora_Gba);
+#endif //P_FAMILY_SUNKERN
+#if P_FAMILY_YANMA
 ADMG_RETAIN_DATA(gMonFrontPic_Yanma_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Yanma_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Yanma_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Yanma_Gba);
+#endif //P_FAMILY_YANMA
+#if P_FAMILY_WOOPER
 ADMG_RETAIN_DATA(gMonFrontPic_Wooper_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Wooper_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Wooper_Gba);
@@ -2803,26 +3030,38 @@ ADMG_RETAIN_DATA(gMonFrontPic_Quagsire_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Quagsire_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Quagsire_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Quagsire_Gba);
+#endif //P_FAMILY_WOOPER
+#if P_FAMILY_MURKROW
 ADMG_RETAIN_DATA(gMonFrontPic_Murkrow_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Murkrow_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Murkrow_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Murkrow_Gba);
+#endif //P_FAMILY_MURKROW
+#if P_FAMILY_MISDREAVUS
 ADMG_RETAIN_DATA(gMonFrontPic_Misdreavus_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Misdreavus_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Misdreavus_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Misdreavus_Gba);
+#endif //P_FAMILY_MISDREAVUS
+#if P_FAMILY_WOBBUFFET
+#if P_GEN_3_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Wynaut_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Wynaut_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Wynaut_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Wynaut_Gba);
+#endif //P_GEN_3_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonFrontPic_Wobbuffet_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Wobbuffet_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Wobbuffet_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Wobbuffet_Gba);
+#endif //P_FAMILY_WOBBUFFET
+#if P_FAMILY_GIRAFARIG
 ADMG_RETAIN_DATA(gMonFrontPic_Girafarig_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Girafarig_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Girafarig_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Girafarig_Gba);
+#endif //P_FAMILY_GIRAFARIG
+#if P_FAMILY_PINECO
 ADMG_RETAIN_DATA(gMonFrontPic_Pineco_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Pineco_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Pineco_Gba);
@@ -2831,14 +3070,20 @@ ADMG_RETAIN_DATA(gMonFrontPic_Forretress_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Forretress_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Forretress_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Forretress_Gba);
+#endif //P_FAMILY_PINECO
+#if P_FAMILY_DUNSPARCE
 ADMG_RETAIN_DATA(gMonFrontPic_Dunsparce_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Dunsparce_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Dunsparce_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Dunsparce_Gba);
+#endif //P_FAMILY_DUNSPARCE
+#if P_FAMILY_GLIGAR
 ADMG_RETAIN_DATA(gMonFrontPic_Gligar_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Gligar_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Gligar_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Gligar_Gba);
+#endif //P_FAMILY_GLIGAR
+#if P_FAMILY_SNUBBULL
 ADMG_RETAIN_DATA(gMonFrontPic_Snubbull_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Snubbull_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Snubbull_Gba);
@@ -2847,22 +3092,32 @@ ADMG_RETAIN_DATA(gMonFrontPic_Granbull_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Granbull_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Granbull_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Granbull_Gba);
+#endif //P_FAMILY_SNUBBULL
+#if P_FAMILY_QWILFISH
 ADMG_RETAIN_DATA(gMonFrontPic_Qwilfish_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Qwilfish_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Qwilfish_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Qwilfish_Gba);
+#endif //P_FAMILY_QWILFISH
+#if P_FAMILY_SHUCKLE
 ADMG_RETAIN_DATA(gMonFrontPic_Shuckle_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Shuckle_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Shuckle_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Shuckle_Gba);
+#endif //P_FAMILY_SHUCKLE
+#if P_FAMILY_HERACROSS
 ADMG_RETAIN_DATA(gMonFrontPic_Heracross_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Heracross_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Heracross_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Heracross_Gba);
+#endif //P_FAMILY_HERACROSS
+#if P_FAMILY_SNEASEL
 ADMG_RETAIN_DATA(gMonFrontPic_Sneasel_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Sneasel_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Sneasel_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Sneasel_Gba);
+#endif //P_FAMILY_SNEASEL
+#if P_FAMILY_TEDDIURSA
 ADMG_RETAIN_DATA(gMonFrontPic_Teddiursa_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Teddiursa_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Teddiursa_Gba);
@@ -2871,6 +3126,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Ursaring_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Ursaring_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Ursaring_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Ursaring_Gba);
+#endif //P_FAMILY_TEDDIURSA
+#if P_FAMILY_SLUGMA
 ADMG_RETAIN_DATA(gMonFrontPic_Slugma_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Slugma_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Slugma_Gba);
@@ -2879,6 +3136,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Magcargo_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Magcargo_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Magcargo_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Magcargo_Gba);
+#endif //P_FAMILY_SLUGMA
+#if P_FAMILY_SWINUB
 ADMG_RETAIN_DATA(gMonFrontPic_Swinub_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Swinub_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Swinub_Gba);
@@ -2887,10 +3146,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Piloswine_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Piloswine_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Piloswine_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Piloswine_Gba);
+#endif //P_FAMILY_SWINUB
+#if P_FAMILY_CORSOLA
 ADMG_RETAIN_DATA(gMonFrontPic_Corsola_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Corsola_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Corsola_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Corsola_Gba);
+#endif //P_FAMILY_CORSOLA
+#if P_FAMILY_REMORAID
 ADMG_RETAIN_DATA(gMonFrontPic_Remoraid_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Remoraid_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Remoraid_Gba);
@@ -2899,18 +3162,26 @@ ADMG_RETAIN_DATA(gMonFrontPic_Octillery_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Octillery_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Octillery_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Octillery_Gba);
+#endif //P_FAMILY_REMORAID
+#if P_FAMILY_DELIBIRD
 ADMG_RETAIN_DATA(gMonFrontPic_Delibird_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Delibird_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Delibird_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Delibird_Gba);
+#endif //P_FAMILY_DELIBIRD
+#if P_FAMILY_MANTINE
 ADMG_RETAIN_DATA(gMonFrontPic_Mantine_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Mantine_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Mantine_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Mantine_Gba);
+#endif //P_FAMILY_MANTINE
+#if P_FAMILY_SKARMORY
 ADMG_RETAIN_DATA(gMonFrontPic_Skarmory_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Skarmory_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Skarmory_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Skarmory_Gba);
+#endif //P_FAMILY_SKARMORY
+#if P_FAMILY_HOUNDOUR
 ADMG_RETAIN_DATA(gMonFrontPic_Houndour_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Houndour_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Houndour_Gba);
@@ -2919,6 +3190,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Houndoom_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Houndoom_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Houndoom_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Houndoom_Gba);
+#endif //P_FAMILY_HOUNDOUR
+#if P_FAMILY_PHANPY
 ADMG_RETAIN_DATA(gMonFrontPic_Phanpy_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Phanpy_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Phanpy_Gba);
@@ -2927,30 +3200,44 @@ ADMG_RETAIN_DATA(gMonFrontPic_Donphan_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Donphan_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Donphan_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Donphan_Gba);
+#endif //P_FAMILY_PHANPY
+#if P_FAMILY_STANTLER
 ADMG_RETAIN_DATA(gMonFrontPic_Stantler_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Stantler_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Stantler_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Stantler_Gba);
+#endif //P_FAMILY_STANTLER
+#if P_FAMILY_SMEARGLE
 ADMG_RETAIN_DATA(gMonFrontPic_Smeargle_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Smeargle_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Smeargle_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Smeargle_Gba);
+#endif //P_FAMILY_SMEARGLE
+#if P_FAMILY_MILTANK
 ADMG_RETAIN_DATA(gMonFrontPic_Miltank_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Miltank_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Miltank_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Miltank_Gba);
+#endif //P_FAMILY_MILTANK
+#if P_FAMILY_RAIKOU
 ADMG_RETAIN_DATA(gMonFrontPic_Raikou_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Raikou_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Raikou_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Raikou_Gba);
+#endif //P_FAMILY_RAIKOU
+#if P_FAMILY_ENTEI
 ADMG_RETAIN_DATA(gMonFrontPic_Entei_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Entei_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Entei_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Entei_Gba);
+#endif //P_FAMILY_ENTEI
+#if P_FAMILY_SUICUNE
 ADMG_RETAIN_DATA(gMonFrontPic_Suicune_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Suicune_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Suicune_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Suicune_Gba);
+#endif //P_FAMILY_SUICUNE
+#if P_FAMILY_LARVITAR
 ADMG_RETAIN_DATA(gMonFrontPic_Larvitar_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Larvitar_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Larvitar_Gba);
@@ -2963,18 +3250,26 @@ ADMG_RETAIN_DATA(gMonFrontPic_Tyranitar_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Tyranitar_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Tyranitar_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Tyranitar_Gba);
+#endif //P_FAMILY_LARVITAR
+#if P_FAMILY_LUGIA
 ADMG_RETAIN_DATA(gMonFrontPic_Lugia_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Lugia_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Lugia_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Lugia_Gba);
+#endif //P_FAMILY_LUGIA
+#if P_FAMILY_HO_OH
 ADMG_RETAIN_DATA(gMonFrontPic_HoOh_Gba);
 ADMG_RETAIN_DATA(gMonPalette_HoOh_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_HoOh_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_HoOh_Gba);
+#endif //P_FAMILY_HO_OH
+#if P_FAMILY_CELEBI
 ADMG_RETAIN_DATA(gMonFrontPic_Celebi_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Celebi_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Celebi_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Celebi_Gba);
+#endif //P_FAMILY_CELEBI
+#if P_FAMILY_TREECKO
 ADMG_RETAIN_DATA(gMonFrontPic_Treecko_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Treecko_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Treecko_Gba);
@@ -2987,6 +3282,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Sceptile_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Sceptile_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Sceptile_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Sceptile_Gba);
+#endif //P_FAMILY_TREECKO
+#if P_FAMILY_TORCHIC
 ADMG_RETAIN_DATA(gMonFrontPic_Torchic_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Torchic_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Torchic_Gba);
@@ -2999,6 +3296,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Blaziken_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Blaziken_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Blaziken_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Blaziken_Gba);
+#endif //P_FAMILY_TORCHIC
+#if P_FAMILY_MUDKIP
 ADMG_RETAIN_DATA(gMonFrontPic_Mudkip_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Mudkip_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Mudkip_Gba);
@@ -3011,6 +3310,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Swampert_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Swampert_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Swampert_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Swampert_Gba);
+#endif //P_FAMILY_MUDKIP
+#if P_FAMILY_POOCHYENA
 ADMG_RETAIN_DATA(gMonFrontPic_Poochyena_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Poochyena_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Poochyena_Gba);
@@ -3019,6 +3320,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Mightyena_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Mightyena_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Mightyena_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Mightyena_Gba);
+#endif //P_FAMILY_POOCHYENA
+#if P_FAMILY_ZIGZAGOON
 ADMG_RETAIN_DATA(gMonFrontPic_Zigzagoon_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Zigzagoon_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Zigzagoon_Gba);
@@ -3027,6 +3330,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Linoone_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Linoone_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Linoone_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Linoone_Gba);
+#endif //P_FAMILY_ZIGZAGOON
+#if P_FAMILY_WURMPLE
 ADMG_RETAIN_DATA(gMonFrontPic_Wurmple_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Wurmple_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Wurmple_Gba);
@@ -3047,6 +3352,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Dustox_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Dustox_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Dustox_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Dustox_Gba);
+#endif //P_FAMILY_WURMPLE
+#if P_FAMILY_LOTAD
 ADMG_RETAIN_DATA(gMonFrontPic_Lotad_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Lotad_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Lotad_Gba);
@@ -3059,6 +3366,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Ludicolo_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Ludicolo_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Ludicolo_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Ludicolo_Gba);
+#endif //P_FAMILY_LOTAD
+#if P_FAMILY_SEEDOT
 ADMG_RETAIN_DATA(gMonFrontPic_Seedot_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Seedot_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Seedot_Gba);
@@ -3071,6 +3380,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Shiftry_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Shiftry_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Shiftry_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Shiftry_Gba);
+#endif //P_FAMILY_SEEDOT
+#if P_FAMILY_TAILLOW
 ADMG_RETAIN_DATA(gMonFrontPic_Taillow_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Taillow_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Taillow_Gba);
@@ -3079,6 +3390,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Swellow_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Swellow_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Swellow_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Swellow_Gba);
+#endif //P_FAMILY_TAILLOW
+#if P_FAMILY_WINGULL
 ADMG_RETAIN_DATA(gMonFrontPic_Wingull_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Wingull_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Wingull_Gba);
@@ -3087,6 +3400,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Pelipper_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Pelipper_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Pelipper_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Pelipper_Gba);
+#endif //P_FAMILY_WINGULL
+#if P_FAMILY_RALTS
 ADMG_RETAIN_DATA(gMonFrontPic_Ralts_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Ralts_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Ralts_Gba);
@@ -3099,6 +3414,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Gardevoir_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Gardevoir_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Gardevoir_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Gardevoir_Gba);
+#endif //P_FAMILY_RALTS
+#if P_FAMILY_SURSKIT
 ADMG_RETAIN_DATA(gMonFrontPic_Surskit_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Surskit_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Surskit_Gba);
@@ -3107,6 +3424,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Masquerain_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Masquerain_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Masquerain_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Masquerain_Gba);
+#endif //P_FAMILY_SURSKIT
+#if P_FAMILY_SHROOMISH
 ADMG_RETAIN_DATA(gMonFrontPic_Shroomish_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Shroomish_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Shroomish_Gba);
@@ -3115,6 +3434,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Breloom_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Breloom_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Breloom_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Breloom_Gba);
+#endif //P_FAMILY_SHROOMISH
+#if P_FAMILY_SLAKOTH
 ADMG_RETAIN_DATA(gMonFrontPic_Slakoth_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Slakoth_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Slakoth_Gba);
@@ -3127,6 +3448,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Slaking_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Slaking_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Slaking_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Slaking_Gba);
+#endif //P_FAMILY_SLAKOTH
+#if P_FAMILY_NINCADA
 ADMG_RETAIN_DATA(gMonFrontPic_Nincada_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Nincada_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Nincada_Gba);
@@ -3139,6 +3462,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Shedinja_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Shedinja_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Shedinja_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Shedinja_Gba);
+#endif //P_FAMILY_NINCADA
+#if P_FAMILY_WHISMUR
 ADMG_RETAIN_DATA(gMonFrontPic_Whismur_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Whismur_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Whismur_Gba);
@@ -3151,6 +3476,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Exploud_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Exploud_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Exploud_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Exploud_Gba);
+#endif //P_FAMILY_WHISMUR
+#if P_FAMILY_MAKUHITA
 ADMG_RETAIN_DATA(gMonFrontPic_Makuhita_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Makuhita_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Makuhita_Gba);
@@ -3159,10 +3486,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Hariyama_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Hariyama_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Hariyama_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Hariyama_Gba);
+#endif //P_FAMILY_MAKUHITA
+#if P_FAMILY_NOSEPASS
 ADMG_RETAIN_DATA(gMonFrontPic_Nosepass_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Nosepass_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Nosepass_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Nosepass_Gba);
+#endif //P_FAMILY_NOSEPASS
+#if P_FAMILY_SKITTY
 ADMG_RETAIN_DATA(gMonFrontPic_Skitty_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Skitty_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Skitty_Gba);
@@ -3171,14 +3502,20 @@ ADMG_RETAIN_DATA(gMonFrontPic_Delcatty_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Delcatty_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Delcatty_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Delcatty_Gba);
+#endif //P_FAMILY_SKITTY
+#if P_FAMILY_SABLEYE
 ADMG_RETAIN_DATA(gMonFrontPic_Sableye_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Sableye_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Sableye_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Sableye_Gba);
+#endif //P_FAMILY_SABLEYE
+#if P_FAMILY_MAWILE
 ADMG_RETAIN_DATA(gMonFrontPic_Mawile_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Mawile_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Mawile_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Mawile_Gba);
+#endif //P_FAMILY_MAWILE
+#if P_FAMILY_ARON
 ADMG_RETAIN_DATA(gMonFrontPic_Aron_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Aron_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Aron_Gba);
@@ -3191,6 +3528,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Aggron_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Aggron_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Aggron_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Aggron_Gba);
+#endif //P_FAMILY_ARON
+#if P_FAMILY_MEDITITE
 ADMG_RETAIN_DATA(gMonFrontPic_Meditite_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Meditite_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Meditite_Gba);
@@ -3199,6 +3538,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Medicham_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Medicham_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Medicham_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Medicham_Gba);
+#endif //P_FAMILY_MEDITITE
+#if P_FAMILY_ELECTRIKE
 ADMG_RETAIN_DATA(gMonFrontPic_Electrike_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Electrike_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Electrike_Gba);
@@ -3207,14 +3548,20 @@ ADMG_RETAIN_DATA(gMonFrontPic_Manectric_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Manectric_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Manectric_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Manectric_Gba);
+#endif //P_FAMILY_ELECTRIKE
+#if P_FAMILY_PLUSLE
 ADMG_RETAIN_DATA(gMonFrontPic_Plusle_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Plusle_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Plusle_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Plusle_Gba);
+#endif //P_FAMILY_PLUSLE
+#if P_FAMILY_MINUN
 ADMG_RETAIN_DATA(gMonFrontPic_Minun_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Minun_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Minun_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Minun_Gba);
+#endif //P_FAMILY_MINUN
+#if P_FAMILY_VOLBEAT_ILLUMISE
 ADMG_RETAIN_DATA(gMonFrontPic_Volbeat_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Volbeat_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Volbeat_Gba);
@@ -3223,10 +3570,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Illumise_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Illumise_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Illumise_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Illumise_Gba);
+#endif //P_FAMILY_VOLBEAT_ILLUMISE
+#if P_FAMILY_ROSELIA
 ADMG_RETAIN_DATA(gMonFrontPic_Roselia_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Roselia_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Roselia_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Roselia_Gba);
+#endif //P_FAMILY_ROSELIA
+#if P_FAMILY_GULPIN
 ADMG_RETAIN_DATA(gMonFrontPic_Gulpin_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Gulpin_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Gulpin_Gba);
@@ -3235,6 +3586,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Swalot_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Swalot_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Swalot_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Swalot_Gba);
+#endif //P_FAMILY_GULPIN
+#if P_FAMILY_CARVANHA
 ADMG_RETAIN_DATA(gMonFrontPic_Carvanha_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Carvanha_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Carvanha_Gba);
@@ -3243,6 +3596,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Sharpedo_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Sharpedo_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Sharpedo_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Sharpedo_Gba);
+#endif //P_FAMILY_CARVANHA
+#if P_FAMILY_WAILMER
 ADMG_RETAIN_DATA(gMonFrontPic_Wailmer_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Wailmer_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Wailmer_Gba);
@@ -3251,6 +3606,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Wailord_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Wailord_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Wailord_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Wailord_Gba);
+#endif //P_FAMILY_WAILMER
+#if P_FAMILY_NUMEL
 ADMG_RETAIN_DATA(gMonFrontPic_Numel_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Numel_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Numel_Gba);
@@ -3259,10 +3616,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Camerupt_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Camerupt_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Camerupt_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Camerupt_Gba);
+#endif //P_FAMILY_NUMEL
+#if P_FAMILY_TORKOAL
 ADMG_RETAIN_DATA(gMonFrontPic_Torkoal_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Torkoal_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Torkoal_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Torkoal_Gba);
+#endif //P_FAMILY_TORKOAL
+#if P_FAMILY_SPOINK
 ADMG_RETAIN_DATA(gMonFrontPic_Spoink_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Spoink_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Spoink_Gba);
@@ -3271,10 +3632,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_Grumpig_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Grumpig_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Grumpig_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Grumpig_Gba);
+#endif //P_FAMILY_SPOINK
+#if P_FAMILY_SPINDA
 ADMG_RETAIN_DATA(gMonFrontPic_Spinda_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Spinda_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Spinda_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Spinda_Gba);
+#endif //P_FAMILY_SPINDA
+#if P_FAMILY_TRAPINCH
 ADMG_RETAIN_DATA(gMonFrontPic_Trapinch_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Trapinch_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Trapinch_Gba);
@@ -3287,6 +3652,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Flygon_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Flygon_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Flygon_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Flygon_Gba);
+#endif //P_FAMILY_TRAPINCH
+#if P_FAMILY_CACNEA
 ADMG_RETAIN_DATA(gMonFrontPic_Cacnea_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Cacnea_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Cacnea_Gba);
@@ -3295,6 +3662,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Cacturne_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Cacturne_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Cacturne_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Cacturne_Gba);
+#endif //P_FAMILY_CACNEA
+#if P_FAMILY_SWABLU
 ADMG_RETAIN_DATA(gMonFrontPic_Swablu_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Swablu_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Swablu_Gba);
@@ -3303,22 +3672,32 @@ ADMG_RETAIN_DATA(gMonFrontPic_Altaria_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Altaria_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Altaria_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Altaria_Gba);
+#endif //P_FAMILY_SWABLU
+#if P_FAMILY_ZANGOOSE
 ADMG_RETAIN_DATA(gMonFrontPic_Zangoose_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Zangoose_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Zangoose_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Zangoose_Gba);
+#endif //P_FAMILY_ZANGOOSE
+#if P_FAMILY_SEVIPER
 ADMG_RETAIN_DATA(gMonFrontPic_Seviper_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Seviper_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Seviper_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Seviper_Gba);
+#endif //P_FAMILY_SEVIPER
+#if P_FAMILY_LUNATONE
 ADMG_RETAIN_DATA(gMonFrontPic_Lunatone_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Lunatone_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Lunatone_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Lunatone_Gba);
+#endif //P_FAMILY_LUNATONE
+#if P_FAMILY_SOLROCK
 ADMG_RETAIN_DATA(gMonFrontPic_Solrock_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Solrock_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Solrock_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Solrock_Gba);
+#endif //P_FAMILY_SOLROCK
+#if P_FAMILY_BARBOACH
 ADMG_RETAIN_DATA(gMonFrontPic_Barboach_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Barboach_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Barboach_Gba);
@@ -3327,6 +3706,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Whiscash_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Whiscash_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Whiscash_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Whiscash_Gba);
+#endif //P_FAMILY_BARBOACH
+#if P_FAMILY_CORPHISH
 ADMG_RETAIN_DATA(gMonFrontPic_Corphish_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Corphish_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Corphish_Gba);
@@ -3335,6 +3716,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Crawdaunt_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Crawdaunt_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Crawdaunt_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Crawdaunt_Gba);
+#endif //P_FAMILY_CORPHISH
+#if P_FAMILY_BALTOY
 ADMG_RETAIN_DATA(gMonFrontPic_Baltoy_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Baltoy_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Baltoy_Gba);
@@ -3343,6 +3726,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Claydol_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Claydol_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Claydol_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Claydol_Gba);
+#endif //P_FAMILY_BALTOY
+#if P_FAMILY_LILEEP
 ADMG_RETAIN_DATA(gMonFrontPic_Lileep_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Lileep_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Lileep_Gba);
@@ -3351,6 +3736,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Cradily_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Cradily_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Cradily_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Cradily_Gba);
+#endif //P_FAMILY_LILEEP
+#if P_FAMILY_ANORITH
 ADMG_RETAIN_DATA(gMonFrontPic_Anorith_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Anorith_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Anorith_Gba);
@@ -3359,6 +3746,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Armaldo_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Armaldo_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Armaldo_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Armaldo_Gba);
+#endif //P_FAMILY_ANORITH
+#if P_FAMILY_FEEBAS
 ADMG_RETAIN_DATA(gMonFrontPic_Feebas_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Feebas_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Feebas_Gba);
@@ -3367,6 +3756,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Milotic_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Milotic_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Milotic_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Milotic_Gba);
+#endif //P_FAMILY_FEEBAS
+#if P_FAMILY_CASTFORM
 ADMG_RETAIN_DATA(gMonFrontPic_CastformNormal_Gba);
 ADMG_RETAIN_DATA(gMonPalette_CastformNormal_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_CastformNormal_Gba);
@@ -3383,10 +3774,14 @@ ADMG_RETAIN_DATA(gMonFrontPic_CastformSnowy_Gba);
 ADMG_RETAIN_DATA(gMonPalette_CastformSnowy_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_CastformSnowy_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_CastformSnowy_Gba);
+#endif //P_FAMILY_CASTFORM
+#if P_FAMILY_KECLEON
 ADMG_RETAIN_DATA(gMonFrontPic_Kecleon_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Kecleon_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Kecleon_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Kecleon_Gba);
+#endif //P_FAMILY_KECLEON
+#if P_FAMILY_SHUPPET
 ADMG_RETAIN_DATA(gMonFrontPic_Shuppet_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Shuppet_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Shuppet_Gba);
@@ -3395,6 +3790,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Banette_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Banette_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Banette_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Banette_Gba);
+#endif //P_FAMILY_SHUPPET
+#if P_FAMILY_DUSKULL
 ADMG_RETAIN_DATA(gMonFrontPic_Duskull_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Duskull_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Duskull_Gba);
@@ -3403,18 +3800,26 @@ ADMG_RETAIN_DATA(gMonFrontPic_Dusclops_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Dusclops_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Dusclops_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Dusclops_Gba);
+#endif //P_FAMILY_DUSKULL
+#if P_FAMILY_TROPIUS
 ADMG_RETAIN_DATA(gMonFrontPic_Tropius_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Tropius_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Tropius_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Tropius_Gba);
+#endif //P_FAMILY_TROPIUS
+#if P_FAMILY_CHIMECHO
 ADMG_RETAIN_DATA(gMonFrontPic_Chimecho_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Chimecho_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Chimecho_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Chimecho_Gba);
+#endif //P_FAMILY_CHIMECHO
+#if P_FAMILY_ABSOL
 ADMG_RETAIN_DATA(gMonFrontPic_Absol_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Absol_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Absol_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Absol_Gba);
+#endif //P_FAMILY_ABSOL
+#if P_FAMILY_SNORUNT
 ADMG_RETAIN_DATA(gMonFrontPic_Snorunt_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Snorunt_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Snorunt_Gba);
@@ -3423,6 +3828,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Glalie_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Glalie_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Glalie_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Glalie_Gba);
+#endif //P_FAMILY_SNORUNT
+#if P_FAMILY_SPHEAL
 ADMG_RETAIN_DATA(gMonFrontPic_Spheal_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Spheal_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Spheal_Gba);
@@ -3435,6 +3842,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Walrein_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Walrein_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Walrein_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Walrein_Gba);
+#endif //P_FAMILY_SPHEAL
+#if P_FAMILY_CLAMPERL
 ADMG_RETAIN_DATA(gMonFrontPic_Clamperl_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Clamperl_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Clamperl_Gba);
@@ -3447,14 +3856,20 @@ ADMG_RETAIN_DATA(gMonFrontPic_Gorebyss_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Gorebyss_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Gorebyss_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Gorebyss_Gba);
+#endif //P_FAMILY_CLAMPERL
+#if P_FAMILY_RELICANTH
 ADMG_RETAIN_DATA(gMonFrontPic_Relicanth_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Relicanth_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Relicanth_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Relicanth_Gba);
+#endif //P_FAMILY_RELICANTH
+#if P_FAMILY_LUVDISC
 ADMG_RETAIN_DATA(gMonFrontPic_Luvdisc_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Luvdisc_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Luvdisc_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Luvdisc_Gba);
+#endif //P_FAMILY_LUVDISC
+#if P_FAMILY_BAGON
 ADMG_RETAIN_DATA(gMonFrontPic_Bagon_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Bagon_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Bagon_Gba);
@@ -3467,6 +3882,8 @@ ADMG_RETAIN_DATA(gMonFrontPic_Salamence_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Salamence_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Salamence_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Salamence_Gba);
+#endif //P_FAMILY_BAGON
+#if P_FAMILY_BELDUM
 ADMG_RETAIN_DATA(gMonFrontPic_Beldum_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Beldum_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Beldum_Gba);
@@ -3479,42 +3896,62 @@ ADMG_RETAIN_DATA(gMonFrontPic_Metagross_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Metagross_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Metagross_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Metagross_Gba);
+#endif //P_FAMILY_BELDUM
+#if P_FAMILY_REGIROCK
 ADMG_RETAIN_DATA(gMonFrontPic_Regirock_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Regirock_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Regirock_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Regirock_Gba);
+#endif //P_FAMILY_REGIROCK
+#if P_FAMILY_REGICE
 ADMG_RETAIN_DATA(gMonFrontPic_Regice_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Regice_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Regice_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Regice_Gba);
+#endif //P_FAMILY_REGICE
+#if P_FAMILY_REGISTEEL
 ADMG_RETAIN_DATA(gMonFrontPic_Registeel_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Registeel_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Registeel_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Registeel_Gba);
+#endif //P_FAMILY_REGISTEEL
+#if P_FAMILY_LATIAS
 ADMG_RETAIN_DATA(gMonFrontPic_Latias_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Latias_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Latias_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Latias_Gba);
+#endif //P_FAMILY_LATIAS
+#if P_FAMILY_LATIOS
 ADMG_RETAIN_DATA(gMonFrontPic_Latios_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Latios_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Latios_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Latios_Gba);
+#endif //P_FAMILY_LATIOS
+#if P_FAMILY_KYOGRE
 ADMG_RETAIN_DATA(gMonFrontPic_Kyogre_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Kyogre_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Kyogre_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Kyogre_Gba);
+#endif //P_FAMILY_KYOGRE
+#if P_FAMILY_GROUDON
 ADMG_RETAIN_DATA(gMonFrontPic_Groudon_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Groudon_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Groudon_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Groudon_Gba);
+#endif //P_FAMILY_GROUDON
+#if P_FAMILY_RAYQUAZA
 ADMG_RETAIN_DATA(gMonFrontPic_Rayquaza_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Rayquaza_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Rayquaza_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Rayquaza_Gba);
+#endif //P_FAMILY_RAYQUAZA
+#if P_FAMILY_JIRACHI
 ADMG_RETAIN_DATA(gMonFrontPic_Jirachi_Gba);
 ADMG_RETAIN_DATA(gMonPalette_Jirachi_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_Jirachi_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_Jirachi_Gba);
+#endif //P_FAMILY_JIRACHI
+#if P_FAMILY_DEOXYS
 ADMG_RETAIN_DATA(gMonFrontPic_DeoxysNormal_Gba);
 ADMG_RETAIN_DATA(gMonPalette_DeoxysNormal_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_DeoxysNormal_Gba);
@@ -3531,392 +3968,849 @@ ADMG_RETAIN_DATA(gMonFrontPic_DeoxysSpeed_Gba);
 ADMG_RETAIN_DATA(gMonPalette_DeoxysSpeed_Gba);
 ADMG_RETAIN_DATA(gMonBackPic_DeoxysSpeed_Gba);
 ADMG_RETAIN_DATA(gMonShinyPalette_DeoxysSpeed_Gba);
+#endif //P_FAMILY_DEOXYS
+#if P_FAMILY_BULBASAUR
 ADMG_RETAIN_DATA(gMonIcon_Bulbasaur_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Ivysaur_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Venusaur_Gba);
+#endif //P_FAMILY_BULBASAUR
+#if P_FAMILY_CHARMANDER
 ADMG_RETAIN_DATA(gMonIcon_Charmander_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Charmeleon_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Charizard_Gba);
+#endif //P_FAMILY_CHARMANDER
+#if P_FAMILY_SQUIRTLE
 ADMG_RETAIN_DATA(gMonIcon_Squirtle_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Wartortle_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Blastoise_Gba);
+#endif //P_FAMILY_SQUIRTLE
+#if P_FAMILY_CATERPIE
 ADMG_RETAIN_DATA(gMonIcon_Caterpie_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Butterfree_Gba);
+#endif //P_FAMILY_CATERPIE
+#if P_FAMILY_WEEDLE
 ADMG_RETAIN_DATA(gMonIcon_Weedle_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Kakuna_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Beedrill_Gba);
+#endif //P_FAMILY_WEEDLE
+#if P_FAMILY_PIDGEY
 ADMG_RETAIN_DATA(gMonIcon_Pidgey_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Pidgeotto_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Pidgeot_Gba);
+#endif //P_FAMILY_PIDGEY
+#if P_FAMILY_RATTATA
 ADMG_RETAIN_DATA(gMonIcon_Rattata_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Raticate_Gba);
+#endif //P_FAMILY_RATTATA
+#if P_FAMILY_SPEAROW
 ADMG_RETAIN_DATA(gMonIcon_Spearow_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Fearow_Gba);
+#endif //P_FAMILY_SPEAROW
+#if P_FAMILY_EKANS
 ADMG_RETAIN_DATA(gMonIcon_Ekans_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Arbok_Gba);
+#endif //P_FAMILY_EKANS
+#if P_FAMILY_PIKACHU
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Pichu_Gba);
+#endif //P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Pikachu_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Raichu_Gba);
+#endif //P_FAMILY_PIKACHU
+#if P_FAMILY_SANDSHREW
 ADMG_RETAIN_DATA(gMonIcon_Sandshrew_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Sandslash_Gba);
+#endif //P_FAMILY_SANDSHREW
+#if P_FAMILY_NIDORAN
 ADMG_RETAIN_DATA(gMonIcon_NidoranF_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Nidorina_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Nidoqueen_Gba);
 ADMG_RETAIN_DATA(gMonIcon_NidoranM_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Nidorino_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Nidoking_Gba);
+#endif //P_FAMILY_NIDORAN
+#if P_FAMILY_CLEFAIRY
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Cleffa_Gba);
+#endif //P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Clefairy_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Clefable_Gba);
+#endif //P_FAMILY_CLEFAIRY
+#if P_FAMILY_VULPIX
 ADMG_RETAIN_DATA(gMonIcon_Vulpix_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Ninetales_Gba);
+#endif //P_FAMILY_VULPIX
+#if P_FAMILY_JIGGLYPUFF
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Igglybuff_Gba);
+#endif //P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Jigglypuff_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Wigglytuff_Gba);
+#endif //P_FAMILY_JIGGLYPUFF
+#if P_FAMILY_ZUBAT
 ADMG_RETAIN_DATA(gMonIcon_Zubat_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Golbat_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Crobat_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_ZUBAT
+#if P_FAMILY_ODDISH
 ADMG_RETAIN_DATA(gMonIcon_Oddish_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Gloom_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Vileplume_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Bellossom_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_ODDISH
+#if P_FAMILY_PARAS
 ADMG_RETAIN_DATA(gMonIcon_Paras_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Parasect_Gba);
+#endif //P_FAMILY_PARAS
+#if P_FAMILY_VENONAT
 ADMG_RETAIN_DATA(gMonIcon_Venonat_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Venomoth_Gba);
+#endif //P_FAMILY_VENONAT
+#if P_FAMILY_DIGLETT
 ADMG_RETAIN_DATA(gMonIcon_Diglett_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Dugtrio_Gba);
+#endif //P_FAMILY_DIGLETT
+#if P_FAMILY_MEOWTH
 ADMG_RETAIN_DATA(gMonIcon_Meowth_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Persian_Gba);
+#endif //P_FAMILY_MEOWTH
+#if P_FAMILY_PSYDUCK
 ADMG_RETAIN_DATA(gMonIcon_Psyduck_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Golduck_Gba);
+#endif //P_FAMILY_PSYDUCK
+#if P_FAMILY_MANKEY
 ADMG_RETAIN_DATA(gMonIcon_Mankey_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Primeape_Gba);
+#endif //P_FAMILY_MANKEY
+#if P_FAMILY_GROWLITHE
 ADMG_RETAIN_DATA(gMonIcon_Growlithe_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Arcanine_Gba);
+#endif //P_FAMILY_GROWLITHE
+#if P_FAMILY_POLIWAG
 ADMG_RETAIN_DATA(gMonIcon_Poliwag_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Poliwhirl_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Poliwrath_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Politoed_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_POLIWAG
+#if P_FAMILY_ABRA
 ADMG_RETAIN_DATA(gMonIcon_Abra_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Kadabra_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Alakazam_Gba);
+#endif //P_FAMILY_ABRA
+#if P_FAMILY_MACHOP
 ADMG_RETAIN_DATA(gMonIcon_Machop_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Machoke_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Machamp_Gba);
+#endif //P_FAMILY_MACHOP
+#if P_FAMILY_BELLSPROUT
 ADMG_RETAIN_DATA(gMonIcon_Bellsprout_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Weepinbell_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Victreebel_Gba);
+#endif //P_FAMILY_BELLSPROUT
+#if P_FAMILY_TENTACOOL
 ADMG_RETAIN_DATA(gMonIcon_Tentacool_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Tentacruel_Gba);
+#endif //P_FAMILY_TENTACOOL
+#if P_FAMILY_GEODUDE
 ADMG_RETAIN_DATA(gMonIcon_Geodude_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Graveler_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Golem_Gba);
+#endif //P_FAMILY_GEODUDE
+#if P_FAMILY_PONYTA
 ADMG_RETAIN_DATA(gMonIcon_Ponyta_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Rapidash_Gba);
+#endif //P_FAMILY_PONYTA
+#if P_FAMILY_SLOWPOKE
 ADMG_RETAIN_DATA(gMonIcon_Slowpoke_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Slowbro_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Slowking_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_SLOWPOKE
+#if P_FAMILY_MAGNEMITE
 ADMG_RETAIN_DATA(gMonIcon_Magnemite_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Magneton_Gba);
+#endif //P_FAMILY_MAGNEMITE
+#if P_FAMILY_FARFETCHD
 ADMG_RETAIN_DATA(gMonIcon_Farfetchd_Gba);
+#endif //P_FAMILY_FARFETCHD
+#if P_FAMILY_DODUO
 ADMG_RETAIN_DATA(gMonIcon_Doduo_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Dodrio_Gba);
+#endif //P_FAMILY_DODUO
+#if P_FAMILY_SEEL
 ADMG_RETAIN_DATA(gMonIcon_Seel_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Dewgong_Gba);
+#endif //P_FAMILY_SEEL
+#if P_FAMILY_GRIMER
 ADMG_RETAIN_DATA(gMonIcon_Grimer_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Muk_Gba);
+#endif //P_FAMILY_GRIMER
+#if P_FAMILY_SHELLDER
 ADMG_RETAIN_DATA(gMonIcon_Shellder_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Cloyster_Gba);
+#endif //P_FAMILY_SHELLDER
+#if P_FAMILY_GASTLY
 ADMG_RETAIN_DATA(gMonIcon_Gastly_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Haunter_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Gengar_Gba);
+#endif //P_FAMILY_GASTLY
+#if P_FAMILY_ONIX
 ADMG_RETAIN_DATA(gMonIcon_Onix_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Steelix_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_ONIX
+#if P_FAMILY_DROWZEE
 ADMG_RETAIN_DATA(gMonIcon_Drowzee_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Hypno_Gba);
+#endif //P_FAMILY_DROWZEE
+#if P_FAMILY_KRABBY
 ADMG_RETAIN_DATA(gMonIcon_Krabby_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Kingler_Gba);
+#endif //P_FAMILY_KRABBY
+#if P_FAMILY_VOLTORB
 ADMG_RETAIN_DATA(gMonIcon_Voltorb_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Electrode_Gba);
+#endif //P_FAMILY_VOLTORB
+#if P_FAMILY_EXEGGCUTE
 ADMG_RETAIN_DATA(gMonIcon_Exeggcute_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Exeggutor_Gba);
+#endif //P_FAMILY_EXEGGCUTE
+#if P_FAMILY_CUBONE
 ADMG_RETAIN_DATA(gMonIcon_Cubone_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Marowak_Gba);
+#endif //P_FAMILY_CUBONE
+#if P_FAMILY_HITMONS
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Tyrogue_Gba);
+#endif //P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Hitmonlee_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Hitmonchan_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Hitmontop_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_HITMONS
+#if P_FAMILY_LICKITUNG
 ADMG_RETAIN_DATA(gMonIcon_Lickitung_Gba);
+#endif //P_FAMILY_LICKITUNG
+#if P_FAMILY_KOFFING
 ADMG_RETAIN_DATA(gMonIcon_Koffing_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Weezing_Gba);
+#endif //P_FAMILY_KOFFING
+#if P_FAMILY_RHYHORN
 ADMG_RETAIN_DATA(gMonIcon_Rhyhorn_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Rhydon_Gba);
+#endif //P_FAMILY_RHYHORN
+#if P_FAMILY_CHANSEY
 ADMG_RETAIN_DATA(gMonIcon_Chansey_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Blissey_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_CHANSEY
+#if P_FAMILY_TANGELA
 ADMG_RETAIN_DATA(gMonIcon_Tangela_Gba);
+#endif //P_FAMILY_TANGELA
+#if P_FAMILY_KANGASKHAN
 ADMG_RETAIN_DATA(gMonIcon_Kangaskhan_Gba);
+#endif //P_FAMILY_KANGASKHAN
+#if P_FAMILY_HORSEA
 ADMG_RETAIN_DATA(gMonIcon_Horsea_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Seadra_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Kingdra_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_HORSEA
+#if P_FAMILY_GOLDEEN
 ADMG_RETAIN_DATA(gMonIcon_Goldeen_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Seaking_Gba);
+#endif //P_FAMILY_GOLDEEN
+#if P_FAMILY_STARYU
 ADMG_RETAIN_DATA(gMonIcon_Staryu_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Starmie_Gba);
+#endif //P_FAMILY_STARYU
+#if P_FAMILY_MR_MIME
 ADMG_RETAIN_DATA(gMonIcon_MrMime_Gba);
+#endif //P_FAMILY_MR_MIME
+#if P_FAMILY_SCYTHER
 ADMG_RETAIN_DATA(gMonIcon_Scyther_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Scizor_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_SCYTHER
+#if P_FAMILY_JYNX
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Smoochum_Gba);
+#endif //P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Jynx_Gba);
+#endif //P_FAMILY_JYNX
+#if P_FAMILY_ELECTABUZZ
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Elekid_Gba);
+#endif //P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Electabuzz_Gba);
+#endif //P_FAMILY_ELECTABUZZ
+#if P_FAMILY_MAGMAR
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Magby_Gba);
+#endif //P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Magmar_Gba);
+#endif //P_FAMILY_MAGMAR
+#if P_FAMILY_PINSIR
 ADMG_RETAIN_DATA(gMonIcon_Pinsir_Gba);
+#endif //P_FAMILY_PINSIR
+#if P_FAMILY_TAUROS
 ADMG_RETAIN_DATA(gMonIcon_Tauros_Gba);
+#endif //P_FAMILY_TAUROS
+#if P_FAMILY_MAGIKARP
 ADMG_RETAIN_DATA(gMonIcon_Magikarp_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Gyarados_Gba);
+#endif //P_FAMILY_MAGIKARP
+#if P_FAMILY_LAPRAS
 ADMG_RETAIN_DATA(gMonIcon_Lapras_Gba);
+#endif //P_FAMILY_LAPRAS
+#if P_FAMILY_DITTO
 ADMG_RETAIN_DATA(gMonIcon_Ditto_Gba);
+#endif //P_FAMILY_DITTO
+#if P_FAMILY_EEVEE
 ADMG_RETAIN_DATA(gMonIcon_Eevee_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Vaporeon_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Jolteon_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Flareon_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Espeon_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Umbreon_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_EEVEE
+#if P_FAMILY_PORYGON
 ADMG_RETAIN_DATA(gMonIcon_Porygon_Gba);
+#if P_GEN_2_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Porygon2_Gba);
+#endif //P_GEN_2_CROSS_EVOS
+#endif //P_FAMILY_PORYGON
+#if P_FAMILY_OMANYTE
 ADMG_RETAIN_DATA(gMonIcon_Omanyte_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Omastar_Gba);
+#endif //P_FAMILY_OMANYTE
+#if P_FAMILY_KABUTO
 ADMG_RETAIN_DATA(gMonIcon_Kabuto_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Kabutops_Gba);
+#endif //P_FAMILY_KABUTO
+#if P_FAMILY_AERODACTYL
 ADMG_RETAIN_DATA(gMonIcon_Aerodactyl_Gba);
+#endif //P_FAMILY_AERODACTYL
+#if P_FAMILY_SNORLAX
 ADMG_RETAIN_DATA(gMonIcon_Snorlax_Gba);
+#endif //P_FAMILY_SNORLAX
+#if P_FAMILY_ARTICUNO
 ADMG_RETAIN_DATA(gMonIcon_Articuno_Gba);
+#endif //P_FAMILY_ARTICUNO
+#if P_FAMILY_ZAPDOS
 ADMG_RETAIN_DATA(gMonIcon_Zapdos_Gba);
+#endif //P_FAMILY_ZAPDOS
+#if P_FAMILY_MOLTRES
 ADMG_RETAIN_DATA(gMonIcon_Moltres_Gba);
+#endif //P_FAMILY_MOLTRES
+#if P_FAMILY_DRATINI
 ADMG_RETAIN_DATA(gMonIcon_Dratini_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Dragonair_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Dragonite_Gba);
+#endif //P_FAMILY_DRATINI
+#if P_FAMILY_MEWTWO
 ADMG_RETAIN_DATA(gMonIcon_Mewtwo_Gba);
+#endif //P_FAMILY_MEWTWO
+#if P_FAMILY_MEW
 ADMG_RETAIN_DATA(gMonIcon_Mew_Gba);
+#endif //P_FAMILY_MEW
+#if P_FAMILY_CHIKORITA
 ADMG_RETAIN_DATA(gMonIcon_Chikorita_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Bayleef_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Meganium_Gba);
+#endif //P_FAMILY_CHIKORITA
+#if P_FAMILY_CYNDAQUIL
 ADMG_RETAIN_DATA(gMonIcon_Cyndaquil_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Quilava_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Typhlosion_Gba);
+#endif //P_FAMILY_CYNDAQUIL
+#if P_FAMILY_TOTODILE
 ADMG_RETAIN_DATA(gMonIcon_Totodile_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Croconaw_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Feraligatr_Gba);
+#endif //P_FAMILY_TOTODILE
+#if P_FAMILY_SENTRET
 ADMG_RETAIN_DATA(gMonIcon_Sentret_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Furret_Gba);
+#endif //P_FAMILY_SENTRET
+#if P_FAMILY_HOOTHOOT
 ADMG_RETAIN_DATA(gMonIcon_Hoothoot_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Noctowl_Gba);
+#endif //P_FAMILY_HOOTHOOT
+#if P_FAMILY_LEDYBA
 ADMG_RETAIN_DATA(gMonIcon_Ledyba_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Ledian_Gba);
+#endif //P_FAMILY_LEDYBA
+#if P_FAMILY_SPINARAK
 ADMG_RETAIN_DATA(gMonIcon_Spinarak_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Ariados_Gba);
+#endif //P_FAMILY_SPINARAK
+#if P_FAMILY_CHINCHOU
 ADMG_RETAIN_DATA(gMonIcon_Chinchou_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Lanturn_Gba);
+#endif //P_FAMILY_CHINCHOU
+#if P_FAMILY_TOGEPI
 ADMG_RETAIN_DATA(gMonIcon_Togepi_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Togetic_Gba);
+#endif //P_FAMILY_TOGEPI
+#if P_FAMILY_NATU
 ADMG_RETAIN_DATA(gMonIcon_Natu_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Xatu_Gba);
+#endif //P_FAMILY_NATU
+#if P_FAMILY_MAREEP
 ADMG_RETAIN_DATA(gMonIcon_Mareep_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Flaaffy_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Ampharos_Gba);
+#endif //P_FAMILY_MAREEP
+#if P_FAMILY_MARILL
+#if P_GEN_3_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Azurill_Gba);
+#endif //P_GEN_3_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Marill_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Azumarill_Gba);
+#endif //P_FAMILY_MARILL
+#if P_FAMILY_SUDOWOODO
 ADMG_RETAIN_DATA(gMonIcon_Sudowoodo_Gba);
+#endif //P_FAMILY_SUDOWOODO
+#if P_FAMILY_HOPPIP
 ADMG_RETAIN_DATA(gMonIcon_Hoppip_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Skiploom_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Jumpluff_Gba);
+#endif //P_FAMILY_HOPPIP
+#if P_FAMILY_AIPOM
 ADMG_RETAIN_DATA(gMonIcon_Aipom_Gba);
+#endif //P_FAMILY_AIPOM
+#if P_FAMILY_SUNKERN
 ADMG_RETAIN_DATA(gMonIcon_Sunkern_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Sunflora_Gba);
+#endif //P_FAMILY_SUNKERN
+#if P_FAMILY_YANMA
 ADMG_RETAIN_DATA(gMonIcon_Yanma_Gba);
+#endif //P_FAMILY_YANMA
+#if P_FAMILY_WOOPER
 ADMG_RETAIN_DATA(gMonIcon_Wooper_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Quagsire_Gba);
+#endif //P_FAMILY_WOOPER
+#if P_FAMILY_MURKROW
 ADMG_RETAIN_DATA(gMonIcon_Murkrow_Gba);
+#endif //P_FAMILY_MURKROW
+#if P_FAMILY_MISDREAVUS
 ADMG_RETAIN_DATA(gMonIcon_Misdreavus_Gba);
+#endif //P_FAMILY_MISDREAVUS
+#if P_FAMILY_WOBBUFFET
+#if P_GEN_3_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Wynaut_Gba);
+#endif //P_GEN_3_CROSS_EVOS
 ADMG_RETAIN_DATA(gMonIcon_Wobbuffet_Gba);
+#endif //P_FAMILY_WOBBUFFET
+#if P_FAMILY_GIRAFARIG
 ADMG_RETAIN_DATA(gMonIcon_Girafarig_Gba);
+#endif //P_FAMILY_GIRAFARIG
+#if P_FAMILY_PINECO
 ADMG_RETAIN_DATA(gMonIcon_Pineco_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Forretress_Gba);
+#endif //P_FAMILY_PINECO
+#if P_FAMILY_DUNSPARCE
 ADMG_RETAIN_DATA(gMonIcon_Dunsparce_Gba);
+#endif //P_FAMILY_DUNSPARCE
+#if P_FAMILY_GLIGAR
 ADMG_RETAIN_DATA(gMonIcon_Gligar_Gba);
+#endif //P_FAMILY_GLIGAR
+#if P_FAMILY_SNUBBULL
 ADMG_RETAIN_DATA(gMonIcon_Snubbull_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Granbull_Gba);
+#endif //P_FAMILY_SNUBBULL
+#if P_FAMILY_QWILFISH
 ADMG_RETAIN_DATA(gMonIcon_Qwilfish_Gba);
+#endif //P_FAMILY_QWILFISH
+#if P_FAMILY_SHUCKLE
 ADMG_RETAIN_DATA(gMonIcon_Shuckle_Gba);
+#endif //P_FAMILY_SHUCKLE
+#if P_FAMILY_HERACROSS
 ADMG_RETAIN_DATA(gMonIcon_Heracross_Gba);
+#endif //P_FAMILY_HERACROSS
+#if P_FAMILY_SNEASEL
 ADMG_RETAIN_DATA(gMonIcon_Sneasel_Gba);
+#endif //P_FAMILY_SNEASEL
+#if P_FAMILY_TEDDIURSA
 ADMG_RETAIN_DATA(gMonIcon_Teddiursa_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Ursaring_Gba);
+#endif //P_FAMILY_TEDDIURSA
+#if P_FAMILY_SLUGMA
 ADMG_RETAIN_DATA(gMonIcon_Slugma_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Magcargo_Gba);
+#endif //P_FAMILY_SLUGMA
+#if P_FAMILY_SWINUB
 ADMG_RETAIN_DATA(gMonIcon_Swinub_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Piloswine_Gba);
+#endif //P_FAMILY_SWINUB
+#if P_FAMILY_CORSOLA
 ADMG_RETAIN_DATA(gMonIcon_Corsola_Gba);
+#endif //P_FAMILY_CORSOLA
+#if P_FAMILY_REMORAID
 ADMG_RETAIN_DATA(gMonIcon_Remoraid_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Octillery_Gba);
+#endif //P_FAMILY_REMORAID
+#if P_FAMILY_DELIBIRD
 ADMG_RETAIN_DATA(gMonIcon_Delibird_Gba);
+#endif //P_FAMILY_DELIBIRD
+#if P_FAMILY_MANTINE
 ADMG_RETAIN_DATA(gMonIcon_Mantine_Gba);
+#endif //P_FAMILY_MANTINE
+#if P_FAMILY_SKARMORY
 ADMG_RETAIN_DATA(gMonIcon_Skarmory_Gba);
+#endif //P_FAMILY_SKARMORY
+#if P_FAMILY_HOUNDOUR
 ADMG_RETAIN_DATA(gMonIcon_Houndour_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Houndoom_Gba);
+#endif //P_FAMILY_HOUNDOUR
+#if P_FAMILY_PHANPY
 ADMG_RETAIN_DATA(gMonIcon_Phanpy_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Donphan_Gba);
+#endif //P_FAMILY_PHANPY
+#if P_FAMILY_STANTLER
 ADMG_RETAIN_DATA(gMonIcon_Stantler_Gba);
+#endif //P_FAMILY_STANTLER
+#if P_FAMILY_SMEARGLE
 ADMG_RETAIN_DATA(gMonIcon_Smeargle_Gba);
+#endif //P_FAMILY_SMEARGLE
+#if P_FAMILY_MILTANK
 ADMG_RETAIN_DATA(gMonIcon_Miltank_Gba);
+#endif //P_FAMILY_MILTANK
+#if P_FAMILY_RAIKOU
 ADMG_RETAIN_DATA(gMonIcon_Raikou_Gba);
+#endif //P_FAMILY_RAIKOU
+#if P_FAMILY_ENTEI
 ADMG_RETAIN_DATA(gMonIcon_Entei_Gba);
+#endif //P_FAMILY_ENTEI
+#if P_FAMILY_SUICUNE
 ADMG_RETAIN_DATA(gMonIcon_Suicune_Gba);
+#endif //P_FAMILY_SUICUNE
+#if P_FAMILY_LARVITAR
 ADMG_RETAIN_DATA(gMonIcon_Larvitar_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Pupitar_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Tyranitar_Gba);
+#endif //P_FAMILY_LARVITAR
+#if P_FAMILY_LUGIA
 ADMG_RETAIN_DATA(gMonIcon_Lugia_Gba);
+#endif //P_FAMILY_LUGIA
+#if P_FAMILY_HO_OH
 ADMG_RETAIN_DATA(gMonIcon_HoOh_Gba);
+#endif //P_FAMILY_HO_OH
+#if P_FAMILY_CELEBI
 ADMG_RETAIN_DATA(gMonIcon_Celebi_Gba);
+#endif //P_FAMILY_CELEBI
+#if P_FAMILY_TREECKO
 ADMG_RETAIN_DATA(gMonIcon_Treecko_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Grovyle_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Sceptile_Gba);
+#endif //P_FAMILY_TREECKO
+#if P_FAMILY_TORCHIC
 ADMG_RETAIN_DATA(gMonIcon_Torchic_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Combusken_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Blaziken_Gba);
+#endif //P_FAMILY_TORCHIC
+#if P_FAMILY_MUDKIP
 ADMG_RETAIN_DATA(gMonIcon_Mudkip_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Marshtomp_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Swampert_Gba);
+#endif //P_FAMILY_MUDKIP
+#if P_FAMILY_POOCHYENA
 ADMG_RETAIN_DATA(gMonIcon_Poochyena_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Mightyena_Gba);
+#endif //P_FAMILY_POOCHYENA
+#if P_FAMILY_ZIGZAGOON
 ADMG_RETAIN_DATA(gMonIcon_Zigzagoon_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Linoone_Gba);
+#endif //P_FAMILY_ZIGZAGOON
+#if P_FAMILY_WURMPLE
 ADMG_RETAIN_DATA(gMonIcon_Wurmple_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Silcoon_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Beautifly_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Cascoon_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Dustox_Gba);
+#endif //P_FAMILY_WURMPLE
+#if P_FAMILY_LOTAD
 ADMG_RETAIN_DATA(gMonIcon_Lotad_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Lombre_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Ludicolo_Gba);
+#endif //P_FAMILY_LOTAD
+#if P_FAMILY_SEEDOT
 ADMG_RETAIN_DATA(gMonIcon_Seedot_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Nuzleaf_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Shiftry_Gba);
+#endif //P_FAMILY_SEEDOT
+#if P_FAMILY_TAILLOW
 ADMG_RETAIN_DATA(gMonIcon_Taillow_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Swellow_Gba);
+#endif //P_FAMILY_TAILLOW
+#if P_FAMILY_WINGULL
 ADMG_RETAIN_DATA(gMonIcon_Wingull_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Pelipper_Gba);
+#endif //P_FAMILY_WINGULL
+#if P_FAMILY_RALTS
 ADMG_RETAIN_DATA(gMonIcon_Ralts_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Kirlia_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Gardevoir_Gba);
+#endif //P_FAMILY_RALTS
+#if P_FAMILY_SURSKIT
 ADMG_RETAIN_DATA(gMonIcon_Surskit_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Masquerain_Gba);
+#endif //P_FAMILY_SURSKIT
+#if P_FAMILY_SHROOMISH
 ADMG_RETAIN_DATA(gMonIcon_Shroomish_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Breloom_Gba);
+#endif //P_FAMILY_SHROOMISH
+#if P_FAMILY_SLAKOTH
 ADMG_RETAIN_DATA(gMonIcon_Slakoth_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Vigoroth_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Slaking_Gba);
+#endif //P_FAMILY_SLAKOTH
+#if P_FAMILY_NINCADA
 ADMG_RETAIN_DATA(gMonIcon_Nincada_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Ninjask_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Shedinja_Gba);
+#endif //P_FAMILY_NINCADA
+#if P_FAMILY_WHISMUR
 ADMG_RETAIN_DATA(gMonIcon_Whismur_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Loudred_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Exploud_Gba);
+#endif //P_FAMILY_WHISMUR
+#if P_FAMILY_MAKUHITA
 ADMG_RETAIN_DATA(gMonIcon_Makuhita_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Hariyama_Gba);
+#endif //P_FAMILY_MAKUHITA
+#if P_FAMILY_NOSEPASS
 ADMG_RETAIN_DATA(gMonIcon_Nosepass_Gba);
+#endif //P_FAMILY_NOSEPASS
+#if P_FAMILY_SKITTY
 ADMG_RETAIN_DATA(gMonIcon_Skitty_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Delcatty_Gba);
+#endif //P_FAMILY_SKITTY
+#if P_FAMILY_SABLEYE
 ADMG_RETAIN_DATA(gMonIcon_Sableye_Gba);
+#endif //P_FAMILY_SABLEYE
+#if P_FAMILY_MAWILE
 ADMG_RETAIN_DATA(gMonIcon_Mawile_Gba);
+#endif //P_FAMILY_MAWILE
+#if P_FAMILY_ARON
 ADMG_RETAIN_DATA(gMonIcon_Aron_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Lairon_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Aggron_Gba);
+#endif //P_FAMILY_ARON
+#if P_FAMILY_MEDITITE
 ADMG_RETAIN_DATA(gMonIcon_Meditite_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Medicham_Gba);
+#endif //P_FAMILY_MEDITITE
+#if P_FAMILY_ELECTRIKE
 ADMG_RETAIN_DATA(gMonIcon_Electrike_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Manectric_Gba);
+#endif //P_FAMILY_ELECTRIKE
+#if P_FAMILY_PLUSLE
 ADMG_RETAIN_DATA(gMonIcon_Plusle_Gba);
+#endif //P_FAMILY_PLUSLE
+#if P_FAMILY_MINUN
 ADMG_RETAIN_DATA(gMonIcon_Minun_Gba);
+#endif //P_FAMILY_MINUN
+#if P_FAMILY_VOLBEAT_ILLUMISE
 ADMG_RETAIN_DATA(gMonIcon_Volbeat_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Illumise_Gba);
+#endif //P_FAMILY_VOLBEAT_ILLUMISE
+#if P_FAMILY_ROSELIA
 ADMG_RETAIN_DATA(gMonIcon_Roselia_Gba);
+#endif //P_FAMILY_ROSELIA
+#if P_FAMILY_GULPIN
 ADMG_RETAIN_DATA(gMonIcon_Gulpin_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Swalot_Gba);
+#endif //P_FAMILY_GULPIN
+#if P_FAMILY_CARVANHA
 ADMG_RETAIN_DATA(gMonIcon_Carvanha_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Sharpedo_Gba);
+#endif //P_FAMILY_CARVANHA
+#if P_FAMILY_WAILMER
 ADMG_RETAIN_DATA(gMonIcon_Wailmer_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Wailord_Gba);
+#endif //P_FAMILY_WAILMER
+#if P_FAMILY_NUMEL
 ADMG_RETAIN_DATA(gMonIcon_Numel_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Camerupt_Gba);
+#endif //P_FAMILY_NUMEL
+#if P_FAMILY_TORKOAL
 ADMG_RETAIN_DATA(gMonIcon_Torkoal_Gba);
+#endif //P_FAMILY_TORKOAL
+#if P_FAMILY_SPOINK
 ADMG_RETAIN_DATA(gMonIcon_Spoink_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Grumpig_Gba);
+#endif //P_FAMILY_SPOINK
+#if P_FAMILY_SPINDA
 ADMG_RETAIN_DATA(gMonIcon_Spinda_Gba);
+#endif //P_FAMILY_SPINDA
+#if P_FAMILY_TRAPINCH
 ADMG_RETAIN_DATA(gMonIcon_Trapinch_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Vibrava_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Flygon_Gba);
+#endif //P_FAMILY_TRAPINCH
+#if P_FAMILY_CACNEA
 ADMG_RETAIN_DATA(gMonIcon_Cacnea_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Cacturne_Gba);
+#endif //P_FAMILY_CACNEA
+#if P_FAMILY_SWABLU
 ADMG_RETAIN_DATA(gMonIcon_Swablu_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Altaria_Gba);
+#endif //P_FAMILY_SWABLU
+#if P_FAMILY_ZANGOOSE
 ADMG_RETAIN_DATA(gMonIcon_Zangoose_Gba);
+#endif //P_FAMILY_ZANGOOSE
+#if P_FAMILY_SEVIPER
 ADMG_RETAIN_DATA(gMonIcon_Seviper_Gba);
+#endif //P_FAMILY_SEVIPER
+#if P_FAMILY_LUNATONE
 ADMG_RETAIN_DATA(gMonIcon_Lunatone_Gba);
+#endif //P_FAMILY_LUNATONE
+#if P_FAMILY_SOLROCK
 ADMG_RETAIN_DATA(gMonIcon_Solrock_Gba);
+#endif //P_FAMILY_SOLROCK
+#if P_FAMILY_BARBOACH
 ADMG_RETAIN_DATA(gMonIcon_Barboach_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Whiscash_Gba);
+#endif //P_FAMILY_BARBOACH
+#if P_FAMILY_CORPHISH
 ADMG_RETAIN_DATA(gMonIcon_Corphish_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Crawdaunt_Gba);
+#endif //P_FAMILY_CORPHISH
+#if P_FAMILY_BALTOY
 ADMG_RETAIN_DATA(gMonIcon_Baltoy_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Claydol_Gba);
+#endif //P_FAMILY_BALTOY
+#if P_FAMILY_LILEEP
 ADMG_RETAIN_DATA(gMonIcon_Lileep_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Cradily_Gba);
+#endif //P_FAMILY_LILEEP
+#if P_FAMILY_ANORITH
 ADMG_RETAIN_DATA(gMonIcon_Anorith_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Armaldo_Gba);
+#endif //P_FAMILY_ANORITH
+#if P_FAMILY_FEEBAS
 ADMG_RETAIN_DATA(gMonIcon_Feebas_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Milotic_Gba);
+#endif //P_FAMILY_FEEBAS
+#if P_FAMILY_CASTFORM
 ADMG_RETAIN_DATA(gMonIcon_CastformNormal_Gba);
+#endif //P_FAMILY_CASTFORM
+#if P_FAMILY_KECLEON
 ADMG_RETAIN_DATA(gMonIcon_Kecleon_Gba);
+#endif //P_FAMILY_KECLEON
+#if P_FAMILY_SHUPPET
 ADMG_RETAIN_DATA(gMonIcon_Shuppet_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Banette_Gba);
+#endif //P_FAMILY_SHUPPET
+#if P_FAMILY_DUSKULL
 ADMG_RETAIN_DATA(gMonIcon_Duskull_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Dusclops_Gba);
+#endif //P_FAMILY_DUSKULL
+#if P_FAMILY_TROPIUS
 ADMG_RETAIN_DATA(gMonIcon_Tropius_Gba);
+#endif //P_FAMILY_TROPIUS
+#if P_FAMILY_CHIMECHO
 ADMG_RETAIN_DATA(gMonIcon_Chimecho_Gba);
+#endif //P_FAMILY_CHIMECHO
+#if P_FAMILY_ABSOL
 ADMG_RETAIN_DATA(gMonIcon_Absol_Gba);
+#endif //P_FAMILY_ABSOL
+#if P_FAMILY_SNORUNT
 ADMG_RETAIN_DATA(gMonIcon_Snorunt_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Glalie_Gba);
+#endif //P_FAMILY_SNORUNT
+#if P_FAMILY_SPHEAL
 ADMG_RETAIN_DATA(gMonIcon_Spheal_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Sealeo_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Walrein_Gba);
+#endif //P_FAMILY_SPHEAL
+#if P_FAMILY_CLAMPERL
 ADMG_RETAIN_DATA(gMonIcon_Clamperl_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Huntail_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Gorebyss_Gba);
+#endif //P_FAMILY_CLAMPERL
+#if P_FAMILY_RELICANTH
 ADMG_RETAIN_DATA(gMonIcon_Relicanth_Gba);
+#endif //P_FAMILY_RELICANTH
+#if P_FAMILY_LUVDISC
 ADMG_RETAIN_DATA(gMonIcon_Luvdisc_Gba);
+#endif //P_FAMILY_LUVDISC
+#if P_FAMILY_BAGON
 ADMG_RETAIN_DATA(gMonIcon_Bagon_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Shelgon_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Salamence_Gba);
+#endif //P_FAMILY_BAGON
+#if P_FAMILY_BELDUM
 ADMG_RETAIN_DATA(gMonIcon_Beldum_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Metang_Gba);
 ADMG_RETAIN_DATA(gMonIcon_Metagross_Gba);
+#endif //P_FAMILY_BELDUM
+#if P_FAMILY_REGIROCK
 ADMG_RETAIN_DATA(gMonIcon_Regirock_Gba);
+#endif //P_FAMILY_REGIROCK
+#if P_FAMILY_REGICE
 ADMG_RETAIN_DATA(gMonIcon_Regice_Gba);
+#endif //P_FAMILY_REGICE
+#if P_FAMILY_REGISTEEL
 ADMG_RETAIN_DATA(gMonIcon_Registeel_Gba);
+#endif //P_FAMILY_REGISTEEL
+#if P_FAMILY_LATIAS
 ADMG_RETAIN_DATA(gMonIcon_Latias_Gba);
+#endif //P_FAMILY_LATIAS
+#if P_FAMILY_LATIOS
 ADMG_RETAIN_DATA(gMonIcon_Latios_Gba);
+#endif //P_FAMILY_LATIOS
+#if P_FAMILY_KYOGRE
 ADMG_RETAIN_DATA(gMonIcon_Kyogre_Gba);
+#endif //P_FAMILY_KYOGRE
+#if P_FAMILY_GROUDON
 ADMG_RETAIN_DATA(gMonIcon_Groudon_Gba);
+#endif //P_FAMILY_GROUDON
+#if P_FAMILY_RAYQUAZA
 ADMG_RETAIN_DATA(gMonIcon_Rayquaza_Gba);
+#endif //P_FAMILY_RAYQUAZA
+#if P_FAMILY_JIRACHI
 ADMG_RETAIN_DATA(gMonIcon_Jirachi_Gba);
+#endif //P_FAMILY_JIRACHI
+#if P_FAMILY_DEOXYS
 ADMG_RETAIN_DATA(gMonIcon_DeoxysNormal_Gba);
+#endif //P_FAMILY_DEOXYS
+#if ADMG_DEFAULT_P_FOOTPRINTS
 ADMG_RETAIN_DATA(gMonFootprint_QuestionMark_Gba);
+#endif //ADMG_DEFAULT_P_FOOTPRINTS
+#if P_FAMILY_GEODUDE
+#if ADMG_DEFAULT_P_FOOTPRINTS
 ADMG_RETAIN_DATA(gMonFootprint_Golem_Gba);
+#endif //ADMG_DEFAULT_P_FOOTPRINTS
+#endif //P_FAMILY_GEODUDE
+#if P_FAMILY_LOTAD
+#if ADMG_DEFAULT_P_FOOTPRINTS
 ADMG_RETAIN_DATA(gMonFootprint_Ludicolo_Gba);
+#endif //ADMG_DEFAULT_P_FOOTPRINTS
+#endif //P_FAMILY_LOTAD
+#if P_FAMILY_SHROOMISH
+#if ADMG_DEFAULT_P_FOOTPRINTS
 ADMG_RETAIN_DATA(gMonFootprint_Shroomish_Gba);
+#endif //ADMG_DEFAULT_P_FOOTPRINTS
+#endif //P_FAMILY_SHROOMISH
+#if P_FAMILY_MAWILE
+#if ADMG_DEFAULT_P_FOOTPRINTS
 ADMG_RETAIN_DATA(gMonFootprint_Mawile_Gba);
+#endif //ADMG_DEFAULT_P_FOOTPRINTS
+#endif //P_FAMILY_MAWILE

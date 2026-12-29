@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""What the generators do with a romhacker's edits: maps, layouts, tilesets, trainers, flags and regions.
+"""What the generators do with a romhacker's edits: maps, layouts, tilesets, trainers, flags and regions. Also that the
+pictures kept for mods are left out with their families.
 Run: python test_hack_edits.py (stdlib unittest; each case edits its own copy of the files the generators read)."""
 
 import json
@@ -65,6 +66,22 @@ TRAINERS = (
     "--emit-directory",
     ".",
 )
+
+
+def conditions(path, pattern):
+    """The #if lines around each name that pattern finds in a header."""
+    found, stack = {}, []
+    for line in (ROOT / path).read_text(encoding="utf-8").splitlines():
+        words = line.split("//")[0].split(None, 1)
+        if words and words[0].startswith("#if"):
+            stack.append(" ".join(words))
+        elif words and words[0] == "#endif":
+            stack.pop()
+        elif words and words[0] in ("#else", "#elif"):
+            raise ValueError(f"{path}: conditions() doesn't read {words[0]}")
+        elif match := re.search(pattern, line):
+            found[match.group(1)] = tuple(stack)
+    return found
 
 
 def grouped_maps():
@@ -177,6 +194,12 @@ class HackEdits(unittest.TestCase):
         maps = self.tree / "data/maps"
         shutil.copytree(maps / HOUSE, maps / name)
         self.edit_json(f"data/maps/{name}/map.json", lambda data: data.update(id="MAP_NEW_HOUSE", name=name))
+
+    def test_a_family_left_out_takes_its_kept_pictures_with_it(self):
+        pictures = conditions("src/data/graphics/pokemon.h", r"\b(gMon\w+_Gba)\[\]")
+        kept = conditions("src/data/pokemon/admg_gba_style_aliases.h", r"^ADMG_RETAIN_DATA\((\w+)\)")
+        self.assertTrue(kept)
+        self.assertEqual(pictures.items() ^ kept.items(), set())
 
     def test_every_policy_and_binding_is_one_mods_can_use(self):
         command = [sys.executable, "-B", "tools/admg101/route_r38_config_extra.py", "--check", "."]

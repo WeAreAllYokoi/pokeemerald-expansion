@@ -218,6 +218,9 @@ the source, and checks what `generate_regional_roots.py`, `generate_state_namesp
 `generate_trainer_namespace.py` and `rewrite_state_operands.py` do with each edit. After a build, some cases also run
 `mapjson` and `jsonproc`. It doesn't build the game.
 
+Run it too when you add or move a GBA-style picture (`_Gba`) in `src/data/graphics/pokemon.h`. It checks that
+`src/data/pokemon/admg_gba_style_aliases.h` keeps the same pictures, under the same `#if`s.
+
 ## When you change a script macro or a script command's arguments
 
 Content IDs (abilities, species, moves, items, map IDs) are 32 bits here. A macro that writes one at another width than
