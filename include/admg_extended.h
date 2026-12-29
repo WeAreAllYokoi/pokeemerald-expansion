@@ -3,8 +3,8 @@
 
 // ADMG-101 extended stores: saved state indexed by content added at run time, for which the base game's fixed save
 // arrays have no room (they keep everything the base game indexes). Each store is sized from the registry counts
-// when the game starts, allocated once, and saved with the game as a durable region of its own; with nothing added
-// every store is empty and the save holds none of them.
+// when the game starts, in memory of its own, and saved with the game as a durable region of its own; with nothing
+// added every store is empty and the save holds none of them.
 
 #include "admg_native_save.h"
 
@@ -20,8 +20,14 @@ enum ADMG_ExtendedStore
 // reach them like any other flag.
 #define ADMG_ADDED_TRAINER_FLAGS_START 0x10000
 
-// Sizes and allocates every store from the registry counts. Called once when the game starts.
+// The most numbers the stores have room for. The one for trainers is a chosen limit.
+#define MAX_ADDED_TRAINERS     0x10000
+#define MAX_ADDED_NATIONAL_DEX (LAST_ADDED_NATIONAL_DEX - FIRST_ADDED_NATIONAL_DEX + 1)
+
+// Sizes every store from the registry counts and clears it. Called once when the game starts.
 void ADMG_InitExtendedStores(void);
+// Sizes one store for a count of added numbers and clears it.
+void ADMG_InitExtendedStore(enum ADMG_ExtendedStore store, u32 count);
 // Clears every store, keeping its size. A new game calls it: a save loaded before keeps nothing in them.
 void ADMG_ClearExtendedStores(void);
 // The byte that holds bit index of a bit store (bit index % 8), or NULL if the store has no such bit.

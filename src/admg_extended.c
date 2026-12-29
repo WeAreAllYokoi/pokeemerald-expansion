@@ -1,5 +1,4 @@
 #include "global.h"
-#include "malloc.h"
 #include "admg_extended.h"
 
 struct ExtendedStore
@@ -9,7 +8,23 @@ struct ExtendedStore
     u32 count; // bits
 };
 
-static EWRAM_DATA struct ExtendedStore sStores[ADMG_EXTENDED_STORE_COUNT] = {0};
+// The stores hold a bit per number that can be added. They're outside the console's memory: warps, battles and returns
+// to the map from another screen clear the heap (MoveSaveBlocks_ResetHeap), and ReloadSave clears all of EWRAM
+static NATIVE_DATA struct ExtendedStore sStores[ADMG_EXTENDED_STORE_COUNT] = {0};
+static NATIVE_DATA u8 sTrainerDefeats[(MAX_ADDED_TRAINERS + 7) / 8] = {0};
+static NATIVE_DATA u8 sDexSeen[(MAX_ADDED_NATIONAL_DEX + 7) / 8] = {0};
+static NATIVE_DATA u8 sDexCaught[(MAX_ADDED_NATIONAL_DEX + 7) / 8] = {0};
+
+static const struct
+{
+    u8 *data;
+    u32 maxCount;
+} sStoreMemory[ADMG_EXTENDED_STORE_COUNT] =
+{
+    [ADMG_EXTENDED_TRAINER_DEFEATS] = {sTrainerDefeats, MAX_ADDED_TRAINERS},
+    [ADMG_EXTENDED_DEX_SEEN] = {sDexSeen, MAX_ADDED_NATIONAL_DEX},
+    [ADMG_EXTENDED_DEX_CAUGHT] = {sDexCaught, MAX_ADDED_NATIONAL_DEX},
+};
 
 static const u32 sStoreSections[ADMG_EXTENDED_STORE_COUNT] =
 {
@@ -18,20 +33,25 @@ static const u32 sStoreSections[ADMG_EXTENDED_STORE_COUNT] =
     [ADMG_EXTENDED_DEX_CAUGHT] = ADMG_SAVE_SECTION_EXTENDED_DEX_CAUGHT,
 };
 
-static void InitBitStore(enum ADMG_ExtendedStore store, u32 count)
+void ADMG_InitExtendedStore(enum ADMG_ExtendedStore store, u32 count)
 {
+    assertf(count <= sStoreMemory[store].maxCount, "store %d has no room for %d added numbers", store, count)
+    {
+        count = sStoreMemory[store].maxCount;
+    }
     sStores[store].count = count;
     sStores[store].size = (count + 7) / 8;
-    sStores[store].data = count != 0 ? AllocZeroed(sStores[store].size) : NULL;
+    sStores[store].data = count != 0 ? sStoreMemory[store].data : NULL;
+    memset(sStoreMemory[store].data, 0, sStores[store].size);
 }
 
 void ADMG_InitExtendedStores(void)
 {
     u32 addedDex = ADDED_ROWS(RUNTIME_NATIONAL_DEX_COUNT, FIRST_ADDED_NATIONAL_DEX);
 
-    InitBitStore(ADMG_EXTENDED_TRAINER_DEFEATS, RUNTIME_ADDED_TRAINERS_COUNT);
-    InitBitStore(ADMG_EXTENDED_DEX_SEEN, addedDex);
-    InitBitStore(ADMG_EXTENDED_DEX_CAUGHT, addedDex);
+    ADMG_InitExtendedStore(ADMG_EXTENDED_TRAINER_DEFEATS, RUNTIME_ADDED_TRAINERS_COUNT);
+    ADMG_InitExtendedStore(ADMG_EXTENDED_DEX_SEEN, addedDex);
+    ADMG_InitExtendedStore(ADMG_EXTENDED_DEX_CAUGHT, addedDex);
 }
 
 void ADMG_ClearExtendedStores(void)

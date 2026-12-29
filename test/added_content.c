@@ -1,5 +1,9 @@
 #include "global.h"
+#include "admg_extended.h"
+#include "event_data.h"
 #include "item.h"
+#include "load_save.h"
+#include "malloc.h"
 #include "menu.h"
 #include "pokedex.h"
 #include "pokemon.h"
@@ -62,4 +66,81 @@ TEST("Added content: an added type shows the ??? type's icon in the TM and trade
     EXPECT_EQ(GetTypeMenuInfoIcon(TYPE_FIRE), TYPE_FIRE + 1);
     EXPECT_EQ(GetTypeMenuInfoIcon(FIRST_ADDED_TYPE), TYPE_MYSTERY + 1);
     EXPECT_EQ(GetTypeMenuInfoIcon(LAST_ADDED_TYPE), TYPE_MYSTERY + 1);
+}
+
+// What MoveSaveBlocks_ResetHeap writes over
+#define SAVE_COPY_SIZE (sizeof(struct SaveBlock2) + sizeof(struct SaveBlock1) + sizeof(struct PokemonStorage))
+static NATIVE_DATA u8 sHeapStart[SAVE_COPY_SIZE] = {0};
+
+TEST("Added content: Pokédex marks and trainers' defeats outlast a cleared heap, and are saved and loaded")
+{
+    u32 dexNum = FIRST_ADDED_NATIONAL_DEX + 9, flag = ADMG_ADDED_TRAINER_FLAGS_START + 9;
+    struct ADMG_SaveRegion regions[ADMG_EXTENDED_STORE_COUNT];
+    u8 saved[ADMG_EXTENDED_STORE_COUNT][3];
+    bool32 seen, caught, beaten, othersSeen, othersCaught, othersBeaten;
+    u32 i;
+
+    ADMG_InitExtendedStore(ADMG_EXTENDED_DEX_SEEN, 20);
+    ADMG_InitExtendedStore(ADMG_EXTENDED_DEX_CAUGHT, 20);
+    ADMG_InitExtendedStore(ADMG_EXTENDED_TRAINER_DEFEATS, 20);
+    EXPECT(!GetSetPokedexFlag(dexNum, FLAG_GET_SEEN));
+    GetSetPokedexFlag(dexNum, FLAG_SET_SEEN);
+    GetSetPokedexFlag(dexNum, FLAG_SET_CAUGHT);
+    FlagSet(flag);
+
+    // As when the player warps or a battle starts, after which other data uses the start of the heap. The test runner
+    // keeps its own data there, so that goes back before anything can end the test
+    memcpy(sHeapStart, gHeap, sizeof(sHeapStart));
+    MoveSaveBlocks_ResetHeap();
+    memset(Alloc(0x4000), 0xFF, 0x4000);
+    seen = GetSetPokedexFlag(dexNum, FLAG_GET_SEEN);
+    caught = GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT);
+    beaten = FlagGet(flag);
+    othersSeen = GetSetPokedexFlag(dexNum + 1, FLAG_GET_SEEN);
+    othersCaught = GetSetPokedexFlag(dexNum + 1, FLAG_GET_CAUGHT);
+    othersBeaten = FlagGet(flag + 1);
+    memcpy(gHeap, sHeapStart, sizeof(sHeapStart));
+    EXPECT(seen);
+    EXPECT(caught);
+    EXPECT(beaten);
+    EXPECT(!othersSeen);
+    EXPECT(!othersCaught);
+    EXPECT(!othersBeaten);
+
+    // What a save writes, a new game clears and a load fills again
+    ASSUME(ADMG_GetExtendedSaveRegions(regions) == ADMG_EXTENDED_STORE_COUNT);
+    for (i = 0; i < ADMG_EXTENDED_STORE_COUNT; i++)
+    {
+        EXPECT_EQ(regions[i].size, sizeof(saved[i]));
+        memcpy(saved[i], regions[i].data, sizeof(saved[i]));
+    }
+    ADMG_ClearExtendedStores();
+    EXPECT(!GetSetPokedexFlag(dexNum, FLAG_GET_SEEN));
+    EXPECT(!GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT));
+    EXPECT(!FlagGet(flag));
+    for (i = 0; i < ADMG_EXTENDED_STORE_COUNT; i++)
+        memcpy(regions[i].data, saved[i], sizeof(saved[i]));
+    EXPECT(GetSetPokedexFlag(dexNum, FLAG_GET_SEEN));
+    EXPECT(GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT));
+    EXPECT(FlagGet(flag));
+    ADMG_InitExtendedStores();
+}
+
+TEST("Added content: the last number that can be added has a Pokédex mark or a defeat of its own")
+{
+    u32 flag = ADMG_ADDED_TRAINER_FLAGS_START + MAX_ADDED_TRAINERS - 1;
+
+    ADMG_InitExtendedStore(ADMG_EXTENDED_DEX_SEEN, MAX_ADDED_NATIONAL_DEX);
+    ADMG_InitExtendedStore(ADMG_EXTENDED_DEX_CAUGHT, MAX_ADDED_NATIONAL_DEX);
+    ADMG_InitExtendedStore(ADMG_EXTENDED_TRAINER_DEFEATS, MAX_ADDED_TRAINERS);
+    GetSetPokedexFlag(LAST_ADDED_NATIONAL_DEX, FLAG_SET_SEEN);
+    EXPECT(GetSetPokedexFlag(LAST_ADDED_NATIONAL_DEX, FLAG_GET_SEEN));
+    EXPECT(!GetSetPokedexFlag(LAST_ADDED_NATIONAL_DEX, FLAG_GET_CAUGHT));
+    EXPECT(!GetSetPokedexFlag(LAST_ADDED_NATIONAL_DEX - 1, FLAG_GET_SEEN));
+    EXPECT(!FlagGet(flag));
+    FlagSet(flag);
+    EXPECT(FlagGet(flag));
+    EXPECT(!GetSetPokedexFlag(LAST_ADDED_NATIONAL_DEX, FLAG_GET_CAUGHT));
+    ADMG_ClearExtendedStores();
+    ADMG_InitExtendedStores();
 }
