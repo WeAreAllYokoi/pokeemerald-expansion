@@ -13,6 +13,7 @@ SOURCE_VALUE_READS = {
     ('include/pokemon.h', 'ADMG_DEFAULT_P_FOOTPRINTS'): 'SpeciesInfo keeps its footprint field',
     ('src/data/graphics/pokemon.h', 'ADMG_DEFAULT_P_FOOTPRINTS'): 'footprints stay built',
     ('src/data/pokemon/species_info.h', 'ADMG_DEFAULT_P_FOOTPRINTS'): 'species footprint fields stay set',
+    ('src/data/pokemon/admg_gba_style_aliases.h', 'ADMG_DEFAULT_P_FOOTPRINTS'): 'GBA-style footprints are kept while the footprints are built',
     ('src/pokedex.c', 'ADMG_DEFAULT_P_FOOTPRINTS'): 'guards the field read; DrawFootprint reads the selection',
     ('include/constants/event_objects.h', 'ADMG_DEFAULT_OW_FOLLOWERS_POKEBALLS'): 'ball graphics and palette tags stay defined',
     ('src/data/object_events/object_event_graphics.h', 'ADMG_DEFAULT_OW_FOLLOWERS_POKEBALLS'): 'ball graphics stay built',
