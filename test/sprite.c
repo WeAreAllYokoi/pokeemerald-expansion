@@ -3,6 +3,7 @@
 #include "malloc.h"
 #include "random.h"
 #include "sprite.h"
+#include "trainer_pokemon_sprites.h"
 #include "test/test.h"
 
 #define OAM_MATRIX_COUNT 32
@@ -300,4 +301,18 @@ static void Old_BuildOamBuffer(void)
     CopyMatricesToOamBuffer();
     gMain.oamLoadDisabled = temp;
     //sShouldProcessSpriteCopyRequests = TRUE;
+}
+
+TEST("An egg's picture has an animation that ends")
+{
+    u32 i, spriteId;
+
+    ResetSpriteData();
+    ResetAllPicSprites();
+    spriteId = CreateMonPicSprite_Affine(SPECIES_EGG, FALSE, 0, MON_PIC_AFFINE_FRONT, 0, 0, 0, TAG_NONE);
+    ASSUME(spriteId < MAX_SPRITES);
+    for (i = 0; i < 60 && !gSprites[spriteId].animEnded; i++)
+        AnimateSprite(&gSprites[spriteId]);
+    EXPECT(gSprites[spriteId].animEnded); // The Hall of Fame waits for this
+    FreeAndDestroyMonPicSprite(spriteId);
 }

@@ -224,7 +224,11 @@ u16 CreateMonPicSprite_Affine(enum Species species, bool8 isShiny, u32 personali
         images[j].size = MON_PIC_SIZE;
     }
     sCreatingSpriteTemplate.tileTag = TAG_NONE;
-    sCreatingSpriteTemplate.anims = gSpeciesInfo[species].frontAnimFrames;
+    // An egg has no frames of its own. Without any, the animation never ends, and the Hall of Fame waits for that
+    if (gSpeciesInfo[species].frontAnimFrames != NULL)
+        sCreatingSpriteTemplate.anims = gSpeciesInfo[species].frontAnimFrames;
+    else
+        sCreatingSpriteTemplate.anims = gSpeciesInfo[SPECIES_NONE].frontAnimFrames;
     sCreatingSpriteTemplate.images = images;
     if (type == MON_PIC_AFFINE_FRONT)
     {
