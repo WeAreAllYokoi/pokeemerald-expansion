@@ -39,7 +39,7 @@ static bool32 DoesItemHavePluralName(enum Item);
 static void NONNULL BagPocket_CompactItems(struct BagPocket *pocket);
 static enum Item SanitizeItemId(enum Item itemId);
 static enum Item SanitizeBagItemId(enum Item itemId);
-static inline u16 NONNULL BagPocket_CountTotalItemQuantity(struct BagPocket *pocket, enum Item itemId);
+static inline u32 NONNULL BagPocket_CountTotalItemQuantity(struct BagPocket *pocket, enum Item itemId);
 
 EWRAM_DATA struct BagPocket gBagPockets[POCKETS_COUNT] = {0};
 
@@ -214,7 +214,7 @@ void ClearEmptyBagSlots(void)
     }
 }
 
-static bool32 NONNULL BagPocket_CheckHasItem(struct BagPocket *pocket, enum Item itemId, u16 count)
+static bool32 NONNULL BagPocket_CheckHasItem(struct BagPocket *pocket, enum Item itemId, u32 count)
 {
     struct ItemSlot tempItem;
 
@@ -229,12 +229,12 @@ static bool32 NONNULL BagPocket_CheckHasItem(struct BagPocket *pocket, enum Item
     return count == 0;
 }
 
-bool32 CheckBagHasItem(enum Item itemId, u16 count)
+bool32 CheckBagHasItem(enum Item itemId, u32 count)
 {
     if (GetItemPocket(itemId) >= POCKETS_COUNT)
         return FALSE;
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || FlagGet(FLAG_STORING_ITEMS_IN_PYRAMID_BAG) == TRUE)
-        return CheckPyramidBagHasItem(itemId, count);
+        return count <= 0xFFFF && CheckPyramidBagHasItem(itemId, count); // It takes a u16
 
     return BagPocket_CheckHasItem(&gBagPockets[GetItemPocket(itemId)], itemId, count)
         || CountTotalItemQuantityInBag(itemId) >= count;
@@ -374,7 +374,7 @@ bool32 AddBagItem(enum Item itemId, u16 count)
     return BagPocket_AddItem(&gBagPockets[GetItemPocket(itemId)], itemId, count);
 }
 
-static bool32 NONNULL BagPocket_RemoveItem(struct BagPocket *pocket, enum Item itemId, u16 count)
+static bool32 NONNULL BagPocket_RemoveItem(struct BagPocket *pocket, enum Item itemId, u32 count)
 {
     u32 itemLookupIndex, itemRemoveIndex = 0, totalQuantity = 0;
     bool32 isSlotEmptied = FALSE;
@@ -433,7 +433,7 @@ static u32 NONNULL BagPocket_RemoveUpTo(struct BagPocket *pocket, enum Item item
     return removed;
 }
 
-bool32 RemoveBagItem(enum Item itemId, u16 count)
+bool32 RemoveBagItem(enum Item itemId, u32 count)
 {
     itemId = SanitizeBagItemId(itemId);
     if (itemId == ITEM_NONE)
@@ -441,7 +441,7 @@ bool32 RemoveBagItem(enum Item itemId, u16 count)
 
     // check Battle Pyramid Bag
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || FlagGet(FLAG_STORING_ITEMS_IN_PYRAMID_BAG) == TRUE)
-        return RemovePyramidBagItem(itemId, count);
+        return count <= 0xFFFF && RemovePyramidBagItem(itemId, count); // It takes a u16
 
     enum Pocket ownPocket = GetItemPocket(itemId);
     if (BagPocket_RemoveItem(&gBagPockets[ownPocket], itemId, count))
@@ -603,7 +603,7 @@ void ClearBag(void)
     CpuFastFill(0, &gSaveBlock1Ptr->bag, sizeof(struct Bag));
 }
 
-static inline u16 NONNULL BagPocket_CountTotalItemQuantity(struct BagPocket *pocket, enum Item itemId)
+static inline u32 NONNULL BagPocket_CountTotalItemQuantity(struct BagPocket *pocket, enum Item itemId)
 {
     u32 ownedCount = 0;
     struct ItemSlot tempItem;
@@ -618,7 +618,7 @@ static inline u16 NONNULL BagPocket_CountTotalItemQuantity(struct BagPocket *poc
     return ownedCount;
 }
 
-u16 CountTotalItemQuantityInBag(enum Item itemId)
+u32 CountTotalItemQuantityInBag(enum Item itemId)
 {
     u32 total = 0;
 

@@ -482,6 +482,11 @@ static void HblankCb_TrainerCard(void)
     u16 bgVOffset;
     u16 clusterVOffset;
 
+    // This sets the scroll for the line after vcount. If something held the interrupt up, that line has already begun,
+    // and vcount would be one too high
+    if (!(REG_DISPSTAT & DISPSTAT_HBLANK))
+        vcount = (REG_VCOUNT - 1) & 0xFF;
+
     backup = REG_IME;
     REG_IME = 0;
     if (sData->isTall)

@@ -3226,8 +3226,9 @@ bool8 ScrCmd_removeallitem(struct ScriptContext *ctx)
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
 
     u32 count = CountTotalItemQuantityInBag(itemId);
-    gSpecialVar_Result = count;
-    RemoveBagItem(itemId, count);
+    gSpecialVar_Result = min(count, 0xFFFF);
+    if (count > 0)
+        RemoveBagItem(itemId, count);
 
     return FALSE;
 }

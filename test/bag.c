@@ -257,6 +257,41 @@ TEST("An item in another pocket than its own is found and removed")
     EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_PEARL), 1);
 }
 
+TEST("More than 65535 of one item are counted and removed")
+{
+    u32 stacks = 0xFFFF / MAX_BAG_ITEM_CAPACITY + 1;
+    u32 total = stacks * MAX_BAG_ITEM_CAPACITY;
+
+    ASSUME(GetItemPocket(ITEM_NUGGET) == POCKET_ITEMS);
+    ASSUME(stacks < BAG_ITEMS_COUNT);
+    ClearBag();
+    for (u32 i = 0; i < stacks; i++)
+        BagPocket_SetSlotItemIdAndCount(&gBagPockets[POCKET_ITEMS], i, ITEM_NUGGET, MAX_BAG_ITEM_CAPACITY);
+    BagPocket_SetSlotItemIdAndCount(&gBagPockets[POCKET_ITEMS], stacks, ITEM_PEARL, 1);
+
+    EXPECT_GT(total, 0xFFFF);
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_NUGGET), total);
+
+    EXPECT(CheckBagHasItem(ITEM_NUGGET, total));
+    EXPECT(!CheckBagHasItem(ITEM_NUGGET, total + 1));
+    EXPECT(!RemoveBagItem(ITEM_NUGGET, total + 1));
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_NUGGET), total);
+    EXPECT(RemoveBagItem(ITEM_NUGGET, 0x10000));
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_NUGGET), total - 0x10000);
+
+    ClearBag();
+    for (u32 i = 0; i < stacks; i++)
+        BagPocket_SetSlotItemIdAndCount(&gBagPockets[POCKET_ITEMS], i, ITEM_NUGGET, MAX_BAG_ITEM_CAPACITY);
+    BagPocket_SetSlotItemIdAndCount(&gBagPockets[POCKET_ITEMS], stacks, ITEM_PEARL, 1);
+    RUN_OVERWORLD_SCRIPT(
+        removeallitem ITEM_NUGGET;
+    );
+
+    EXPECT_EQ(gSpecialVar_Result, 0xFFFF);
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_NUGGET), 0);
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_PEARL), 1);
+}
+
 TEST("Items that evolve the Pokémon holding them work from the bag only with I_USE_EVO_HELD_ITEMS_FROM_BAG")
 {
     enum Item item = ITEM_NONE;

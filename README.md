@@ -111,7 +111,7 @@ our latest changes, commit your work, then run this in your hack:
 git pull --no-rebase https://github.com/WeAreAllYokoi/pokeemerald-expansion admg-101
 ```
 
-To move to a numbered build instead, use its tag in place of `admg-101`, such as `build-49`.
+To move to a numbered build instead, use its tag in place of `admg-101`, such as `build-50`.
 
 Take RHH's updates from here, not straight from their repository. We fit each one to the options that change without a
 rebuild, and you'd have to do that work again.
